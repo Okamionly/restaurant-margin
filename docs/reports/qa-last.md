@@ -1,12 +1,6 @@
-# Rapport QA — 2026-11-27
+# Rapport QA — 2026-11-28
 
-## Résumé
-
-**Pages OK : 15/15** | **API : OK** | **CI : OK** | **Régressions : 0**
-
----
-
-## 1. Tests HTTP (15 pages)
+## Pages HTTP — 15/15 OK
 
 | Code | H1 | URL |
 |------|----|-----|
@@ -26,37 +20,26 @@
 | 200 | 1 | /guide-marge/pizzeria |
 | 200 | 1 | /guide-marge/brasserie |
 
-Toutes les pages retournent 200. Toutes les 13 pages pré-rendues contiennent bien un `<h1>`.  
-H1 manquants : **aucun**.
+**H1 manquants : 0**
 
----
+## API
 
-## 2. Tests API
+| Test | Attendu | Résultat |
+|------|---------|----------|
+| POST /api/auth/login (mauvais identifiants) | 401 | ✅ 401 |
+| GET /api/health?deep=1 — database | ok | ✅ ok |
+| GET /api/health?deep=1 — ai | ok | ✅ ok (claude-sonnet-4-6) |
 
-| Endpoint | Attendu | Obtenu | Statut |
-|----------|---------|--------|--------|
-| POST /api/auth/login (mauvais identifiants) | 401 | 401 | ✓ |
-| GET /api/health?deep=1 → database | ok | ok | ✓ |
-| GET /api/health?deep=1 → ai | ok | ok (claude-sonnet-4-6) | ✓ |
+## CI — derniers passages sur main
 
-Réponse complète health : `{"status":"ok","uptime":50,"responseTime":"1188ms","services":{"database":"ok","ai":"ok","aiDetail":"claude-sonnet-4-6","api":"ok"}}`
+| Workflow | Résultat | Commit | Titre |
+|----------|----------|--------|-------|
+| Taches automatiques RestauMargin | success | 494d258 | Taches automatiques RestauMargin |
+| CI | success | 494d258 | cfo: analyse quotidienne |
+| Taches automatiques RestauMargin | success | bf6cee2 | Taches automatiques RestauMargin |
+| Taches automatiques RestauMargin | success | bf6cee2 | Taches automatiques RestauMargin |
+| CI | success | bf6cee2 | cto: audit quotidien |
 
----
+## Résumé
 
-## 3. CI — derniers passages sur `main`
-
-| Workflow | Conclusion | Commit | Titre |
-|----------|-----------|--------|-------|
-| Taches automatiques RestauMargin | success | 2edc994 | Taches automatiques RestauMargin |
-| Taches automatiques RestauMargin | success | 2edc994 | Taches automatiques RestauMargin |
-| CI | **success** | 2edc994 | cfo: analyse quotidienne |
-| Taches automatiques RestauMargin | success | 018dbcf | Taches automatiques RestauMargin |
-| Taches automatiques RestauMargin | success | 018dbcf | Taches automatiques RestauMargin |
-
-Dernier CI sur `main` : **success** (commit `2edc994`).
-
----
-
-## Conclusion
-
-Aucune régression détectée. Pas de notification envoyée.
+**Aucune régression détectée.** Pages OK : 15/15, H1 manquants : 0, API : OK, CI : vert.

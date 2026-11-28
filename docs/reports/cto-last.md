@@ -1,74 +1,59 @@
-# Rapport CTO — 2026-11-23
+# CTO Audit — 2026-11-28
 
-## Santé globale : 🟢 VERT
+## Santé production : 🟢 VERT
 
-| Service    | Statut | Détail                   |
-|------------|--------|--------------------------|
-| database   | ✅ ok  | —                        |
-| ai         | ✅ ok  | claude-sonnet-4-6        |
-| api        | ✅ ok  | —                        |
-| site       | ✅ ok  | restaumargin.fr joignable|
+| Service   | Statut | Détail                |
+|-----------|--------|-----------------------|
+| database  | ✅ ok  |                       |
+| ai        | ✅ ok  | claude-sonnet-4-6     |
+| api       | ✅ ok  |                       |
 
----
+## CI — 🟢 VERT
 
-## CI — 🟢 Verte
-
-| Run  | Workflow | SHA     | Résultat | Déclencheur                       |
-|------|----------|---------|----------|-----------------------------------|
-| 1496 | CI       | f1a8ad1 | ✅ success | push — docs(seo): rapport quotidien 2026-11-23 |
-| 1495 | CI       | ef2dbc1 | ✅ success | push — seo(maillage): ancre marge restaurant |
-| 1494 | CI       | 7446286 | ✅ success | push — docs: bug-fixer log 2026-11-23 |
-| 1493 | CI       | 0cd5d88 | ✅ success | push — fix(auth): passwordHash DELETED → bcrypt |
-| 1492 | CI       | 0a8462b | ✅ success | push — coo: operations |
-
-Aucun job rouge. Dernier commit validé : `f1a8ad1` (docs(seo): rapport quotidien 2026-11-23).
-
----
+- Dernière run CI `#1508` (bddd78e) : **success**
+- 10/10 dernières runs CI : toutes **success**
+- Aucun job rouge détecté
 
 ## Métriques
 
-| Indicateur         | Valeur     | Δ vs hier   |
-|--------------------|------------|-------------|
-| Pages React        | 188        | stable       |
-| LOC total (TS/TSX) | 216 327    | ~stable      |
-| LOC api/index.ts   | 7 825      | stable       |
-| Commits 24h        | 10         | ↑ actif      |
-| TODO/FIXME/HACK    | 0          | ✅ propre    |
-| Utilisateurs total | 21         | stable       |
-| Recettes           | 64         | stable       |
-| Ingrédients        | 442        | stable       |
-| Abonnés payants    | 0          | —            |
-| MRR estimé         | 0 €        | —            |
+| Indicateur         | Valeur     |
+|--------------------|------------|
+| Pages React        | 188        |
+| LOC total          | 205 259    |
+| LOC api/index.ts   | 7 825      |
+| Commits 24h        | 9          |
+| CI runs total      | 1 508      |
 
----
+## Commits 24h
+
+```
+bddd78e docs: bug-fixer log 2026-11-28
+21344fa coo: operations
+8d17a2d fix(routing): ajouter livraison-rentabilite dans SEGMENTS_APPLICATION
+69ed863 docs(seo): rapport quotidien 2026-11-28 + CLAUDE.md (routes connectées dans AppLayout.tsx)
+f8dbad7 perf(seo): AppLayout dans son propre chunk, fr.json sort du chunk d'entrée  ← perf majeure
+4317e11 cmo: post + analyse 2026-11-28
+f8df63b ceo: digest quotidien
+450abee qa: tests quotidiens 2026-11-27 — 15/15 OK
+018dbcf cfo: analyse quotidienne
+```
+
+## TODO / FIXME / HACK
+
+Aucun balisage de dette trouvé dans client/src, api/, api-lib/.
 
 ## Dette technique — Top 3
 
-1. **api/index.ts à 7 825 LOC** — Fichier monolithique. Refactoring prioritaire : extraire les routes en modules séparés (auth, recipes, ingredients, ai, mercuriale). Risque de conflits de merge et de lisibilité.
-2. **Zéro test unitaire détecté** — La CI valide le build TypeScript mais aucun test jest/vitest n'est présent. Couverture nulle = régressions invisibles. À adresser avant d'atteindre une base utilisateurs payante.
-3. **0 TODO/FIXME dans le code** — Positif pour la propreté, mais à maintenir : la dette implicite (code non commenté, logique complexe non testée) reste invisible.
+1. **api/index.ts monolithique (7 825 LOC)** — fichier unique pour toute l'API backend. Diffs illisibles, risque de conflits en cas de travail parallèle. Priorité haute : découper par domaine (auth, ingredients, recipes, ai, mercuriale, referrals…) en modules Express séparés.
 
----
+2. **188 pages React sans couverture de tests UI** — la CI compile mais ne teste pas les pages via Playwright ou équivalent. Un refactoring silencieux peut casser une page sans que la CI rouge. QA manuelle couvre aujourd'hui 15/15 scénarios mais sans automatisation.
+
+3. **Dette silencieuse non balisée** — l'absence de TODO/FIXME peut indiquer un code propre, ou une dette non documentée. Avec 205 K LOC et 188 pages, un audit de cohérence UI (W&B, zéro slate, fonts Satoshi/General Sans) serait utile en complément.
 
 ## Refacto prioritaire
 
-**Découpage de `api/index.ts`** : 7 825 lignes dans un seul fichier Express est un risque opérationnel. Découpage recommandé :
-- `api/routes/recipes.ts`
-- `api/routes/ingredients.ts`
-- `api/routes/users.ts`
-- `api/routes/subscriptions.ts`
+**Découper api/index.ts** : extraire chaque domaine dans `api/routes/<domain>.ts`, déjà amorcé pour `auth.ts`, `ai.ts`, `mercuriale.ts`. Reste à isoler : ingredients, recipes, food-cost, planning, notifications, settings, subscriptions. Gain en lisibilité et en testabilité.
 
-Estimation : 2-3 sessions, impact zéro sur le comportement.
+## Événement notable
 
----
-
-## Activité du jour
-
-- `fix(auth)` : correction sécurité sur la suppression de compte (bcrypt vs string 'DELETED') ✅
-- `seo(maillage)` : maillage interne renforcé sur 5 articles blog
-- `docs(seo)` : rapport SEO quotidien posté
-- CI verte sur tous les commits du jour
-
----
-
-*Généré le 2026-11-23 à 13:24 UTC*
+**perf(seo) f8dbad7** : AppLayout déplacé dans son propre chunk lazy. Chunk d'entrée réduit de 306,9 → 128,5 Ko bruts (gzip : 83,0 → 33,2 Ko, **−60 %**). Impact SEO et LCP significatif pour les visiteurs non connectés.

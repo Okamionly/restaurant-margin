@@ -1,4 +1,4 @@
-# Rapport CMO — 28 novembre 2026
+# Rapport CMO — 29 novembre 2026
 
 ## Métriques du jour
 
@@ -8,33 +8,30 @@
 | Nouveaux utilisateurs (24h) | 0 |
 | Leads réels | 0 |
 | MRR estimé | 0 € |
+| Pages blog | 64 |
+| Recettes enregistrées | 64 |
+| Ingrédients enregistrés | 442 |
 | Abonnés Pro | 0 |
 | Abonnés Business | 0 |
 | Utilisateurs en essai | 0 |
-| Recettes créées | 64 |
-| Ingrédients référencés | 442 |
-| Articles de blog | 64 |
 
-Source : https://www.restaumargin.fr/api/agents/data — 2026-11-28T07:11:32Z
+*Source : https://www.restaumargin.fr/api/agents/data — 2026-11-29T07:12:23Z*
 
 ## Contenu publié
 
-**Post social** : `docs/marketing/social-posts/2026-11-28.md`
-**Thème** : Gestion du food cost pour les fêtes de fin d'année (décembre)
-**Format** : LinkedIn / Instagram — 4 conseils opérationnels
-**CTAs** : calculateur food cost (gratuit) + pricing (essai 7j)
+**Post social** : `docs/marketing/social-posts/2026-11-29.md`
+- Thème : maîtriser son food cost avant décembre / saison des fêtes
+- Format : LinkedIn / Instagram
+- Longueur : ~270 mots
+- CTA 1 : calculateur food cost (outil gratuit)
+- CTA 2 : pricing
 
 ## Analyse
 
-**Utilisateurs** : Base stable à 21 comptes. Zéro inscription sur 24h, zéro abonné payant.
-L'enjeu prioritaire reste l'activation — transformer les visiteurs en inscrits, et les inscrits en essayeurs.
+**Acquisition :** Aucun nouvel utilisateur en 24h. La base reste à 21 comptes. Zéro abonné payant à ce jour.
 
-**Contenu** : 64 articles de blog constituent un capital SEO solide. Vérifier que les articles les plus récents sont bien indexés (Search Console) et que les liens internes vers l'outil calculateur et la page pricing sont en place.
+**Contenu :** 64 pages blog en ligne — capital SEO solide. L'enjeu est de convertir le trafic organique potentiel en essais gratuits.
 
-**Saisonnalité** : Fin novembre / début décembre = période d'achat critique pour les restaurateurs qui préparent leur carte de fêtes. Le post du jour cible ce moment de décision. Opportunité de doublage : un article de blog spécifique "food cost menu fêtes" pourrait capter du trafic organique sur cette requête.
+**Action prioritaire :** Le tunnel d'inscription doit être testé manuellement (inscription → premier calcul → upgrade). Avec 21 comptes et 0 conversion, la friction est probablement à l'entrée ou dans l'onboarding, pas dans le produit lui-même.
 
-## Action recommandée (CEO)
-
-1. Vérifier que le calculateur food cost fonctionne correctement (charge, calcul, CTA vers inscription).
-2. Envisager une campagne email vers les 21 inscrits avec le contenu du post — faible volume, coût nul.
-3. Vérifier l'indexation des derniers articles blog dans Google Search Console.
+**Post du jour :** Ancré sur la temporalité de fin d'année (menus de fête, révision des prix fournisseurs). Conseil concret, chiffres indicatifs sourcés en interne, aucune preuve sociale fabriquée. Prêt à publier tel quel.

@@ -1,54 +1,81 @@
-# COO — Rapport opérationnel 2026-11-28
+# COO — Rapport opérationnel 2026-11-29
 
-## Santé des services
-- **API** : ok
-- **Base de données** : ok
-- **IA** : ok (claude-sonnet-4-6)
-- **Uptime** : actif
-- **Temps de réponse** : 1261 ms
+Généré le : 2026-11-29T10:14 UTC
 
-## Données produit
-- Utilisateurs total : 21
-- Recettes : 64
-- Ingrédients : 442
-- Nouveaux utilisateurs 24h : 0
-- Abonnés Pro : 0 | Business : 0
-- MRR estimé : 0 €
+---
 
-## CI (5 derniers runs — branche main)
-| Workflow | Résultat | Commit |
-|---|---|---|
-| CI | success | 69ed863 |
-| Taches automatiques RestauMargin | success | f8dbad7 |
-| CI | success | f8dbad7 |
-| CI | success | 4317e11 |
-| CI | success | f8df63b |
+## 1. Santé des services
 
-→ CI verte sur tous les commits récents.
+| Service  | Statut | Détail                      |
+|----------|--------|-----------------------------|
+| database | ✅ ok  |                             |
+| ai       | ✅ ok  | claude-sonnet-4-6           |
+| api      | ✅ ok  | responseTime 1254 ms        |
 
-## GitHub Actions — crons.yml (6 derniers passages)
-| Date | Évènement | Résultat |
-|---|---|---|
-| 2026-11-28T08:14:16Z | schedule | success |
-| 2026-11-28T02:42:24Z | schedule | success |
-| 2026-11-27T21:30:56Z | schedule | success |
-| 2026-11-27T19:28:56Z | schedule | success |
-| 2026-11-27T19:24:38Z | schedule | success |
-| 2026-11-27T19:23:33Z | schedule | success |
+**Données produit :** 21 utilisateurs · 64 recettes · 442 ingrédients · 0 nouveau/24h · MRR 0 €
 
-→ Toutes les exécutions planifiées réussies.
+---
 
-## Agents — état des rapports
-| Agent | Âge dernier rapport | Statut |
-|---|---|---|
-| CTO | 116 h | ⚠️ EN PANNE |
-| CMO | 3 h | ok |
-| CFO | 17 h | ok |
-| QA | 14 h | ok |
+## 2. CI (GitHub Actions — branche main)
 
-**Agent CTO en panne** : dernier rapport il y a 116 h (> 48 h). Cause probable : quota hebdomadaire Claude épuisé. À vérifier.
+| Run | Workflow | Commit | Statut |
+|-----|----------|--------|--------|
+| #1517 | CI | docs: bug-fixer log 2026-11-29 | ⏳ in_progress |
+| #1516 | CI | fix(i18n): traduire les 2 toasts hardcodés | ⏳ in_progress |
+| #1515 | CI | docs(seo): rapport quotidien 2026-11-29 | ✅ success |
+| #1514 | CI | seo(weekly+eat): bilan S48 | ✅ success |
 
-## 3 actions du jour
-1. Surveiller la reprise du CTO — vérifier si quota Claude rétabli en fin de journée.
-2. Maintenir le rythme d'acquisition : 0 nouvel utilisateur en 24h, lancer une action marketing légère (CMO).
-3. Vérifier la performance du déploiement AppLayout (commit f8dbad7) — perf/seo chunk séparé.
+> Les 2 runs in_progress (#1517, #1516) sont des pushes récents (10:12–10:13 UTC) ; normal.  
+> Dernier run terminé : ✅ success.
+
+---
+
+## 3. Tâches GitHub Actions (crons.yml)
+
+| Date | Événement | Agent | Conclusion |
+|------|-----------|-------|------------|
+| 2026-11-29 07:48 | schedule | CMO | ✅ success |
+| 2026-11-29 03:03 | schedule | QA  | ✅ success |
+| 2026-11-28 21:44 | schedule | QA  | ✅ success |
+| 2026-11-28 20:26 | schedule | QA  | ✅ success |
+| 2026-11-28 18:03 | schedule | CFO | ✅ success |
+| 2026-11-28 15:53 | schedule | CTO | ✅ success |
+
+Dernier passage crons.yml : ✅ success (CMO, 2026-11-29 07:48 UTC)
+
+---
+
+## 4. Agents — état des rapports
+
+| Agent | Dernier rapport | Âge    | Statut |
+|-------|-----------------|--------|--------|
+| CTO   | ~10:00 (J-1)    | 20 h   | ✅ ok  |
+| CMO   | ~07:46 (J)      | 3 h    | ✅ ok  |
+| CFO   | ~17:00 (J-1)    | 17 h   | ✅ ok  |
+| QA    | ~20:00 (J-1)    | 14 h   | ✅ ok  |
+
+Aucun agent en panne (seuil : 48 h).
+
+---
+
+## 5. Commits récents
+
+```
+61230f2 docs: bug-fixer log 2026-11-29
+7e26dae fix(i18n): traduire les 2 toasts hardcodés de MesParrainages
+ea45248 docs(seo): rapport quotidien 2026-11-29
+46e52cb seo(weekly+eat): bilan S48 + fausse attribution INSEE/FNIH retiree du hub
+0a23292 cmo: post + analyse 2026-11-29
+```
+
+---
+
+## 6. Actions du jour (3 priorités)
+
+1. **Suivi CI** — les 2 runs in_progress (#1516, #1517) se termineront dans les prochaines minutes ; surveiller qu'ils passent vert.
+2. **Acquisition** — 0 nouvel utilisateur/24h, 0 lead. Vérifier que les campagnes CMO (post LinkedIn food cost) génèrent du trafic via les analytics.
+3. **Préparation décembre** — MRR toujours à 0. Prioriser la conversion des 21 utilisateurs en essai payant : revoir le tunnel onboarding et les emails de fin d'essai.
+
+---
+
+*Aucune alerte critique. Système opérationnel.*

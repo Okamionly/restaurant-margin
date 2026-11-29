@@ -105,7 +105,7 @@ export default function BlogCalcMarge() {
               logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/icon-512.png' },
             },
             datePublished: '2026-04-14',
-            dateModified: '2026-11-16',
+            dateModified: '2026-11-29',
             wordCount: 4200,
             inLanguage: 'fr-FR',
             mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.restaumargin.fr/blog/calcul-marge-restaurant' },
@@ -150,7 +150,7 @@ export default function BlogCalcMarge() {
       {/* ── Contenu principal ── */}
       <main className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 pb-24 pt-8 bg-white relative z-10 rounded-t-3xl shadow-xl">
 
-        <BlogAuthor publishedDate="2026-04-14" updatedDate="2026-11-16" readTime="15 min" variant="header" />
+        <BlogAuthor publishedDate="2026-04-14" updatedDate="2026-11-29" readTime="15 min" variant="header" />
 
         {/* ── Reponse directe : marge moyenne (intention dominante de la requete « marge restaurant », mesuree le 04/11) ── */}
         <section id="marge-moyenne" className="mt-10 scroll-mt-24 bg-white border border-mono-900 rounded-2xl p-6 sm:p-8 shadow-sm">
@@ -320,7 +320,7 @@ export default function BlogCalcMarge() {
             </table>
           </div>
           <p className="mt-4 text-xs text-mono-500">
-            Sources : INSEE 2026, Fédération nationale de l'industrie hôtelière (FNIH). Les fourchettes varient selon type d'établissement (voir benchmark détaillé section 8).
+            Repères indicatifs de la profession, pas une statistique officielle : comparez-les à vos propres chiffres. Les fourchettes varient selon le type d'établissement (voir le benchmark détaillé en section 8 et les sources en fin d'article).
           </p>
         </div>
 
@@ -1386,7 +1386,7 @@ export default function BlogCalcMarge() {
           </div>
         </section>
 
-        <BlogAuthor publishedDate="2026-04-14" updatedDate="2026-11-16" readTime="15 min" variant="footer" />
+        <BlogAuthor publishedDate="2026-04-14" updatedDate="2026-11-29" readTime="15 min" variant="footer" />
 
         {/* ═════════════ FAQ visible ═════════════ */}
         <section id="faq" className="mb-16">

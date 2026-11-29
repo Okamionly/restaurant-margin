@@ -1,4 +1,4 @@
-# CTO Audit — 2026-11-28
+# CTO Audit — 2026-11-29
 
 ## Santé production : 🟢 VERT
 
@@ -8,9 +8,11 @@
 | ai        | ✅ ok  | claude-sonnet-4-6     |
 | api       | ✅ ok  |                       |
 
+> Temps de réponse health check : **1 209 ms** (légèrement élevé, à surveiller).
+
 ## CI — 🟢 VERT
 
-- Dernière run CI `#1508` (bddd78e) : **success**
+- Dernière run CI `#1518` (14afe2e) : **success**
 - 10/10 dernières runs CI : toutes **success**
 - Aucun job rouge détecté
 
@@ -19,41 +21,48 @@
 | Indicateur         | Valeur     |
 |--------------------|------------|
 | Pages React        | 188        |
-| LOC total          | 205 259    |
+| LOC total (TS/TSX) | 228 514    |
 | LOC api/index.ts   | 7 825      |
-| Commits 24h        | 9          |
-| CI runs total      | 1 508      |
+| Commits 24h        | 10         |
+| CI runs total      | 1 518      |
+| Utilisateurs       | 21         |
+| Nouveaux (24h)     | 0          |
+| Abonnés payants    | 0          |
+| MRR                | 0 €        |
 
 ## Commits 24h
 
 ```
-bddd78e docs: bug-fixer log 2026-11-28
-21344fa coo: operations
-8d17a2d fix(routing): ajouter livraison-rentabilite dans SEGMENTS_APPLICATION
-69ed863 docs(seo): rapport quotidien 2026-11-28 + CLAUDE.md (routes connectées dans AppLayout.tsx)
-f8dbad7 perf(seo): AppLayout dans son propre chunk, fr.json sort du chunk d'entrée  ← perf majeure
-4317e11 cmo: post + analyse 2026-11-28
-f8df63b ceo: digest quotidien
-450abee qa: tests quotidiens 2026-11-27 — 15/15 OK
-018dbcf cfo: analyse quotidienne
+14afe2e coo: operations
+61230f2 docs: bug-fixer log 2026-11-29
+7e26dae fix(i18n): traduire les 2 toasts hardcodés de MesParrainages
+ea45248 docs(seo): rapport quotidien 2026-11-29
+46e52cb seo(weekly+eat): bilan S48 + fausse attribution INSEE/FNIH retiree du hub
+0a23292 cmo: post + analyse 2026-11-29
+450d558 ceo: digest quotidien
+f6fd452 qa: tests quotidiens
+494d258 cfo: analyse quotidienne
+bf6cee2 cto: audit quotidien
 ```
 
 ## TODO / FIXME / HACK
 
-Aucun balisage de dette trouvé dans client/src, api/, api-lib/.
+Aucun marqueur de dette trouvé dans le code source.
 
 ## Dette technique — Top 3
 
-1. **api/index.ts monolithique (7 825 LOC)** — fichier unique pour toute l'API backend. Diffs illisibles, risque de conflits en cas de travail parallèle. Priorité haute : découper par domaine (auth, ingredients, recipes, ai, mercuriale, referrals…) en modules Express séparés.
+1. **`api/index.ts` : monolithe à 7 825 lignes** — toutes les routes API sont dans un seul fichier. Risque de conflits en cas de travail parallèle, temps de lecture/debug élevé. Refactoring en modules `api/routes/*.ts` prioritaire.
 
-2. **188 pages React sans couverture de tests UI** — la CI compile mais ne teste pas les pages via Playwright ou équivalent. Un refactoring silencieux peut casser une page sans que la CI rouge. QA manuelle couvre aujourd'hui 15/15 scénarios mais sans automatisation.
+2. **Pages géantes** — `Recipes.tsx` (4 497 L), `Suppliers.tsx` (3 767 L), `Clients.tsx` (3 348 L), `HACCP.tsx` (3 270 L). Ces fichiers mélangent logique métier, état local et rendu. Découper en sous-composants réduirait le temps de compilation et faciliterait les tests.
 
-3. **Dette silencieuse non balisée** — l'absence de TODO/FIXME peut indiquer un code propre, ou une dette non documentée. Avec 205 K LOC et 188 pages, un audit de cohérence UI (W&B, zéro slate, fonts Satoshi/General Sans) serait utile en complément.
+3. **LOC en forte hausse** — +23 255 LOC en 24h (205 259 → 228 514). Rythme d'ajout très élevé pour un produit sans abonnés payants ; veiller à ne pas accumuler du code non utilisé.
 
 ## Refacto prioritaire
 
-**Découper api/index.ts** : extraire chaque domaine dans `api/routes/<domain>.ts`, déjà amorcé pour `auth.ts`, `ai.ts`, `mercuriale.ts`. Reste à isoler : ingredients, recipes, food-cost, planning, notifications, settings, subscriptions. Gain en lisibilité et en testabilité.
+Découper `api/index.ts` en fichiers de routes séparés (`auth.ts`, `recipes.ts`, `ingredients.ts`, `suppliers.ts`, `ai.ts`, etc.). Les routes `mercuriale.ts` et `auth.ts` existent déjà — continuer la migration. Impact : lisibilité, testabilité, conflits Git réduits.
 
-## Événement notable
+## Observations
 
-**perf(seo) f8dbad7** : AppLayout déplacé dans son propre chunk lazy. Chunk d'entrée réduit de 306,9 → 128,5 Ko bruts (gzip : 83,0 → 33,2 Ko, **−60 %**). Impact SEO et LCP significatif pour les visiteurs non connectés.
+- Fix i18n du jour (`7e26dae`) : les 2 toasts hardcodés de `MesParrainages` sont maintenant traduits — bonne hygiène.
+- Fausse attribution INSEE/FNIH retirée du hub SEO (`46e52cb`) — conforme à la règle anti-preuve-sociale fabriquée du CLAUDE.md.
+- Temps de réponse health check à 1 209 ms : normal sur un cold start Render/Railway mais à confirmer si récurrent sur requêtes chaudes.

@@ -1,6 +1,11 @@
-# Rapport QA — 2026-11-28
+# Rapport QA — 2026-11-29
 
-## Pages HTTP — 15/15 OK
+**Heure** : 2026-11-29T19:23 UTC  
+**Statut global** : ✅ TOUT OK
+
+---
+
+## 1. Pages HTTP (15/15 OK)
 
 | Code | H1 | URL |
 |------|----|-----|
@@ -20,26 +25,41 @@
 | 200 | 1 | /guide-marge/pizzeria |
 | 200 | 1 | /guide-marge/brasserie |
 
-**H1 manquants : 0**
+**H1 manquants** : aucun  
+**Pages en erreur** : aucune
 
-## API
+---
+
+## 2. API
 
 | Test | Attendu | Résultat |
 |------|---------|----------|
-| POST /api/auth/login (mauvais identifiants) | 401 | ✅ 401 |
+| POST /api/auth/login (mauvais mdp) | 401 | ✅ 401 |
 | GET /api/health?deep=1 — database | ok | ✅ ok |
 | GET /api/health?deep=1 — ai | ok | ✅ ok (claude-sonnet-4-6) |
 
-## CI — derniers passages sur main
+---
 
-| Workflow | Résultat | Commit | Titre |
-|----------|----------|--------|-------|
-| Taches automatiques RestauMargin | success | 494d258 | Taches automatiques RestauMargin |
-| CI | success | 494d258 | cfo: analyse quotidienne |
-| Taches automatiques RestauMargin | success | bf6cee2 | Taches automatiques RestauMargin |
-| Taches automatiques RestauMargin | success | bf6cee2 | Taches automatiques RestauMargin |
-| CI | success | bf6cee2 | cto: audit quotidien |
+## 3. CI GitHub (branch main)
+
+| Workflow | Conclusion | SHA | Titre |
+|----------|-----------|-----|-------|
+| Taches automatiques RestauMargin | success | b7cd48e | Taches automatiques RestauMargin |
+| CI | success | b7cd48e | cfo: analyse quotidienne |
+| Taches automatiques RestauMargin | success | bc107f4 | Taches automatiques RestauMargin |
+| Taches automatiques RestauMargin | success | bc107f4 | Taches automatiques RestauMargin |
+| Taches automatiques RestauMargin | success | bc107f4 | Taches automatiques RestauMargin |
+
+Dernier commit testé : `b7cd48e` — CI success ✅
+
+---
 
 ## Résumé
 
-**Aucune régression détectée.** Pages OK : 15/15, H1 manquants : 0, API : OK, CI : vert.
+- Pages OK : **15/15**
+- H1 manquants : **0**
+- Login 401 : **OK**
+- Santé base/IA : **OK**
+- CI main : **success**
+
+Aucune régression détectée.

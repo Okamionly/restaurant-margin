@@ -2746,5 +2746,7 @@
   "dashboard.reportEmailSent": "Report sent by email",
   "dashboard.reportEmailError": "Email send error. Check your connection, then try again.",
   "notifications.preferences": "Preferences",
-  "notifications.markAllRead": "Mark all as read"
+  "notifications.markAllRead": "Mark all as read",
+  "mesParrainages.loadError": "Error loading referrals",
+  "mesParrainages.linkCopied": "Link copied!"
 }

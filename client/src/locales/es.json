@@ -538,5 +538,7 @@
   "dashboard.reportEmailSent": "Informe enviado por email",
   "dashboard.reportEmailError": "Error al enviar el email. Comprueba tu conexión e inténtalo de nuevo.",
   "notifications.preferences": "Preferencias",
-  "notifications.markAllRead": "Marcar todo como leído"
+  "notifications.markAllRead": "Marcar todo como leído",
+  "mesParrainages.loadError": "Error al cargar los referidos",
+  "mesParrainages.linkCopied": "¡Enlace copiado!"
 }

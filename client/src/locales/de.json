@@ -538,5 +538,7 @@
   "dashboard.reportEmailSent": "Bericht per E-Mail gesendet",
   "dashboard.reportEmailError": "E-Mail-Fehler. Verbindung prüfen und erneut versuchen.",
   "notifications.preferences": "Einstellungen",
-  "notifications.markAllRead": "Alles als gelesen markieren"
+  "notifications.markAllRead": "Alles als gelesen markieren",
+  "mesParrainages.loadError": "Fehler beim Laden der Empfehlungen",
+  "mesParrainages.linkCopied": "Link kopiert!"
 }

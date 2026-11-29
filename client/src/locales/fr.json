@@ -2746,5 +2746,7 @@
   "dashboard.reportEmailSent": "Rapport envoyé par email",
   "dashboard.reportEmailError": "Erreur envoi email. Vérifiez votre connexion, puis réessayez.",
   "notifications.preferences": "Préférences",
-  "notifications.markAllRead": "Tout marquer comme lu"
+  "notifications.markAllRead": "Tout marquer comme lu",
+  "mesParrainages.loadError": "Erreur chargement des parrainages",
+  "mesParrainages.linkCopied": "Lien copié !"
 }

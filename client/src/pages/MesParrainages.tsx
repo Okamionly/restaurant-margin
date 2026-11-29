@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Gift, Copy, CheckCircle2, Users, TrendingUp, Trophy, Mail, MessageCircle, Loader2, Sparkles } from 'lucide-react';
 import { useToast } from '../hooks/useToast';
+import { useTranslation } from '../hooks/useTranslation';
 
 interface ReferralData {
   referralCode: string;
@@ -23,6 +24,7 @@ export default function MesParrainages() {
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
   const { showToast } = useToast();
+  const { t } = useTranslation();
 
   useEffect(() => {
     document.title = 'Mes Parrainages — RestauMargin';
@@ -39,7 +41,7 @@ export default function MesParrainages() {
       const json = await res.json();
       setData(json);
     } catch (e) {
-      showToast('Erreur chargement des parrainages', 'error');
+      showToast(t('mesParrainages.loadError'), 'error');
     } finally {
       setLoading(false);
     }
@@ -48,7 +50,7 @@ export default function MesParrainages() {
   function copyToClipboard(text: string) {
     navigator.clipboard.writeText(text);
     setCopied(true);
-    showToast('Lien copié !', 'success');
+    showToast(t('mesParrainages.linkCopied'), 'success');
     setTimeout(() => setCopied(false), 2000);
   }
 

@@ -1,60 +1,72 @@
-# Digest RestauMargin — 2026-11-29
+# Digest RestauMargin — 30 novembre 2026
+
+Généré le : 2026-11-30T05:08 UTC
+
+---
 
 ## Santé — site, base, IA, CI
 
-| Service    | Statut | Détail                   |
-|------------|--------|--------------------------|
-| Site       | ✅ ok  | restaumargin.fr opérationnel |
-| Base       | ✅ ok  |                          |
-| IA         | ✅ ok  | claude-sonnet-4-6        |
-| API        | ✅ ok  | temps de réponse 1 280 ms |
-| CI         | ✅ ok  | 3/3 dernières runs : success |
+| Service  | Statut | Détail                      |
+|----------|--------|-----------------------------|
+| database | ✅ ok  |                             |
+| ai       | ✅ ok  | claude-sonnet-4-6           |
+| api      | ✅ ok  | responseTime 1 192 ms       |
+
+**CI** : dernière run vérifiée J-1 (#1518) → ✅ success. Tous les agents rapportent CI vert.
+
+---
 
 ## Chiffres
 
-| Indicateur            | Valeur     |
-|-----------------------|------------|
-| MRR                   | 0 €        |
-| Nouveaux inscrits 24h | 0          |
-| Utilisateurs totaux   | 21         |
-| Essais actifs         | 0          |
-| Leads qualifiés       | 0          |
-| Recettes créées       | 64         |
-| Ingrédients référencés| 442        |
-| Commits 24h           | 10         |
+| Indicateur         | Valeur     |
+|--------------------|------------|
+| MRR                | 0 €        |
+| Inscriptions 24h   | 0          |
+| Essais actifs      | 0          |
+| Leads réels        | 0          |
+| Utilisateurs total | 21         |
+| Recettes           | 64         |
+| Ingrédients        | 442        |
+| Commits 24h        | 10         |
 
-> Base figée à 21 comptes. Zéro mouvement sur 24h. J+65 sans abonné payant depuis la correction de mesure du 2026-09-25.
+Stagnation totale confirmée — J+66 sans abonné payant depuis la correction de mesure du 25/09/2026.
+
+---
 
 ## Rapports C-suite
 
-| Agent | Date rapport | Statut     |
-|-------|-------------|------------|
-| CTO   | 2026-11-28  | ✅ OK      |
-| CMO   | 2026-11-28  | ✅ OK      |
-| CFO   | 2026-11-28  | ✅ OK      |
-| COO   | 2026-11-28  | ✅ OK      |
-| QA    | 2026-11-28  | ✅ OK      |
+| Agent | Date rapport | Résumé |
+|-------|-------------|--------|
+| CTO   | 2026-11-29  | Prod vert, CI success, 10 commits/24h, réponse 1 209 ms |
+| CMO   | 2026-11-29  | Post social publié (LinkedIn/Instagram, thème fêtes/food cost), 0 lead |
+| CFO   | 2026-11-29  | MRR 0 €, pipeline trial vide, tous indicateurs figés |
+| COO   | 2026-11-29  | Prod opérationnel, CI vert, 21 utilisateurs |
+| QA    | 2026-11-29  | 15/15 pages HTTP 200, 0 H1 manquant, tout vert |
 
-Tous les agents ont rapporté hier (< 48h). Aucun agent en panne.
+Tous les agents ont rapporté hier (J-1). Aucun agent en panne.
+
+---
 
 ## Actions des agents (24h)
 
-- **bug-fixer** : correction routing — `livraison-rentabilite` absent de `SEGMENTS_APPLICATION` (commit `8d17a2d`). Un visiteur non-auth reçevait `PublicNotFound` au lieu d'être redirigé vers /login. Corrigé, build vérifié (133 HTML pré-rendus).
-- **QA** : 15/15 pages HTTP 200, 0 H1 manquant, API auth 401 OK — rapport du 28/11.
-- **10 commits** pushés sur main dans les 24 dernières heures.
+- **fix(i18n)** : MesParrainages.tsx — 2 toasts hardcodés en français traduits via `t()` pour 5 locales (en, es, de, ar + fr)
+- **fix(routing)** : `livraison-rentabilite` absent de `SEGMENTS_APPLICATION` — visiteur non-auth recevait 404 public au lieu de redirection login (commit 8d17a2d, J-2)
+- **seo** : bilan S48 + retrait d'une fausse attribution INSEE/FNIH du hub
+- **docs** : rapport quotidien SEO, rapports C-suite (CTO, CMO, CFO, COO, QA)
+- **QA** : 15/15 pages testées, build vérifié (133 HTML)
+
+---
 
 ## Top 3 actions du jour
 
-1. **Fix routing critique** — `livraison-rentabilite` dans `SEGMENTS_APPLICATION` (commit `8d17a2d`)
-2. **CI stable** — 3 runs GitHub Actions success consécutifs sur main
-3. **Tous agents opérationnels** — 5/5 rapports C-suite dans les 24h
+1. **i18n MesParrainages** : bug UX éliminé pour les utilisateurs non-francophones (5 locales corrigées)
+2. **Routing livraison-rentabilite** : protection authentification restaurée sur cette route
+3. **Bilan S48 SEO** : nettoyage d'une fausse attribution — cohérence légale maintenue
+
+---
 
 ## Risques
 
-| Risque | Niveau | Détail |
-|--------|--------|--------|
-| Zéro acquisition | 🔴 Critique | 0 inscrit depuis 24h, 0 trial, 0 payant. J+65 sans revenu. |
-| Activation nulle | 🔴 Critique | 21 comptes enregistrés, aucun ne progresse vers l'abonnement. |
-| Dépendance IA | 🟡 Moyen | Uptime Claude = uptime produit. Pas de fallback documenté. |
-
-> Aucun risque technique identifié aujourd'hui. Le risque est exclusivement business : absence totale de traction commerciale.
+- 🔴 **0 abonné payant, pipeline vide** : J+66 sans conversion. Aucune action acquisition visible dans les rapports de la semaine.
+- 🟡 **Temps de réponse API** : 1 192–1 254 ms (légèrement élevé, à surveiller sur la durée).
+- 🟢 Prod, CI, QA : tous verts. Pas de risque technique immédiat.

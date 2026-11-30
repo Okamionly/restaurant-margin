@@ -644,7 +644,7 @@ export default function MenuEngineering() {
   // ── Submit single sale ─────────────────────────────────────────────────────
   const handleSubmitSale = async () => {
     if (!saleRecipeId || !saleQty) {
-      showToast('Veuillez remplir tous les champs', 'error');
+      showToast(t('menuEngineering.fillAllFields'), 'error');
       return;
     }
     setSaleSubmitting(true);
@@ -661,7 +661,7 @@ export default function MenuEngineering() {
         }),
       });
       if (!res.ok) throw new Error('Erreur enregistrement');
-      showToast(`Vente enregistrée : ${recipe?.name || ''} x${saleQty}`, 'success');
+      showToast(t('menuEngineering.saleRecorded').replace('{name}', recipe?.name || '').replace('{qty}', saleQty), 'success');
       setShowSalesModal(false);
       setSaleRecipeId('');
       setSaleQty('');
@@ -677,7 +677,7 @@ export default function MenuEngineering() {
   // ── Submit bulk import ─────────────────────────────────────────────────────
   const handleBulkImport = async () => {
     if (!bulkCsv.trim()) {
-      showToast('Veuillez coller des données CSV', 'error');
+      showToast(t('menuEngineering.pasteCSVRequired'), 'error');
       return;
     }
     setBulkSubmitting(true);
@@ -704,7 +704,7 @@ export default function MenuEngineering() {
         body: JSON.stringify({ sales }),
       });
       if (!res.ok) throw new Error('Erreur import');
-      showToast(`${sales.length} ventes importées avec succès`, 'success');
+      showToast(t('menuEngineering.salesImported').replace('{count}', String(sales.length)), 'success');
       setShowBulkModal(false);
       setBulkCsv('');
       fetchData();
@@ -756,7 +756,7 @@ export default function MenuEngineering() {
         });
         if (res.ok) applied++;
       }
-      showToast(`${applied} prix mis à jour avec succès`, 'success');
+      showToast(t('menuEngineering.pricesUpdated').replace('{count}', String(applied)), 'success');
       fetchData(); // Refresh data
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur mise à jour';

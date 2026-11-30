@@ -1931,6 +1931,11 @@
   "menuEngineering.totalSales": "Total sales",
   "menuEngineering.veryProfitable": "Very profitable",
   "menuEngineering.whatIfTitle": "What-If Simulation",
+  "menuEngineering.fillAllFields": "Please fill in all fields",
+  "menuEngineering.saleRecorded": "Sale recorded: {name} x{qty}",
+  "menuEngineering.pasteCSVRequired": "Please paste CSV data",
+  "menuEngineering.salesImported": "{count} sales imported successfully",
+  "menuEngineering.pricesUpdated": "{count} prices updated successfully",
   "messagerie": {
     "title": "Messaging",
     "tabAll": "All",

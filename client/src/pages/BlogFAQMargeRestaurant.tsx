@@ -59,7 +59,7 @@ const faq = [
   {
     question: 'Un restaurant est-il rentable ?',
     answer:
-      "Oui, un restaurant peut être très rentable : la moyenne nationale française tourne autour de 8 à 10 % de marge nette, et les meilleurs établissements dépassent 15 %. Cependant, 30 % des restaurants ferment dans les trois premières années selon l'INSEE, principalement à cause d'une mauvaise maîtrise du food cost, d'un emplacement inadéquat ou d'un sous-capitalisation initiale.",
+      "Oui, un restaurant peut être très rentable : la moyenne nationale française tourne autour de 8 à 10 % de marge nette, et les meilleurs établissements dépassent 15 %. Cependant, d'après l'enquête Sine de l'INSEE, environ une entreprise sur quatre n'est plus active trois ans après sa création, l'hébergement-restauration figurant parmi les secteurs les moins pérennes ; les causes les plus citées par la profession sont d'une mauvaise maîtrise du food cost, d'un emplacement inadéquat ou d'un sous-capitalisation initiale.",
     extra:
       "La rentabilité dépend de quatre leviers : (1) un food cost maîtrisé sous 32 %, (2) un ratio personnel sous 35 %, (3) un loyer raisonnable sous 10 % du CA, (4) un volume suffisant (taux d'occupation > 60 % au service du midi). Avec ces quatre conditions réunies, la marge nette structurelle dépasse 10 %.",
   },
@@ -248,7 +248,7 @@ export default function BlogFAQMargeRestaurant() {
               logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/icon-512.png' },
             },
             datePublished: '2026-05-26',
-            dateModified: '2026-09-25',
+            dateModified: '2026-11-30',
             wordCount: 4500,
             inLanguage: 'fr-FR',
             mainEntityOfPage: {

@@ -93,7 +93,7 @@ const faqItems = [
   {
     question: "Quel impact d'un food cost mal maîtrisé sur la rentabilité ?",
     answer:
-      "Un food cost qui dérive de 30 % à 35 % sur un restaurant à 500 000 EUR de CA représente 25 000 EUR de marge brute perdus chaque année. Sur un restaurant à 1 million EUR, c'est 50 000 EUR. Pire : un food cost trop élevé compresse la marge nette qui n'est déjà que de 5 à 15 % en moyenne. C'est la première cause de fermeture des restaurants dans les trois premières années selon l'INSEE.",
+      "Un food cost qui dérive de 30 % à 35 % sur un restaurant à 500 000 EUR de CA représente 25 000 EUR de marge brute perdus chaque année. Sur un restaurant à 1 million EUR, c'est 50 000 EUR. Pire : un food cost trop élevé compresse la marge nette qui n'est déjà que de 5 à 15 % en moyenne. C'est l'une des causes de fermeture les plus citées par la profession.",
   },
   {
     question: "Le food cost est-il différent pour la livraison et la salle ?",
@@ -160,7 +160,7 @@ export default function BlogFoodCost() {
               logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/icon-512.png' },
             },
             datePublished: '2026-04-14',
-            dateModified: '2026-06-03',
+            dateModified: '2026-11-30',
             wordCount: 3950,
             inLanguage: 'fr-FR',
             mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.restaumargin.fr/blog/reduire-food-cost' },

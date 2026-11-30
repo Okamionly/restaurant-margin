@@ -101,7 +101,7 @@ const faqItems = [
   {
     question: "Quel impact d'un prime cost à 70 % au lieu de 60 % ?",
     answer:
-      "Catastrophique. Sur un restaurant à 500 000 EUR de CA HT, 10 points de prime cost en plus, c'est 50 000 EUR de marge brute en moins par an. Comme le restaurant doit encore payer loyer (8 % du CA = 40 000 EUR), énergie (4 % = 20 000 EUR), assurances et divers (4 % = 20 000 EUR), amortissements (3 % = 15 000 EUR), il ne reste rien voire pertes. C'est la principale cause de fermeture des restaurants dans les 3 premières années selon l'INSEE.",
+      "Catastrophique. Sur un restaurant à 500 000 EUR de CA HT, 10 points de prime cost en plus, c'est 50 000 EUR de marge brute en moins par an. Comme le restaurant doit encore payer loyer (8 % du CA = 40 000 EUR), énergie (4 % = 20 000 EUR), assurances et divers (4 % = 20 000 EUR), amortissements (3 % = 15 000 EUR), il ne reste rien voire pertes. C'est l'une des causes de fermeture les plus citées par la profession.",
   },
   {
     question: "Le prime cost est-il différent selon la taille du restaurant ?",
@@ -159,7 +159,7 @@ export default function BlogPrimeCost() {
               logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/icon-512.png' },
             },
             datePublished: '2026-04-14',
-            dateModified: '2026-05-26',
+            dateModified: '2026-11-30',
             wordCount: 4000,
             inLanguage: 'fr-FR',
             mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.restaumargin.fr/blog/prime-cost-restaurant' },
@@ -657,7 +657,7 @@ export default function BlogPrimeCost() {
           </div>
 
           <p>
-            Cette situation est malheureusement fréquente dans les bistrots indépendants. Une masse salariale trop élevée (souvent par sur-effectif ou amplitudes horaires trop longues), combinée à un food cost limite, fait grimper le prime cost à 75-80 %. C'est exactement ce qui mène <strong>30 % des restaurants à la fermeture dans les 3 premières années</strong> selon l'INSEE.
+            Cette situation est malheureusement fréquente dans les bistrots indépendants. Une masse salariale trop élevée (souvent par sur-effectif ou amplitudes horaires trop longues), combinée à un food cost limite, fait grimper le prime cost à 75-80 %. C'est un scénario fréquent de fermeture précoce : d'après l'enquête Sine de l'INSEE, <strong>environ une entreprise sur quatre</strong> n'est plus active trois ans après sa création.
           </p>
         </section>
 

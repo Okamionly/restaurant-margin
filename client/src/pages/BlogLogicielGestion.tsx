@@ -116,7 +116,7 @@ const articleSchema = {
     logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/icon-512.png' },
   },
   datePublished: '2026-04-27',
-  dateModified: '2026-05-26',
+  dateModified: '2026-11-30',
   wordCount: 3200,
   inLanguage: 'fr-FR',
   mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.restaumargin.fr/blog/logiciel-gestion-restaurant' },
@@ -223,7 +223,7 @@ export default function BlogLogicielGestion() {
 
           {/* Intro */}
           <p className="text-[#374151] text-lg leading-relaxed mb-10">
-            La marge nette moyenne en restauration française est de <strong>3 à 6 % du chiffre d affaires</strong> selon les chiffres INSEE 2026. Sur un restaurant à 600 000 € de CA, vous oscillez entre 18 000 et 36 000 € de bénéfice annuel. À ce niveau, <strong>un seul mauvais choix d outil peut faire basculer votre exercice dans le rouge</strong>. Et pourtant, 52 % des restaurateurs indépendants pilotent encore leurs marges sur Excel, en mémoire, ou pas du tout. Ce <strong>comparatif logiciel restaurant 2026</strong> vous donne la stack idéale selon votre taille, les 12 solutions à connaître, et le ROI chiffré sur 12 mois.
+            La marge nette moyenne en restauration française est de <strong>3 à 6 % du chiffre d affaires</strong> selon les ordres de grandeur couramment cités dans la profession (repère indicatif, pas une statistique officielle). Sur un restaurant à 600 000 € de CA, vous oscillez entre 18 000 et 36 000 € de bénéfice annuel. À ce niveau, <strong>un seul mauvais choix d outil peut faire basculer votre exercice dans le rouge</strong>. Et pourtant, 52 % des restaurateurs indépendants pilotent encore leurs marges sur Excel, en mémoire, ou pas du tout. Ce <strong>comparatif logiciel restaurant 2026</strong> vous donne la stack idéale selon votre taille, les 12 solutions à connaître, et le ROI chiffré sur 12 mois.
           </p>
 
           {/* Section 1 */}

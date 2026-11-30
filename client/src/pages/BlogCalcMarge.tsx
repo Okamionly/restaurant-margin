@@ -105,7 +105,7 @@ export default function BlogCalcMarge() {
               logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/icon-512.png' },
             },
             datePublished: '2026-04-14',
-            dateModified: '2026-11-29',
+            dateModified: '2026-11-30',
             wordCount: 4200,
             inLanguage: 'fr-FR',
             mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.restaumargin.fr/blog/calcul-marge-restaurant' },
@@ -575,8 +575,8 @@ export default function BlogCalcMarge() {
           <div className="prose-content">
             <p>
               Dans la restauration, la différence entre un établissement rentable et un établissement
-              qui ferme ses portes se joue souvent à quelques points de marge. Selon les chiffres de
-              l'INSEE, près de 30 % des restaurants ferment dans les trois premières années. La cause
+              qui ferme ses portes se joue souvent à quelques points de marge. D'après l'enquête Sine de
+              l'INSEE, environ une entreprise sur quatre créée en 2014 n'était plus active trois ans plus tard, et l'hébergement-restauration figure parmi les secteurs les moins pérennes. La cause
               numéro un ? Une mauvaise maîtrise des coûts et, par extension, du calcul de marge restaurant.
             </p>
             <p>

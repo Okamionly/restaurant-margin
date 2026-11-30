@@ -148,7 +148,7 @@ export default function BlogCoefficient() {
               logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/icon-512.png' },
             },
             datePublished: '2026-03-20',
-            dateModified: '2026-11-16',
+            dateModified: '2026-11-30',
             wordCount: 5100,
             inLanguage: 'fr-FR',
             mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.restaumargin.fr/blog/coefficient-multiplicateur' },
@@ -567,8 +567,7 @@ export default function BlogCoefficient() {
             <p>
               Le tableau de référence le plus complet du web français. 12 types d'établissement, avec
               fourchettes basses et hautes constatées en 2026, food cost équivalent et facteur clé
-              expliquant le positionnement. Source : <strong>INSEE 2026 + benchmarks publics du secteur
-              établissements du secteur</strong>.
+              expliquant le positionnement. Fourchettes <strong>indicatives</strong>, compilées à partir de benchmarks publics du secteur : ce ne sont pas des statistiques officielles.
             </p>
           </div>
 

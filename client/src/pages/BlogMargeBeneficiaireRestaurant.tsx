@@ -59,7 +59,7 @@ const faqItems = [
   {
     question: 'Quel est le bénéfice net moyen d\'un restaurant en France ?',
     answer:
-      "D'après les données INSEE 2026 et les fédérations professionnelles, le bénéfice net moyen d'un restaurant français se situe autour de 3 à 5 % du chiffre d'affaires. Ce chiffre cache de fortes disparités : restauration rapide 8-12 %, restauration traditionnelle 4-8 %, gastronomie 2-5 %. Près de 30 % des restaurants sont à l'équilibre ou en perte.",
+      "D'après les ordres de grandeur couramment cités par la profession (repère indicatif, pas une statistique officielle), le bénéfice net moyen d'un restaurant français se situe autour de 3 à 5 % du chiffre d'affaires. Ce chiffre cache de fortes disparités : restauration rapide 8-12 %, restauration traditionnelle 4-8 %, gastronomie 2-5 %. Près de 30 % des restaurants sont à l'équilibre ou en perte.",
   },
   {
     question: 'Comment passer de 4 % à 12 % de marge nette ?',
@@ -101,7 +101,7 @@ export default function BlogMargeBeneficiaireRestaurant() {
               logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/icon-512.png' },
             },
             datePublished: '2026-05-26',
-            dateModified: '2026-07-12',
+            dateModified: '2026-11-30',
             wordCount: 3200,
             inLanguage: 'fr-FR',
             mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.restaumargin.fr/blog/marge-beneficiaire-restaurant-ideal' },
@@ -162,7 +162,7 @@ export default function BlogMargeBeneficiaireRestaurant() {
             {[
               { href: '#ideal', label: "Quelle est la marge bénéficiaire idéale pour un restaurant en 2026 ?" },
               { href: '#types-marges', label: 'Différence entre marge brute, marge d\'exploitation, marge nette' },
-              { href: '#moyenne', label: 'Quel est le bénéfice net moyen d\'un restaurant ? (INSEE 2026)' },
+              { href: '#moyenne', label: 'Quel est le bénéfice net moyen d\'un restaurant ?' },
               { href: '#4pourcent', label: 'Un bénéfice net de 4 % est-il bon pour un restaurant ?' },
               { href: '#minimum', label: 'Quelle est la marge minimum idéale conseillée ?' },
               { href: '#50pourcent', label: 'Une marge bénéficiaire de 50 % est-elle excessive ?' },
@@ -196,7 +196,7 @@ export default function BlogMargeBeneficiaireRestaurant() {
               La question revient en permanence : "quelle marge dois-je viser dans mon restaurant ?".
               La réponse dépend d'abord du type d'indicateur (brute ou nette) et ensuite de votre
               segment de restauration. Voici les fourchettes idéales observées en France en 2026,
-              sur la base des données INSEE, GIRA Conseil et SNRC.
+              à titre indicatif (repères de la profession, pas une statistique officielle).
             </p>
           </div>
 
@@ -336,8 +336,8 @@ export default function BlogMargeBeneficiaireRestaurant() {
             <p>
               Avant de répondre, attention : "moyenne nationale" cache d'énormes écarts. Un food
               truck peut sortir 15 % de marge nette quand un restaurant gastronomique parisien
-              s'essouffle à 3 %. Voici les chiffres réels remontés en 2026 par les fédérations
-              professionnelles et l'INSEE.
+              s'essouffle à 3 %. Voici les ordres de grandeur couramment cités par la profession
+              (repères indicatifs, pas une statistique officielle).
             </p>
           </div>
 
@@ -361,8 +361,8 @@ export default function BlogMargeBeneficiaireRestaurant() {
           </div>
 
           <Callout type="warning">
-            <strong>Chiffre brutal :</strong> selon les chiffres INSEE et BPCE 2026, près de
-            30 % des restaurants ferment dans les 3 premières années. La cause numéro 1 ?
+            <strong>Chiffre brutal :</strong> d'après l'enquête Sine de l'INSEE,
+            environ une entreprise sur quatre créée en 2014 n'était plus active trois ans plus tard, et l'hébergement-restauration figure parmi les secteurs les moins pérennes. La cause numéro 1 ?
             Une marge nette insuffisante pour absorber les chocs (inflation, panne, baisse de
             fréquentation). La marge bénéficiaire n'est pas un luxe : c'est votre coussin de survie.
           </Callout>

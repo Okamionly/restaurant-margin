@@ -75,7 +75,7 @@ export default function BlogSalaireProprietaireRestaurant() {
               logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/icon-512.png' },
             },
             datePublished: '2026-05-26',
-            dateModified: '2026-05-26',
+            dateModified: '2026-11-30',
             wordCount: 3200,
             inLanguage: 'fr-FR',
             mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.restaumargin.fr/blog/salaire-proprietaire-restaurant' },
@@ -715,7 +715,7 @@ export default function BlogSalaireProprietaireRestaurant() {
             />
             <MythCard
               myth="L'investissement dans un restaurant est très rentable"
-              reality="Faux statistiquement. Selon l'INSEE, 30 % des restaurants ferment dans les 3 premières années, 50 % dans les 5 premières. Le ROI moyen sur capital investi (200-500 keur) est de 8-15 % par an seulement, équivalent voire inférieur à un placement boursier ou immobilier locatif, avec un risque infiniment plus élevé."
+              reality="Faux statistiquement. D'après l'enquête Sine de l'INSEE, environ une entreprise sur quatre n'est plus active trois ans après sa création, et l'hébergement-restauration figure parmi les secteurs les moins pérennes. Le ROI moyen sur capital investi (200-500 keur) est de 8-15 % par an seulement, équivalent voire inférieur à un placement boursier ou immobilier locatif, avec un risque infiniment plus élevé."
             />
             <MythCard
               myth="On gagne sa vie facilement en restauration"

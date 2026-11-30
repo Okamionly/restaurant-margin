@@ -1,37 +1,28 @@
-# Rapport CMO — 29 novembre 2026
+# Rapport CMO — 2026-11-30
 
-## Métriques du jour
+## Métriques
 
 | Indicateur | Valeur |
 |---|---|
-| Utilisateurs totaux | 21 |
-| Nouveaux utilisateurs (24h) | 0 |
-| Leads réels | 0 |
-| MRR estimé | 0 € |
-| Pages blog | 64 |
-| Recettes enregistrées | 64 |
-| Ingrédients enregistrés | 442 |
-| Abonnés Pro | 0 |
-| Abonnés Business | 0 |
-| Utilisateurs en essai | 0 |
+| Total utilisateurs | N/A (erreur API) |
+| Nouveaux utilisateurs 24h | N/A (erreur API) |
+| Leads réels | N/A (erreur API) |
+| MRR estimé | N/A (erreur API) |
+| Pages Blog (Blog*.tsx) | 64 |
 
-*Source : https://www.restaumargin.fr/api/agents/data — 2026-11-29T07:12:23Z*
+**Erreur API** : L'endpoint `/api/agents/data` a retourné une erreur Prisma connection pool timeout (pool: 5 connexions, timeout: 20s). À investiguer côté infrastructure Supabase/backend.
 
-## Contenu publié
+## Post social publié
 
-**Post social** : `docs/marketing/social-posts/2026-11-29.md`
-- Thème : maîtriser son food cost avant décembre / saison des fêtes
-- Format : LinkedIn / Instagram
-- Longueur : ~270 mots
-- CTA 1 : calculateur food cost (outil gratuit)
-- CTA 2 : pricing
+Fichier : `docs/marketing/social-posts/2026-11-30.md`
 
-## Analyse
+Thème : Maîtrise du food cost — 4 réflexes concrets
+CTA principal : `/outils/calculateur-food-cost`
+CTA secondaire : `/pricing`
+Format : LinkedIn / Instagram (~270 mots)
+Conformité CLAUDE.md : aucun témoignage, aucune note, aucun chiffre d'adoption, aucun résultat client.
 
-**Acquisition :** Aucun nouvel utilisateur en 24h. La base reste à 21 comptes. Zéro abonné payant à ce jour.
+## Action recommandée
 
-**Contenu :** 64 pages blog en ligne — capital SEO solide. L'enjeu est de convertir le trafic organique potentiel en essais gratuits.
-
-**Action prioritaire :** Le tunnel d'inscription doit être testé manuellement (inscription → premier calcul → upgrade). Avec 21 comptes et 0 conversion, la friction est probablement à l'entrée ou dans l'onboarding, pas dans le produit lui-même.
-
-**Post du jour :** Ancré sur la temporalité de fin d'année (menus de fête, révision des prix fournisseurs). Conseil concret, chiffres indicatifs sourcés en interne, aucune preuve sociale fabriquée. Prêt à publier tel quel.
+- Investiguer le timeout Prisma connection pool (Supabase) — les métriques sont inaccessibles depuis l'endpoint public, ce qui bloque le suivi quotidien.
+- Vérifier si le pool de connexions Supabase est épuisé ou si le backend est en surcharge.

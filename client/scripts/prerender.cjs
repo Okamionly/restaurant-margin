@@ -213,6 +213,27 @@ const ROUTES = [
     title: "Calcul du prix de vente d'un menu restaurant : la méthode rentable",
     description: "Comment calculer le prix d'une formule entrée-plat-dessert avec le food cost pondéré, la règle des trois contraintes et la psychologie du prix fixe. Méthode pratique avec exemples chiffrés.",
     type: 'article',
+
+    seoBody: `
+        <p style="margin:0 0 16px 0;color:#333333">Le prix d'une formule entrée-plat-dessert ne se calcule pas en additionnant les prix à la carte puis en retirant une remise. Il se calcule à partir du <strong>food cost pondéré</strong> : la somme des coûts matières des trois composantes divisée par le prix de vente HT de la formule. Exemple : velouté 1,40 EUR + pavé de saumon 5,20 EUR + fondant 0,90 EUR = 7,50 EUR de matières ; vendue 25,00 EUR HT (27,50 EUR TTC), la formule affiche un food cost de 30 %.</p>
+        <h2 style="font-size:24px;font-weight:700;margin:40px 0 16px 0;color:#111111">La règle des trois contraintes</h2>
+        <p style="margin:0 0 16px 0;color:#333333">Un bon prix de vente se situe à l'intersection du coût (plancher = matières / food cost cible), du marché (formules comparables dans la zone de chalandise) et de la perception client (ticket moyen historique). Prix cible = max(plancher coût, médiane marché) x ajustement perception (0,9 à 1,1), puis arrondi sous un palier psychologique.</p>
+        <h2 style="font-size:24px;font-weight:700;margin:40px 0 16px 0;color:#111111">Calculer le prix de vente d'un plat à la carte</h2>
+        <p style="margin:0 0 16px 0;color:#333333">Prix de vente HT = coût matière / food cost cible, soit coût matière x coefficient (coefficient = 1 / food cost). Pour un plat à 4,20 EUR de matières : 16,80 EUR HT à 25 % de food cost, 15,00 EUR à 28 %, 14,00 EUR à 30 % (15,40 EUR TTC), 12,73 EUR à 33 %. Une entrée ou un dessert supportent 18 à 25 % de food cost, un plat à protéine noble 30 à 35 %.</p>
+        <h2 style="font-size:24px;font-weight:700;margin:40px 0 16px 0;color:#111111">HT, TTC et TVA</h2>
+        <p style="margin:0 0 16px 0;color:#333333">Tous les calculs de marge se font en HT. TVA à 10 % pour la consommation sur place, 20 % pour les boissons alcoolisées. Prix HT = prix TTC / (1 + taux). Une formule incluant un verre de vin doit être ventilée entre les deux taux.</p>
+        <h2 style="font-size:24px;font-weight:700;margin:40px 0 16px 0;color:#111111">Cas concret : hausse du prix du saumon</h2>
+        <p style="margin:0 0 16px 0;color:#333333">Le plat passe de 5,20 EUR à 6,10 EUR de matières : le food cost de la formule à 25,00 EUR HT monte à 33,6 %, soit 0,90 EUR de marge perdue par couvert et 1 188 EUR par mois pour 60 formules par jour sur 22 jours. Trois réponses : répercuter (30,90 EUR TTC, food cost 29,9 %), remplacer par un lieu noir (food cost 26,4 %) ou alléger entrée et dessert (food cost 30,8 %).</p>
+        <h2 style="font-size:24px;font-weight:700;margin:40px 0 16px 0;color:#111111">Les 6 erreurs qui faussent le prix d'un menu</h2>
+        <p style="margin:0 0 16px 0;color:#333333">Calculer sur le TTC, oublier pain et amuse-bouche (0,40 à 0,80 EUR par couvert), utiliser des prix fournisseurs périmés, ignorer les pertes, appliquer un coefficient unique à toute la carte, ne jamais confronter le prix au marché.</p>
+        <h2 style="font-size:24px;font-weight:700;margin:40px 0 16px 0;color:#111111">Questions fréquentes</h2>
+        <h3 style="font-size:18px;font-weight:600;margin:24px 0 8px 0;color:#111111">Comment calculer le prix de vente d'un plat à partir de son coût matière ?</h3>
+        <p style="margin:0 0 16px 0;color:#333333">Divisez le coût matière par le food cost cible : 4,20 / 0,30 = 14,00 EUR HT, soit 15,40 EUR TTC avec la TVA à 10 %, puis arrondissez à 15,50 ou 15,90 EUR.</p>
+        <h3 style="font-size:18px;font-weight:600;margin:24px 0 8px 0;color:#111111">Quelle marge brute viser sur une formule midi ?</h3>
+        <p style="margin:0 0 16px 0;color:#333333">En général 68 à 72 % de marge brute, soit un food cost pondéré de 28 à 32 %.</p>
+        <h3 style="font-size:18px;font-weight:600;margin:24px 0 8px 0;color:#111111">À quelle fréquence recalculer le prix de mes formules ?</h3>
+        <p style="margin:0 0 16px 0;color:#333333">À chaque changement de carte, à chaque hausse fournisseur supérieure à 5 % sur un ingrédient majeur, et au minimum une fois par trimestre.</p>
+    `,
   },
   {
     path: '/blog/calcul-marge-restaurant',

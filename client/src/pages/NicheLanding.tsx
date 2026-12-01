@@ -28,6 +28,7 @@ import PublicFooter from '../components/public/PublicFooter';
      /guide-marge/restaurant-halal
      /guide-marge/bistro-gastronomique
      /guide-marge/restaurant-seminaire-groupe
+     /guide-marge/bar-a-vin
    ═══════════════════════════════════════════════════════════════ */
 
 interface NicheConfig {
@@ -704,6 +705,48 @@ const NICHES: Record<string, NicheConfig> = {
       {
         q: "RestauMargin convient-il aux bistros gastronomiques avec menu dégustation courte ?",
         a: "Oui, RestauMargin est particulièrement adapté au format bistronomique avec menu dégustation courte (4 à 6 plats) et carte à la carte réduite. Pour les menus dégustation, vous créez une fiche technique composite : chaque plat du menu est saisi séparément avec ses propres ingrédients et grammages, puis regroupé dans un menu global. RestauMargin calcule la marge du menu complet, le food cost par plat et le coût total par convive, en intégrant les boissons accordées si vous proposez un accord mets-vins. Vous voyez immédiatement si le menu est équilibré ou si un plat plombe la rentabilité de l'ensemble. Pour la gestion des produits nobles qui entrent dans vos préparations (truffes, homard, ris de veau), le module de suivi des pertes et des rendements vous permet de calculer le coût réel après parage — indispensable quand 30% du poids brut d'un ris de veau ou d'un homard est perdu à la préparation. RestauMargin (19 €/mois, offre unique) est adapté pour un bistro gastronomique avec une carte de 20 à 40 références et 2 utilisateurs (chef + second). La même offre, sans supplément, convient aussi si vous gérez deux établissements ou une table gastronomique avec cave à vins séparée.",
+      },
+    ],
+  },
+  'bar-a-vin': {
+    slug: 'bar-a-vin',
+    title: 'Calcul de marge bar à vin : guide complet 2026',
+    h1: 'Optimisez la marge de votre bar à vin',
+    tagline: 'Logiciel de gestion spécialisé pour bars à vins et caves à manger',
+    description: "Guide et outil pour calculer les marges de votre bar à vin. Food cost vins naturels et bio, marge au verre vs à la bouteille, gestion des pertes sur bouteilles ouvertes, accord mets-vins et optimisation de la rentabilité par référence.",
+    heroSubtitle: "Un vin naturel acheté 9 € la bouteille servi à 6 €/verre (3 verres par bouteille) génère 100 % de marge — ou 50 % si votre carte comprend 2,5 verres en réalité. RestauMargin mesure votre marge réelle, référence par référence, sans approximation.",
+    avgMargin: '68-78%',
+    avgFoodCost: '24-35%',
+    avgCoef: '3,5 à 5',
+    challenges: [
+      "Bouteilles ouvertes au verre : pertes difficiles à quantifier selon la rotation, le nombre de verres servis et le volume versé réel",
+      "Vins naturels et biodynamiques : prix d'achat 2 à 4 fois plus élevé que les vins conventionnels, coefficients à recalculer référence par référence",
+      "Carte des vins évolutive — domaines en rupture, millésimes changeants — : les fiches techniques se déprécient dès que le prix d'achat évolue",
+      "Accord mets-vins : la planche ou l'assiette doit être rentable indépendamment du vin commandé, ce que le prix de vente groupé masque",
+      "Références d'exception (vins rares, cuvées parcellaires, importation directe domaine) : coût d'achat variable et marges non représentatives des références courantes",
+    ],
+    stats: [
+      { label: 'Food cost vin', value: '28-35%', color: 'teal' },
+      { label: 'Marge brute cible', value: '73%', color: 'emerald' },
+      { label: 'Coefficient vin verre', value: '4x', color: 'amber' },
+      { label: 'Marge food (planches)', value: '70%+', color: 'rose' },
+    ],
+    faqs: [
+      {
+        q: "Quelle est la marge moyenne d'un bar à vin ?",
+        a: "La marge brute d'un bar à vin se situe généralement entre 68% et 78%, avec une forte disparité selon le positionnement et le format de service. Sur le vin au verre (format dominant), la marge brute est de 70-78% pour les références courantes (vins de table, entrée de gamme naturel) mais descend à 60-68% sur les cuvées parcellaires et les vins nature de domaines reconnus dont le prix d'achat dépasse 12-15 € la bouteille. Sur la bouteille entière, le coefficient multiplicateur standard est de 3,5 à 5 : une bouteille achetée 8 € se vend entre 28 et 40 € selon le positionnement de l'établissement. Sur le food (planches de charcuterie-fromage, assiettes de dégustation), la marge brute est généralement de 70-75% avec un food cost de 25-30%. La marge globale nette après charges (loyer, personnel, pertes sur vins) oscille entre 8% et 18% pour les bars à vins bien gérés.",
+      },
+      {
+        q: "Comment calculer la marge sur un vin servi au verre ?",
+        a: "Le calcul repose sur trois variables : le prix d'achat de la bouteille (HT), le nombre de verres réellement servis par bouteille, et le prix de vente du verre (TTC). Exemple : bouteille achetée 7,50 € HT. Format verre standard 12,5 cl → 6 verres par bouteille de 75 cl théoriques. Mais en pratique, avec les pertes (fond de bouteille, verres généreux) : 5,5 verres en moyenne. Coût réel par verre = 7,50 / 5,5 = 1,36 €. Prix de vente affiché : 5,50 € TTC → 4,58 € HT. Marge brute = (4,58 - 1,36) / 4,58 = 70,3%. Si vous servez 6 verres plein et non 5,5, la marge monte à 72,8%. C'est la raison pour laquelle la précision du versé est un levier de marge direct : 0,5 verre de différence par bouteille représente 2 points de marge sur un service. RestauMargin intègre un paramètre de rendement bouteille (nombre de verres configurables par format) pour calculer votre marge au verre en tenant compte de vos pertes réelles.",
+      },
+      {
+        q: "Comment gérer les vins naturels et bio avec des prix d'achat très variables ?",
+        a: "Les vins naturels, biodynamiques et de petits domaines présentent trois spécificités qui compliquent le calcul de marge : (1) les prix d'achat varient d'une commande à l'autre selon le millésime et les disponibilités domaine, ce qui rend les fiches techniques à date fixe inutilisables sur le long terme, (2) certaines cuvées sont en rupture et remplacées par un vin équivalent mais à prix différent, ce qui modifie la marge sans que la carte soit mise à jour, (3) le coefficient multiplicateur acceptable par la clientèle d'un bar à vins naturels est généralement inférieur à celui d'une cave conventionnelle — les clients connaissent les prix domaine et sont sensibles à une marge perçue comme excessive. La méthode pour garder le contrôle : créez une fiche par référence avec son prix d'achat en date réelle, non un prix moyen annuel — c'est la seule façon de voir que votre Beaujolais naturel acheté 9 € en 2025 se vend moins bien que votre nouveau millésime acheté 11 € avec le même prix au verre. RestauMargin enregistre l'historique des prix d'achat par référence (module mercuriale fournisseur) et recalcule automatiquement votre marge au verre dès qu'un nouveau prix d'achat est saisit. Vous voyez en un coup d'œil quelles références ont vu leur marge se dégrader depuis la dernière commande, sans avoir à refaire tous vos calculs manuellement.",
+      },
+      {
+        q: "RestauMargin convient-il à un bar à vin avec une carte food légère (planches, fromages) ?",
+        a: "Oui, RestauMargin est adapté aux bars à vins avec une offre food courte et non cuisinée (planches de charcuterie et fromage, assiettes de dégustation, tapas froids) comme aux caves à manger avec une vraie cuisine. Pour le food léger, la gestion des fiches techniques est simplifiée : une planche charcuterie-fromage se saisit en quelques composants (quantités par type, prix fournisseur au kg) et le calcul de marge est immédiat. Pour les accords mets-vins — formule planche + vin au verre — RestauMargin calcule la marge composite de la formule entière (food + vin), ce qui vous donne la vraie rentabilité de ce que vous vendez le plus, pas seulement la marge du vin ou de la planche pris séparément. Si vous gérez également une cave de vente à emporter (vins à la bouteille à emporter), le même outil gère les deux espaces avec des fiches techniques distinctes et des coefficients différents. RestauMargin (19 €/mois, offre unique, toutes fonctionnalités) couvre les besoins d'un bar à vins de 40 à 80 références vins et 8 à 15 références food sans limitation de fiches techniques ni de références.",
       },
     ],
   },

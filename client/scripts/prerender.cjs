@@ -140,6 +140,11 @@ const ROUTES = [
     description: "Guide et outil pour calculer les marges de votre restaurant séminaire et groupe. Food cost par convive, tarification menus groupe, marge buffets et banquets, gestion des formules séminaires et optimisation de la rentabilité par prestation.",
   },
   {
+    path: '/guide-marge/bar-a-vin',
+    title: 'Calcul de marge bar à vin : guide complet 2026',
+    description: "Guide et outil pour calculer les marges de votre bar à vin. Food cost vins naturels et bio, marge au verre vs à la bouteille, gestion des pertes sur bouteilles ouvertes, accord mets-vins et optimisation de la rentabilité par référence.",
+  },
+  {
     path: '/demo',
     title: 'Démo — RestauMargin',
     description: 'Testez RestauMargin gratuitement. Découvrez la plateforme de gestion de marge pour restaurateurs avec fiches techniques, food cost et IA.',

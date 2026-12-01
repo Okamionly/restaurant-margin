@@ -1,28 +1,31 @@
-# Rapport CMO — 2026-11-30
+# Rapport CMO — 1er décembre 2026
 
-## Métriques
+## Métriques du jour
 
 | Indicateur | Valeur |
 |---|---|
-| Total utilisateurs | N/A (erreur API) |
-| Nouveaux utilisateurs 24h | N/A (erreur API) |
-| Leads réels | N/A (erreur API) |
-| MRR estimé | N/A (erreur API) |
-| Pages Blog (Blog*.tsx) | 64 |
+| Utilisateurs total | 21 |
+| Nouveaux inscrits (24h) | 0 |
+| Leads réels | 0 |
+| Abonnés Pro | 0 |
+| Abonnés Business | 0 |
+| MRR estimé | 0 € |
+| Pages blog (Blog*.tsx) | 64 |
+| Timestamp | 2026-12-01T07:11:52Z |
 
-**Erreur API** : L'endpoint `/api/agents/data` a retourné une erreur Prisma connection pool timeout (pool: 5 connexions, timeout: 20s). À investiguer côté infrastructure Supabase/backend.
+## Contexte
 
-## Post social publié
+Aucune nouvelle inscription sur les 24 dernières heures. MRR à zéro, aucun abonné payant. Le produit est fonctionnel (21 comptes, 64 recettes, 442 ingrédients en base).
 
-Fichier : `docs/marketing/social-posts/2026-11-30.md`
+## Post publié aujourd'hui
 
-Thème : Maîtrise du food cost — 4 réflexes concrets
-CTA principal : `/outils/calculateur-food-cost`
-CTA secondaire : `/pricing`
-Format : LinkedIn / Instagram (~270 mots)
-Conformité CLAUDE.md : aucun témoignage, aucune note, aucun chiffre d'adoption, aucun résultat client.
+**Fichier :** `docs/marketing/social-posts/2026-12-01.md`
+**Sujet :** 5 réflexes food cost pour finir l'année
+**CTA :** https://www.restaumargin.fr/outils/calculateur-food-cost
+**Format :** LinkedIn / Instagram, ~250 mots
 
-## Action recommandée
+## Action prioritaire
 
-- Investiguer le timeout Prisma connection pool (Supabase) — les métriques sont inaccessibles depuis l'endpoint public, ce qui bloque le suivi quotidien.
-- Vérifier si le pool de connexions Supabase est épuisé ou si le backend est en surcharge.
+Le trafic organique reste le levier principal à ce stade (aucun budget acqui, 0 abonné). Les 64 pages blog constituent un actif SEO à faire indexer et à promouvoir via les posts sociaux.
+
+Prochaine rotation de contenu suggérée : contrôle des coûts en décembre (réveillon, pertes fin d'année, négociation fournisseurs janvier).

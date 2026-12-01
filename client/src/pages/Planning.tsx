@@ -534,13 +534,13 @@ export default function Planning() {
       });
       if (!res.ok) {
         const err = await res.json();
-        showToast(err.error || 'Erreur punch-in', 'error');
+        showToast(err.error || t('planning.punchInError'), 'error');
         return;
       }
-      showToast('Pointage enregistre !', 'success');
+      showToast(t('planning.punchInSuccess'), 'success');
       await loadTodayEntries();
     } catch {
-      showToast('Erreur punch-in', 'error');
+      showToast(t('planning.punchInError'), 'error');
     } finally {
       setTimeclockLoading(false);
     }
@@ -556,14 +556,14 @@ export default function Planning() {
       });
       if (!res.ok) {
         const err = await res.json();
-        showToast(err.error || 'Erreur punch-out', 'error');
+        showToast(err.error || t('planning.punchOutError'), 'error');
         return;
       }
-      showToast('Sortie enregistree !', 'success');
+      showToast(t('planning.punchOutSuccess'), 'success');
       await loadTodayEntries();
       await loadTimeclockSummary();
     } catch {
-      showToast('Erreur punch-out', 'error');
+      showToast(t('planning.punchOutError'), 'error');
     } finally {
       setTimeclockLoading(false);
     }

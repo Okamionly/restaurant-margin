@@ -1,66 +1,72 @@
-# Rapport COO — 2026-11-30
+# COO — Rapport opérations du 2026-12-01
 
 ## Santé des services
 
 | Service  | Statut |
 |----------|--------|
-| database | ✅ ok  |
-| ai       | ✅ ok (claude-sonnet-4-6) |
-| api      | ✅ ok  |
+| Database | ✅ ok  |
+| AI       | ✅ ok (claude-sonnet-4-6) |
+| API      | ✅ ok  |
 
-Uptime : 2s — Temps de réponse : 1 201 ms
+Uptime : 2 s au moment du check | Temps de réponse : 1266 ms
 
 ## Données produit
 
 - Utilisateurs totaux : 21
 - Recettes : 64 | Ingrédients : 442
-- Nouveaux utilisateurs (24h) : 0 | (48h) : 0
-- Abonnés Pro/Business : 0 — MRR estimé : 0 €
+- Nouveaux utilisateurs 24 h : 0
+- Abonnés Pro : 0 | Business : 0 | Essai actif : 0
+- MRR estimé : 0 €
 
 ## CI (5 derniers runs — branche main)
 
-| Workflow                          | Résultat | SHA     |
-|-----------------------------------|----------|---------|
-| CI                                | ✅ success | cf78e2c |
-| CI                                | ✅ success | aa61b8d |
-| Taches automatiques RestauMargin  | ✅ success | 42b0652 |
-| CI                                | ✅ success | 42b0652 |
-| CI                                | ✅ success | 44190c7 |
+| Run                            | Conclusion | SHA     |
+|--------------------------------|------------|---------|
+| CI                             | ✅ success | 1b2766f |
+| CI                             | ✅ success | b0be662 |
+| CI                             | ✅ success | f598cfa |
+| Taches automatiques RestauMargin | ✅ success | b76608b |
+| CI                             | ✅ success | b76608b |
 
-## Tâches GitHub Actions — crons.yml (6 dernières)
+**Statut CI : VERT**
 
-| Heure (UTC)         | Événement | Résultat   |
-|---------------------|-----------|------------|
-| 2026-11-30 08:49    | schedule  | ✅ success |
-| 2026-11-30 03:27    | schedule  | ✅ success |
-| 2026-11-29 21:45    | schedule  | ✅ success |
-| 2026-11-29 20:46    | schedule  | ✅ success |
-| 2026-11-29 18:37    | schedule  | ✅ success |
-| 2026-11-29 15:55    | schedule  | ✅ success |
+## Tâches GitHub Actions (crons.yml — 6 derniers runs)
 
-## Agents (dernier rapport)
+| Horodatage              | Déclencheur | Résultat   |
+|-------------------------|-------------|------------|
+| 2026-12-01T06:53:46Z    | schedule    | ✅ success |
+| 2026-12-01T02:50:50Z    | schedule    | ✅ success |
+| 2026-11-30T23:15:27Z    | schedule    | ✅ success |
+| 2026-11-30T23:12:23Z    | schedule    | ✅ success |
+| 2026-11-30T19:49:20Z    | schedule    | ❌ failure |
+| 2026-11-30T16:45:28Z    | schedule    | ✅ success |
 
-| Agent | Âge dernier rapport | Statut |
-|-------|---------------------|--------|
-| CTO   | ~20 h               | ✅ ok  |
-| CMO   | ~3 h                | ✅ ok  |
-| CFO   | ~17 h               | ✅ ok  |
-| QA    | ~14 h               | ✅ ok  |
+> Un échec isolé le 30/11 à 19h49, récupéré au run suivant à 23h12. Pas de tendance alarmante.
 
-Aucun agent en panne.
+## Agents (âge depuis dernier rapport committé)
 
-## Commits récents
+| Agent | Âge   | Statut |
+|-------|-------|--------|
+| CTO   | ~20 h | ✅ ok  |
+| CMO   | ~3 h  | ✅ ok  |
+| CFO   | ~17 h | ✅ ok  |
+| QA    | ~14 h | ✅ ok  |
+
+Aucun agent en panne (seuil : 48 h).
+
+## Derniers commits
 
 ```
-cf78e2c docs(seo): rapport quotidien 2026-11-30
-aa61b8d seo(sources): attributions INSEE non vérifiables retirées de 8 articles
-42b0652 cmo: post + analyse 2026-11-30
-44190c7 mrr: rapport hebdo
-60eccb3 ceo: digest quotidien
+1b2766f docs: seo-writer log 2026-12-01 — bar-a-vin
+b0be662 feat(seo): nouvelle niche guide-marge/bar-a-vin
+f598cfa cmo: post + analyse 2026-12-01
+b76608b ceo: digest quotidien
+d3fcdb2 qa: tests quotidiens
 ```
 
 ## 3 actions du jour
 
-1. **Acquisition** : 0 nouveaux utilisateurs aujourd'hui — surveiller la prochaine fenêtre de publication CMO pour relancer le funnel organique.
-2. **Conversion** : 0 abonnés payants sur 21 comptes — prioriser l'activation des utilisateurs en essai (séquence onboarding / relance fin d'essai via crons).
-3. **Stabilité** : temps de réponse API à 1 201 ms — vérifier si un slow query Prisma/Supabase est à l'origine ; objectif < 500 ms.
+1. **Activation acquisition** — 0 nouveau utilisateur en 24 h : revoir la stratégie SEO niche (bar à vin en cours, bonne initiative CMO/seo-writer).
+2. **Conversion essai → payant** — MRR = 0 € avec 21 comptes. Vérifier si l'email d'onboarding J+3 (crons) est bien envoyé et clique.
+3. **Surveillance crons** — L'échec du 30/11 à 19h49 mérite investigation : consulter les logs du run GitHub Actions pour identifier la cause (quota API, timeout, erreur réseau).
+

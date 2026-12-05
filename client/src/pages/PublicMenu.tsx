@@ -149,6 +149,13 @@ export default function PublicMenu() {
 
   // Order cart
   const [cart, setCart] = useState<Record<number, number>>({});
+  const [orderSent, setOrderSent] = useState(false);
+
+  useEffect(() => {
+    if (!orderSent) return;
+    const t = setTimeout(() => setOrderSent(false), 2500);
+    return () => clearTimeout(t);
+  }, [orderSent]);
 
   const toggleTheme = useCallback(() => {
     setTheme(prev => {
@@ -649,20 +656,27 @@ export default function PublicMenu() {
               <p className="text-xs opacity-60">{formatCurrency(totalPrice)}</p>
             </div>
             <button
-              onClick={() => {
-                alert(
-                  lang === 'en'
-                    ? `Order of ${totalItems} items (${formatCurrency(totalPrice)}) sent to kitchen!`
-                    : `Commande de ${totalItems} articles (${formatCurrency(totalPrice)}) envoyee en cuisine !`
-                );
-                setCart({});
-              }}
+              onClick={() => { setOrderSent(true); setCart({}); }}
               className={`px-5 py-2.5 rounded-xl text-sm font-bold transition ${
                 theme === 'dark' ? 'bg-black text-white hover:opacity-80' : 'bg-white text-black hover:opacity-80'
               }`}
             >
               {lang === 'en' ? 'Order' : lang === 'es' ? 'Pedir' : lang === 'ar' ? 'اطلب' : 'Commander'}
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* ── Order confirmation banner ── */}
+      {orderSent && (
+        <div className="fixed bottom-0 left-0 right-0 z-50 px-4 pb-4 pointer-events-none">
+          <div className="max-w-2xl mx-auto bg-emerald-500 text-white rounded-2xl shadow-2xl px-5 py-4 flex items-center gap-3 animate-fade-in">
+            <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+              <ChefHat className="w-4 h-4" />
+            </div>
+            <p className="text-sm font-bold">
+              {lang === 'en' ? 'Order sent to kitchen!' : lang === 'es' ? '¡Pedido enviado a cocina!' : lang === 'ar' ? 'تم إرسال الطلب إلى المطبخ!' : 'Commande envoyée en cuisine !'}
+            </p>
           </div>
         </div>
       )}

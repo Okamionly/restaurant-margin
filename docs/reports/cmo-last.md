@@ -1,31 +1,32 @@
-# Rapport CMO — 1er décembre 2026
+# Rapport CMO — 2026-12-05
 
 ## Métriques du jour
 
 | Indicateur | Valeur |
 |---|---|
-| Utilisateurs total | 21 |
-| Nouveaux inscrits (24h) | 0 |
-| Leads réels | 0 |
+| Utilisateurs totaux | 21 |
+| Nouveaux utilisateurs 24h | 0 |
+| Leads qualifiés | 0 |
+| MRR estimé | 0 € |
+| Pages blog | 64 |
+| Recettes créées (total) | 64 |
+| Ingrédients référencés (total) | 442 |
 | Abonnés Pro | 0 |
 | Abonnés Business | 0 |
-| MRR estimé | 0 € |
-| Pages blog (Blog*.tsx) | 64 |
-| Timestamp | 2026-12-01T07:11:52Z |
+| Utilisateurs en essai | 0 |
+| Timestamp | 2026-12-05T07:11:47 UTC |
 
-## Contexte
+## Analyse
 
-Aucune nouvelle inscription sur les 24 dernières heures. MRR à zéro, aucun abonné payant. Le produit est fonctionnel (21 comptes, 64 recettes, 442 ingrédients en base).
+Pas de nouveaux inscrits sur les dernières 24h. La base reste stable à 21 comptes. Aucun abonné payant, aucun essai actif. Le produit est fonctionnel (442 ingrédients, 64 recettes créées par les utilisateurs existants) mais la conversion reste au point zéro.
 
-## Post publié aujourd'hui
+## Action marketing du jour
 
-**Fichier :** `docs/marketing/social-posts/2026-12-01.md`
-**Sujet :** 5 réflexes food cost pour finir l'année
-**CTA :** https://www.restaumargin.fr/outils/calculateur-food-cost
-**Format :** LinkedIn / Instagram, ~250 mots
+**Post social publié :** `docs/marketing/social-posts/2026-12-05.md`
+**Thème :** Réduire le gaspillage alimentaire pour améliorer les marges
+**CTA principal :** calculateur food cost gratuit
+**CTA secondaire :** page pricing (19 €/mois, essai sans CB)
 
-## Action prioritaire
+## Priorité suggérée
 
-Le trafic organique reste le levier principal à ce stade (aucun budget acqui, 0 abonné). Les 64 pages blog constituent un actif SEO à faire indexer et à promouvoir via les posts sociaux.
-
-Prochaine rotation de contenu suggérée : contrôle des coûts en décembre (réveillon, pertes fin d'année, négociation fournisseurs janvier).
+Le produit accumule de l'usage (64 recettes, 442 ingrédients) sans aucune conversion payante. Le levier le plus direct : activer un e-mail de nurturing vers les 21 comptes existants, avec un message orienté ROI (food cost, marge par plat), sans aucune preuve sociale inventée. Ce segment existe déjà et connaît le produit.

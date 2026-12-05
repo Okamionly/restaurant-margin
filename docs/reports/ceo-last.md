@@ -1,65 +1,62 @@
-# Digest RestauMargin — 2026-12-01
+# Digest RestauMargin — 2026-12-05
 
 ## Santé — site, base, IA, CI
 
-| Service | Statut |
-|---------|--------|
-| Site public | ✅ OK (200) |
-| Base de données | ✅ OK |
-| IA | ✅ OK (claude-sonnet-4-6) |
-| API | ✅ OK — responseTime 1 396 ms |
-| CI (main) | ✅ 3 derniers runs : success (d3fcdb2) |
+| Service    | Statut                              |
+|------------|-------------------------------------|
+| Site       | ✅ ok                               |
+| Base       | ✅ ok                               |
+| IA         | ✅ ok (claude-sonnet-4-6)           |
+| API        | ✅ ok (1 171 ms)                    |
+| CI main    | ✅ 3 derniers runs : success (45ff100) |
 
-Uptime réduit (2 s) — redémarrage récent, normal.
+Aucune anomalie détectée. Tous les services répondent normalement.
 
 ## Chiffres
 
-| Indicateur | Valeur |
-|------------|--------|
-| MRR | 0 € |
-| Abonnés payants (Pro + Biz) | 0 |
-| Trials actifs | 0 |
-| Leads qualifiés | 0 |
-| Nouveaux inscrits 24 h | 0 |
-| Utilisateurs totaux | 21 |
-| Recettes enregistrées | 64 |
-| Ingrédients | 442 |
-| Commits 24 h | 11 |
+| Indicateur          | Valeur        |
+|---------------------|---------------|
+| MRR                 | 0 €           |
+| Inscriptions 24 h   | 0             |
+| Essais actifs       | 0             |
+| Leads qualifiés     | 0             |
+| Utilisateurs totaux | 21            |
+| Recettes en base    | 64            |
+| Ingrédients en base | 442           |
+| Commits 24 h        | 2             |
 
-> J+67 sans abonné payant depuis la correction de mesure du 2026-09-25.
+J+71 sans abonné payant depuis la correction de mesure du 2026-09-25. Base figée à 21 utilisateurs.
 
 ## Rapports C-suite
 
-| Agent | Dernière mise à jour | Statut |
-|-------|---------------------|--------|
-| CTO | 2026-11-30 | ✅ < 48 h |
-| CMO | 2026-11-30 | ✅ < 48 h |
-| CFO | 2026-11-30 | ✅ < 48 h |
-| COO | 2026-11-30 | ✅ < 48 h |
-| QA | 2026-11-30 | ✅ < 48 h |
+| Agent | Date rapport | Statut             |
+|-------|-------------|--------------------|
+| CFO   | 2026-12-04  | ✅ OK (< 48 h)     |
+| QA    | 2026-12-04  | ✅ OK (< 48 h)     |
+| CTO   | 2026-12-01  | 🔴 EN PANNE (4 j)  |
+| CMO   | 2026-12-01  | 🔴 EN PANNE (4 j)  |
+| COO   | 2026-12-01  | 🔴 EN PANNE (4 j)  |
 
-Tous les agents ont rapporté hier. Aucun agent en panne.
+CTO, CMO et COO n'ont pas publié depuis le 2026-12-01 (> 48 h). Cause probable : quota hebdomadaire Claude épuisé sur ces sessions.
 
 ## Actions des agents (24 h)
 
-- **Bug Fixer (2026-11-30)** : 5 toasts hardcodés en français dans `MenuEngineering.tsx` traduits via `useTranslation` — cohérence i18n sur 5 langues.
-- **Bug Fixer (2026-11-29)** : 2 toasts hardcodés dans `MesParrainages.tsx` traduits, clés ajoutées dans les 5 locales.
-- **Bug Fixer (2026-11-28)** : `/livraison-rentabilite` ajouté dans `SEGMENTS_APPLICATION` — redirection login correcte pour les visiteurs non authentifiés.
-- **QA (2026-11-30)** : 15/15 pages HTTP 200 avec H1, aucune régression.
+- `cfo: analyse quotidienne` (eb2941d)
+- `qa: tests quotidiens 2026-12-04` (45ff100)
+
+Aucune action blog-writer, cto, cmo ni coo enregistrée dans les 24 dernières heures.
 
 ## Top 3 actions du jour
 
-1. **i18n MenuEngineering** — 5 toasts traduits, qualité UX multi-langue maintenue.
-2. **11 commits en 24 h** — cadence de livraison active.
-3. **CI 100 % vert** — aucun build cassé.
+1. **Vérifier les sessions CTO / CMO / COO** — 3 agents en panne depuis 4 jours ; à relancer manuellement si le quota est atteint.
+2. **Pipeline commercial** — 0 inscrit en 24 h, 0 lead, 0 trial. Identifier une action d'acquisition concrète pour cette semaine.
+3. **QA + CFO opérationnels** — les deux seuls agents actifs ; leurs rapports du 2026-12-04 ne signalent aucune anomalie technique ni financière.
 
 ## Risques
 
-| Risque | Niveau | Détail |
-|--------|--------|--------|
-| Zéro abonné payant | 🔴 Critique | J+67, pipeline trials vide, aucun signal d'acquisition |
-| Zéro nouvel inscrit 24 h | 🔴 Élevé | Base figée à 21 utilisateurs |
-| Leads = 0 | 🔴 Élevé | Aucune entrée en funnel sur 7 jours |
-| ResponseTime 1 396 ms | 🟡 Modéré | Health endpoint lent, à surveiller |
-
-Le produit est techniquement sain. Le seul risque majeur est l'absence totale d'acquisition.
+| Risque                                        | Niveau |
+|-----------------------------------------------|--------|
+| CTO / CMO / COO silencieux depuis 4 jours     | 🔴 Élevé |
+| J+71 sans conversion Stripe                   | 🔴 Élevé |
+| 0 inscription sur les 24 h                    | 🟡 Moyen |
+| Aucune action docs/actions/ récente disponible | 🟡 Moyen |

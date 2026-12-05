@@ -1,6 +1,6 @@
-# QA Report — 2026-12-04
+# QA RestauMargin — 2026-12-05
 
-**Heure** : 2026-12-04T19:23 UTC  
+**Heure** : 19:23 UTC  
 **Statut global** : ✅ TOUT OK
 
 ---
@@ -25,32 +25,30 @@
 | 200 | 1 | /guide-marge/pizzeria |
 | 200 | 1 | /guide-marge/brasserie |
 
-**Pages OK** : 15/15  
-**H1 manquants** : 0
+**Pages OK : 15/15 — H1 manquants : 0**
 
 ---
 
 ## 2. API
 
-| Test | Attendu | Résultat |
-|------|---------|----------|
-| POST /api/auth/login (mauvais mdp) | 401 | ✅ 401 |
-| GET /api/health?deep=1 — database | ok | ✅ ok |
-| GET /api/health?deep=1 — ai | ok | ✅ ok (claude-sonnet-4-6) |
+| Endpoint | Attendu | Obtenu | Statut |
+|----------|---------|--------|--------|
+| POST /api/auth/login (bad creds) | 401 | 401 | ✅ |
+| GET /api/health?deep=1 | database:ok, ai:ok | database:ok, ai:ok (claude-sonnet-4-6) | ✅ |
 
 ---
 
-## 3. CI — derniers passages sur main
+## 3. CI (branch main)
 
 | Workflow | Conclusion | Commit | Titre |
-|----------|-----------|--------|-------|
-| Taches automatiques RestauMargin | success | eb2941d | Taches automatiques RestauMargin |
-| Taches automatiques RestauMargin | success | eb2941d | Taches automatiques RestauMargin |
-| Taches automatiques RestauMargin | success | eb2941d | Taches automatiques RestauMargin |
-| CI | success | eb2941d | cfo: analyse quotidienne |
-| Taches automatiques RestauMargin | success | 760a681 | Taches automatiques RestauMargin |
+|----------|------------|--------|-------|
+| Taches automatiques RestauMargin | success | 4597602 | Taches automatiques RestauMargin |
+| CI | success | 4597602 | cfo: analyse quotidienne |
+| Taches automatiques RestauMargin | success | 028525c | Taches automatiques RestauMargin |
+| CI | success | 028525c | docs(seo): rapport quotidien 2026-12-05 |
+| CI | success | e88368c | perf(seo): Sentry sans tracing |
 
-**Dernier CI** : ✅ success (eb2941d)
+**CI : ✅ Tous les passages récents en success**
 
 ---
 

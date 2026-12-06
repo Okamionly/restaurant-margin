@@ -75,11 +75,11 @@ export default function BlogGoogleMyBusiness() {
       <PublicHeader />
 
       {/* Breadcrumb */}
-      <div className="bg-[#F5F5F5] border-b border-[#E5E7EB] py-3 px-4">
-        <div className="max-w-4xl mx-auto text-xs text-[#737373] flex items-center gap-2 flex-wrap">
-          <Link to="/" className="hover:text-teal-600">Accueil</Link>
+      <div className="bg-[#F5F5F5] border-b border-[#E5E7EB] py-0 px-4">
+        <div className="max-w-4xl mx-auto text-sm text-[#737373] flex items-center gap-2 flex-wrap">
+          <Link to="/" className="inline-flex items-center min-h-[44px] min-w-[48px] justify-center px-2 -mx-2 hover:text-teal-600">Accueil</Link>
           <ChevronRight className="w-3 h-3" />
-          <Link to="/blog" className="hover:text-teal-600">Blog</Link>
+          <Link to="/blog" className="inline-flex items-center min-h-[44px] min-w-[48px] justify-center px-2 -mx-2 hover:text-teal-600">Blog</Link>
           <ChevronRight className="w-3 h-3" />
           <span className="text-[#111111] font-medium">Google My Business restaurant</span>
         </div>

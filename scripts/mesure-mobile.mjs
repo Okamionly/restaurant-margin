@@ -56,7 +56,8 @@ async function brancher(page) {
   });
 }
 
-const navigateur = await chromium.launch();
+// CHROMIUM_PATH : navigateur deja installe quand la version de Playwright du projet n'a pas le sien.
+const navigateur = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const resultats = [];
 for (const cible of CIBLES) {
   for (const [format, options] of Object.entries(FORMATS)) {

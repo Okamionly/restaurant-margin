@@ -79,7 +79,7 @@ export default function BlogHACCP() {
               { href: '#faq', label: 'Questions fréquentes' },
             ].map((item, i) => (
               <li key={i}>
-                <a href={item.href} className="hover:text-teal-600 transition-colors flex items-start gap-2">
+                <a href={item.href} className="hover:text-teal-600 transition-colors flex items-start gap-2 py-3 -my-1.5">
                   <span className="text-teal-600 font-semibold min-w-[24px]">{i + 1}.</span>
                   {item.label}
                 </a>

@@ -44,7 +44,7 @@ export default function PublicHeader() {
         aria-label="Navigation principale"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6"
       >
-        <Link to="/" className="flex items-center gap-2.5 shrink-0" aria-label="RestauMargin, retour à l'accueil">
+        <Link to="/" className="flex items-center gap-2.5 shrink-0 min-h-[44px]" aria-label="RestauMargin, retour à l'accueil">
           <span className="w-9 h-9 rounded-xl bg-[#ECFDF5] flex items-center justify-center">
             <ChefHat className="w-5 h-5 text-[#047857]" aria-hidden="true" />
           </span>

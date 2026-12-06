@@ -55,3 +55,37 @@ ni abréviation claire.
 ## Journal
 
 <!-- La routine ajoute une entrée par jour : date, cible, mesures avant → après, ce qui a changé, prochaine étape. -->
+
+### 2026-12-06 (dimanche) — Site public
+
+Mesure (cibles tactiles < 44 px, 360 / 390 / tablette 800) :
+
+| Page | Avant | Après |
+|---|---|---|
+| Accueil | 11 / 11 / 11 | 0 / 0 / 0 |
+| Tarifs | 6 / 6 / 6 | 0 / 0 / 0 |
+| Guide marge | 28 / 29 / 29 | 2 / 3 / 3 |
+| Calculateur marge | 4 / 4 / 4 (et 9 textes < 12 px) | 0 / 0 / 0 (0 texte < 12 px) |
+
+Stations inchangées (Balance 3/3/0, Factures 5/5/21, Cuisine 6/6/22). Aucun débordement,
+aucune erreur JS.
+
+Ce qui a changé :
+- **Curseurs tactiles** (classe `curseur-tactile` dans `index.css`) : zone de prise de 44 px,
+  piste fine de 8 px, bouton rond de 28 px bordé de blanc ; simulateurs de l'accueil (vert)
+  et des tarifs (noir, via `--curseur`). Avant : 8 à 16 px de haut au doigt.
+- **Fil d'Ariane des articles** : il apparaissait deux fois (barre grise + hero). Le hero
+  (`BlogArticleHero`) prend `filAriane={false}` sur les 61 pages qui ont déjà la barre ; la
+  barre passe en 14 px avec des liens de 44 px. Les pages sans barre gardent celui du hero,
+  désormais tactile.
+- Sommaires des articles : lignes de 44 px. Logo de l'en-tête et du pied de page, e-mail de
+  contact, lien « calculez la marge d'un plat », champs du formulaire de l'accueil (16 px sur
+  téléphone : plus de zoom automatique iOS), bouton « Essai gratuit » du calculateur : 44 px.
+- Calculateur : libellés de résultats 10 px gris clair (#999, contraste insuffisant) → 12 px
+  #737373.
+- `scripts/mesure-mobile.mjs` accepte `CHROMIUM_PATH` (le Playwright du projet n'a pas son
+  navigateur dans l'environnement de la routine).
+
+Prochaine étape : lundi Balance. Sur le site, restent dans le guide le lien « Qui sommes-nous »
+de l'encadré auteur et les liens en ligne du texte ; la bulle d'assistant couvre parfois le bas
+d'un paragraphe au téléphone (envisager de la replier pendant le défilement).

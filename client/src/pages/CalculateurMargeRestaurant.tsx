@@ -451,7 +451,7 @@ export default function CalculateurMargeRestaurant() {
                   €
                 </span>
               </div>
-              <p className="text-xs text-[#999999] mt-1">Prix affiché sur votre carte</p>
+              <p className="text-xs text-[#737373] mt-1">Prix affiché sur votre carte</p>
             </div>
 
             {/* TVA */}
@@ -489,7 +489,7 @@ export default function CalculateurMargeRestaurant() {
                   </span>
                 </div>
               )}
-              <p className="text-xs text-[#999999] mt-1">10% sur place / 5,5% à emporter</p>
+              <p className="text-xs text-[#737373] mt-1">10% sur place / 5,5% à emporter</p>
             </div>
 
             {/* Coût matières */}
@@ -514,7 +514,7 @@ export default function CalculateurMargeRestaurant() {
                   €
                 </span>
               </div>
-              <p className="text-xs text-[#999999] mt-1">Ingrédients pour 1 portion</p>
+              <p className="text-xs text-[#737373] mt-1">Ingrédients pour 1 portion</p>
             </div>
 
             {/* Type de restaurant */}
@@ -534,7 +534,7 @@ export default function CalculateurMargeRestaurant() {
                   </option>
                 ))}
               </select>
-              <p className="text-xs text-[#999999] mt-1">
+              <p className="text-xs text-[#737373] mt-1">
                 Cible food cost : {RESTO_TYPES[restoTypeIdx].min}–{RESTO_TYPES[restoTypeIdx].max}%
               </p>
             </div>
@@ -586,7 +586,7 @@ export default function CalculateurMargeRestaurant() {
                         €
                       </span>
                     </div>
-                    <p className="text-xs text-[#999999] mt-1">Temps de préparation valorisé</p>
+                    <p className="text-xs text-[#737373] mt-1">Temps de préparation valorisé</p>
                   </div>
 
                   {/* Emballage */}
@@ -613,7 +613,7 @@ export default function CalculateurMargeRestaurant() {
                         €
                       </span>
                     </div>
-                    <p className="text-xs text-[#999999] mt-1">Vente à emporter (boîte, sac…)</p>
+                    <p className="text-xs text-[#737373] mt-1">Vente à emporter (boîte, sac…)</p>
                   </div>
 
                   {/* Perte */}
@@ -638,7 +638,7 @@ export default function CalculateurMargeRestaurant() {
                         %
                       </span>
                     </div>
-                    <p className="text-xs text-[#999999] mt-1">Parures, casse, invendus</p>
+                    <p className="text-xs text-[#737373] mt-1">Parures, casse, invendus</p>
                   </div>
                 </div>
 
@@ -648,7 +648,7 @@ export default function CalculateurMargeRestaurant() {
                     <div className="flex justify-center mb-1 text-[#999999]">
                       <Receipt className="w-4 h-4" />
                     </div>
-                    <div className="text-[10px] uppercase tracking-wide font-semibold mb-1 text-[#999999]">
+                    <div className="text-xs uppercase tracking-wide font-semibold mb-1 text-[#737373]">
                       Coût de revient
                     </div>
                     <div className="text-lg sm:text-xl font-extrabold text-[#000000]">
@@ -659,7 +659,7 @@ export default function CalculateurMargeRestaurant() {
                     <div className="flex justify-center mb-1 text-emerald-600">
                       <PiggyBank className="w-4 h-4" />
                     </div>
-                    <div className="text-[10px] uppercase tracking-wide font-semibold mb-1 text-emerald-700">
+                    <div className="text-xs uppercase tracking-wide font-semibold mb-1 text-emerald-700">
                       Marge nette estimée
                     </div>
                     <div
@@ -673,7 +673,7 @@ export default function CalculateurMargeRestaurant() {
                     <div className="flex justify-center mb-1 text-[#999999]">
                       <Gauge className="w-4 h-4" />
                     </div>
-                    <div className="text-[10px] uppercase tracking-wide font-semibold mb-1 text-[#999999]">
+                    <div className="text-xs uppercase tracking-wide font-semibold mb-1 text-[#737373]">
                       Marge nette %
                     </div>
                     <div
@@ -684,7 +684,7 @@ export default function CalculateurMargeRestaurant() {
                     </div>
                   </div>
                 </div>
-                <p className="text-xs text-[#999999] mt-3 flex items-start gap-1.5">
+                <p className="text-xs text-[#737373] mt-3 flex items-start gap-1.5">
                   <Info className="w-3.5 h-3.5 flex-shrink-0 mt-px" />
                   La marge nette estimée reste avant loyer, énergie et charges fixes (qui ne se rattachent
                   pas à un plat précis). Elle est plus réaliste que la marge brute mais ce n'est pas le
@@ -735,7 +735,7 @@ export default function CalculateurMargeRestaurant() {
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div className="rounded-xl bg-white border border-emerald-200 p-3 text-center">
-                  <div className="text-[10px] uppercase tracking-wide font-semibold mb-1 text-[#999999]">
+                  <div className="text-xs uppercase tracking-wide font-semibold mb-1 text-[#737373]">
                     Prix conseillé HT
                   </div>
                   <div className="text-lg sm:text-xl font-extrabold text-[#000000]">
@@ -743,7 +743,7 @@ export default function CalculateurMargeRestaurant() {
                   </div>
                 </div>
                 <div className="rounded-xl bg-emerald-600 p-3 text-center">
-                  <div className="text-[10px] uppercase tracking-wide font-semibold mb-1 text-white/80">
+                  <div className="text-xs uppercase tracking-wide font-semibold mb-1 text-white/80">
                     Prix conseillé TTC
                   </div>
                   <div className="text-lg sm:text-xl font-extrabold text-white">
@@ -751,7 +751,7 @@ export default function CalculateurMargeRestaurant() {
                   </div>
                 </div>
                 <div className="col-span-2 sm:col-span-1 rounded-xl bg-white border border-emerald-200 p-3 text-center">
-                  <div className="text-[10px] uppercase tracking-wide font-semibold mb-1 text-[#999999]">
+                  <div className="text-xs uppercase tracking-wide font-semibold mb-1 text-[#737373]">
                     Fourchette HT cible
                   </div>
                   <div className="text-sm sm:text-base font-extrabold text-[#000000]">
@@ -972,7 +972,7 @@ export default function CalculateurMargeRestaurant() {
                           <Icon className="w-4 h-4" style={{ color: b.color }} />
                           {b.type}
                           {isActive && (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">
                               VOUS
                             </span>
                           )}
@@ -1016,7 +1016,7 @@ export default function CalculateurMargeRestaurant() {
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-bold text-[#000000] text-sm">{b.type}</span>
                       {isActive && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">
                           VOUS
                         </span>
                       )}
@@ -1029,7 +1029,7 @@ export default function CalculateurMargeRestaurant() {
               );
             })}
           </div>
-          <p className="text-xs text-[#999999] mt-4 flex items-start gap-1.5">
+          <p className="text-xs text-[#737373] mt-4 flex items-start gap-1.5">
             <Info className="w-3.5 h-3.5 flex-shrink-0 mt-px" />
             Ces fourchettes sont des repères de pilotage, pas des règles absolues. L'important est votre food
             cost moyen pondéré par les ventes, plat par plat.
@@ -1265,7 +1265,7 @@ export default function CalculateurMargeRestaurant() {
           <p className="text-sm font-medium sm:hidden">Automatisez tout votre menu.</p>
           <Link
             to="/login?mode=register"
-            className="flex-shrink-0 inline-flex items-center gap-1.5 px-4 py-2 bg-white text-[#000000] text-sm font-bold rounded-full hover:bg-[#f5f5f5] transition-colors"
+            className="flex-shrink-0 inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] bg-white text-[#000000] text-sm font-bold rounded-full hover:bg-[#f5f5f5] transition-colors"
           >
             Essai gratuit <ArrowRight className="w-4 h-4" />
           </Link>
@@ -1307,8 +1307,8 @@ function ResultCard({
         </div>
       )}
       <div
-        className={`text-[10px] uppercase tracking-wide font-semibold mb-1 ${
-          highlight ? 'text-white/70' : 'text-[#999999]'
+        className={`text-xs uppercase tracking-wide font-semibold mb-1 ${
+          highlight ? 'text-white/80' : 'text-[#737373]'
         }`}
       >
         {label}
@@ -1477,7 +1477,7 @@ function InternalLink({
         </span>
         <ArrowRight className="w-4 h-4 flex-shrink-0 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-200" />
       </div>
-      <div className="text-xs text-[#999999]">{desc}</div>
+      <div className="text-xs text-[#737373]">{desc}</div>
     </Link>
   );
 }

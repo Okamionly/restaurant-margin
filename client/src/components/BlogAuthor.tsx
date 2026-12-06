@@ -36,7 +36,7 @@ export default function BlogAuthor({
   if (variant === 'header') {
     return (
       <div className="flex flex-wrap items-center gap-4 text-sm text-mono-500 mb-8 pb-6 border-b border-mono-900">
-        <Link to="/a-propos" className="flex items-center gap-2 hover:text-teal-600 transition-colors">
+        <Link to="/a-propos" className="flex items-center gap-2 min-h-[44px] hover:text-teal-600 transition-colors">
           <div className="w-8 h-8 rounded-full bg-gradient-to-br from-teal-500 to-teal-700 flex items-center justify-center text-white font-bold text-xs">
             RM
           </div>

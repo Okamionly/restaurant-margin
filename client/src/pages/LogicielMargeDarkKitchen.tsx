@@ -155,11 +155,11 @@ export default function LogicielMargeDarkKitchen() {
       <PublicHeader />
 
       {/* ── Breadcrumbs ── */}
-      <div className="bg-[#F9FAFB] border-b border-[#E5E7EB] py-3 px-4">
-        <div className="max-w-6xl mx-auto text-xs text-[#737373] flex items-center gap-2 flex-wrap">
-          <Link to="/" className="hover:text-teal-600">Accueil</Link>
+      <div className="bg-[#F9FAFB] border-b border-[#E5E7EB] py-0 px-4">
+        <div className="max-w-6xl mx-auto text-sm text-[#737373] flex items-center gap-2 flex-wrap">
+          <Link to="/" className="inline-flex items-center min-h-[44px] min-w-[48px] justify-center px-2 -mx-2 hover:text-teal-600">Accueil</Link>
           <span>/</span>
-          <Link to="/blog" className="hover:text-teal-600">Blog</Link>
+          <Link to="/blog" className="inline-flex items-center min-h-[44px] min-w-[48px] justify-center px-2 -mx-2 hover:text-teal-600">Blog</Link>
           <span>/</span>
           <span className="text-[#111111] font-medium">Logiciel marge dark kitchen</span>
         </div>

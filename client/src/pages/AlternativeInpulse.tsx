@@ -110,17 +110,18 @@ export default function AlternativeInpulse() {
       <PublicHeader />
 
       {/* ── Fil d'Ariane ── */}
-      <div className="bg-mono-1000 border-b border-mono-900 py-3 px-4">
-        <div className="max-w-4xl mx-auto text-xs text-mono-500 flex items-center gap-2 flex-wrap">
-          <Link to="/" className="hover:text-teal-600">Accueil</Link>
+      <div className="bg-mono-1000 border-b border-mono-900 py-0 px-4">
+        <div className="max-w-4xl mx-auto text-sm text-mono-500 flex items-center gap-2 flex-wrap">
+          <Link to="/" className="inline-flex items-center min-h-[44px] min-w-[48px] justify-center px-2 -mx-2 hover:text-teal-600">Accueil</Link>
           <span>/</span>
-          <Link to="/comparatif-logiciels-restaurant" className="hover:text-teal-600">Comparatifs</Link>
+          <Link to="/comparatif-logiciels-restaurant" className="inline-flex items-center min-h-[44px] min-w-[48px] justify-center px-2 -mx-2 hover:text-teal-600">Comparatifs</Link>
           <span>/</span>
           <span className="text-mono-100 font-medium">Alternative à Inpulse</span>
         </div>
       </div>
 
       <BlogArticleHero
+        filAriane={false}
         category="Comparatif"
         readTime="12 min"
         date="Novembre 2026"

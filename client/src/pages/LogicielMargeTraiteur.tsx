@@ -126,11 +126,11 @@ export default function LogicielMargeTraiteur() {
       <PublicHeader />
 
       {/* ── Breadcrumbs visibles ── */}
-      <div className="bg-mono-1000 border-b border-mono-900 py-3 px-4">
-        <div className="max-w-4xl mx-auto text-xs text-mono-500 flex items-center gap-2 flex-wrap">
-          <Link to="/" className="hover:text-teal-600">Accueil</Link>
+      <div className="bg-mono-1000 border-b border-mono-900 py-0 px-4">
+        <div className="max-w-4xl mx-auto text-sm text-mono-500 flex items-center gap-2 flex-wrap">
+          <Link to="/" className="inline-flex items-center min-h-[44px] min-w-[48px] justify-center px-2 -mx-2 hover:text-teal-600">Accueil</Link>
           <span>/</span>
-          <Link to="/logiciel-marge-restaurant" className="hover:text-teal-600">Logiciels métier</Link>
+          <Link to="/logiciel-marge-restaurant" className="inline-flex items-center min-h-[44px] min-w-[48px] justify-center px-2 -mx-2 hover:text-teal-600">Logiciels métier</Link>
           <span>/</span>
           <span className="text-mono-100 font-medium">Logiciel marge traiteur</span>
         </div>
@@ -138,6 +138,7 @@ export default function LogicielMargeTraiteur() {
 
       {/* ── Hero / H1 ── */}
       <BlogArticleHero
+        filAriane={false}
         category="Traiteur"
         readTime="14 min"
         date="Mai 2026"
@@ -205,7 +206,7 @@ export default function LogicielMargeTraiteur() {
               { href: '#cta', label: 'Essayer RestauMargin gratuitement' },
             ].map((item, i) => (
               <li key={i}>
-                <a href={item.href} className="hover:text-teal-600 transition-colors flex items-start gap-2">
+                <a href={item.href} className="hover:text-teal-600 transition-colors flex items-start gap-2 py-3 -my-1.5">
                   <span className="text-teal-600 font-semibold min-w-[24px]">{i + 1}.</span>
                   {item.label}
                 </a>

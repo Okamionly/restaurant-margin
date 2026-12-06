@@ -36,6 +36,8 @@ interface BlogArticleHeroProps {
   subtitle?: string;
   /** Mot ou groupe de mots a accentuer en emerald dans le title (optionnel) */
   accentWord?: string;
+  /** false quand la page affiche deja son propre fil d'Ariane (evite le doublon) */
+  filAriane?: boolean;
 }
 
 export default function BlogArticleHero({
@@ -45,6 +47,7 @@ export default function BlogArticleHero({
   title,
   subtitle,
   accentWord,
+  filAriane = true,
 }: BlogArticleHeroProps) {
   // Si accentWord fourni, on l'enveloppe dans un span emerald
   const renderTitle = () => {
@@ -79,16 +82,18 @@ export default function BlogArticleHero({
 
       <div className="relative z-10 max-w-4xl mx-auto">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-1.5 text-sm text-mono-500 mb-6" aria-label="Breadcrumb">
-          <Link to="/" className="hover:text-emerald-600 transition-colors">Accueil</Link>
+        {filAriane && (
+        <nav className="flex items-center gap-1.5 text-sm text-mono-500 mb-4" aria-label="Fil d'Ariane">
+          <Link to="/" className="inline-flex items-center min-h-[44px] hover:text-emerald-600 transition-colors">Accueil</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link to="/blog" className="hover:text-emerald-600 transition-colors flex items-center gap-1">
+          <Link to="/blog" className="hover:text-emerald-600 transition-colors flex items-center gap-1 min-h-[44px]">
             <BookOpen className="w-3.5 h-3.5" />
             Blog
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-[#111111] dark:text-white font-medium truncate">{category}</span>
         </nav>
+        )}
 
         {/* Meta badges */}
         <div className="flex flex-wrap items-center gap-2 mb-6">

@@ -428,9 +428,9 @@ function SimulationSection({ n }: { n: string }) {
                   step={c.pas}
                   value={c.valeur}
                   onChange={(e) => c.set(Number(e.target.value))}
-                  className="w-full rounded-full accent-[#047857] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
+                  className="curseur-tactile"
                 />
-                <div className="mt-2 flex justify-between text-xs text-[#737373]">
+                <div className="flex justify-between text-xs text-[#737373]">
                   <span>{c.format(c.min)}</span>
                   <span>{c.format(c.max)}</span>
                 </div>
@@ -487,7 +487,7 @@ function SimulationSection({ n }: { n: string }) {
               </Link>
               <Link
                 to="/outils/calculateur-marge-restaurant"
-                className="mt-3 flex items-center justify-center gap-1.5 text-center text-sm font-semibold text-[#047857] hover:underline"
+                className="mt-2 flex min-h-[44px] items-center justify-center gap-1.5 text-center text-sm font-semibold text-[#047857] hover:underline"
               >
                 <Calculator className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Ou calculez la marge d’un plat avec l’outil gratuit, sans inscription
@@ -1030,7 +1030,7 @@ function TrustSection({ n }: { n: string }) {
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-[#111111]">{titre}</p>
                 {href ? (
-                  <a href={href} className="mt-1 block break-words text-sm text-[#047857] hover:underline">
+                  <a href={href} className="flex min-h-[44px] items-center break-words text-sm text-[#047857] hover:underline">
                     {texte}
                   </a>
                 ) : (
@@ -1291,7 +1291,7 @@ function ContactSection() {
   }
 
   const champ =
-    'w-full rounded-lg border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm text-[#111111] placeholder:text-[#A3A3A3] focus:outline-none focus:ring-2 focus:ring-[#047857] focus:ring-offset-1';
+    'w-full min-h-[44px] rounded-lg border border-[#E5E7EB] bg-white px-4 py-2.5 text-base sm:text-sm text-[#111111] placeholder:text-[#A3A3A3] focus:outline-none focus:ring-2 focus:ring-[#047857] focus:ring-offset-1';
 
   return (
     <section id="contact" className={`${SECTION} scroll-mt-20 bg-[#FAFAFA]`}>

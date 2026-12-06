@@ -126,13 +126,13 @@ export default function AlternativeInnovorder() {
       <PublicHeader />
 
       {/* ── Breadcrumbs ── */}
-      <div className="bg-mono-1000 border-b border-mono-900 py-3 px-4">
-        <div className="max-w-4xl mx-auto text-xs text-mono-500 flex items-center gap-2 flex-wrap">
-          <Link to="/" className="hover:text-teal-600">
+      <div className="bg-mono-1000 border-b border-mono-900 py-0 px-4">
+        <div className="max-w-4xl mx-auto text-sm text-mono-500 flex items-center gap-2 flex-wrap">
+          <Link to="/" className="inline-flex items-center min-h-[44px] min-w-[48px] justify-center px-2 -mx-2 hover:text-teal-600">
             Accueil
           </Link>
           <span>/</span>
-          <Link to="/blog" className="hover:text-teal-600">
+          <Link to="/blog" className="inline-flex items-center min-h-[44px] min-w-[48px] justify-center px-2 -mx-2 hover:text-teal-600">
             Comparatifs
           </Link>
           <span>/</span>
@@ -142,6 +142,7 @@ export default function AlternativeInnovorder() {
 
       {/* ── Hero / H1 ── */}
       <BlogArticleHero
+        filAriane={false}
         category="Comparatif"
         readTime="12 min"
         date="Mai 2026"
@@ -221,7 +222,7 @@ export default function AlternativeInnovorder() {
               <li key={i}>
                 <a
                   href={item.href}
-                  className="hover:text-teal-600 transition-colors flex items-start gap-2"
+                  className="hover:text-teal-600 transition-colors flex items-start gap-2 py-3 -my-1.5"
                 >
                   <span className="text-teal-600 font-semibold min-w-[24px]">{i + 1}.</span>
                   {item.label}

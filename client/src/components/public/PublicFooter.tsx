@@ -57,7 +57,7 @@ export default function PublicFooter() {
     <footer className="bg-[#111111] text-white/70 px-4 sm:px-6 lg:px-8 pt-14 pb-10">
       <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-10">
         <div className="col-span-2 md:col-span-3 lg:col-span-1">
-          <Link to="/" className="inline-flex items-center gap-2.5" aria-label="RestauMargin, retour à l'accueil">
+          <Link to="/" className="inline-flex items-center gap-2.5 min-h-[44px]" aria-label="RestauMargin, retour à l'accueil">
             <span className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
               <ChefHat className="w-5 h-5 text-[#34D399]" aria-hidden="true" />
             </span>
@@ -69,7 +69,7 @@ export default function PublicFooter() {
           </p>
           <a
             href="mailto:contact@restaumargin.fr"
-            className="mt-4 inline-block text-sm text-white/80 hover:text-white underline underline-offset-4 decoration-white/30"
+            className="mt-2 inline-flex items-center min-h-[44px] text-sm text-white/80 hover:text-white underline underline-offset-4 decoration-white/30"
           >
             contact@restaumargin.fr
           </a>

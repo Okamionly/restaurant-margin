@@ -155,9 +155,9 @@ function ROICalculator() {
               max={120}
               value={dishCount}
               onChange={(e) => setDishCount(Number(e.target.value))}
-              className="w-full h-2 bg-mono-900 rounded-lg appearance-none cursor-pointer accent-black"
+              className="curseur-tactile [--curseur:#111111]"
             />
-            <div className="flex justify-between text-xs text-[#9CA3AF] mt-1">
+            <div className="flex justify-between text-xs text-[#737373]">
               <span>10</span>
               <span>120</span>
             </div>
@@ -174,9 +174,9 @@ function ROICalculator() {
               max={50}
               value={avgDishPrice}
               onChange={(e) => setAvgDishPrice(Number(e.target.value))}
-              className="w-full h-2 bg-mono-900 rounded-lg appearance-none cursor-pointer accent-black"
+              className="curseur-tactile [--curseur:#111111]"
             />
-            <div className="flex justify-between text-xs text-[#9CA3AF] mt-1">
+            <div className="flex justify-between text-xs text-[#737373]">
               <span>8{'€'}</span>
               <span>50{'€'}</span>
             </div>
@@ -193,9 +193,9 @@ function ROICalculator() {
               max={200}
               value={coversPerDay}
               onChange={(e) => setCoversPerDay(Number(e.target.value))}
-              className="w-full h-2 bg-mono-900 rounded-lg appearance-none cursor-pointer accent-black"
+              className="curseur-tactile [--curseur:#111111]"
             />
-            <div className="flex justify-between text-xs text-[#9CA3AF] mt-1">
+            <div className="flex justify-between text-xs text-[#737373]">
               <span>20</span>
               <span>200</span>
             </div>

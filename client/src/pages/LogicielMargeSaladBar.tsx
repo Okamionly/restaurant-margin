@@ -126,11 +126,11 @@ export default function LogicielMargeSaladBar() {
       <PublicHeader />
 
       {/* -- Breadcrumbs visibles -- */}
-      <div className="bg-mono-1000 border-b border-mono-900 py-3 px-4">
-        <div className="max-w-4xl mx-auto text-xs text-mono-500 flex items-center gap-2 flex-wrap">
-          <Link to="/" className="hover:text-teal-600">Accueil</Link>
+      <div className="bg-mono-1000 border-b border-mono-900 py-0 px-4">
+        <div className="max-w-4xl mx-auto text-sm text-mono-500 flex items-center gap-2 flex-wrap">
+          <Link to="/" className="inline-flex items-center min-h-[44px] min-w-[48px] justify-center px-2 -mx-2 hover:text-teal-600">Accueil</Link>
           <span>/</span>
-          <Link to="/logiciel-marge-restaurant" className="hover:text-teal-600">Logiciels métier</Link>
+          <Link to="/logiciel-marge-restaurant" className="inline-flex items-center min-h-[44px] min-w-[48px] justify-center px-2 -mx-2 hover:text-teal-600">Logiciels métier</Link>
           <span>/</span>
           <span className="text-mono-100 font-medium">Logiciel marge salad bar</span>
         </div>
@@ -138,6 +138,7 @@ export default function LogicielMargeSaladBar() {
 
       {/* -- Hero / H1 -- */}
       <BlogArticleHero
+        filAriane={false}
         category="Salad Bar & Healthy"
         readTime="13 min"
         date="Mai 2026"

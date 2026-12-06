@@ -187,11 +187,11 @@ export default function LogicielMargeGastronomique() {
       <PublicHeader />
 
       {/* ── Breadcrumbs ── */}
-      <div className="bg-mono-1000 border-b border-mono-900 py-3 px-4">
-        <div className="max-w-6xl mx-auto text-xs text-mono-500 flex items-center gap-2 flex-wrap">
-          <Link to="/" className="hover:text-teal-600">Accueil</Link>
+      <div className="bg-mono-1000 border-b border-mono-900 py-0 px-4">
+        <div className="max-w-6xl mx-auto text-sm text-mono-500 flex items-center gap-2 flex-wrap">
+          <Link to="/" className="inline-flex items-center min-h-[44px] min-w-[48px] justify-center px-2 -mx-2 hover:text-teal-600">Accueil</Link>
           <span>/</span>
-          <Link to="/logiciel-marge-restaurant" className="hover:text-teal-600">Logiciel marge restaurant</Link>
+          <Link to="/logiciel-marge-restaurant" className="inline-flex items-center min-h-[44px] min-w-[48px] justify-center px-2 -mx-2 hover:text-teal-600">Logiciel marge restaurant</Link>
           <span>/</span>
           <span className="text-mono-100 font-medium">Restaurant gastronomique</span>
         </div>

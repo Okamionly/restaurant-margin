@@ -30,3 +30,6 @@ client/test-results/
 client/playwright-report/
 client/playwright/.cache/
 coverage/
+
+# Mesures mobile locales (scripts/mesure-mobile.mjs)
+mesures-mobile/

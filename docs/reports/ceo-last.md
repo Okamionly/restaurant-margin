@@ -1,62 +1,59 @@
-# Digest RestauMargin — 2026-12-05
+# Digest RestauMargin — 2026-12-06
 
 ## Santé — site, base, IA, CI
 
-| Service    | Statut                              |
-|------------|-------------------------------------|
-| Site       | ✅ ok                               |
-| Base       | ✅ ok                               |
-| IA         | ✅ ok (claude-sonnet-4-6)           |
-| API        | ✅ ok (1 171 ms)                    |
-| CI main    | ✅ 3 derniers runs : success (45ff100) |
+| Service    | État |
+|------------|------|
+| Site web   | ✅ ok |
+| Database   | ✅ ok |
+| IA         | ✅ ok (claude-sonnet-4-6) |
+| API        | ✅ ok — responseTime 534 ms |
+| CI         | ✅ vert — 3 derniers runs "Taches automatiques RestauMargin" : success (caf9bae) |
 
-Aucune anomalie détectée. Tous les services répondent normalement.
+Aucune anomalie détectée. Uptime stable.
 
 ## Chiffres
 
-| Indicateur          | Valeur        |
-|---------------------|---------------|
-| MRR                 | 0 €           |
-| Inscriptions 24 h   | 0             |
-| Essais actifs       | 0             |
-| Leads qualifiés     | 0             |
-| Utilisateurs totaux | 21            |
-| Recettes en base    | 64            |
-| Ingrédients en base | 442           |
-| Commits 24 h        | 2             |
-
-J+71 sans abonné payant depuis la correction de mesure du 2026-09-25. Base figée à 21 utilisateurs.
+| Indicateur | Valeur |
+|---|---|
+| MRR | 0 € (J+72 sans abonné payant depuis correction 2026-09-25) |
+| Nouveaux inscrits 24h | 0 |
+| Utilisateurs totaux | 21 |
+| Essais actifs | 0 |
+| Leads qualifiés | 0 |
+| Commits 24h | 10 |
 
 ## Rapports C-suite
 
-| Agent | Date rapport | Statut             |
-|-------|-------------|--------------------|
-| CFO   | 2026-12-04  | ✅ OK (< 48 h)     |
-| QA    | 2026-12-04  | ✅ OK (< 48 h)     |
-| CTO   | 2026-12-01  | 🔴 EN PANNE (4 j)  |
-| CMO   | 2026-12-01  | 🔴 EN PANNE (4 j)  |
-| COO   | 2026-12-01  | 🔴 EN PANNE (4 j)  |
+| Agent | Date rapport | Statut |
+|-------|-------------|--------|
+| CTO   | 2026-12-05 | ✅ récent — santé verte, CI verte |
+| CMO   | 2026-12-05 | ✅ récent — post social publié (thème : réduction gaspillage) |
+| CFO   | 2026-12-05 | ✅ récent — alerte MRR=0, J+71 sans abonné |
+| COO   | 2026-12-05 | ✅ récent — services OK, CI verte |
+| QA    | 2026-12-05 | ✅ récent — 15/15 pages HTTP 200, 0 H1 manquant |
 
-CTO, CMO et COO n'ont pas publié depuis le 2026-12-01 (> 48 h). Cause probable : quota hebdomadaire Claude épuisé sur ces sessions.
+Tous les agents ont rapporté hier (2026-12-05) — aucun en panne.
 
-## Actions des agents (24 h)
+## Actions des agents (24h)
 
-- `cfo: analyse quotidienne` (eb2941d)
-- `qa: tests quotidiens 2026-12-04` (45ff100)
-
-Aucune action blog-writer, cto, cmo ni coo enregistrée dans les 24 dernières heures.
+- **bug-fixer** : remplacement de `alert()` natif par bannière inline dans `PublicMenu.tsx` — commit `f4a9afc`
+- **CTO** : audit quotidien — commit `f3b7534`
+- **CMO** : post social + analyse marché — commit `cf7a513`
+- **CFO** : analyse financière quotidienne — commit `4597602`
+- **COO** : rapport opérationnel — commit `59bcc4c`
+- **QA** : tests quotidiens (15/15 pages OK) — commit `caf9bae`
+- **SEO** : rapport quotidien — commit `028525c`
+- **perf** : Sentry sans tracing pour réduire bundle.min.js — commit `e88368c`
 
 ## Top 3 actions du jour
 
-1. **Vérifier les sessions CTO / CMO / COO** — 3 agents en panne depuis 4 jours ; à relancer manuellement si le quota est atteint.
-2. **Pipeline commercial** — 0 inscrit en 24 h, 0 lead, 0 trial. Identifier une action d'acquisition concrète pour cette semaine.
-3. **QA + CFO opérationnels** — les deux seuls agents actifs ; leurs rapports du 2026-12-04 ne signalent aucune anomalie technique ni financière.
+1. **fix(ux) PublicMenu** — `alert()` natif remplacé par bannière verte non bloquante (fr/en/es/ar) — amélioration UX page client publique exposée
+2. **perf Sentry** — chargement différé (premier temps mort), suppression tracing inutile — impact bundle
+3. **Post CMO** — contenu social axé réduction gaspillage + CTA calculateur food cost gratuit
 
 ## Risques
 
-| Risque                                        | Niveau |
-|-----------------------------------------------|--------|
-| CTO / CMO / COO silencieux depuis 4 jours     | 🔴 Élevé |
-| J+71 sans conversion Stripe                   | 🔴 Élevé |
-| 0 inscription sur les 24 h                    | 🟡 Moyen |
-| Aucune action docs/actions/ récente disponible | 🟡 Moyen |
+- **MRR = 0 €, J+72** : aucun abonné payant depuis la correction de mesure du 2026-09-25. Base d'utilisateurs figée à 21 comptes, zéro trial actif, zéro lead entrant. Risque principal : absence totale de conversion malgré un produit fonctionnel.
+- **Acquisition bloquée** : 0 nouvel utilisateur sur 24h. Le contenu SEO (blog) continue de s'enrichir mais aucun signal de trafic entrant dans les données disponibles.
+- **Aucun abonnement actif** : sans premier abonné payant, la viabilité du produit reste non prouvée.

@@ -1,61 +1,62 @@
-# COO — Rapport opérationnel 2026-12-05
+# COO — Rapport opérationnel — 2026-12-06
 
 ## Santé des services
-
-| Service  | Statut | Détail |
-|----------|--------|--------|
-| database | ✅ ok | Supabase/PostgreSQL |
-| ai       | ✅ ok | claude-sonnet-4-6 |
-| api      | ✅ ok | responseTime 962ms |
-| uptime   | ✅ ok | 1 s au moment du check |
+- **API** : ok
+- **Base de données** : ok
+- **IA** : ok (claude-sonnet-4-6)
+- **Temps de réponse** : 639 ms
+- **Statut global** : ✅ SAIN
 
 ## Données produit (snapshot)
-
 - Utilisateurs totaux : 21
-- Recettes : 64
-- Ingrédients : 442
-- Nouveaux utilisateurs 24h : 0
-- Abonnés payants : 0 (MRR 0 €)
-- Leads réels : 0
+- Recettes créées : 64
+- Ingrédients référencés : 442
+- Nouveaux inscrits (24 h) : 0
+- Abonnés payants : 0 (MRR : 0 €)
 
-## CI — derniers commits main
+## CI — Derniers commits main
+| SHA | Résultat |
+|-----|----------|
+| c553ba7 | en cours (lancé à 10:12 UTC) |
+| ed237a8 | ✅ success |
+| 1cf382c | ✅ success |
+| 5481739 | ✅ success |
 
-```
-49eeb76  CI            success  (docs: bug-fixer log 2026-12-05)
-f4a9afc  CI            success  (fix(ux): bannière inline PublicMenu)
-cf7a513  CI            success  (cmo: post + analyse 2026-12-05)
-bf285e5  CI            success  (ceo: digest quotidien)
-45ff100  CI            success  (qa: tests quotidiens 2026-12-04)
-```
-
-Dernier build : ✅ success sur 49eeb76.
+> Le dernier CI (c553ba7, commit "bug-fixer log 2026-12-06") est **in_progress** au moment du rapport — pas d'échec constaté.
 
 ## Tâches GitHub Actions (crons.yml)
+| Heure UTC | Événement | Résultat |
+|-----------|-----------|----------|
+| 2026-12-06 07:57 | schedule | ✅ success |
+| 2026-12-06 03:15 | schedule | ✅ success |
+| 2026-12-05 20:46 | schedule | ✅ success |
+| 2026-12-05 20:31 | schedule | ✅ success |
+| 2026-12-05 18:42 | schedule | ✅ success |
+| 2026-12-05 15:59 | schedule | ✅ success |
 
-| Heure UTC               | Événement | Résultat |
-|-------------------------|-----------|----------|
-| 2026-12-05T08:11:51Z    | schedule  | ✅ success |
-| 2026-12-05T00:59:13Z    | schedule  | ✅ success |
-| 2026-12-04T21:04:02Z    | schedule  | ✅ success |
-| 2026-12-04T18:53:03Z    | schedule  | ✅ success |
-| 2026-12-04T18:50:43Z    | schedule  | ✅ success |
-| 2026-12-04T17:01:01Z    | schedule  | ✅ success |
+> Toutes les tâches automatiques (import emails, digest, onboarding, fin d'essai, santé) : **nominales**.
 
-Toutes les tâches automatiques sont vertes.
+## Agents — État des rapports
+| Agent | Dernier rapport | Âge |
+|-------|-----------------|-----|
+| CTO | commit récent | 20 h ✅ |
+| CMO | commit récent | 3 h ✅ |
+| CFO | commit récent | 17 h ✅ |
+| QA | commit récent | 14 h ✅ |
 
-## Agents — état des rapports
+> Aucun agent en panne (seuil : 48 h).
 
-| Agent | Âge dernier rapport | Statut |
-|-------|---------------------|--------|
-| cto   | 92 h                | ⚠️ EN PANNE (> 48 h) |
-| cmo   | 3 h                 | ✅ ok |
-| cfo   | 17 h                | ✅ ok |
-| qa    | 14 h                | ✅ ok |
+## Derniers commits (5)
+- `c553ba7` docs: bug-fixer log 2026-12-06
+- `ed237a8` fix(ux): remplacer window.confirm() par confirmation inline dans DlcTracker
+- `1cf382c` cmo: post + analyse
+- `5481739` ceo: digest quotidien
+- `caf9bae` qa: tests quotidiens 2026-12-05
 
-**CTO en panne depuis ~92 h.** Cause probable : quota hebdomadaire Claude épuisé sur la session CTO. Un seul agent en panne (seuil de notification : 3).
+## 3 actions du jour
+1. **Surveiller le CI c553ba7** — vérifier que le run en cours passe au vert d'ici 15 min.
+2. **Acquisition** — 0 nouvel inscrit en 24 h ; aucune action urgente, mais à surveiller sur la semaine.
+3. **Conversion** — 0 abonné payant ; pipeline de conversion à activer dès que la base dépasse 25 comptes.
 
-## Actions du jour
-
-1. **Surveiller le retour du CTO** — vérifier demain si le rapport se régénère après reset du quota hebdomadaire.
-2. **Acquisition** — 0 nouvel utilisateur en 24 h ; revoir la campagne CMO pour relancer le funnel.
-3. **Performance API** — responseTime 962 ms à améliorer (cible < 500 ms) ; demander au CTO une passe d'optimisation dès son retour.
+---
+_Généré automatiquement par le COO-agent le 2026-12-06 à 10:14 UTC_

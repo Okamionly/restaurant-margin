@@ -59,7 +59,7 @@ const faqItems = [
   },
   {
     question: "Comment mesurer le ROI d'un plan de formation ?",
-    answer: "Trois indicateurs principaux. (1) Réduction du turnover : un salarié formé reste 2,4 fois plus longtemps qu'un non-formé (étude INSEE 2025), chaque départ évité = 14 000 à 22 000 EUR économisés ; (2) Hausse du ticket moyen ou panier : mesurable après formation upselling/sommellerie, +5 à 12% sur 3 mois ; (3) Réduction du food cost : formation portionnement + lutte gaspillage permet 2 à 4 points de gain (sur un restaurant 600k EUR CA, 1 point = 6 000 EUR/an). Outil de pilotage RestauMargin permet de tracker ces KPI en continu et d'attribuer les variations aux actions formation."
+    answer: "Trois indicateurs principaux. (1) Réduction du turnover : comparez la durée de présence des salariés formés et non formés dans votre propre équipe, chaque départ évité = 14 000 à 22 000 EUR économisés ; (2) Hausse du ticket moyen ou panier : mesurable après formation upselling/sommellerie, +5 à 12% sur 3 mois ; (3) Réduction du food cost : formation portionnement + lutte gaspillage permet 2 à 4 points de gain (sur un restaurant 600k EUR CA, 1 point = 6 000 EUR/an). Outil de pilotage RestauMargin permet de tracker ces KPI en continu et d'attribuer les variations aux actions formation."
   }
 ];
 
@@ -116,7 +116,7 @@ const articleSchema = {
     logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/icon-512.png' }
   },
   datePublished: '2026-04-27',
-  dateModified: '2026-05-26',
+  dateModified: '2026-12-06',
   wordCount: 3200,
   inLanguage: 'fr-FR',
   mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.restaumargin.fr/blog/formation-personnel-restauration' }
@@ -155,7 +155,7 @@ export default function BlogFormationPersonnel() {
 
         {/* Intro */}
         <p className="text-[#374151] text-lg leading-relaxed mb-8">
-          Le coût d'un départ en restauration s'élève à 6-8 mois de salaire charge, soit <strong>18 000 à 25 000 EUR pour un commis</strong> selon les études INSEE 2025. Pourtant, 62% des restaurants français ne consacrent aucun budget formel à la formation. Cette équation absurde s'explique par une méconnaissance des dispositifs : OPCO Mobilités, CPF, POEI, AFPR. Les financements existent et couvrent <strong>80 à 100% des coûts</strong>. Ce guide 2026 dresse le mode d'emploi complet avec plan annuel chiffré, exemple de ROI et 12 réponses aux questions fréquentes.
+          Le coût d'un départ en restauration s'élève à 6-8 mois de salaire charge, soit <strong>18 000 à 25 000 EUR pour un commis</strong> (ordre de grandeur couramment retenu par la profession : recrutement, intégration, heures supplémentaires et perte de productivité ; ce n'est pas une statistique officielle). Pourtant, beaucoup de restaurants ne consacrent aucun budget formel à la formation. Cette équation absurde s'explique par une méconnaissance des dispositifs : OPCO Mobilités, CPF, POEI, AFPR. Les financements existent et couvrent <strong>80 à 100% des coûts</strong>. Ce guide 2026 dresse le mode d'emploi complet avec plan annuel chiffré, exemple de ROI et 12 réponses aux questions fréquentes.
         </p>
 
         {/* Table des matieres */}
@@ -197,7 +197,7 @@ export default function BlogFormationPersonnel() {
             Coût total moyen d'un départ en restauration : 14 000 à 22 000 EUR
           </div>
           <p className="text-[#374151] leading-relaxed mb-3">
-            Études INSEE 2025 : un salarié formé reste <strong>2,4 fois plus longtemps</strong> qu'un non-formé. Un investissement formation de 800 EUR/an/salarié génère en moyenne 3 200 EUR d'économie nette via la réduction du turnover. ROI = 4x minimum.
+            Exemple de calcul, à refaire avec vos chiffres : une équipe de 5 salariés formés à 800 EUR par an et par personne coûte <strong>4 000 EUR</strong>. Si cette formation évite un seul départ dans l'année (14 000 EUR, bas de la fourchette ci-dessus), l'économie nette est de <strong>10 000 EUR</strong>. Le seuil de rentabilité est donc d'un départ évité tous les trois ans et demi environ (4 000 x 3,5 = 14 000).
           </p>
           <p className="text-[#374151] leading-relaxed">
             La corrélation est causale, pas seulement statistique. Trois mécanismes expliquent l'impact de la formation sur la rétention : (1) sentiment de valorisation par l'investissement employeur, (2) montée en compétences qui ouvre des perspectives internes, (3) socialisation avec l'équipe pendant les sessions collectives. Pour aller plus loin sur la maîtrise des coûts RH, voir notre guide <Link to="/blog/reduire-cout-personnel-restaurant" className="text-teal-600 hover:underline">comment réduire le coût du personnel</Link>.
@@ -416,7 +416,7 @@ export default function BlogFormationPersonnel() {
             <h2 className="text-2xl font-bold text-mono-100">7. Onboarding : les 30 premiers jours</h2>
           </div>
           <p className="text-[#374151] leading-relaxed mb-4">
-            Étude Cornell 2024 : un onboarding structure <strong>multiplie par 2,5 la rétention à 1 an</strong>. C'est le moment où le salarié décide consciemment ou inconsciemment s'il restera. Programme type :
+            Les premières semaines pèsent lourd dans la rétention : <strong>c'est là que se concentrent les départs</strong> (vérifiez-le sur vos propres sorties de l'année). C'est le moment où le salarié décide consciemment ou inconsciemment s'il restera. Programme type :
           </p>
           <ul className="space-y-3 text-[#374151] mb-4">
             <li className="flex items-start gap-2"><span className="w-2 h-2 rounded-full bg-pink-400 mt-2 flex-shrink-0" /><span><strong>Jour 1 - Accueil</strong> : visite des locaux, remise livret accueil + fiche poste, présentation équipe, démonstration matériel, repas d'intégration avec l'équipe.</span></li>
@@ -521,8 +521,6 @@ export default function BlogFormationPersonnel() {
             <li>OPCO Mobilités (Akto.fr), barèmes 2026 de prise en charge HCR</li>
             <li>Décret 2011-731 du 24 juin 2011 (obligation HACCP en restauration)</li>
             <li>Article L3332-1-1 du Code de la santé publique (permis d'exploitation)</li>
-            <li>Études INSEE 2025 sur le turnover et la formation par secteur</li>
-            <li>Étude Cornell University 2024 sur l'onboarding et la rétention</li>
             <li>Règlement INCO 1169/2011 (information allergènes consommateurs)</li>
           </ul>
         </section>

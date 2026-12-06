@@ -40,7 +40,7 @@ const faq = [
     answer:
       "La marge brute moyenne en restauration en France est de 70 % sur le solide et 85 % sur le liquide, donnant une marge brute consolidée autour de 73-75 % du chiffre d'affaires HT. La marge nette, elle, tourne autour de 8 à 10 % en moyenne nationale, avec de fortes variations selon le segment (3-5 % pour le gastronomique, 12-18 % pour la pizzeria).",
     extra:
-      "L'INSEE et la GIRA Conseil publient chaque année des panels de restaurants : les meilleurs 25 % atteignent 12-15 % de marge nette, la médiane est entre 6 et 8 %, et le quartile bas tombe sous 3 %. La différence se joue sur le food cost, le ratio personnel et le taux d'occupation des tables.",
+      "Il n'existe pas de statistique publique officielle de marge nette par quartile. Les repères couramment cités par la profession, à titre indicatif : les établissements les mieux gérés atteignent 12-15 % de marge nette, beaucoup se situent entre 6 et 8 %, et les plus fragiles tombent sous 3 %. La différence se joue sur le food cost, le ratio personnel et le taux d'occupation des tables.",
   },
   {
     question: 'Quel est le bon ratio pour un restaurant ?',
@@ -248,7 +248,7 @@ export default function BlogFAQMargeRestaurant() {
               logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/icon-512.png' },
             },
             datePublished: '2026-05-26',
-            dateModified: '2026-11-30',
+            dateModified: '2026-12-06',
             wordCount: 4500,
             inLanguage: 'fr-FR',
             mainEntityOfPage: {

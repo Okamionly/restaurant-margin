@@ -89,3 +89,27 @@ Ce qui a changé :
 Prochaine étape : lundi Balance. Sur le site, restent dans le guide le lien « Qui sommes-nous »
 de l'encadré auteur et les liens en ligne du texte ; la bulle d'assistant couvre parfois le bas
 d'un paragraphe au téléphone (envisager de la replier pendant le défilement).
+
+### 2026-12-06 (dimanche soir) — Balance, d'après la capture du téléphone du fondateur
+
+Bugs vus sur un vrai téléphone (thème clair), invisibles à la mesure automatique (0 débordement,
+3 cibles < 44 px) : la capture reste indispensable.
+
+Corrigé dans `WeighStation.tsx` :
+- En-tête : la rangée de boutons sortait de l'écran (paramètres coupé) et le statut était une
+  pastille vide. Au téléphone : statut écrit sur sa ligne (« Déconnectée »), 5 boutons sur la
+  suivante ; « Mode Bluetooth » sur 2 lignes → « Bluetooth ».
+- Onglets : libellés tronqués → grille de 4 colonnes au téléphone (Peser, Recette, Historique,
+  Rapport), libellés complets dès 640 px.
+- Étapes 1 à 5 : coupées aux deux bords → réparties sur la largeur, sans icône au téléphone.
+- Actions rapides écrasées par le flex (« cartes fantômes ») → `shrink-0`.
+- Couleurs pâles du thème sombre illisibles en clair (catégories, onglet et étape actifs, actions
+  rapides, prix) → variantes claires `text-*-700` + `dark:`.
+- Catégories en double (« Légumes » et « Legumes ») → fusion par clé sans accent, libellé accentué ;
+  puces de 44 px, 14 px de texte.
+- Prix « 2.80 € » → « 2,80 € » (`formatEuros`, local à la page) ; liste en 12 px minimum.
+- ~30 textes sans accents corrigés (pesée, ingrédient, coût théorique, pièce…).
+
+Prochaine étape Balance (jeudi) : la liste d'ingrédients ne montre que 2-3 lignes au téléphone
+sous les filtres (envisager de replier les catégories) ; le cadran garde « 0.000 » (point) ; le
+cadran reste sombre en thème clair (choix à confirmer avec le fondateur).

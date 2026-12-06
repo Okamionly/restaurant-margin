@@ -104,17 +104,42 @@ type WeighingSession = {
   totalKg: number;
 };
 
+// Clé de catégorie sans accent ni casse : « Légumes » et « Legumes » sont la même catégorie.
+function cleCategorie(cat: string) {
+  return (cat || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+}
+
+// Libellé affiché, accentué, pour les catégories connues.
+const LIBELLES_CATEGORIE: Record<string, string> = {
+  'viandes': 'Viandes',
+  'poissons': 'Poissons',
+  'legumes': 'Légumes',
+  'fruits': 'Fruits',
+  'produits laitiers': 'Produits laitiers',
+  'epicerie': 'Épicerie',
+  'autres': 'Autres',
+};
+
+function libelleCategorie(cat: string) {
+  return LIBELLES_CATEGORIE[cleCategorie(cat)] ?? cat;
+}
+
 const CATEGORY_COLORS: Record<string, string> = {
-  'Viandes': 'bg-red-500/20 text-red-300 border-red-500/30',
-  'Poissons': 'bg-teal-500/20 text-teal-300 border-teal-500/30',
-  'Legumes': 'bg-green-500/20 text-green-300 border-green-500/30',
-  'Fruits': 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30',
-  'Produits laitiers': 'bg-orange-500/20 text-orange-300 border-orange-500/30',
-  'Epicerie': 'bg-purple-500/20 text-purple-300 border-purple-500/30',
+  'viandes': 'bg-red-50 dark:bg-red-500/20 text-red-700 dark:text-red-300 border-red-200 dark:border-red-500/30',
+  'poissons': 'bg-teal-50 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-500/30',
+  'legumes': 'bg-green-50 dark:bg-green-500/20 text-green-700 dark:text-green-300 border-green-200 dark:border-green-500/30',
+  'fruits': 'bg-yellow-50 dark:bg-yellow-500/20 text-yellow-800 dark:text-yellow-300 border-yellow-200 dark:border-yellow-500/30',
+  'produits laitiers': 'bg-orange-50 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-500/30',
+  'epicerie': 'bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-500/30',
 };
 
 function getCategoryColor(cat: string) {
-  return CATEGORY_COLORS[cat] ?? 'bg-mono-950 dark:bg-[#171717]/20 text-[#6B7280] dark:text-mono-700 border-mono-900 dark:border-mono-200/30';
+  return CATEGORY_COLORS[cleCategorie(cat)] ?? 'bg-[#F5F5F5] dark:bg-[#171717] text-[#525252] dark:text-[#A3A3A3] border-[#E5E7EB] dark:border-[#262626]';
+}
+
+// Prix à la française : virgule décimale (« 2,80 € »).
+function formatEuros(montant: number) {
+  return formatCurrency(montant).replace('.', ',');
 }
 
 // Scale gives kg, convert to target unit
@@ -284,7 +309,7 @@ export default function WeighStation() {
   const [flashGreen, setFlashGreen] = useState(false);
   const [connectAnim, setConnectAnim] = useState(false);
   const [showNewIngredient, setShowNewIngredient] = useState(false);
-  const [newIngForm, setNewIngForm] = useState({ name: '', category: 'Legumes', unit: 'kg', pricePerUnit: '' });
+  const [newIngForm, setNewIngForm] = useState({ name: '', category: 'Légumes', unit: 'kg', pricePerUnit: '' });
   const [creatingIngredient, setCreatingIngredient] = useState(false);
   const [ingredientStock, setIngredientStock] = useState<{ stock: number; unit: string; itemId: number; minStock?: number } | null>(null);
   const [loadingStock, setLoadingStock] = useState(false);
@@ -596,7 +621,7 @@ export default function WeighStation() {
   function clearHistory() {
     setHistory([]);
     localStorage.removeItem(HISTORY_KEY);
-    showToast('Historique efface', 'success');
+    showToast('Historique effacé', 'success');
   }
 
   function selectIngredient(ing: Ingredient) {
@@ -654,9 +679,9 @@ export default function WeighStation() {
 
   // Get unique categories from ingredients
   const ingredientCategories = useMemo(() => {
-    const cats = new Set<string>();
-    ingredients.forEach(i => { if (i.category) cats.add(i.category); });
-    return Array.from(cats).sort();
+    const cats = new Map<string, string>();
+    ingredients.forEach(i => { if (i.category && !cats.has(cleCategorie(i.category))) cats.set(cleCategorie(i.category), libelleCategorie(i.category)); });
+    return Array.from(cats, ([cle, libelle]) => ({ cle, libelle })).sort((a, b) => a.libelle.localeCompare(b.libelle, 'fr'));
   }, [ingredients]);
 
   // Filtered ingredients with category filter
@@ -669,7 +694,7 @@ export default function WeighStation() {
       );
     }
     if (categoryFilter) {
-      list = list.filter(i => i.category === categoryFilter);
+      list = list.filter(i => cleCategorie(i.category) === categoryFilter);
     }
     return list;
   }, [ingredients, search, categoryFilter]);
@@ -693,12 +718,12 @@ export default function WeighStation() {
   // Status label helper
   const statusLabel = (() => {
     switch (status) {
-      case 'connected': return 'Connecte';
+      case 'connected': return 'Connectée';
       case 'connecting': return 'Connexion...';
       case 'reconnecting': return 'Reconnexion...';
       case 'error': return 'Erreur';
-      case 'unsupported': return 'Non supporte';
-      default: return 'Deconnecte';
+      case 'unsupported': return 'Non prise en charge';
+      default: return 'Déconnectée';
     }
   })();
 
@@ -1034,12 +1059,12 @@ export default function WeighStation() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-3 w-full sm:w-auto">
           {/* Connection status */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-mono-1000 dark:bg-mono-50/60 border border-mono-900 dark:border-mono-200/50">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-mono-1000 dark:bg-mono-50/60 border border-mono-900 dark:border-mono-200/50 w-full sm:w-auto">
             <div className={`w-2.5 h-2.5 rounded-full transition-colors duration-300 ${statusDotClass}`} />
-            <span className="text-xs text-[#9CA3AF] dark:text-mono-500 hidden sm:inline">
-              {useSimulation ? 'Mode Simule' : statusLabel}
+            <span className="text-xs text-[#525252] dark:text-mono-500 whitespace-nowrap">
+              {useSimulation ? 'Simulation' : statusLabel}
               {status === 'connected' && deviceName && !useSimulation && (
                 <span className="ml-1 text-emerald-400">({deviceName})</span>
               )}
@@ -1078,7 +1103,7 @@ export default function WeighStation() {
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-mono-100 dark:text-white truncate">{sp.name}</p>
                       <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500">
-                        {sp.type === 'precision' ? 'Pour epices, herbes' : sp.type === 'floor' ? 'Pour sacs, cartons' : 'Usage general'}
+                        {sp.type === 'precision' ? 'Pour épices, herbes' : sp.type === 'floor' ? 'Pour sacs, cartons' : 'Usage général'}
                       </p>
                     </div>
                     {activeScaleId === sp.id && <Check className="w-4 h-4 text-emerald-400 shrink-0" />}
@@ -1091,11 +1116,11 @@ export default function WeighStation() {
           {/* Mode toggle */}
           <button
             onClick={() => setUseSimulation(s => !s)}
-            className={`px-3 py-2.5 min-h-[48px] rounded-xl text-sm font-medium transition-all active:scale-95 ${
-              useSimulation ? 'bg-amber-600/80 text-mono-100 dark:text-white border border-amber-500/50' : 'bg-mono-1000 dark:bg-mono-50 text-[#9CA3AF] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717] border border-mono-900 dark:border-mono-200/50'
+            className={`px-3 py-2.5 min-h-[48px] rounded-xl text-sm font-medium whitespace-nowrap transition-all active:scale-95 ${
+              useSimulation ? 'bg-amber-600/80 text-mono-100 dark:text-white border border-amber-500/50' : 'bg-mono-1000 dark:bg-mono-50 text-[#525252] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717] border border-mono-900 dark:border-mono-200/50'
             }`}
           >
-            {useSimulation ? 'Mode Simule' : 'Mode Bluetooth'}
+            {useSimulation ? 'Simulation' : 'Bluetooth'}
           </button>
 
           {/* Connect / Disconnect */}
@@ -1116,7 +1141,7 @@ export default function WeighStation() {
                status === 'connecting' || status === 'reconnecting' ? <Bluetooth className="w-5 h-5 animate-spin" /> :
                <BluetoothOff className="w-5 h-5" />}
               <span className="hidden sm:inline">
-                {status === 'connected' ? 'Deconnecter' :
+                {status === 'connected' ? 'Déconnecter' :
                  status === 'connecting' ? 'Connexion...' :
                  status === 'reconnecting' ? 'Reconnexion...' :
                  'Connecter une balance'}
@@ -1141,7 +1166,7 @@ export default function WeighStation() {
           <button
             onClick={() => setShowSettings(s => !s)}
             className="p-2.5 min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl bg-mono-1000 dark:bg-mono-50 text-[#9CA3AF] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717] border border-mono-900 dark:border-mono-200/50 transition-all active:scale-95"
-            title="Parametres"
+            title="Paramètres"
           >
             <Settings className="w-5 h-5" />
           </button>
@@ -1249,24 +1274,25 @@ export default function WeighStation() {
 
       {/* ===== TAB NAVIGATION ===== */}
       {!kioskMode && (
-        <div className="flex items-center gap-1 px-3 sm:px-4 py-2 bg-mono-1000/50 dark:bg-mono-50/50 border-b border-mono-900 dark:border-mono-200/60 overflow-x-auto scrollbar-none">
+        <div className="grid grid-cols-4 sm:flex sm:items-center gap-1 px-2 sm:px-4 py-2 bg-mono-1000/50 dark:bg-mono-50/50 border-b border-mono-900 dark:border-mono-200/60">
           {([
-            { id: 'peser' as MainTab, label: 'Peser', icon: Scale },
-            { id: 'recette' as MainTab, label: 'Peser une recette', icon: BookOpen },
-            { id: 'historique' as MainTab, label: 'Historique des pesees', icon: Calendar },
-            { id: 'rapport' as MainTab, label: 'Rapport du jour', icon: BarChart3 },
+            { id: 'peser' as MainTab, label: 'Peser', court: 'Peser', icon: Scale },
+            { id: 'recette' as MainTab, label: 'Peser une recette', court: 'Recette', icon: BookOpen },
+            { id: 'historique' as MainTab, label: 'Historique des pesées', court: 'Historique', icon: Calendar },
+            { id: 'rapport' as MainTab, label: 'Rapport du jour', court: 'Rapport', icon: BarChart3 },
           ]).map(tab => (
             <button
               key={tab.id}
               onClick={() => setMainTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-sm font-medium transition-all active:scale-95 whitespace-nowrap ${
+              className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 px-1 sm:px-4 py-1.5 sm:py-2.5 min-h-[52px] sm:min-h-[44px] rounded-xl text-xs sm:text-sm font-medium transition-all active:scale-95 whitespace-nowrap ${
                 mainTab === tab.id
-                  ? 'bg-emerald-600/20 text-emerald-400 border border-emerald-500/30'
-                  : 'text-[#6B7280] dark:text-mono-700 hover:bg-mono-950 dark:hover:bg-[#171717] border border-transparent'
+                  ? 'bg-emerald-50 dark:bg-emerald-600/20 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30'
+                  : 'text-[#525252] dark:text-mono-700 hover:bg-mono-950 dark:hover:bg-[#171717] border border-transparent'
               }`}
             >
-              <tab.icon className="w-4 h-4" />
-              {tab.label}
+              <tab.icon className="w-5 h-5 sm:w-4 sm:h-4" />
+              <span className="sm:hidden">{tab.court}</span>
+              <span className="hidden sm:inline">{tab.label}</span>
             </button>
           ))}
         </div>
@@ -1274,24 +1300,24 @@ export default function WeighStation() {
 
       {/* ===== STEP INDICATOR (only for peser tab, hidden in kiosk) ===== */}
       {mainTab === 'peser' && !quickMode && !kioskMode && (
-        <div className="flex items-center justify-center gap-1 px-1.5 sm:px-4 py-3 overflow-x-auto scrollbar-none bg-mono-1000/50 dark:bg-mono-50/50 border-b border-mono-900 dark:border-mono-200/60">
+        <div className="flex items-center justify-between sm:justify-center gap-1 px-3 sm:px-4 py-3 bg-mono-1000/50 dark:bg-mono-50/50 border-b border-mono-900 dark:border-mono-200/60">
           {STEPS.map((step, idx) => {
             const active = currentStep === step.num;
             const done = currentStep > step.num;
             const Icon = step.icon;
             return (
-              <div key={step.num} className="flex items-center">
-                <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all duration-300 ${
-                  active ? 'bg-emerald-600/30 text-emerald-300 border border-emerald-500/40' :
-                  done ? 'bg-mono-950 dark:bg-[#171717]/40 text-emerald-400' :
-                  'bg-mono-1000/30 dark:bg-mono-50/30 text-[#6B7280] dark:text-mono-700'
+              <div key={step.num} className="flex items-center flex-1 sm:flex-none last:flex-none">
+                <div className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg transition-all duration-300 ${
+                  active ? 'bg-emerald-50 dark:bg-emerald-600/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/40' :
+                  done ? 'bg-mono-950 dark:bg-[#171717]/40 text-emerald-700 dark:text-emerald-400' :
+                  'bg-mono-1000/30 dark:bg-mono-50/30 text-[#525252] dark:text-mono-700'
                 }`}>
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-4 h-4 hidden sm:block" />
                   <span className="text-xs font-medium hidden sm:inline">{step.label}</span>
-                  <span className="text-xs font-bold sm:hidden">{step.num}</span>
+                  <span className="text-sm font-bold sm:hidden">{step.num}</span>
                 </div>
                 {idx < STEPS.length - 1 && (
-                  <div className={`w-6 h-0.5 mx-1 rounded transition-colors ${done ? 'bg-emerald-500/60' : 'bg-mono-950 dark:bg-[#171717]/40'}`} />
+                  <div className={`flex-1 sm:flex-none sm:w-6 h-0.5 mx-1 rounded transition-colors ${done ? 'bg-emerald-500/60' : 'bg-mono-950 dark:bg-[#171717]/40'}`} />
                 )}
               </div>
             );
@@ -1306,13 +1332,13 @@ export default function WeighStation() {
         <div className="flex-1 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
           {/* LEFT PANEL */}
           {!kioskMode && (
-            <div className="max-h-[50vh] lg:max-h-none lg:w-80 xl:w-96 bg-white dark:bg-black/40 border-b lg:border-b-0 lg:border-r border-mono-900 dark:border-mono-200/60 flex flex-col overflow-hidden shrink-0">
+            <div className="max-h-[65vh] lg:max-h-none lg:w-80 xl:w-96 bg-white dark:bg-black/40 border-b lg:border-b-0 lg:border-r border-mono-900 dark:border-mono-200/60 flex flex-col overflow-hidden shrink-0">
               {/* Quick actions */}
-              <div className="p-3 border-b border-mono-900 dark:border-mono-200/60 flex overflow-x-auto sm:grid sm:grid-cols-5 gap-2 scrollbar-none">
+              <div className="p-3 border-b border-mono-900 dark:border-mono-200/60 flex overflow-x-auto sm:grid sm:grid-cols-5 gap-2 scrollbar-none shrink-0">
                 <button
                   onClick={() => { setQuickMode(true); setSelected(null); setSearch(''); }}
                   className={`flex flex-col items-center gap-1 px-3 py-3 min-h-[48px] min-w-[90px] shrink-0 sm:min-w-0 sm:shrink rounded-xl text-xs font-medium transition-all active:scale-95 ${
-                    quickMode ? 'bg-amber-600/30 text-amber-300 border border-amber-500/40' : 'bg-mono-1000 dark:bg-mono-50/60 text-[#9CA3AF] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]/60 border border-mono-900 dark:border-mono-200/40'
+                    quickMode ? 'bg-amber-50 dark:bg-amber-600/30 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40' : 'bg-mono-1000 dark:bg-mono-50/60 text-[#525252] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]/60 border border-mono-900 dark:border-mono-200/40'
                   }`}
                 >
                   <Zap className="w-5 h-5" />
@@ -1320,14 +1346,14 @@ export default function WeighStation() {
                 </button>
                 <button
                   onClick={() => setShowNewIngredient(true)}
-                  className="flex flex-col items-center gap-1 px-3 py-3 min-h-[48px] min-w-[90px] shrink-0 sm:min-w-0 sm:shrink rounded-xl text-xs font-medium bg-emerald-800/40 text-emerald-300 hover:bg-emerald-700/40 border border-emerald-600/30 transition-all active:scale-95"
+                  className="flex flex-col items-center gap-1 px-3 py-3 min-h-[48px] min-w-[90px] shrink-0 sm:min-w-0 sm:shrink rounded-xl text-xs font-medium bg-emerald-50 dark:bg-emerald-800/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-700/40 border border-emerald-200 dark:border-emerald-600/30 transition-all active:scale-95"
                 >
                   <PlusCircle className="w-5 h-5" />
                   Nouveau
                 </button>
                 <button
                   onClick={() => setShowCameraPlaceholder(true)}
-                  className="flex flex-col items-center gap-1 px-3 py-3 min-h-[48px] min-w-[90px] shrink-0 sm:min-w-0 sm:shrink rounded-xl text-xs font-medium bg-mono-1000 dark:bg-mono-50/60 text-[#9CA3AF] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]/60 border border-mono-900 dark:border-mono-200/40 transition-all active:scale-95"
+                  className="flex flex-col items-center gap-1 px-3 py-3 min-h-[48px] min-w-[90px] shrink-0 sm:min-w-0 sm:shrink rounded-xl text-xs font-medium bg-mono-1000 dark:bg-mono-50/60 text-[#525252] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]/60 border border-mono-900 dark:border-mono-200/40 transition-all active:scale-95"
                 >
                   <Camera className="w-5 h-5" />
                   Scanner
@@ -1335,7 +1361,7 @@ export default function WeighStation() {
                 <button
                   onClick={() => setShowTareProfiles(s => !s)}
                   className={`flex flex-col items-center gap-1 px-3 py-3 min-h-[48px] min-w-[90px] shrink-0 sm:min-w-0 sm:shrink rounded-xl text-xs font-medium transition-all active:scale-95 ${
-                    showTareProfiles ? 'bg-purple-600/30 text-purple-300 border border-purple-500/40' : 'bg-mono-1000 dark:bg-mono-50/60 text-[#9CA3AF] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]/60 border border-mono-900 dark:border-mono-200/40'
+                    showTareProfiles ? 'bg-purple-50 dark:bg-purple-600/30 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/40' : 'bg-mono-1000 dark:bg-mono-50/60 text-[#525252] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]/60 border border-mono-900 dark:border-mono-200/40'
                   }`}
                 >
                   <Weight className="w-5 h-5" />
@@ -1343,7 +1369,7 @@ export default function WeighStation() {
                 </button>
                 <button
                   onClick={() => setMainTab('recette')}
-                  className="flex flex-col items-center gap-1 px-3 py-3 min-h-[48px] min-w-[90px] shrink-0 sm:min-w-0 sm:shrink rounded-xl text-xs font-medium bg-mono-1000 dark:bg-mono-50/60 text-[#9CA3AF] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]/60 border border-mono-900 dark:border-mono-200/40 transition-all active:scale-95"
+                  className="flex flex-col items-center gap-1 px-3 py-3 min-h-[48px] min-w-[90px] shrink-0 sm:min-w-0 sm:shrink rounded-xl text-xs font-medium bg-mono-1000 dark:bg-mono-50/60 text-[#525252] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]/60 border border-mono-900 dark:border-mono-200/40 transition-all active:scale-95"
                 >
                   <ChefHat className="w-5 h-5" />
                   Recettes
@@ -1417,7 +1443,7 @@ export default function WeighStation() {
               {showNewIngredient && (
                 <div className="p-3 border-b border-mono-900 dark:border-mono-200/60 bg-emerald-900/20">
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-sm font-semibold text-emerald-300">Nouvel ingredient</p>
+                    <p className="text-sm font-semibold text-emerald-300">Nouvel ingrédient</p>
                     <button onClick={() => setShowNewIngredient(false)} className="p-1 hover:bg-mono-950 dark:hover:bg-[#171717] rounded-lg transition-colors">
                       <X className="w-4 h-4 text-[#9CA3AF] dark:text-mono-500" />
                     </button>
@@ -1436,7 +1462,7 @@ export default function WeighStation() {
                         onChange={e => setNewIngForm(f => ({ ...f, category: e.target.value }))}
                         className="px-3 py-2.5 min-h-[44px] bg-mono-1000 dark:bg-mono-50/80 rounded-lg text-mono-100 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/60 border border-mono-900 dark:border-mono-200/50"
                       >
-                        {['Viandes', 'Poissons', 'Legumes', 'Fruits', 'Produits laitiers', 'Epicerie', 'Autres'].map(c => (
+                        {['Viandes', 'Poissons', 'Légumes', 'Fruits', 'Produits laitiers', 'Épicerie', 'Autres'].map(c => (
                           <option key={c} value={c}>{c}</option>
                         ))}
                       </select>
@@ -1446,7 +1472,7 @@ export default function WeighStation() {
                         className="px-3 py-2.5 min-h-[44px] bg-mono-1000 dark:bg-mono-50/80 rounded-lg text-mono-100 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/60 border border-mono-900 dark:border-mono-200/50"
                       >
                         {['kg', 'g', 'L', 'cl', 'ml', 'piece'].map(u => (
-                          <option key={u} value={u}>{u}</option>
+                          <option key={u} value={u}>{u === 'piece' ? 'pièce' : u}</option>
                         ))}
                       </select>
                     </div>
@@ -1480,10 +1506,10 @@ export default function WeighStation() {
                           setIngredients(prev => [...prev, newIng]);
                           selectIngredient(newIng);
                           setShowNewIngredient(false);
-                          setNewIngForm({ name: '', category: 'Legumes', unit: 'kg', pricePerUnit: '' });
+                          setNewIngForm({ name: '', category: 'Légumes', unit: 'kg', pricePerUnit: '' });
                           showToast(`Ingredient "${created.name}" cree et selectionne`, 'success');
                         } catch {
-                          showToast('Erreur lors de la creation de l\'ingredient', 'error');
+                          showToast('Erreur lors de la création de l\'ingrédient', 'error');
                         }
                         setCreatingIngredient(false);
                       }}
@@ -1497,7 +1523,7 @@ export default function WeighStation() {
               )}
 
               {/* Ingredient search */}
-              <div className="p-3 border-b border-mono-900 dark:border-mono-200/60" ref={dropdownRef}>
+              <div className="p-3 border-b border-mono-900 dark:border-mono-200/60 shrink-0" ref={dropdownRef}>
                 <div className="relative">
                   <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF] dark:text-mono-500 pointer-events-none" />
                   <input
@@ -1506,7 +1532,7 @@ export default function WeighStation() {
                     value={search}
                     onChange={e => { setSearch(e.target.value); setShowDropdown(true); setCategoryFilter(null); }}
                     onFocus={() => setShowDropdown(true)}
-                    placeholder="Rechercher un ingredient..."
+                    placeholder="Rechercher un ingrédient…"
                     className="w-full pl-10 pr-10 py-3 min-h-[48px] bg-mono-1000 dark:bg-mono-50/80 rounded-xl text-mono-100 dark:text-white placeholder-[#9CA3AF] dark:placeholder-mono-500 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/60 border border-mono-900 dark:border-mono-200/50"
                   />
                   {search && (
@@ -1522,17 +1548,17 @@ export default function WeighStation() {
                 {/* Recent ingredients chips */}
                 {recentIngredients.length > 0 && !search && (
                   <div className="mt-2">
-                    <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider font-semibold mb-1.5 flex items-center gap-1">
-                      <Clock className="w-3 h-3" /> Recents
+                    <p className="text-xs text-[#525252] dark:text-mono-500 uppercase tracking-wider font-semibold mb-1.5 flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5" /> Récents
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {recentIngredients.map(ing => (
                         <button
                           key={`recent-${ing.id}`}
                           onClick={() => selectIngredient(ing)}
-                          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all active:scale-95 ${
+                          className={`flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl text-sm font-medium transition-all active:scale-95 ${
                             selected?.id === ing.id
-                              ? 'bg-emerald-600/30 text-emerald-300 border border-emerald-500/40'
+                              ? 'bg-emerald-50 dark:bg-emerald-600/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/40'
                               : 'bg-mono-1000 dark:bg-mono-50/60 text-[#6B7280] dark:text-mono-700 border border-mono-900 dark:border-mono-200/40 hover:bg-emerald-900/10 hover:border-emerald-500/20 hover:text-emerald-400'
                           }`}
                         >
@@ -1545,28 +1571,28 @@ export default function WeighStation() {
 
                 {/* Category filter tabs */}
                 {!search && ingredientCategories.length > 0 && (
-                  <div className="mt-2 flex flex-wrap gap-1">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     <button
                       onClick={() => setCategoryFilter(null)}
-                      className={`px-2 py-1 rounded-lg text-[10px] font-semibold transition-all ${
+                      className={`px-3 min-h-[44px] rounded-xl text-sm font-semibold transition-all active:scale-95 ${
                         !categoryFilter
-                          ? 'bg-mono-100 dark:bg-white text-white dark:text-mono-100'
+                          ? 'bg-[#111111] dark:bg-white text-white dark:text-[#111111]'
                           : 'bg-mono-1000 dark:bg-mono-50/60 text-[#9CA3AF] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717] border border-mono-900 dark:border-mono-200/40'
                       }`}
                     >
                       Tous
                     </button>
-                    {ingredientCategories.map(cat => (
+                    {ingredientCategories.map(({ cle, libelle }) => (
                       <button
-                        key={cat}
-                        onClick={() => setCategoryFilter(categoryFilter === cat ? null : cat)}
-                        className={`px-2 py-1 rounded-lg text-[10px] font-semibold transition-all ${
-                          categoryFilter === cat
-                            ? 'bg-mono-100 dark:bg-white text-white dark:text-mono-100'
-                            : `${getCategoryColor(cat)} hover:opacity-80`
+                        key={cle}
+                        onClick={() => setCategoryFilter(categoryFilter === cle ? null : cle)}
+                        className={`px-3 min-h-[44px] rounded-xl text-sm font-semibold border transition-all active:scale-95 ${
+                          categoryFilter === cle
+                            ? 'bg-[#111111] dark:bg-white text-white dark:text-[#111111] border-transparent'
+                            : `${getCategoryColor(cle)} hover:opacity-80`
                         }`}
                       >
-                        {cat}
+                        {libelle}
                       </button>
                     ))}
                   </div>
@@ -1581,18 +1607,17 @@ export default function WeighStation() {
                     onClick={() => selectIngredient(ing)}
                     className={`w-full flex items-center justify-between px-3 py-3 min-h-[48px] rounded-xl text-left transition-all active:scale-[0.98] ${
                       selected?.id === ing.id
-                        ? 'bg-emerald-600/30 text-white border border-emerald-500/40'
-                        : 'hover:bg-mono-1000 dark:hover:bg-mono-50/60 text-[#6B7280] dark:text-mono-700 border border-transparent'
+                        ? 'bg-emerald-50 dark:bg-emerald-600/30 text-[#111111] dark:text-white border border-emerald-300 dark:border-emerald-500/40'
+                        : 'hover:bg-mono-1000 dark:hover:bg-mono-50/60 text-[#111111] dark:text-mono-700 border border-transparent'
                     }`}
                   >
                     <div className="min-w-0 flex-1">
                       <p className="font-medium text-sm truncate">{ing.name}</p>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded border ${getCategoryColor(ing.category)}`}>
-                          {ing.category}
+                        <span className={`text-xs px-1.5 py-0.5 rounded border ${getCategoryColor(ing.category)}`}>
+                          {libelleCategorie(ing.category)}
                         </span>
-                        <span className="text-[10px] text-[#9CA3AF] dark:text-mono-500">{ing.unit}</span>
-                        <span className="text-[10px] text-teal-400">{formatCurrency(ing.pricePerUnit ?? 0)}/{ing.unit === 'g' ? 'kg' : ing.unit === 'cl' ? 'L' : ing.unit === 'ml' ? 'L' : ing.unit}</span>
+                        <span className="text-xs font-medium text-teal-700 dark:text-teal-400 tabular-nums">{formatEuros(ing.pricePerUnit ?? 0)}/{ing.unit === 'g' ? 'kg' : ing.unit === 'cl' ? 'L' : ing.unit === 'ml' ? 'L' : ing.unit}</span>
                       </div>
                     </div>
                     {selected?.id === ing.id && (
@@ -1629,7 +1654,7 @@ export default function WeighStation() {
                     value={search}
                     onChange={e => { setSearch(e.target.value); setShowDropdown(true); }}
                     onFocus={() => setShowDropdown(true)}
-                    placeholder="Rechercher un ingredient..."
+                    placeholder="Rechercher un ingrédient…"
                     className="w-full pl-12 pr-4 py-4 min-h-[56px] bg-mono-1000 dark:bg-mono-50/80 rounded-2xl text-mono-100 dark:text-white placeholder-[#9CA3AF] dark:placeholder-mono-500 text-lg focus:outline-none focus:ring-2 focus:ring-teal-500/60 border border-mono-900 dark:border-mono-200/50"
                   />
                   {showDropdown && search && filteredIngredients.length > 0 && (
@@ -1644,7 +1669,7 @@ export default function WeighStation() {
                             <p className="font-semibold text-base text-mono-100 dark:text-white">{ing.name}</p>
                             <span className={`text-xs px-2 py-0.5 rounded border ${getCategoryColor(ing.category)}`}>{ing.category}</span>
                           </div>
-                          <span className="text-teal-400 font-bold text-lg">{formatCurrency(ing.pricePerUnit ?? 0)}</span>
+                          <span className="text-teal-400 font-bold text-lg">{formatEuros(ing.pricePerUnit ?? 0)}</span>
                         </button>
                       ))}
                     </div>
@@ -1653,7 +1678,7 @@ export default function WeighStation() {
                 <button
                   onClick={() => { setQuickMode(true); setSelected(null); setSearch(''); }}
                   className={`px-5 py-4 min-h-[56px] rounded-2xl font-semibold text-base transition-all active:scale-95 ${
-                    quickMode ? 'bg-amber-600/30 text-amber-300 border border-amber-500/40' : 'bg-mono-1000 dark:bg-mono-50 text-[#9CA3AF] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717] border border-mono-900 dark:border-mono-200/40'
+                    quickMode ? 'bg-amber-50 dark:bg-amber-600/30 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40' : 'bg-mono-1000 dark:bg-mono-50 text-[#9CA3AF] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717] border border-mono-900 dark:border-mono-200/40'
                   }`}
                 >
                   <Zap className="w-6 h-6" />
@@ -1672,18 +1697,18 @@ export default function WeighStation() {
               {quickMode ? (
                 <div>
                   <p className={`text-amber-400 uppercase tracking-widest font-medium ${kioskMode ? 'text-base' : 'text-sm'}`}>Pesee rapide</p>
-                  {!kioskMode && <p className="text-[#9CA3AF] dark:text-mono-500 text-xs mt-1">Pesez sans selectionner d'ingredient</p>}
+                  {!kioskMode && <p className="text-[#9CA3AF] dark:text-mono-500 text-xs mt-1">Pesez sans sélectionner d'ingrédient</p>}
                 </div>
               ) : selected ? (
                 <div>
-                  {!kioskMode && <p className="text-[#9CA3AF] dark:text-mono-500 text-[10px] uppercase tracking-[0.2em]">Ingredient selectionne</p>}
+                  {!kioskMode && <p className="text-[#9CA3AF] dark:text-mono-500 text-[10px] uppercase tracking-[0.2em]">Ingrédient sélectionné</p>}
                   <p className={`font-bold text-mono-100 dark:text-white mt-0.5 ${kioskMode ? 'text-3xl' : 'text-2xl'}`}>{selected.name}</p>
                   <div className="flex items-center justify-center gap-3 mt-1">
                     <span className={`inline-block px-2 py-0.5 rounded border ${getCategoryColor(selected.category)} ${kioskMode ? 'text-xs' : 'text-[10px]'}`}>
                       {selected.category}
                     </span>
                     <span className={`text-teal-400 font-medium ${kioskMode ? 'text-sm' : 'text-xs'}`}>
-                      {formatCurrency(selected.pricePerUnit ?? 0)}/{selected.unit === 'g' ? 'kg' : selected.unit === 'cl' ? 'L' : selected.unit === 'ml' ? 'L' : selected.unit}
+                      {formatEuros(selected.pricePerUnit ?? 0)}/{selected.unit === 'g' ? 'kg' : selected.unit === 'cl' ? 'L' : selected.unit === 'ml' ? 'L' : selected.unit}
                     </span>
                   </div>
                   <div className="mt-1.5">
@@ -1705,7 +1730,7 @@ export default function WeighStation() {
               ) : (
                 <div>
                   <p className={`text-[#6B7280] dark:text-mono-700 px-2 text-center ${kioskMode ? 'text-lg' : 'text-sm sm:text-base'}`}>
-                    {kioskMode ? 'Recherchez un ingredient ci-dessus' : 'Selectionnez un ingredient ou utilisez la pesee rapide'}
+                    {kioskMode ? 'Recherchez un ingrédient ci-dessus' : 'Sélectionnez un ingrédient ou utilisez la pesée rapide'}
                   </p>
                 </div>
               )}
@@ -1754,7 +1779,7 @@ export default function WeighStation() {
                       <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-bounce" style={{ animationDelay: '150ms' }} />
                       <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-bounce" style={{ animationDelay: '300ms' }} />
                     </span>
-                    <span className="text-teal-400 text-[10px] font-medium uppercase tracking-wider">Mesure...</span>
+                    <span className="text-teal-400 text-[10px] font-medium uppercase tracking-wider">Mesure…</span>
                   </span>
                 ) : null}
               </div>
@@ -1831,10 +1856,10 @@ export default function WeighStation() {
                 <span className={`font-bold text-emerald-400 tabular-nums ${kioskMode ? 'text-3xl' : 'text-2xl'}`}>
                   Valeur : {(() => {
                     const unit = selected.unit.toLowerCase();
-                    if (unit === 'g') return formatCurrency(netConverted / 1000 * selected.pricePerUnit);
-                    if (unit === 'cl') return formatCurrency(netConverted / 100 * selected.pricePerUnit);
-                    if (unit === 'ml') return formatCurrency(netConverted / 1000 * selected.pricePerUnit);
-                    return formatCurrency(netConverted * selected.pricePerUnit);
+                    if (unit === 'g') return formatEuros(netConverted / 1000 * selected.pricePerUnit);
+                    if (unit === 'cl') return formatEuros(netConverted / 100 * selected.pricePerUnit);
+                    if (unit === 'ml') return formatEuros(netConverted / 1000 * selected.pricePerUnit);
+                    return formatEuros(netConverted * selected.pricePerUnit);
                   })()}
                 </span>
               </div>
@@ -1852,7 +1877,7 @@ export default function WeighStation() {
                       : 'text-[#9CA3AF] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white hover:bg-mono-950 dark:hover:bg-[#171717]/60'
                   }`}
                 >
-                  {u}
+                  {u === 'piece' ? 'pièce' : u}
                 </button>
               ))}
             </div>
@@ -2046,8 +2071,8 @@ export default function WeighStation() {
                 {history.length === 0 && (
                   <div className="flex flex-col items-center justify-center py-12 text-[#9CA3AF] dark:text-mono-500">
                     <Scale className="w-8 h-8 mb-2 opacity-40" />
-                    <p className="text-sm">Aucune pesee</p>
-                    <p className="text-[10px] mt-1">Les pesees apparaitront ici</p>
+                    <p className="text-sm">Aucune pesée</p>
+                    <p className="text-[10px] mt-1">Les pesées apparaîtront ici</p>
                   </div>
                 )}
                 {/* Group history by date */}
@@ -2149,7 +2174,7 @@ export default function WeighStation() {
                 <div className="grid grid-cols-3 gap-2">
                   <div className="text-center px-2 py-2 rounded-xl bg-white dark:bg-mono-50/50 border border-mono-900 dark:border-mono-200/40">
                     <p className="text-lg font-black text-emerald-400 tabular-nums" style={{ fontFamily: 'ui-monospace, monospace' }}>{todayStats.totalWeighs}</p>
-                    <p className="text-[9px] text-[#9CA3AF] dark:text-mono-500 font-medium">Pesees</p>
+                    <p className="text-[9px] text-[#9CA3AF] dark:text-mono-500 font-medium">Pesées</p>
                   </div>
                   <div className="text-center px-2 py-2 rounded-xl bg-white dark:bg-mono-50/50 border border-mono-900 dark:border-mono-200/40">
                     <p className="text-lg font-black text-teal-400 tabular-nums" style={{ fontFamily: 'ui-monospace, monospace' }}>{todayStats.totalKg}</p>
@@ -2214,7 +2239,7 @@ export default function WeighStation() {
                       <div className="flex items-center gap-3 mt-1">
                         <span className="text-xs text-[#9CA3AF] dark:text-mono-500">{selectedRecipe.category}</span>
                         <span className="text-xs text-teal-400">{selectedRecipe.ingredients.length} ingredients</span>
-                        <span className="text-xs text-emerald-400">{formatCurrency(selectedRecipe.sellingPrice ?? 0)}</span>
+                        <span className="text-xs text-emerald-400">{formatEuros(selectedRecipe.sellingPrice ?? 0)}</span>
                       </div>
                     </div>
                     <div className="p-3 space-y-1">
@@ -2286,20 +2311,20 @@ export default function WeighStation() {
                   {/* Cost comparison */}
                   <div className="grid grid-cols-2 gap-2 mt-3">
                     <div className="px-3 py-2 bg-mono-1000 dark:bg-mono-50/80 rounded-lg border border-mono-900 dark:border-mono-200/50">
-                      <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500 uppercase">Cout theorique</p>
-                      <p className="text-sm font-bold text-mono-100 dark:text-white">{formatCurrency(recipeTheoreticalCost)}</p>
+                      <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500 uppercase">Coût théorique</p>
+                      <p className="text-sm font-bold text-mono-100 dark:text-white">{formatEuros(recipeTheoreticalCost)}</p>
                     </div>
                     <div className={`px-3 py-2 rounded-lg border ${
                       recipeActualCost > recipeTheoreticalCost * 1.05 ? 'bg-red-900/20 border-red-500/30' :
                       recipeActualCost < recipeTheoreticalCost * 0.95 ? 'bg-emerald-900/20 border-emerald-500/30' :
                       'bg-mono-1000 dark:bg-mono-50/80 border-mono-900 dark:border-mono-200/50'
                     }`}>
-                      <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500 uppercase">Cout reel</p>
+                      <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500 uppercase">Coût réel</p>
                       <p className={`text-sm font-bold ${
                         recipeActualCost > recipeTheoreticalCost * 1.05 ? 'text-red-400' :
                         recipeActualCost < recipeTheoreticalCost * 0.95 ? 'text-emerald-400' :
                         'text-mono-100 dark:text-white'
-                      }`}>{formatCurrency(recipeActualCost)}</p>
+                      }`}>{formatEuros(recipeActualCost)}</p>
                     </div>
                   </div>
                 </div>
@@ -2381,7 +2406,7 @@ export default function WeighStation() {
             {recipeSession && activeRecipeIngIdx !== null ? (
               <>
                 <div className="text-center">
-                  <p className="text-[10px] text-teal-400 uppercase tracking-[0.2em]">Ingredient a peser</p>
+                  <p className="text-[10px] text-teal-400 uppercase tracking-[0.2em]">Ingrédient à peser</p>
                   <p className="text-2xl font-bold text-mono-100 dark:text-white mt-1">{recipeSession.entries[activeRecipeIngIdx].ingredientName}</p>
                   <p className="text-lg text-teal-400 font-medium mt-1">
                     Cible : {recipeSession.entries[activeRecipeIngIdx].targetQty} {recipeSession.entries[activeRecipeIngIdx].unit}
@@ -2482,16 +2507,16 @@ export default function WeighStation() {
                 </p>
                 <div className="flex items-center justify-center gap-4 mb-6">
                   <div className="px-4 py-3 bg-mono-1000 dark:bg-mono-50/80 rounded-xl border border-mono-900 dark:border-mono-200/50">
-                    <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500">Theorique</p>
-                    <p className="text-lg font-bold text-mono-100 dark:text-white">{formatCurrency(recipeTheoreticalCost)}</p>
+                    <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500">Théorique</p>
+                    <p className="text-lg font-bold text-mono-100 dark:text-white">{formatEuros(recipeTheoreticalCost)}</p>
                   </div>
                   <span className="text-[#9CA3AF] dark:text-mono-500">&rarr;</span>
                   <div className={`px-4 py-3 rounded-xl border ${
                     recipeActualCost > recipeTheoreticalCost * 1.05 ? 'bg-red-900/20 border-red-500/30' : 'bg-emerald-900/20 border-emerald-500/30'
                   }`}>
-                    <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500">Reel</p>
+                    <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500">Réel</p>
                     <p className={`text-lg font-bold ${recipeActualCost > recipeTheoreticalCost * 1.05 ? 'text-red-400' : 'text-emerald-400'}`}>
-                      {formatCurrency(recipeActualCost)}
+                      {formatEuros(recipeActualCost)}
                     </p>
                   </div>
                 </div>
@@ -2582,11 +2607,11 @@ export default function WeighStation() {
                     <p className="text-sm font-medium text-mono-100 dark:text-white">
                       {new Date(session.date).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })}
                     </p>
-                    <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500">{session.entries.length} pesees</p>
+                    <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500">{session.entries.length} pesées</p>
                   </div>
                   <div className="text-right">
                     <p className="text-sm font-bold text-teal-400">{session.totalKg.toFixed(1)} kg</p>
-                    <p className="text-[10px] text-emerald-400">{formatCurrency(session.totalValue)}</p>
+                    <p className="text-[10px] text-emerald-400">{formatEuros(session.totalValue)}</p>
                   </div>
                 </button>
               ))}
@@ -2671,7 +2696,7 @@ export default function WeighStation() {
               <div className="flex-1 flex flex-col items-center justify-center text-[#9CA3AF] dark:text-mono-500">
                 <Calendar className="w-16 h-16 mb-4 opacity-30" />
                 <p className="text-lg">Selectionnez une date dans le calendrier</p>
-                <p className="text-sm mt-1">Les jours avec des pesees sont marques en vert</p>
+                <p className="text-sm mt-1">Les jours avec des pesées sont marqués en vert</p>
               </div>
             )}
           </div>
@@ -2713,7 +2738,7 @@ export default function WeighStation() {
               <div className="bg-white dark:bg-mono-50/50 border border-mono-900 dark:border-mono-200 rounded-2xl p-4">
                 <div className="flex items-center gap-2 mb-2">
                   <Scale className="w-5 h-5 text-teal-400" />
-                  <span className="text-xs text-[#9CA3AF] dark:text-mono-500 uppercase font-medium">Pesees</span>
+                  <span className="text-xs text-[#9CA3AF] dark:text-mono-500 uppercase font-medium">Pesées</span>
                 </div>
                 <p className="text-3xl font-black text-mono-100 dark:text-white tabular-nums">{dailyReport.totalWeighs}</p>
                 <p className="text-xs text-[#6B7280] dark:text-mono-700 mt-1">{dailyReport.uniqueIngredients} ingredients differents</p>
@@ -2731,7 +2756,7 @@ export default function WeighStation() {
               <div className="bg-white dark:bg-mono-50/50 border border-mono-900 dark:border-mono-200 rounded-2xl p-4">
                 <div className="flex items-center gap-2 mb-2">
                   <Euro className="w-5 h-5 text-emerald-400" />
-                  <span className="text-xs text-[#9CA3AF] dark:text-mono-500 uppercase font-medium">Valeur pesee</span>
+                  <span className="text-xs text-[#9CA3AF] dark:text-mono-500 uppercase font-medium">Valeur pesée</span>
                 </div>
                 <p className="text-3xl font-black text-mono-100 dark:text-white tabular-nums">{dailyReport.totalValue}</p>
                 <p className="text-xs text-[#6B7280] dark:text-mono-700 mt-1">euros</p>
@@ -2750,7 +2775,7 @@ export default function WeighStation() {
                   {dailyReport.discrepancies.length}
                 </p>
                 <p className="text-xs text-[#6B7280] dark:text-mono-700 mt-1">
-                  {dailyReport.totalLoss > 0 ? `${formatCurrency(dailyReport.totalLoss)} de pertes` : 'Aucune perte detectee'}
+                  {dailyReport.totalLoss > 0 ? `${formatEuros(dailyReport.totalLoss)} de pertes` : 'Aucune perte detectee'}
                 </p>
               </div>
             </div>
@@ -2803,7 +2828,7 @@ export default function WeighStation() {
               <div className="bg-red-900/10 border border-red-500/30 rounded-2xl p-4 flex items-center gap-3">
                 <AlertCircle className="w-6 h-6 text-red-400 shrink-0" />
                 <div>
-                  <p className="text-sm font-semibold text-red-400">{dailyReport.errorCount} erreur{dailyReport.errorCount > 1 ? 's' : ''} de pesee</p>
+                  <p className="text-sm font-semibold text-red-400">{dailyReport.errorCount} erreur{dailyReport.errorCount > 1 ? 's' : ''} de pesée</p>
                   <p className="text-xs text-[#9CA3AF] dark:text-mono-500">Verifiez la connexion de la balance et les niveaux de stock</p>
                 </div>
               </div>
@@ -2816,7 +2841,7 @@ export default function WeighStation() {
                 className="w-full flex items-center justify-center gap-3 px-6 py-4 min-h-[56px] bg-amber-900/20 hover:bg-amber-900/30 border border-amber-500/30 rounded-2xl text-amber-400 font-medium transition-all active:scale-[0.98]"
               >
                 <AlertTriangle className="w-5 h-5" />
-                <span>Pertes estimees : {formatCurrency(dailyReport.totalLoss)}</span>
+                <span>Pertes estimees : {formatEuros(dailyReport.totalLoss)}</span>
                 <span className="text-xs bg-amber-600/30 px-2 py-0.5 rounded-full">Voir WasteTracker &rarr;</span>
               </button>
             )}
@@ -2825,8 +2850,8 @@ export default function WeighStation() {
             {dailyReport.totalWeighs === 0 && (
               <div className="text-center py-16 text-[#9CA3AF] dark:text-mono-500">
                 <BarChart3 className="w-16 h-16 mx-auto mb-4 opacity-30" />
-                <p className="text-lg">Aucune pesee aujourd'hui</p>
-                <p className="text-sm mt-1">Les donnees du rapport s'afficheront apres vos premieres pesees</p>
+                <p className="text-lg">Aucune pesée aujourd'hui</p>
+                <p className="text-sm mt-1">Les données du rapport s'afficheront après vos premières pesées</p>
                 <button
                   onClick={() => setMainTab('peser')}
                   className="mt-4 px-6 py-3 bg-teal-600 hover:bg-teal-500 text-white rounded-xl font-medium transition-all active:scale-95"

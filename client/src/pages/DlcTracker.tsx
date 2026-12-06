@@ -89,6 +89,7 @@ export default function DlcTracker() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [filter, setFilter] = useState<StatusFilter>('all');
   const [error, setError] = useState('');
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   type EnrichedProduct = DlcProduct & { daysLeft: number; status: 'expired' | 'soon' | 'ok' };
 
@@ -127,11 +128,11 @@ export default function DlcTracker() {
   }
 
   function handleDelete(id: string) {
-    const product = products.find((p: DlcProduct) => p.id === id);
-    if (!window.confirm(`Supprimer "${product?.name}" ?`)) return;
+    if (confirmDeleteId !== id) { setConfirmDeleteId(id); return; }
     const updated = products.filter((p: DlcProduct) => p.id !== id);
     setProducts(updated);
     saveProducts(updated);
+    setConfirmDeleteId(null);
   }
 
   const inputClass = 'w-full bg-[#F5F5F5] dark:bg-[#262626] border border-[#E5E7EB] dark:border-[#262626] rounded-lg px-3 py-2 text-sm text-[#111111] dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500';
@@ -320,13 +321,30 @@ export default function DlcTracker() {
                       <Icon className="w-3 h-3" />
                       {daysLabel}
                     </div>
-                    <button
-                      onClick={() => handleDelete(p.id)}
-                      className="p-1.5 rounded-lg text-[#737373] dark:text-[#A3A3A3] hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
-                      title="Supprimer"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                    {confirmDeleteId === p.id ? (
+                      <div className="flex items-center gap-1">
+                        <button
+                          onClick={() => setConfirmDeleteId(null)}
+                          className="px-2 py-1 rounded-lg text-xs text-[#737373] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#262626] transition-colors"
+                        >
+                          Annuler
+                        </button>
+                        <button
+                          onClick={() => handleDelete(p.id)}
+                          className="px-2 py-1 rounded-lg text-xs bg-red-500 hover:bg-red-600 text-white transition-colors"
+                        >
+                          Supprimer
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => handleDelete(p.id)}
+                        className="p-1.5 rounded-lg text-[#737373] dark:text-[#A3A3A3] hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
+                        title="Supprimer"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
                   </div>
                 </div>
               );

@@ -931,6 +931,9 @@ app.get('/api/cron/editorial-weekly', async (req: any, res) => {
     // ?nombre=1 : la recette DU JOUR (demande du fondateur, 2026-09-26 : une recette
     // par jour avec sa fiche technique et son cout) ; sans parametre : 3 (ancien rythme).
     const nombre = Math.min(Math.max(parseInt(String(req.query?.nombre || '')) || 3, 1), 3);
+    // ?menu=1 (2026-12-06) : le menu du jour — une entree, un plat, un dessert, faisables
+    // ensemble en une matinee, chacun avec sa fiche de creation (demande du fondateur).
+    const menu = req.query?.menu === '1';
     const lundi = new Date();
     lundi.setDate(lundi.getDate() - ((lundi.getDay() + 6) % 7));
     const dejaPubliees: any[] = await prisma.$queryRaw`SELECT title FROM editorial_recipes WHERE week_date = ${lundi.toISOString().slice(0, 10)}::date`;
@@ -941,8 +944,13 @@ ${articles}
 
 Question utilisateur du restaurant : "${tavilyData.answer?.slice(0, 400) || 'Quels produits sont en saison cette semaine ?'}"
 
-Génère ${nombre} recette(s) éditoriale(s) saisonnière(s) mettant en valeur les produits mentionnés.
-Chaque recette doit être réaliste, professionnelle, calculable en marge.${eviter ? `
+${menu ? `Génère le MENU DU JOUR : exactement 3 recettes saisonnières, dans cet ordre : une Entrée, un Plat, un Dessert.
+Contraintes du menu :
+- SIMPLE : techniques maîtrisables par un cuisinier seul, matériel standard de restaurant, pas d'appareil rare.
+- EFFICACE : peu d'ingrédients (8 au plus par recette), mise en place mutualisée entre les 3 recettes quand c'est possible, food cost bas.
+- INNOVANT : chaque recette a UNE idée originale et concrète (association, texture, cuisson, présentation) qui la distingue d'un classique — dis laquelle dans "innovation".
+- RÉALISABLE EN UNE MATINÉE : les 3 recettes ensemble se préparent entre 8 h 00 et 12 h 00 par une seule personne, service de midi prêt ; le rétroplanning le montre heure par heure.` : `Génère ${nombre} recette(s) éditoriale(s) saisonnière(s) mettant en valeur les produits mentionnés.`}
+Chaque recette doit être réaliste, professionnelle, calculable en marge. N'invente aucun nom de client, de restaurant ou de chef réel.${eviter ? `
 Ne reprends aucun de ces plats déjà publiés cette semaine : ${eviter}.` : ''}
 
 Format JSON STRICT (réponds UNIQUEMENT avec le JSON, pas de texte avant/après) :
@@ -960,13 +968,22 @@ Format JSON STRICT (réponds UNIQUEMENT avec le JSON, pas de texte avant/après)
     "image_keywords": "mots-clés en anglais pour Unsplash photo",
     "ingredients": [
       { "name": "Ingrédient", "quantity": 0.4, "unit": "kg", "pricePerUnit": 8.5, "supplier": "Metro|Rungis|Transgourmet" }
-    ]
+    ]${menu ? `,
+    "fiche_creation": {
+      "innovation": "L'idée originale de la recette, en 1 phrase",
+      "mise_en_place": ["Tâche de mise en place 1", "Tâche 2"],
+      "etapes": [{ "ordre": 1, "etape": "Geste précis, température, temps", "duree_min": 10 }],
+      "retroplanning": [{ "heure": "08:00", "tache": "Ce qui se fait à cette heure pour cette recette" }],
+      "dressage": "Comment dresser l'assiette, en 1 à 2 phrases",
+      "conservation": "Combien de temps et comment se garde la préparation",
+      "points_haccp": ["Point de contrôle sanitaire (température, refroidissement, allergènes)"]
+    }` : ''}
   }
 ]`;
 
     const aiRes = await anthropic.messages.create({
       model: 'claude-sonnet-4-6',
-      max_tokens: 4096,
+      max_tokens: menu ? 12000 : 4096,
       messages: [{ role: 'user', content: prompt }],
     });
     const rawText = aiRes.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('');
@@ -982,6 +999,7 @@ Format JSON STRICT (réponds UNIQUEMENT avec le JSON, pas de texte avant/après)
 
     const created: any[] = [];
     for (const r of recipes.slice(0, 3)) {
+      const fiche = menu && r.fiche_creation && typeof r.fiche_creation === 'object' ? JSON.stringify(r.fiche_creation).slice(0, 20000) : null;
       // Unsplash featured photo (gratuit, no API key) — query par mots-clés FR/EN
       const imgQuery = encodeURIComponent(r.image_keywords || r.title || 'restaurant food');
       const imageUrl = `https://source.unsplash.com/featured/1200x800/?${imgQuery},food`;
@@ -998,7 +1016,7 @@ Format JSON STRICT (réponds UNIQUEMENT avec le JSON, pas de texte avant/après)
 
       const inserted: any[] = await prisma.$queryRaw`
         INSERT INTO editorial_recipes
-          (title, description, image_url, portions, category, difficulty, prep_time, cook_time, cost_per_portion, suggested_price, margin_percent, season, chef_tip, week_date, published)
+          (title, description, image_url, portions, category, difficulty, prep_time, cook_time, cost_per_portion, suggested_price, margin_percent, season, chef_tip, week_date, published, fiche_creation)
         VALUES
           (${String(r.title || 'Recette de saison').slice(0, 200)},
            ${String(r.description || '').slice(0, 500)},
@@ -1014,7 +1032,8 @@ Format JSON STRICT (réponds UNIQUEMENT avec le JSON, pas de texte avant/après)
            ${String(r.season || month).slice(0, 50)},
            ${String(r.chef_tip || '').slice(0, 500)},
            ${weekDate}::date,
-           true)
+           true,
+           ${fiche}::jsonb)
         RETURNING id, title, suggested_price, margin_percent
       `;
       const recipeId = inserted[0]?.id;
@@ -2082,16 +2101,17 @@ app.get('/api/recettes/du-jour', async (req: any, res) => {
     const ip = (req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'anon').toString().split(',')[0].trim();
     const rl = await ratelimit(`recette-du-jour:${ip}`);
     if (!rl.success) return res.status(429).json({ error: 'trop_de_requetes' });
-    const duJour = async () => ((await prisma.$queryRaw`
-      SELECT title, cost_per_portion, suggested_price, margin_percent FROM editorial_recipes
-      WHERE created_at >= date_trunc('day', now()) ORDER BY created_at DESC LIMIT 1`) as any[])[0];
+    const menuDuJour = async () => (await prisma.$queryRaw`
+      SELECT title, category, cost_per_portion, suggested_price, margin_percent, prep_time, cook_time FROM editorial_recipes
+      WHERE created_at >= date_trunc('day', now()) ORDER BY id ASC LIMIT 3`) as any[];
+    const duJour = async () => (await menuDuJour())[0];
     let r = await duJour();
     let generee = false;
     if (!r) {
       const jour = new Date().toISOString().slice(0, 10);
       const place = await prisma.$executeRaw`INSERT INTO notif_log (kind, ref, category, notified) VALUES ('recette_jour', ${jour}, 'recette', true) ON CONFLICT (kind, ref) DO NOTHING`;
       if (place > 0) {
-        const g = await fetch('https://www.restaumargin.fr/api/cron/editorial-weekly?nombre=1', {
+        const g = await fetch('https://www.restaumargin.fr/api/cron/editorial-weekly?nombre=3&menu=1', {
           headers: { Authorization: `Bearer ${process.env.CRON_SECRET}` },
           signal: AbortSignal.timeout(250_000),
         }).catch(() => null);
@@ -2105,8 +2125,18 @@ app.get('/api/recettes/du-jour', async (req: any, res) => {
       r = await duJour();
     }
     if (!r) return res.status(202).json({ en_cours: true });
+    const plats = (await menuDuJour()).map((x: any) => ({
+      categorie: x.category,
+      titre: x.title,
+      cout_par_portion: Number(x.cost_per_portion),
+      prix_conseille: Number(x.suggested_price),
+      marge_pct: Number(x.margin_percent),
+      temps_min: (Number(x.prep_time) || 0) + (Number(x.cook_time) || 0),
+    }));
     res.json({
       generee,
+      menu: plats,
+      // Champs historiques (premiere recette) : le filet de secours et d'anciens lecteurs les lisent.
       titre: r.title,
       cout_par_portion: Number(r.cost_per_portion),
       prix_conseille: Number(r.suggested_price),

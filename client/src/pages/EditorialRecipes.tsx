@@ -33,6 +33,16 @@ interface EditorialRecipe {
   margin_percent: number;
   season: string | null;
   chef_tip: string | null;
+  // Fiche de creation du menu du jour (2026-12-06) ; absente des recettes plus anciennes.
+  fiche_creation?: {
+    innovation?: string;
+    mise_en_place?: string[];
+    etapes?: { ordre?: number; etape: string; duree_min?: number }[];
+    retroplanning?: { heure: string; tache: string }[];
+    dressage?: string;
+    conservation?: string;
+    points_haccp?: string[];
+  } | null;
   published: boolean;
   week_date: string | null;
   ingredients?: EditorialIngredient[];
@@ -256,6 +266,64 @@ export default function EditorialRecipes() {
                   <p className="text-sm text-teal-300 italic">{r.chef_tip}</p>
                 </div>
               </div>
+            </div>
+          )}
+
+          {/* Fiche de creation (menu du jour, 2026-12-06) */}
+          {r.fiche_creation && (
+            <div className="px-4 pb-4 space-y-4">
+              <h3 className="text-base font-bold text-mono-100 dark:text-white">Fiche de création</h3>
+              {r.fiche_creation.innovation && (
+                <p className="text-sm text-[#525252] dark:text-mono-700"><span className="font-semibold text-mono-100 dark:text-white">L'idée : </span>{r.fiche_creation.innovation}</p>
+              )}
+              {!!r.fiche_creation.mise_en_place?.length && (
+                <div>
+                  <p className="text-sm font-semibold text-mono-100 dark:text-white mb-1">Mise en place</p>
+                  <ul className="list-disc pl-5 space-y-1 text-sm text-[#525252] dark:text-mono-700">
+                    {r.fiche_creation.mise_en_place.map((m, i) => <li key={i}>{m}</li>)}
+                  </ul>
+                </div>
+              )}
+              {!!r.fiche_creation.etapes?.length && (
+                <div>
+                  <p className="text-sm font-semibold text-mono-100 dark:text-white mb-1">Étapes</p>
+                  <ol className="space-y-2">
+                    {r.fiche_creation.etapes.map((e, i) => (
+                      <li key={i} className="flex gap-3 text-sm text-[#525252] dark:text-mono-700">
+                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center">{e.ordre ?? i + 1}</span>
+                        <span>{e.etape}{e.duree_min ? <span className="text-[#9CA3AF]"> · {e.duree_min} min</span> : null}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+              {!!r.fiche_creation.retroplanning?.length && (
+                <div>
+                  <p className="text-sm font-semibold text-mono-100 dark:text-white mb-1">Rétroplanning de la matinée</p>
+                  <div className="divide-y divide-mono-900 dark:divide-mono-200 border border-mono-900 dark:border-mono-200 rounded-xl">
+                    {r.fiche_creation.retroplanning.map((p, i) => (
+                      <div key={i} className="flex gap-3 px-3 py-2 text-sm">
+                        <span className="font-semibold tabular-nums text-teal-600 w-14 flex-shrink-0">{p.heure}</span>
+                        <span className="text-[#525252] dark:text-mono-700">{p.tache}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {r.fiche_creation.dressage && (
+                <p className="text-sm text-[#525252] dark:text-mono-700"><span className="font-semibold text-mono-100 dark:text-white">Dressage : </span>{r.fiche_creation.dressage}</p>
+              )}
+              {r.fiche_creation.conservation && (
+                <p className="text-sm text-[#525252] dark:text-mono-700"><span className="font-semibold text-mono-100 dark:text-white">Conservation : </span>{r.fiche_creation.conservation}</p>
+              )}
+              {!!r.fiche_creation.points_haccp?.length && (
+                <div>
+                  <p className="text-sm font-semibold text-mono-100 dark:text-white mb-1">Points HACCP</p>
+                  <ul className="list-disc pl-5 space-y-1 text-sm text-[#525252] dark:text-mono-700">
+                    {r.fiche_creation.points_haccp.map((h, i) => <li key={i}>{h}</li>)}
+                  </ul>
+                </div>
+              )}
             </div>
           )}
 

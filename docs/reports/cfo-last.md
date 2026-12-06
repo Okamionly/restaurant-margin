@@ -1,12 +1,12 @@
-# CFO Analyse — 2026-12-05
+# CFO Analyse — 2026-12-06
 
-> **Période couverte :** analyse du 2026-12-05. Données issues de `/api/agents/data`.
+> **Période couverte :** analyse du 2026-12-06. Données issues de `/api/agents/data`.
 
 ---
 
 ## Métriques Clés
 
-| Indicateur | Valeur J (2026-12-05) | Valeur J-1 (2026-12-04) | Variation |
+| Indicateur | Valeur J (2026-12-06) | Valeur J-1 (2026-12-05) | Variation |
 |---|---|---|---|
 | **MRR** | 0 € (Pro 0 + Biz 0) | 0 € | = |
 | **ARR** | 0 € | 0 € | = |
@@ -18,7 +18,7 @@
 | **Trials actifs** | 0 | 0 | = |
 | **Leads qualifiés (7j)** | 0 | 0 | = |
 
-> **Événement notable :** J+71 sans abonné payant depuis la correction de mesure du 2026-09-25. Base figée à 21 utilisateurs, 64 recettes, 442 ingrédients — aucune nouvelle activité sur 24 h (newUsers24h = 0). Pipeline trial vide, pas de lead entrant.
+> **Événement notable :** J+72 sans abonné payant depuis la correction de mesure du 2026-09-25. Base figée à 21 utilisateurs, 64 recettes, 442 ingrédients — aucune nouvelle activité sur 24 h (newUsers24h = 0, newUsers48h = 0). Pipeline trial vide, pas de lead entrant.
 
 ---
 
@@ -26,7 +26,7 @@
 
 ### 🔴 Alerte 1 — Phase amorçage, focus acquisition
 - **Condition :** MRR < 100 €
-- **Constat :** MRR = 0 €. Aucun abonnement Stripe actif (Pro = 0, Biz = 0). J+71 sans abonné payant.
+- **Constat :** MRR = 0 €. Aucun abonnement Stripe actif (Pro = 0, Biz = 0). J+72 sans abonné payant.
 
 ### 🔴 Alerte 2 — Investiguer acquisition
 - **Condition :** LEADS = 0 sur 7 jours
@@ -41,7 +41,7 @@
 ## 3 Recommandations Chiffrées
 
 ### Recommandation 1 — Vérifier le flux de paiement Stripe (Impact : débloquer la première conversion)
-- **Action :** 71 jours sans conversion parmi 21 inscrits. Effectuer un paiement test Pro (19 €/mois) en mode sandbox Stripe : checkout → paiement → webhook → activation compte. Vérifier dans Stripe Dashboard les événements `payment_intent.succeeded` et `customer.subscription.created`. Contrôler l'URL webhook et `STRIPE_WEBHOOK_SECRET`.
+- **Action :** 72 jours sans conversion parmi 21 inscrits. Effectuer un paiement test Pro (19 €/mois) en mode sandbox Stripe : checkout → paiement → webhook → activation compte. Vérifier dans Stripe Dashboard les événements `payment_intent.succeeded` et `customer.subscription.created`. Contrôler l'URL webhook et `STRIPE_WEBHOOK_SECRET`.
 - **Effort :** 1–2 h
 - **Objectif mesurable :** Flux validé end-to-end sous 24 h
 - **ROI :** Chaque semaine de blocage = 19 €/mois non encaissé par abonné potentiel bloqué
@@ -60,4 +60,4 @@
 
 ---
 
-*Rapport généré automatiquement le 2026-12-05 — CFO Agent RestauMargin*
+*Rapport généré automatiquement le 2026-12-06 — CFO Agent RestauMargin*

@@ -1,62 +1,48 @@
-# COO — Rapport opérationnel — 2026-12-06
+# Rapport COO — 2026-12-07
 
 ## Santé des services
-- **API** : ok
-- **Base de données** : ok
-- **IA** : ok (claude-sonnet-4-6)
-- **Temps de réponse** : 639 ms
-- **Statut global** : ✅ SAIN
+- **Statut global** : ✅ ok
+- **Base de données** : ✅ ok
+- **IA** : ✅ ok (claude-sonnet-4-6)
+- **API** : ✅ ok
+- **Temps de réponse** : 719ms
+- **Uptime** : actif
 
-## Données produit (snapshot)
+## Métriques produit (snapshot)
 - Utilisateurs totaux : 21
 - Recettes créées : 64
 - Ingrédients référencés : 442
-- Nouveaux inscrits (24 h) : 0
+- Nouveaux utilisateurs (24h) : 0
 - Abonnés payants : 0 (MRR : 0 €)
+- Essais actifs : 0
 
-## CI — Derniers commits main
-| SHA | Résultat |
-|-----|----------|
-| c553ba7 | en cours (lancé à 10:12 UTC) |
-| ed237a8 | ✅ success |
-| 1cf382c | ✅ success |
-| 5481739 | ✅ success |
-
-> Le dernier CI (c553ba7, commit "bug-fixer log 2026-12-06") est **in_progress** au moment du rapport — pas d'échec constaté.
+## CI / Workflows
+- **CI dernier commit** (e6f7671) : ✅ success
+- **CI** : 4 runs récents tous en success
+- **Tâches automatiques** : success sur e6f7671
 
 ## Tâches GitHub Actions (crons.yml)
-| Heure UTC | Événement | Résultat |
-|-----------|-----------|----------|
-| 2026-12-06 07:57 | schedule | ✅ success |
-| 2026-12-06 03:15 | schedule | ✅ success |
-| 2026-12-05 20:46 | schedule | ✅ success |
-| 2026-12-05 20:31 | schedule | ✅ success |
-| 2026-12-05 18:42 | schedule | ✅ success |
-| 2026-12-05 15:59 | schedule | ✅ success |
+- 2026-12-07 08:44 — schedule → ✅ success
+- 2026-12-07 03:31 — schedule → ✅ success
+- 2026-12-06 21:53 — schedule → ✅ success
+- 2026-12-06 20:46 — schedule → ✅ success
+- 2026-12-06 18:38 — schedule → ✅ success
+- 2026-12-06 16:01 — schedule → ⚠️ failure (1 échec isolé, non répété depuis)
 
-> Toutes les tâches automatiques (import emails, digest, onboarding, fin d'essai, santé) : **nominales**.
+## État des agents (rapports < 48h)
+- **CTO** : ✅ rapport il y a ~20h
+- **CMO** : ✅ rapport il y a ~3h
+- **CFO** : ✅ rapport il y a ~17h
+- **QA** : ✅ rapport il y a ~14h
 
-## Agents — État des rapports
-| Agent | Dernier rapport | Âge |
-|-------|-----------------|-----|
-| CTO | commit récent | 20 h ✅ |
-| CMO | commit récent | 3 h ✅ |
-| CFO | commit récent | 17 h ✅ |
-| QA | commit récent | 14 h ✅ |
-
-> Aucun agent en panne (seuil : 48 h).
-
-## Derniers commits (5)
-- `c553ba7` docs: bug-fixer log 2026-12-06
-- `ed237a8` fix(ux): remplacer window.confirm() par confirmation inline dans DlcTracker
-- `1cf382c` cmo: post + analyse
-- `5481739` ceo: digest quotidien
-- `caf9bae` qa: tests quotidiens 2026-12-05
+## Commits récents
+- e6f7671 docs(seo): rapport quotidien 2026-12-07
+- fca65d9 seo(sources): chiffres non vérifiables retirés de 6 articles
+- 1f09148 cmo: post + analyse
+- 8402c56 mrr: rapport hebdo
+- 6589505 ceo: digest quotidien
 
 ## 3 actions du jour
-1. **Surveiller le CI c553ba7** — vérifier que le run en cours passe au vert d'ici 15 min.
-2. **Acquisition** — 0 nouvel inscrit en 24 h ; aucune action urgente, mais à surveiller sur la semaine.
-3. **Conversion** — 0 abonné payant ; pipeline de conversion à activer dès que la base dépasse 25 comptes.
-
----
-_Généré automatiquement par le COO-agent le 2026-12-06 à 10:14 UTC_
+1. **Surveiller crons.yml** : un run a échoué hier à 16h01 (2026-12-06). Vérifier les logs si l'échec se reproduit aujourd'hui.
+2. **Activation abonnés** : 21 utilisateurs, 0 payant, 0 essai actif — priorité acquisition/conversion à pousser avec le CMO.
+3. **Temps de réponse API** : 719ms est acceptable mais élevé pour un health check — monitorer la tendance, envisager optimisation si > 1s.

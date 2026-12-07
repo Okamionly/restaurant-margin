@@ -1,4 +1,4 @@
-# Audit CTO — 2026-12-06
+# Audit CTO — 2026-12-07
 
 ## Santé globale : 🟢 VERT
 
@@ -9,7 +9,7 @@
 | API        | ✅ ok |
 | Site web   | ✅ joignable |
 
-Uptime : 1 j — Temps de réponse health : 747 ms (bon, -432 ms vs hier)
+Uptime : 1 j — Temps de réponse health : 699 ms (stable, -48 ms vs hier)
 
 ## CI — 🟢 VERT
 
@@ -17,58 +17,53 @@ Tous les workflows récents sur `main` sont en succès :
 
 | Run ID       | Workflow                      | Résultat | SHA     | Titre |
 |--------------|-------------------------------|----------|---------|-------|
-| 47644001207  | CI                            | success  | 3624fc8 | docs(seo): bilan semaine 49 |
-| 47643925243  | CI                            | success  | 47bfba7 | seo(eat): sources retirées |
-| 47637393437  | CI                            | success  | 086fcd3 | coo: operations |
-| 47637237538  | CI                            | success  | c553ba7 | docs: bug-fixer log |
-| 47637192613  | CI                            | success  | ed237a8 | fix(ux): DlcTracker confirmation inline |
-| 47625373549  | Taches automatiques           | success  | 1cf382c | — |
-| 47621697072  | CI                            | success  | 1cf382c | cmo: post + analyse |
+| 47816877097  | CI                            | success  | 912f865 | feat(balance): cadran en tête |
+| 47798158580  | CI                            | success  | 2a19d1d | coo: operations |
+| 47783113116  | Taches automatiques           | success  | e6f7671 | — |
+| 47778304697  | CI                            | success  | e6f7671 | docs(seo): rapport quotidien |
+| 47777714453  | CI                            | success  | fca65d9 | seo(sources): chiffres retirés |
+| 47769934403  | CI                            | success  | 1f09148 | cmo: post + analyse |
+| 47768683884  | CI                            | success  | 8402c56 | mrr: rapport hebdo |
+| 47754079492  | CI                            | success  | 6589505 | ceo: digest quotidien |
 
 Aucun job rouge détecté.
 
 ## Métriques
 
-| Indicateur         | Valeur     | Évolution |
-|--------------------|------------|-----------|
-| Pages              | 188        | stable    |
-| LOC TypeScript     | ~228 800   | +~500 est. |
-| api/index.ts       | 7 825 LOC  | ↑ problème |
-| AppLayout.tsx      | 1 025 LOC  | stable    |
-| App.tsx            | 440 LOC    | stable    |
-| Commits (24 h)     | 12         | actif     |
-| TODO/FIXME/HACK    | 0          | ✅ propre  |
+| Métrique             | Valeur    | vs hier   |
+|----------------------|-----------|-----------|
+| Pages frontend       | 188       | =         |
+| LOC frontend (tsx/ts)| 205 708   | —         |
+| LOC api/index.ts     | 7 855     | =         |
+| Commits (24 h)       | 14        | +3        |
+| TODO/FIXME/HACK      | 0         | =         |
+
+## Activité du jour — commits notables (14 commits)
+
+- **feat(balance)** : cadran en tête au téléphone, Valider pleine largeur, textes 12 px
+- **fix(balance)** : station Balance lisible au téléphone (en-tête, onglets, étapes, catégories fusionnées)
+- **feat(site)** : site public utilisable au doigt — curseurs tactiles, fil d'Ariane unique, liens 44 px
+- **feat(recettes)** : menu du jour entrée + plat + dessert avec fiche de création
+- **chore(tablette)** : outil de mesure mobile des 3 stations + journal de bord tablette cuisine
+- **seo(sources)** : chiffres non vérifiables retirés de 6 articles
+
+Journée dense : focus UX mobile/tablette (station Balance, site public) + nouvelle feature recettes.
 
 ## Dette technique — Top 3
 
-### 1. 🔴 `api/index.ts` : 7 825 LOC — fichier monolithique critique
+1. **`api/index.ts` monolithique — 7 855 LOC** (priorité haute)  
+   Fichier unique contenant toutes les routes API. Risque de collisions en cas de travail multi-agent, lisibilité dégradée, difficile à maintenir. À découper en modules `api/routes/*.ts` par domaine fonctionnel.
 
-Le backend entier tient dans un seul fichier. Toute évolution nécessite de naviguer dans ~8 000 lignes. Risque élevé de régressions croisées, diffs illisibles, merge conflicts, et impossibilité de tester un module isolément.
+2. **Pas de tests unitaires visibles côté frontend**  
+   La CI passe mais elle ne contient pas de tests unitaires React. Toute régression de composant passe entre les mailles. Prioriser les hooks critiques (`useTranslation`, auth flow) et les calculs de marge.
 
-**Refacto prioritaire :** découper en modules `api/routes/*.ts` (auth, ingredients, recipes, orders, ai, mercuriale, etc.). L'infrastructure de routage Express est déjà présente dans `api/routes/` pour 3 domaines — étendre le pattern.
-
-### 2. 🟠 `AppLayout.tsx` : 1 025 LOC — composant layout surchargé
-
-Contient à la fois la sidebar, la topbar, la gestion des abonnements et le routage de l'espace connecté. Un split en `Sidebar.tsx`, `Topbar.tsx` + `AppLayout.tsx` (routing seul) allégerait la charge de modification.
-
-### 3. 🟡 Croissance rapide du nombre de pages (188)
-
-Sans inventaire ni convention de dépréciation, des pages obsolètes ou redondantes peuvent s'accumuler. Aucun TODO/FIXME trouvé — signe positif, mais une passe d'inventaire trimestrielle est recommandée.
+3. **`lazyRetry` non vérifié dans les nouveaux imports**  
+   Plusieurs pages récentes à vérifier : s'assurer que tous les imports dans `AppLayout.tsx` utilisent bien `lazyRetry` et non `React.lazy` direct, pour la résilience en cas d'erreur réseau.
 
 ## Refacto prioritaire
 
-**Découper `api/index.ts`** en fichiers de routes thématiques.
+**Découper `api/index.ts`** : extraire les routes par domaine (recettes, balance, mercuriale, auth, ai) vers `api/routes/`. L'architecture cible existe déjà partiellement (`api/routes/auth.ts`, `mercuriale.ts`, `ai.ts`). Chaque route extraite réduit le risque de merge conflit lors des passes multi-agents simultanées.
 
-Plan minimal (sans régression) :
-1. Extraire les routes `/api/ingredients` → `api/routes/ingredients.ts`
-2. Extraire les routes `/api/recipes` → `api/routes/recipes.ts`
-3. Extraire les routes `/api/orders` → `api/routes/orders.ts`
-4. `api/index.ts` ne conserve que le bootstrap Express + `app.use()`
+## Conclusion
 
-Chaque extraction est testable indépendamment par la CI. Estimation : 4–6 h de travail, 0 régression fonctionnelle si les chemins de routes sont préservés.
-
-## Résumé
-
-- Site : opérationnel, temps de réponse en amélioration
-- CI : verte, 12 commits pushés en 24 h (rythme soutenu)
-- Code : propre (0 TODO), mais `api/index.ts` à 7 825 LOC est le principal frein à la vélocité future
+Journée productive sur l'UX mobile/tablette. Zéro dette technique TODO/FIXME dans le code. CI et santé entièrement verts. Le seul point de vigilance structurel reste `api/index.ts` dont la taille stagne à 7 855 LOC.

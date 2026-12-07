@@ -63,7 +63,7 @@ export default function BlogPsychologiePrix() {
       logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/logo.png' },
     },
     datePublished: '2026-05-29',
-    dateModified: '2026-05-29',
+    dateModified: '2026-12-07',
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   };
 
@@ -156,7 +156,7 @@ export default function BlogPsychologiePrix() {
           <section>
             <h2 className="font-satoshi text-2xl font-bold mb-4">2. Supprimer le symbole € pour réduire la "douleur du paiement"</h2>
             <p className="leading-relaxed text-[#737373] dark:text-[#A3A3A3] mb-3">
-              Des recherches de l'Université Cornell ont démontré que le symbole monétaire (€, $) active les zones cérébrales associées à la douleur. Résultat : le client commande moins ou choisit des plats moins chers.
+              Une expérience menée par l'École hôtelière de Cornell (Yang, Kimes et Sessarego, 2009) dans un restaurant a montré que les clients dépensaient davantage quand les prix étaient affichés sans symbole monétaire. Le symbole rappelle l'argent qui sort de la poche : c'est la « douleur du paiement ».
             </p>
             <ul className="space-y-2 pl-4">
               {[
@@ -172,7 +172,7 @@ export default function BlogPsychologiePrix() {
               ))}
             </ul>
             <p className="mt-4 text-sm font-medium text-teal-700 dark:text-teal-400">
-              Impact mesuré : +8 % de ticket moyen (étude Cornell, 398 restaurants)
+              À tester sur votre carte : comparez le ticket moyen sur 4 semaines avant et après le changement.
             </p>
           </section>
 

@@ -99,7 +99,7 @@ const articleSchema = {
     logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/icon-512.png' },
   },
   datePublished: '2026-04-27',
-  dateModified: '2026-05-26',
+  dateModified: '2026-12-07',
   wordCount: 3300,
   inLanguage: 'fr-FR',
   mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.restaumargin.fr/blog/kpi-restaurateur' },
@@ -243,9 +243,9 @@ export default function BlogKpiGuide() {
           </SectionHeading>
           <div className="prose-content">
             <p>
-              <strong>60 % des restaurants qui ferment dans les 3 premières années ne suivaient aucun indicateur autre que
-              leur chiffre d'affaires quotidien.</strong> En 2026, dans un secteur où la marge nette moyenne est tombée
-              sous les 4 % et l'inflation matières dépasse 6 % par an, ne pas piloter ses KPI est devenu une faute de gestion.
+              <strong>Beaucoup de restaurants ne suivent aucun indicateur autre que leur chiffre d'affaires quotidien.</strong>
+              Or, dans un secteur où la marge nette se compte en quelques points de chiffre d'affaires et où le prix des
+              matières bouge vite, ne pas piloter ses KPI est devenu une faute de gestion.
             </p>
             <p>
               Les <strong>KPI (Key Performance Indicators)</strong> sont des indicateurs mesurables et actionnables qui

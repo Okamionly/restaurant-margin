@@ -99,7 +99,7 @@ export default function BlogPourquoiPasRentable() {
               logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/icon-512.png' },
             },
             datePublished: '2026-05-26',
-            dateModified: '2026-05-26',
+            dateModified: '2026-12-07',
             wordCount: 3200,
             inLanguage: 'fr-FR',
             mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.restaumargin.fr/blog/pourquoi-mon-restaurant-ne-rapporte-pas' },
@@ -129,7 +129,7 @@ export default function BlogPourquoiPasRentable() {
         date="Mai 2026"
         title="Pourquoi mon restaurant ne rapporte-t-il pas d'argent ? 10 causes + solutions"
         accentWord="Pourquoi"
-        subtitle="Vous travaillez 70 heures par semaine, votre salle se remplit, et pourtant en fin de mois il ne reste rien. Vous n'êtes pas seul : 38 % des restaurants français ferment dans les 3 premières années pour les mêmes raisons. Voici le diagnostic complet et le plan d'action."
+        subtitle="Vous travaillez 70 heures par semaine, votre salle se remplit, et pourtant en fin de mois il ne reste rien. Vous n'êtes pas seul : d'après l'enquête Sine de l'INSEE, environ une entreprise sur quatre n'est plus active trois ans après sa création, et l'hébergement-restauration figure parmi les secteurs les moins pérennes. Voici le diagnostic complet et le plan d'action."
       />
 
       {/* ── Contenu principal ── */}
@@ -152,8 +152,8 @@ export default function BlogPourquoiPasRentable() {
             <strong className="text-white"> masse salariale qui dépasse 40 % du CA</strong>, un
             <strong className="text-white"> taux d'occupation insuffisant (&lt; 50 %)</strong>, ou une
             <strong className="text-white"> carte non optimisée</strong> (trop large, mauvais coefficient
-            multiplicateur). <strong className="text-white">38 % des restaurants français ferment dans les
-            3 premières années</strong> pour ces raisons. Un diagnostic data précis identifie le frein en
+            multiplicateur). D'après l'enquête Sine de l'INSEE, <strong className="text-white">environ une entreprise
+            sur quatre n'est plus active trois ans après sa création</strong>, et la restauration figure parmi les secteurs les moins pérennes. Un diagnostic data précis identifie le frein en
             moins de 7 jours.
           </p>
         </div>
@@ -210,10 +210,10 @@ export default function BlogPourquoiPasRentable() {
               ne s'en rende compte.
             </p>
             <p>
-              Selon les chiffres de l'INSEE et de la GIRA Conseil, <strong>38 % des restaurants français
-              ferment dans les 3 premières années</strong>. La cause numéro 1 n'est ni le manque de talent
-              culinaire, ni le manque de passion, ni même l'emplacement. C'est l'absence de pilotage
-              financier au quotidien. Les restaurateurs qui survivent ne sont pas nécessairement les
+              D'après l'enquête Sine de l'INSEE, <strong>environ une entreprise sur quatre n'est plus active
+              trois ans après sa création</strong>, et l'hébergement-restauration figure parmi les secteurs les moins
+              pérennes. L'INSEE ne publie pas les causes de fermeture, mais sur le terrain, le point commun
+              revient souvent : l'absence de pilotage financier au quotidien, plus que le manque de talent culinaire. Les restaurateurs qui survivent ne sont pas nécessairement les
               meilleurs cuisiniers : ce sont ceux qui regardent leurs chiffres.
             </p>
 

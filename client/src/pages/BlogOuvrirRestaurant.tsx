@@ -19,7 +19,7 @@ const faqItems = [
   },
   {
     question: "Faut-il un diplôme de cuisine pour ouvrir un restaurant ?",
-    answer: "Non. Aucun diplôme n'est obligatoire en France. Seul le permis d'exploitation (formation 20h) est requis pour servir de l'alcool, et la formation HACCP 14h est exigée pour au moins une personne en cuisine. Mais ne pas avoir d'expérience est statistiquement le premier facteur de fermeture précoce selon l'INSEE."
+    answer: "Non. Aucun diplôme n'est obligatoire en France. Seul le permis d'exploitation (formation 20h) est requis pour servir de l'alcool, et la formation HACCP 14h est exigée pour au moins une personne en cuisine. Mais se lancer sans expérience du métier est un risque majeur : travaillez en salle et en cuisine avant d'ouvrir."
   },
   {
     question: "Vaut-il mieux acheter un fonds existant ou ouvrir from scratch ?",
@@ -120,7 +120,7 @@ export default function BlogOuvrirRestaurant() {
     description: "Les 10 étapes pour ouvrir votre restaurant : business plan, financement, licences, recrutement. Investissement, tableaux et formules pour créer un restaurant rentable.",
     image: "https://www.restaumargin.fr/og-image.png",
     datePublished: "2026-04-27",
-    dateModified: "2026-05-26",
+    dateModified: "2026-12-07",
     author: { "@type": "Organization", name: "La rédaction RestauMargin", url: "https://www.restaumargin.fr/a-propos" },
     publisher: {
       "@type": "Organization",
@@ -163,7 +163,7 @@ export default function BlogOuvrirRestaurant() {
         date="Mai 2026"
         title="Comment ouvrir un restaurant en 2026 : guide complet étape par étape"
         accentWord="ouvrir un restaurant"
-        subtitle="60% des restaurants ferment dans les 3 premières années. Voici les 10 étapes, le budget réaliste, les tableaux d'investissement et les pièges à éviter pour faire partie des 40% qui réussissent."
+        subtitle="Environ une entreprise sur quatre n'est plus active trois ans après sa création (INSEE, enquête Sine). Voici les 10 étapes, le budget réaliste, les tableaux d'investissement et les pièges à éviter pour faire partie de celles qui durent."
       />
 
       {/* Body */}
@@ -173,7 +173,7 @@ export default function BlogOuvrirRestaurant() {
 
         {/* Intro */}
         <p className="text-[#374151] text-lg leading-relaxed mb-8 mt-10">
-          Saviez-vous que 60% des restaurants ferment dans les 3 premières années en France selon l'INSEE ? Pourtant, chaque mois, près de 1 200 nouveaux établissements ouvrent leurs portes. La différence entre ceux qui survivent et ceux qui disparaissent ne tient pas à la qualité de la cuisine, mais à la rigueur de la préparation. Ouvrir un restaurant en 2026 demande entre <strong>80 000€ et 350 000€ d'investissement</strong> selon le concept et la localisation, une connaissance fine de la réglementation française, et surtout une obsession pour les chiffres dès le premier jour. Ce guide complet vous donne la méthode chronologique, les tableaux d'investissement actualisés et les formules à présenter à votre banquier pour mettre toutes les chances de votre côté.
+          D'après l'enquête Sine de l'INSEE, environ une entreprise sur quatre n'est plus active trois ans après sa création, et l'hébergement-restauration figure parmi les secteurs les moins pérennes. Pourtant, de nouveaux établissements ouvrent chaque mois. La différence entre ceux qui survivent et ceux qui disparaissent ne tient pas à la qualité de la cuisine, mais à la rigueur de la préparation. Ouvrir un restaurant en 2026 demande entre <strong>80 000€ et 350 000€ d'investissement</strong> selon le concept et la localisation, une connaissance fine de la réglementation française, et surtout une obsession pour les chiffres dès le premier jour. Ce guide complet vous donne la méthode chronologique, les tableaux d'investissement actualisés et les formules à présenter à votre banquier pour mettre toutes les chances de votre côté.
         </p>
 
         {/* Encadré chiffres clés */}
@@ -353,7 +353,7 @@ export default function BlogOuvrirRestaurant() {
 
           <div className="prose-content">
             <p>
-              Le local représente entre 40% et 60% du succès d'un restaurant selon une étude GIRA Conseil 2024. Un mauvais emplacement avec une cuisine excellente peut couler le projet, alors qu'un excellent emplacement avec une cuisine correcte survit. Pour autant, un loyer trop élevé étrangle la marge nette : la règle universelle du secteur est claire.
+              Le local est l'un des facteurs qui pèsent le plus sur le succès d'un restaurant. Un mauvais emplacement avec une cuisine excellente peut couler le projet, alors qu'un excellent emplacement avec une cuisine correcte survit. Pour autant, un loyer trop élevé étrangle la marge nette : la règle universelle du secteur est claire.
             </p>
           </div>
 
@@ -933,12 +933,9 @@ export default function BlogOuvrirRestaurant() {
         <section className="mb-12">
           <h2 className="text-lg font-bold text-mono-100 mb-3">Sources et références</h2>
           <ul className="text-xs text-mono-500 space-y-1.5">
-            <li>• INSEE — Démographie des entreprises de restauration, données 2024-2025</li>
-            <li>• BPI France Création — Guide créateur d'entreprise restauration</li>
-            <li>• GIRA Conseil — Étude sectorielle restauration commerciale 2025</li>
-            <li>• Fiducial Restauration — Baromètre marges restauration 2024</li>
-            <li>• SNRC (Syndicat National de la Restauration Collective) — Chiffres clés 2026</li>
-            <li>• Pôle Emploi — Métiers en tension restauration 2026</li>
+            <li>• INSEE — enquête Sine (Système d'information sur les nouvelles entreprises), pérennité à trois ans</li>
+            <li>• Bpifrance Création — fiches et guides du créateur d'entreprise</li>
+            <li>• France Travail — enquête Besoins en main-d'œuvre (BMO)</li>
           </ul>
         </section>
 

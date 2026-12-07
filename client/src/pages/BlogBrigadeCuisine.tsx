@@ -78,7 +78,7 @@ export default function BlogBrigadeCuisine() {
       logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/logo.png' },
     },
     datePublished: '2026-09-04',
-    dateModified: '2026-09-07',
+    dateModified: '2026-12-07',
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
   };
 
@@ -313,9 +313,9 @@ export default function BlogBrigadeCuisine() {
               ))}
             </div>
             <p className="text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              Selon l'INSEE, seuls deux tiers des salariés du secteur hôtellerie-restauration
-              conservent leur poste plus d'un an, et le taux de turnover y dépasse{' '}
-              <strong className="text-[#111111] dark:text-white">50 %</strong> — un écart qui fait de la restauration
+              Dans l'hôtellerie-restauration, la rotation du personnel est couramment estimée par la profession
+              au-delà de{' '}
+              <strong className="text-[#111111] dark:text-white">50 %</strong> (repère indicatif, pas une statistique officielle), ce qui fait de la restauration
               l'un des secteurs les plus instables de l'économie française. Pour une brigade de dix
               personnes soumise à ce taux, le coût de remplacement (recrutement, formation, perte de
               productivité) est estimé entre <strong className="text-[#111111] dark:text-white">15 000 et 25 000 €

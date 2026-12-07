@@ -19,7 +19,7 @@ const faqItems = [
   },
   {
     question: "Quel est le seuil de rentabilité moyen d'un restaurant en France en 2026 ?",
-    answer: "Selon les données Fiducial et GIRA 2025, un restaurant traditionnel de 60 couverts atteint son point mort entre le 200ème et le 230ème jour de l'année, soit fin juillet. Les meilleurs (top 25 %) y arrivent dès le 150ème jour (fin mai), les plus fragiles ne l'atteignent jamais. Le seuil de rentabilité mensuel moyen est de 35 000 à 55 000 EUR HT selon la taille et l'emplacement.",
+    answer: "En ordre de grandeur (repère indicatif de la profession, pas une statistique officielle), un restaurant traditionnel de 60 couverts atteint son point mort entre le 200ème et le 230ème jour de l'année, soit fin juillet. Les meilleurs (top 25 %) y arrivent dès le 150ème jour (fin mai), les plus fragiles ne l'atteignent jamais. Le seuil de rentabilité mensuel moyen est de 35 000 à 55 000 EUR HT selon la taille et l'emplacement.",
   },
   {
     question: "Comment calculer rapidement mon seuil de rentabilité ?",
@@ -99,7 +99,7 @@ const articleSchema = {
     logo: { '@type': 'ImageObject', url: 'https://www.restaumargin.fr/icon-512.png' },
   },
   datePublished: '2026-04-25',
-  dateModified: '2026-07-19',
+  dateModified: '2026-12-07',
   wordCount: 3200,
   inLanguage: 'fr-FR',
   mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.restaumargin.fr/blog/seuil-rentabilite-restaurant' },
@@ -157,7 +157,7 @@ export default function BlogSeuilRentabilite() {
         date="Mai 2026"
         title="Seuil de rentabilité restaurant : guide complet 2026"
         accentWord="seuil de rentabilité"
-        subtitle="60 % des restaurants ferment dans les 3 premières années. La cause N°1 : ne pas connaître son point mort. Voici la méthode complète, les formules, 3 exemples chiffrés et le tableau de bord à mettre en place."
+        subtitle="Environ une entreprise sur quatre n'est plus active trois ans après sa création (INSEE, enquête Sine). Ne pas connaître son point mort est l'un des pièges les plus fréquents. Voici la méthode complète, les formules, 3 exemples chiffrés et le tableau de bord à mettre en place."
       />
 
       {/* Body */}
@@ -245,8 +245,8 @@ export default function BlogSeuilRentabilite() {
             </p>
             <p>
               Sous ce seuil, vous perdez de l'argent chaque jour. Au-dessus, vous commencez à dégager du bénéfice.
-              Pourtant, selon une étude Fiducial 2025, <strong>seuls 22 % des restaurateurs indépendants connaissent
-              précisément leur seuil de rentabilité</strong>. La majorité gère "au feeling" — et le réveil financier
+              Pourtant, <strong>beaucoup de restaurateurs indépendants ne connaissent pas précisément leur seuil
+              de rentabilité</strong>. Beaucoup gèrent "au feeling" — et le réveil financier
               survient souvent trop tard.
             </p>
             <p>
@@ -281,8 +281,8 @@ export default function BlogSeuilRentabilite() {
               <li><strong>Pression livraison :</strong> Uber Eats et Deliveroo prélèvent 25 à 30 % de commission sur chaque commande.</li>
             </ul>
             <p>
-              Résultat : la marge nette moyenne des restaurants français est passée de 8 % en 2019 à <strong>3,9 % en 2025</strong>
-              (source GIRA Conseil). Dans ce contexte, ne pas connaître son seuil de rentabilité, c'est conduire les yeux fermés
+              Résultat : <strong>la marge nette d'un restaurant se compte souvent en quelques points de chiffre
+              d'affaires</strong>, et quelques points de coûts en plus suffisent à l'effacer. Dans ce contexte, ne pas connaître son seuil de rentabilité, c'est conduire les yeux fermés
               sur une route de montagne.
             </p>
             <p>
@@ -623,8 +623,8 @@ export default function BlogSeuilRentabilite() {
 
           <div className="prose-content">
             <p>
-              Voici les fourchettes de seuil de rentabilité observées en France en 2026 selon le type d'établissement.
-              Données agrégées GIRA Conseil, Fiducial, INSEE.
+              Voici des fourchettes indicatives de seuil de rentabilité selon le type d'établissement
+              (ordres de grandeur de la profession, pas une statistique officielle : calculez toujours le vôtre).
             </p>
           </div>
 

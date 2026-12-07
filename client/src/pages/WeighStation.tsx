@@ -213,7 +213,7 @@ function saveRecipeSessions(sessions: RecipeSession[]) {
 
 // Steps for the workflow
 const STEPS = [
-  { num: 1, label: 'Ingredient', icon: Search },
+  { num: 1, label: 'Ingrédient', icon: Search },
   { num: 2, label: 'Tare', icon: RotateCcw },
   { num: 3, label: 'Peser', icon: Scale },
   { num: 4, label: 'Action', icon: Package },
@@ -353,6 +353,7 @@ export default function WeighStation() {
 
   const searchRef = useRef<HTMLInputElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const zoneCadranRef = useRef<HTMLDivElement>(null);
 
   // Load ingredients
   useEffect(() => {
@@ -479,7 +480,7 @@ export default function WeighStation() {
   function handleTareFromProfile(profile: TareProfile) {
     setTare(profile.weightGrams / 1000);
     setShowTareProfiles(false);
-    showToast(`Tare "${profile.name}" appliquee (${profile.weightGrams}g)`, 'success');
+    showToast(`Tare "${profile.name}" appliquée (${profile.weightGrams} g)`, 'success');
   }
 
   function handleReset() {
@@ -632,6 +633,15 @@ export default function WeighStation() {
     setQuickMode(false);
     addToRecent(ing.id);
     setRecentIngredientIds(loadRecentIngredients());
+    // Téléphone et tablette portrait : le cadran est au-dessus de la liste, on y remonte.
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      requestAnimationFrame(() => zoneCadranRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+  }
+
+  function allerAuChoixIngredient() {
+    searchRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    searchRef.current?.focus({ preventScroll: true });
   }
 
   // Daily stats
@@ -710,9 +720,10 @@ export default function WeighStation() {
   const filteredIngredients = displayIngredients;
 
   const isConnected = status === 'connected' || useSimulation;
-  const weightForDisplay = quickMode || !selected
+  // Virgule décimale française sur le cadran (« 1,250 kg »).
+  const weightForDisplay = (quickMode || !selected
     ? displayWeight(netWeight)
-    : `${netConverted}`;
+    : `${netConverted}`).replace('.', ',');
   const unitForDisplay = quickMode || !selected ? displayUnit : (selected?.unit ?? displayUnit);
 
   // Status label helper
@@ -1300,7 +1311,7 @@ export default function WeighStation() {
 
       {/* ===== STEP INDICATOR (only for peser tab, hidden in kiosk) ===== */}
       {mainTab === 'peser' && !quickMode && !kioskMode && (
-        <div className="flex items-center justify-between sm:justify-center gap-1 px-3 sm:px-4 py-3 bg-mono-1000/50 dark:bg-mono-50/50 border-b border-mono-900 dark:border-mono-200/60">
+        <div className="hidden sm:flex items-center justify-between sm:justify-center gap-1 px-3 sm:px-4 py-3 bg-mono-1000/50 dark:bg-mono-50/50 border-b border-mono-900 dark:border-mono-200/60">
           {STEPS.map((step, idx) => {
             const active = currentStep === step.num;
             const done = currentStep > step.num;
@@ -1627,13 +1638,13 @@ export default function WeighStation() {
                 ))}
                 {displayIngredients.length === 0 && (search || categoryFilter) && (
                   <div className="text-center py-8">
-                    <p className="text-[#6B7280] dark:text-mono-700 text-sm">Aucun resultat</p>
+                    <p className="text-[#6B7280] dark:text-mono-700 text-sm">Aucun résultat</p>
                     {categoryFilter && (
                       <button
                         onClick={() => setCategoryFilter(null)}
-                        className="mt-2 text-xs text-teal-400 hover:underline"
+                        className="mt-2 px-3 min-h-[44px] text-sm text-teal-700 dark:text-teal-400 hover:underline"
                       >
-                        Voir tous les ingredients
+                        Voir tous les ingrédients
                       </button>
                     )}
                   </div>
@@ -1643,7 +1654,7 @@ export default function WeighStation() {
           )}
 
           {/* CENTER: Scale display */}
-          <div className={`flex-1 flex flex-col items-center justify-center gap-3 sm:gap-5 px-3 sm:px-4 py-4 sm:py-6 relative overflow-hidden ${kioskMode ? 'gap-6' : ''}`}>
+          <div ref={zoneCadranRef} className={`order-first lg:order-none scroll-mt-2 flex-1 flex flex-col items-center justify-center gap-3 sm:gap-5 px-3 sm:px-4 py-4 sm:py-6 relative overflow-hidden ${kioskMode ? 'gap-6' : ''}`}>
             {/* Kiosk: quick ingredient selector */}
             {kioskMode && (
               <div className="w-full max-w-2xl flex items-center gap-2">
@@ -1696,15 +1707,15 @@ export default function WeighStation() {
             <div className={`text-center flex flex-col items-center justify-center ${kioskMode ? 'min-h-[40px]' : 'min-h-[60px]'}`}>
               {quickMode ? (
                 <div>
-                  <p className={`text-amber-400 uppercase tracking-widest font-medium ${kioskMode ? 'text-base' : 'text-sm'}`}>Pesee rapide</p>
+                  <p className={`text-amber-400 uppercase tracking-widest font-medium ${kioskMode ? 'text-base' : 'text-sm'}`}>Pesée rapide</p>
                   {!kioskMode && <p className="text-[#9CA3AF] dark:text-mono-500 text-xs mt-1">Pesez sans sélectionner d'ingrédient</p>}
                 </div>
               ) : selected ? (
                 <div>
-                  {!kioskMode && <p className="text-[#9CA3AF] dark:text-mono-500 text-[10px] uppercase tracking-[0.2em]">Ingrédient sélectionné</p>}
+                  {!kioskMode && <p className="text-[#737373] dark:text-mono-500 text-xs uppercase tracking-[0.2em]">Ingrédient sélectionné</p>}
                   <p className={`font-bold text-mono-100 dark:text-white mt-0.5 ${kioskMode ? 'text-3xl' : 'text-2xl'}`}>{selected.name}</p>
                   <div className="flex items-center justify-center gap-3 mt-1">
-                    <span className={`inline-block px-2 py-0.5 rounded border ${getCategoryColor(selected.category)} ${kioskMode ? 'text-xs' : 'text-[10px]'}`}>
+                    <span className={`inline-block px-2 py-0.5 rounded border ${getCategoryColor(selected.category)} text-xs`}>
                       {selected.category}
                     </span>
                     <span className={`text-teal-400 font-medium ${kioskMode ? 'text-sm' : 'text-xs'}`}>
@@ -1713,9 +1724,9 @@ export default function WeighStation() {
                   </div>
                   <div className="mt-1.5">
                     {loadingStock ? (
-                      <span className="text-[11px] text-[#6B7280] dark:text-mono-700">Chargement stock...</span>
+                      <span className="text-xs text-[#6B7280] dark:text-mono-700">Chargement du stock…</span>
                     ) : ingredientStock ? (
-                      <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                      <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                         ingredientStock.stock <= 0 ? 'bg-red-900/40 text-red-400' :
                         ingredientStock.stock < 2 ? 'bg-amber-900/40 text-amber-400' :
                         'bg-emerald-900/30 text-emerald-400'
@@ -1723,15 +1734,32 @@ export default function WeighStation() {
                         Stock : {ingredientStock.stock.toFixed(2)} {ingredientStock.unit}
                       </span>
                     ) : (
-                      <span className="text-[11px] text-[#6B7280] dark:text-mono-700">Pas de stock enregistre</span>
+                      <span className="text-xs text-[#6B7280] dark:text-mono-700">Pas de stock enregistré</span>
                     )}
                   </div>
                 </div>
               ) : (
                 <div>
-                  <p className={`text-[#6B7280] dark:text-mono-700 px-2 text-center ${kioskMode ? 'text-lg' : 'text-sm sm:text-base'}`}>
+                  <p className={`text-[#6B7280] dark:text-mono-700 px-2 text-center ${kioskMode ? 'text-lg' : 'hidden lg:block text-base'}`}>
                     {kioskMode ? 'Recherchez un ingrédient ci-dessus' : 'Sélectionnez un ingrédient ou utilisez la pesée rapide'}
                   </p>
+                  {/* Téléphone et tablette portrait : le cadran est en tête, la liste dessous. */}
+                  {!kioskMode && (
+                    <div className="lg:hidden flex flex-wrap items-center justify-center gap-2">
+                      <button
+                        onClick={allerAuChoixIngredient}
+                        className="flex items-center gap-2 px-5 min-h-[52px] rounded-xl bg-[#111111] dark:bg-white text-white dark:text-[#111111] text-base font-semibold transition-all active:scale-95"
+                      >
+                        <Search className="w-5 h-5" /> Choisir un ingrédient
+                      </button>
+                      <button
+                        onClick={() => { setQuickMode(true); setSelected(null); setSearch(''); }}
+                        className="flex items-center gap-2 px-4 min-h-[52px] rounded-xl bg-amber-50 dark:bg-amber-600/20 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40 text-base font-semibold transition-all active:scale-95"
+                      >
+                        <Zap className="w-5 h-5" /> Pesée rapide
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -1823,7 +1851,7 @@ export default function WeighStation() {
                       : 'none',
                   }}
                 >
-                  {netWeight <= 0 ? '0.000' : weightForDisplay}
+                  {netWeight <= 0 ? (unitForDisplay === 'g' ? '0' : '0,000') : weightForDisplay}
                 </span>
                 <span
                   className={`font-bold transition-colors duration-500 ${
@@ -1844,7 +1872,7 @@ export default function WeighStation() {
               {tare > 0 && (
                 <div className="relative z-10 mt-2 flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/15">
                   <RotateCcw className="w-3 h-3 text-amber-400/60" />
-                  <span className="text-[10px] text-amber-400/70 font-medium tracking-wide">TARE {(tare * 1000).toFixed(0)}g</span>
+                  <span className="text-xs text-amber-400/80 font-medium tracking-wide">TARE {(tare * 1000).toFixed(0)} g</span>
                 </div>
               )}
             </div>
@@ -1871,7 +1899,7 @@ export default function WeighStation() {
                 <button
                   key={u}
                   onClick={() => setDisplayUnit(u)}
-                  className={`px-3 sm:px-5 py-2 rounded-lg font-bold transition-all ${kioskMode ? 'min-h-[56px] text-base' : 'min-h-[48px] text-sm'} ${
+                  className={`min-w-[48px] px-3 sm:px-5 py-2 rounded-lg font-bold transition-all ${kioskMode ? 'min-h-[56px] text-base' : 'min-h-[48px] text-sm'} ${
                     displayUnit === u
                       ? 'bg-emerald-600 text-white shadow-md'
                       : 'text-[#9CA3AF] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white hover:bg-mono-950 dark:hover:bg-[#171717]/60'
@@ -1995,11 +2023,12 @@ export default function WeighStation() {
             )}
 
             {/* Action buttons */}
-            <div className={`flex flex-wrap justify-center gap-2 sm:gap-3 w-full px-1 ${kioskMode ? 'max-w-2xl gap-4' : 'max-w-lg'}`}>
+            {/* Valider en grand sur toute la largeur ; Tare et Effacer dessous, à parts égales. */}
+            <div className={`grid grid-cols-2 gap-2 sm:gap-3 w-full px-1 ${kioskMode ? 'max-w-2xl gap-4' : 'max-w-lg'}`}>
               <button
                 onClick={handleTare}
                 disabled={currentWeight <= 0}
-                className={`flex items-center gap-2 bg-mono-1000 dark:bg-mono-50 hover:bg-mono-950 dark:hover:bg-[#171717] disabled:opacity-30 disabled:cursor-not-allowed rounded-2xl font-semibold text-mono-100 dark:text-white transition-all active:scale-95 border border-mono-900 dark:border-mono-200/50 ${
+                className={`order-2 flex items-center justify-center gap-2 bg-mono-1000 dark:bg-mono-50 hover:bg-mono-950 dark:hover:bg-[#171717] disabled:opacity-50 disabled:cursor-not-allowed rounded-2xl font-semibold text-mono-100 dark:text-white transition-all active:scale-95 border border-mono-900 dark:border-mono-200/50 ${
                   kioskMode ? 'px-8 py-5 min-h-[64px] text-lg' : 'px-4 sm:px-6 py-3 sm:py-4 min-h-[48px] sm:min-h-[56px] text-sm sm:text-base'
                 }`}
               >
@@ -2009,14 +2038,14 @@ export default function WeighStation() {
               <button
                 onClick={handleValidate}
                 disabled={(!selected && !quickMode) || netConverted <= 0 || saving}
-                className={`flex items-center gap-2 disabled:opacity-30 disabled:cursor-not-allowed rounded-2xl font-bold text-white transition-all active:scale-95 shadow-lg border ${
+                className={`order-1 col-span-2 flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed rounded-2xl font-bold text-white transition-all active:scale-95 shadow-lg border ${
                   selected && !quickMode ? (
                     stockMode === 'add' ? 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-900/30 border-emerald-500/30' :
                     stockMode === 'set' ? 'bg-teal-600 hover:bg-teal-500 shadow-teal-900/30 border-teal-500/30' :
                     'bg-red-600 hover:bg-red-500 shadow-red-900/30 border-red-500/30'
                   ) : 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-900/30 border-emerald-500/30'
                 } ${
-                  kioskMode ? 'px-14 py-5 min-h-[64px] text-2xl' : 'px-6 sm:px-10 py-4 min-h-[56px] text-base sm:text-lg'
+                  kioskMode ? 'px-14 py-5 min-h-[72px] text-2xl' : 'px-6 sm:px-10 py-4 min-h-[64px] text-lg sm:text-xl'
                 }`}
               >
                 {selected && !quickMode ? (
@@ -2026,10 +2055,10 @@ export default function WeighStation() {
                 ) : (
                   <Check className={kioskMode ? 'w-8 h-8' : 'w-6 h-6'} />
                 )}
-                {saving ? 'Sauvegarde...' : (
+                {saving ? 'Enregistrement…' : (
                   selected && !quickMode ? (
                     stockMode === 'add' ? 'Ajouter au stock' :
-                    stockMode === 'set' ? 'Definir le stock' :
+                    stockMode === 'set' ? 'Définir le stock' :
                     'Retirer du stock'
                   ) : 'Valider'
                 )}
@@ -2037,11 +2066,11 @@ export default function WeighStation() {
 
               <button
                 onClick={handleReset}
-                className={`flex items-center gap-2 bg-mono-1000 dark:bg-mono-50 hover:bg-mono-950 dark:hover:bg-[#171717] rounded-2xl font-semibold text-mono-100 dark:text-white transition-all active:scale-95 border border-mono-900 dark:border-mono-200/50 ${
+                className={`order-3 flex items-center justify-center gap-2 bg-mono-1000 dark:bg-mono-50 hover:bg-mono-950 dark:hover:bg-[#171717] rounded-2xl font-semibold text-mono-100 dark:text-white transition-all active:scale-95 border border-mono-900 dark:border-mono-200/50 ${
                   kioskMode ? 'px-8 py-5 min-h-[64px] text-lg' : 'px-4 sm:px-6 py-3 sm:py-4 min-h-[48px] sm:min-h-[56px] text-sm sm:text-base'
                 }`}
               >
-                <RotateCcw className={kioskMode ? 'w-6 h-6' : 'w-5 h-5'} /> Reset
+                <X className={kioskMode ? 'w-6 h-6' : 'w-5 h-5'} /> Effacer
               </button>
             </div>
           </div>
@@ -2072,7 +2101,7 @@ export default function WeighStation() {
                   <div className="flex flex-col items-center justify-center py-12 text-[#9CA3AF] dark:text-mono-500">
                     <Scale className="w-8 h-8 mb-2 opacity-40" />
                     <p className="text-sm">Aucune pesée</p>
-                    <p className="text-[10px] mt-1">Les pesées apparaîtront ici</p>
+                    <p className="text-xs mt-1">Les pesées apparaîtront ici</p>
                   </div>
                 )}
                 {/* Group history by date */}
@@ -2170,27 +2199,27 @@ export default function WeighStation() {
 
               {/* Daily stats footer - premium */}
               <div className="px-3 py-3 border-t border-mono-900 dark:border-mono-200/60 bg-mono-1000/80 dark:bg-mono-50/80">
-                <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider font-bold mb-2">Statistiques du jour</p>
+                <p className="text-xs text-[#737373] dark:text-mono-500 uppercase tracking-wider font-bold mb-2">Statistiques du jour</p>
                 <div className="grid grid-cols-3 gap-2">
                   <div className="text-center px-2 py-2 rounded-xl bg-white dark:bg-mono-50/50 border border-mono-900 dark:border-mono-200/40">
                     <p className="text-lg font-black text-emerald-400 tabular-nums" style={{ fontFamily: 'ui-monospace, monospace' }}>{todayStats.totalWeighs}</p>
-                    <p className="text-[9px] text-[#9CA3AF] dark:text-mono-500 font-medium">Pesées</p>
+                    <p className="text-xs text-[#737373] dark:text-mono-500 font-medium">Pesées</p>
                   </div>
                   <div className="text-center px-2 py-2 rounded-xl bg-white dark:bg-mono-50/50 border border-mono-900 dark:border-mono-200/40">
                     <p className="text-lg font-black text-teal-400 tabular-nums" style={{ fontFamily: 'ui-monospace, monospace' }}>{todayStats.totalKg}</p>
-                    <p className="text-[9px] text-[#9CA3AF] dark:text-mono-500 font-medium">kg total</p>
+                    <p className="text-xs text-[#737373] dark:text-mono-500 font-medium">kg total</p>
                   </div>
                   <div className="text-center px-2 py-2 rounded-xl bg-white dark:bg-mono-50/50 border border-mono-900 dark:border-mono-200/40">
                     <p className="text-lg font-black text-amber-400 tabular-nums" style={{ fontFamily: 'ui-monospace, monospace' }}>{todayStats.totalValue}</p>
-                    <p className="text-[9px] text-[#9CA3AF] dark:text-mono-500 font-medium">{getCurrencySymbol()}</p>
+                    <p className="text-xs text-[#737373] dark:text-mono-500 font-medium">{getCurrencySymbol()}</p>
                   </div>
                 </div>
                 {todayStats.mostWeighedName && (
                   <div className="mt-2 flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white dark:bg-mono-50/50 border border-mono-900 dark:border-mono-200/40">
                     <BarChart3 className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-                    <span className="text-[10px] text-[#9CA3AF] dark:text-mono-500">Plus pese:</span>
-                    <span className="text-[10px] font-bold text-mono-100 dark:text-white truncate">{todayStats.mostWeighedName}</span>
-                    <span className="text-[10px] text-purple-400 font-bold shrink-0">x{todayStats.mostWeighedCount}</span>
+                    <span className="text-xs text-[#737373] dark:text-mono-500">Le plus pesé :</span>
+                    <span className="text-xs font-bold text-mono-100 dark:text-white truncate">{todayStats.mostWeighedName}</span>
+                    <span className="text-xs text-purple-400 font-bold shrink-0">×{todayStats.mostWeighedCount}</span>
                   </div>
                 )}
               </div>

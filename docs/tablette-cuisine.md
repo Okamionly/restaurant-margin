@@ -113,3 +113,36 @@ Corrigé dans `WeighStation.tsx` :
 Prochaine étape Balance (jeudi) : la liste d'ingrédients ne montre que 2-3 lignes au téléphone
 sous les filtres (envisager de replier les catégories) ; le cadran garde « 0.000 » (point) ; le
 cadran reste sombre en thème clair (choix à confirmer avec le fondateur).
+
+### 2026-12-07 (lundi) — Balance : le cadran passe en tête
+
+Mesure (Balance, 360 / 390 / tablette 800) :
+
+| Indicateur | Avant | Après |
+|---|---|---|
+| Cibles tactiles < 44 px | 3 / 3 / 0 | 0 / 0 / 0 |
+| Textes < 12 px | 4 / 4 / 4 | 0 / 0 / 0 |
+
+Factures (5/5/21) et Cuisine (6/6/22) inchangées. Aucun débordement, aucune erreur JS.
+
+Vu sur les captures AVANT : au téléphone, le cadran de poids n'apparaissait qu'après 7 bandeaux
+(en-tête, onglets, étapes 1-5 sans libellé, actions rapides, recherche, consigne), donc hors de
+l'écran ; Tare désactivée presque invisible ; « 0.000 » avec un point ; boutons d'unité de 32 px.
+
+Ce qui a changé (`WeighStation.tsx`) :
+- **Sous 1024 px (téléphone, tablette portrait), le cadran passe en tête** de l'onglet Peser ;
+  la liste d'ingrédients et l'historique suivent. Toutes les fonctions sont conservées.
+- À la place de la consigne : deux gros boutons, **« Choisir un ingrédient »** (descend à la
+  recherche et l'active) et **« Pesée rapide »**. Choisir un ingrédient ramène au cadran.
+- Actions : **Valider en pleine largeur (64 px)**, Tare et Effacer dessous à parts égales ;
+  « Reset » → « Effacer » ; Tare désactivée lisible (opacité 50 %).
+- Étapes 1-5 masquées au téléphone (simples chiffres sans libellé) ; conservées dès 640 px.
+- Cadran : « 0 » en grammes, « 0,000 » sinon, virgule décimale sur les poids.
+- Boutons d'unité ≥ 48 px ; statistiques du jour, historique vide, tare, catégorie et stock
+  passés de 9-11 px à 12 px ; accents (Ingrédient, Pesée rapide, Aucun résultat, Définir le
+  stock, Pas de stock enregistré, Le plus pesé…).
+
+Prochaine étape Balance (jeudi) : capture avec un ingrédient sélectionné et un poids simulé
+(la mesure n'a pas d'ingrédients : vérifier la carte de stock et l'aperçu sous le cadran) ;
+bouton d'effacement de la recherche trop petit (≈ 22 px) ; décision du fondateur sur le cadran
+sombre en thème clair.

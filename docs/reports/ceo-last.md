@@ -1,59 +1,72 @@
-# Digest RestauMargin — 2026-12-06
+# Digest RestauMargin — 2026-12-07
 
 ## Santé — site, base, IA, CI
 
 | Service    | État |
 |------------|------|
 | Site web   | ✅ ok |
-| Database   | ✅ ok |
+| Base de données | ✅ ok |
 | IA         | ✅ ok (claude-sonnet-4-6) |
-| API        | ✅ ok — responseTime 534 ms |
-| CI         | ✅ vert — 3 derniers runs "Taches automatiques RestauMargin" : success (caf9bae) |
+| API        | ✅ ok |
+| Temps de réponse | 718 ms |
 
-Aucune anomalie détectée. Uptime stable.
+CI GitHub Actions : 3 derniers runs sur `main` → **success** (sha `a1783d1`)
 
-## Chiffres
+## Chiffres — MRR, inscriptions 24h, essais, commits 24h
 
 | Indicateur | Valeur |
 |---|---|
-| MRR | 0 € (J+72 sans abonné payant depuis correction 2026-09-25) |
-| Nouveaux inscrits 24h | 0 |
-| Utilisateurs totaux | 21 |
-| Essais actifs | 0 |
+| MRR | 0 € |
+| ARR | 0 € |
+| Abonnés Pro | 0 |
+| Abonnés Business | 0 |
+| Trials actifs | 0 |
 | Leads qualifiés | 0 |
-| Commits 24h | 10 |
+| Nouveaux inscrits (24h) | 0 |
+| Utilisateurs totaux | 21 |
+| Recettes créées | 64 |
+| Ingrédients référencés | 442 |
+| Commits (24h) | 14 |
+
+> J+73 sans abonné payant (correction mesure Stripe du 2026-09-25 : MRR réinitialisé à 0 ce jour-là).
 
 ## Rapports C-suite
 
 | Agent | Date rapport | Statut |
 |-------|-------------|--------|
-| CTO   | 2026-12-05 | ✅ récent — santé verte, CI verte |
-| CMO   | 2026-12-05 | ✅ récent — post social publié (thème : réduction gaspillage) |
-| CFO   | 2026-12-05 | ✅ récent — alerte MRR=0, J+71 sans abonné |
-| COO   | 2026-12-05 | ✅ récent — services OK, CI verte |
-| QA    | 2026-12-05 | ✅ récent — 15/15 pages HTTP 200, 0 H1 manquant |
+| CTO   | 2026-12-06  | ✅ à jour |
+| CMO   | 2026-12-06  | ✅ à jour |
+| CFO   | 2026-12-06  | ✅ à jour |
+| COO   | 2026-12-06  | ✅ à jour |
+| QA    | 2026-12-06  | ✅ à jour |
 
-Tous les agents ont rapporté hier (2026-12-05) — aucun en panne.
+Tous les agents ont rapporté hier (< 48h). Pipeline nominal.
 
 ## Actions des agents (24h)
 
-- **bug-fixer** : remplacement de `alert()` natif par bannière inline dans `PublicMenu.tsx` — commit `f4a9afc`
-- **CTO** : audit quotidien — commit `f3b7534`
-- **CMO** : post social + analyse marché — commit `cf7a513`
-- **CFO** : analyse financière quotidienne — commit `4597602`
-- **COO** : rapport opérationnel — commit `59bcc4c`
-- **QA** : tests quotidiens (15/15 pages OK) — commit `caf9bae`
-- **SEO** : rapport quotidien — commit `028525c`
-- **perf** : Sentry sans tracing pour réduire bundle.min.js — commit `e88368c`
+Les 14 commits de la journée couvrent :
+- `fix(balance)` : station Balance lisible au téléphone (en-tête, onglets, étapes, catégories fusionnées, accents, prix à la française)
+- `feat(site)` : site public utilisable au doigt — curseurs tactiles, fil d'Ariane unique, liens 44 px
+- `chore(tablette)` : outil de mesure mobile des 3 stations + journal de bord tablette cuisine
+- `feat(recettes)` : menu du jour entrée + plat + dessert avec fiche de création
+- `fix(ux)` : remplacer `window.confirm()` par confirmation inline dans DlcTracker
+- `seo(eat)` : sources non vérifiables retirées (formation personnel, FAQ marge)
+- `docs(seo)` : bilan semaine 49
+- Rapports cto, cmo, cfo, coo, qa, ceo du 2026-12-06
 
 ## Top 3 actions du jour
 
-1. **fix(ux) PublicMenu** — `alert()` natif remplacé par bannière verte non bloquante (fr/en/es/ar) — amélioration UX page client publique exposée
-2. **perf Sentry** — chargement différé (premier temps mort), suppression tracing inutile — impact bundle
-3. **Post CMO** — contenu social axé réduction gaspillage + CTA calculateur food cost gratuit
+1. **Mobile/tablette** : station Balance remise en forme tactile complète + journal de bord cuisine — priorité opérationnelle directe pour les brigades.
+2. **UX** : suppression des `window.confirm()` natifs — expérience plus propre sur mobile.
+3. **SEO/EAT** : sources non vérifiables retirées — conformité du contenu améliorée.
 
 ## Risques
 
-- **MRR = 0 €, J+72** : aucun abonné payant depuis la correction de mesure du 2026-09-25. Base d'utilisateurs figée à 21 comptes, zéro trial actif, zéro lead entrant. Risque principal : absence totale de conversion malgré un produit fonctionnel.
-- **Acquisition bloquée** : 0 nouvel utilisateur sur 24h. Le contenu SEO (blog) continue de s'enrichir mais aucun signal de trafic entrant dans les données disponibles.
-- **Aucun abonnement actif** : sans premier abonné payant, la viabilité du produit reste non prouvée.
+| Risque | Niveau | Note |
+|--------|--------|------|
+| 0 inscrit en 24h | 🔴 Critique | Base figée à 21 utilisateurs, aucune acquisition organique visible |
+| 0 trial actif | 🔴 Critique | Pipeline conversion vide : aucun prospect en cours d'évaluation |
+| J+73 sans MRR | 🔴 Critique | Viabilité financière absente — aucun revenu Stripe |
+| Actions docs/actions/ | 🟡 Mineur | Derniers journaux datent d'août 2026 — agents blog hors boucle |
+
+> **Action recommandée** : plan acquisition à lancer. Le produit est stabilisé (CI vert, mobile opérationnel, SEO sain) mais aucune traction commerciale.

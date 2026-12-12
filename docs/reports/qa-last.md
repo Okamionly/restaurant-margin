@@ -1,6 +1,11 @@
-# Rapport QA — 2026-12-11
+# Rapport QA — 2026-12-12
 
-## Pages HTTP (15/15 OK)
+**Heure** : 2026-12-12T19:23 UTC  
+**Résultat global** : ✅ TOUT OK
+
+---
+
+## 1. Tests HTTP — Pages (15/15 OK)
 
 | Code | H1 | URL |
 |------|----|-----|
@@ -20,32 +25,36 @@
 | 200 | 1 | /guide-marge/pizzeria |
 | 200 | 1 | /guide-marge/brasserie |
 
-**H1 manquants : 0**
+**H1 manquants** : aucun  
+**Pages en erreur** : aucune
 
-## API
+---
+
+## 2. Tests API
 
 | Test | Attendu | Résultat |
 |------|---------|----------|
-| POST /api/auth/login (mauvais mdp) | 401 | ✅ 401 |
+| POST /api/auth/login (mauvais identifiants) | 401 | ✅ 401 |
 | GET /api/health?deep=1 — database | ok | ✅ ok |
 | GET /api/health?deep=1 — ai | ok | ✅ ok (claude-sonnet-4-6) |
 
-## CI (derniers passages sur main)
+---
+
+## 3. CI — Derniers passages sur main
 
 | Workflow | Conclusion | SHA | Titre |
 |----------|-----------|-----|-------|
-| CI | success | 51f202d | cfo: analyse quotidienne |
-| Taches automatiques RestauMargin | success | 31d3989 | Taches automatiques RestauMargin |
-| Taches automatiques RestauMargin | success | 31d3989 | Taches automatiques RestauMargin |
-| Taches automatiques RestauMargin | success | 31d3989 | Taches automatiques RestauMargin |
-| Taches automatiques RestauMargin | success | 31d3989 | Taches automatiques RestauMargin |
+| CI | success | a489785 | cfo: analyse quotidienne |
+| Taches automatiques RestauMargin | success | f5241da | Taches automatiques RestauMargin |
+| CI | success | f5241da | cto: audit quotidien |
+| CI | success | e6a030f | feat(cuisine): mode kiosque, onglets de statut... |
+| CI | success | ac485dc | coo: operations |
 
-## Résumé
+**Dernier commit sur main** : a489785 — CI success  
+**Régression CI** : aucune
 
-- Pages OK : **15/15**
-- H1 manquants : **0**
-- API login 401 : **OK**
-- Santé base + IA : **OK**
-- CI sur main : **tout en succès**
+---
 
-**Aucune régression détectée.**
+## Conclusion
+
+Aucune régression détectée. Aucune notification envoyée.

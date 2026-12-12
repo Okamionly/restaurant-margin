@@ -1,69 +1,71 @@
-# Audit CTO — 2026-12-07
+# Audit CTO — 2026-12-12
 
-## Santé globale : 🟢 VERT
+## Santé production : 🟢 VERT
 
-| Service    | État |
-|------------|------|
-| Database   | ✅ ok |
-| AI         | ✅ ok (claude-sonnet-4-6) |
-| API        | ✅ ok |
-| Site web   | ✅ joignable |
+| Service    | Statut | Détail                   |
+|------------|--------|--------------------------|
+| database   | ✅ ok  |                          |
+| ai         | ✅ ok  | claude-sonnet-4-6        |
+| api        | ✅ ok  | responseTime 677 ms      |
+| site       | ✅ ok  | restaumargin.fr joignable |
 
-Uptime : 1 j — Temps de réponse health : 699 ms (stable, -48 ms vs hier)
+## CI (source de vérité) : 🟢 VERT
 
-## CI — 🟢 VERT
-
-Tous les workflows récents sur `main` sont en succès :
-
-| Run ID       | Workflow                      | Résultat | SHA     | Titre |
-|--------------|-------------------------------|----------|---------|-------|
-| 47816877097  | CI                            | success  | 912f865 | feat(balance): cadran en tête |
-| 47798158580  | CI                            | success  | 2a19d1d | coo: operations |
-| 47783113116  | Taches automatiques           | success  | e6f7671 | — |
-| 47778304697  | CI                            | success  | e6f7671 | docs(seo): rapport quotidien |
-| 47777714453  | CI                            | success  | fca65d9 | seo(sources): chiffres retirés |
-| 47769934403  | CI                            | success  | 1f09148 | cmo: post + analyse |
-| 47768683884  | CI                            | success  | 8402c56 | mrr: rapport hebdo |
-| 47754079492  | CI                            | success  | 6589505 | ceo: digest quotidien |
-
-Aucun job rouge détecté.
+Dernier run : `e6a030f` — **CI ✅ success**  
+10 runs consécutifs sur main : tous `success`.  
+Aucun job rouge.
 
 ## Métriques
 
-| Métrique             | Valeur    | vs hier   |
-|----------------------|-----------|-----------|
-| Pages frontend       | 188       | =         |
-| LOC frontend (tsx/ts)| 205 708   | —         |
-| LOC api/index.ts     | 7 855     | =         |
-| Commits (24 h)       | 14        | +3        |
-| TODO/FIXME/HACK      | 0         | =         |
+| Indicateur         | Valeur    |
+|--------------------|-----------|
+| Pages frontend     | 188       |
+| LOC totales (TS)   | 229 064   |
+| api/index.ts       | 7 855 LOC |
+| AppLayout.tsx      | 1 035 LOC |
+| App.tsx            | 440 LOC   |
+| Commits (24 h)     | 10        |
 
-## Activité du jour — commits notables (14 commits)
-
-- **feat(balance)** : cadran en tête au téléphone, Valider pleine largeur, textes 12 px
-- **fix(balance)** : station Balance lisible au téléphone (en-tête, onglets, étapes, catégories fusionnées)
-- **feat(site)** : site public utilisable au doigt — curseurs tactiles, fil d'Ariane unique, liens 44 px
-- **feat(recettes)** : menu du jour entrée + plat + dessert avec fiche de création
-- **chore(tablette)** : outil de mesure mobile des 3 stations + journal de bord tablette cuisine
-- **seo(sources)** : chiffres non vérifiables retirés de 6 articles
-
-Journée dense : focus UX mobile/tablette (station Balance, site public) + nouvelle feature recettes.
+### Commits des dernières 24 h
+- `e6a030f` feat(cuisine): mode kiosque, onglets de statut au doigt et menu Plus sur les cartes
+- `ac485dc` coo: operations
+- `b9b9525` docs: bug-fixer log 2026-12-12
+- `4ab1e0c` fix(dlc-tracker): réinitialise le formulaire à la fermeture
+- `7490f90` docs(seo): rapport quotidien 2026-12-12
+- `bf74174` perf(seo): gtag.js charge après load (au lieu du head)
+- `b6f1ed9` cmo: post + analyse 2026-12-12
+- `795ee7a` ceo: digest quotidien
+- `d6684cb` qa: tests quotidiens
+- `51f202d` cfo: analyse quotidienne
 
 ## Dette technique — Top 3
 
-1. **`api/index.ts` monolithique — 7 855 LOC** (priorité haute)  
-   Fichier unique contenant toutes les routes API. Risque de collisions en cas de travail multi-agent, lisibilité dégradée, difficile à maintenir. À découper en modules `api/routes/*.ts` par domaine fonctionnel.
+1. **`api/index.ts` (7 855 LOC) — fichier monolithique critique**  
+   Toute la logique API dans un seul fichier. Risque de merge conflict permanent,
+   tests unitaires impossibles, onboarding difficile. Refactoring prioritaire
+   en modules `api/routes/` déjà partiellement amorcé.
 
-2. **Pas de tests unitaires visibles côté frontend**  
-   La CI passe mais elle ne contient pas de tests unitaires React. Toute régression de composant passe entre les mailles. Prioriser les hooks critiques (`useTranslation`, auth flow) et les calculs de marge.
+2. **`AppLayout.tsx` (1 035 LOC) — sidebar + routing + logique mixés**  
+   La sidebar, le routing applicatif et certains états globaux cohabitent.
+   À découper : `Sidebar.tsx`, `AppRoutes.tsx`, logique état dans hooks dédiés.
 
-3. **`lazyRetry` non vérifié dans les nouveaux imports**  
-   Plusieurs pages récentes à vérifier : s'assurer que tous les imports dans `AppLayout.tsx` utilisent bien `lazyRetry` et non `React.lazy` direct, pour la résilience en cas d'erreur réseau.
+3. **Absence de TODO/FIXME détectés** (0 occurrences dans le scan)  
+   Aucune dette marquée explicitement — ce qui peut indiquer soit un code propre,
+   soit un manque de marquage des problèmes connus. À surveiller lors des reviews.
 
-## Refacto prioritaire
+## Refactoring prioritaire
 
-**Découper `api/index.ts`** : extraire les routes par domaine (recettes, balance, mercuriale, auth, ai) vers `api/routes/`. L'architecture cible existe déjà partiellement (`api/routes/auth.ts`, `mercuriale.ts`, `ai.ts`). Chaque route extraite réduit le risque de merge conflit lors des passes multi-agents simultanées.
+**`api/index.ts` → découpage en routes modulaires**  
+Le fichier dépasse 7 800 lignes. Les routes `mercuriale`, `auth`, `ai` sont déjà
+dans `api/routes/` mais la majorité de la logique reste dans le monolithe.
+Plan suggéré :
+- Identifier les blocs de routes par domaine (ingredients, recipes, users, subscriptions…)
+- Extraire chacun en `api/routes/<domaine>.ts`
+- Importer dans un `api/index.ts` réduit à < 200 lignes
+- Impact : lisibilité, maintenabilité, testabilité
 
-## Conclusion
+## Évaluation globale : 🟢 VERT
 
-Journée productive sur l'UX mobile/tablette. Zéro dette technique TODO/FIXME dans le code. CI et santé entièrement verts. Le seul point de vigilance structurel reste `api/index.ts` dont la taille stagne à 7 855 LOC.
+Aucune alerte critique. CI verte, production stable, 10 commits actifs en 24 h
+(cadence soutenue). La dette principale reste le monolithe `api/index.ts` —
+sans urgence immédiate mais à planifier avant la prochaine étape de croissance.

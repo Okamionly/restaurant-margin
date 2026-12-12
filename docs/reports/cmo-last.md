@@ -1,32 +1,34 @@
-# Rapport CMO — 7 décembre 2026
+# Rapport CMO — 2026-12-12
 
-## Métriques du jour
+## Métriques (07:11 UTC)
 
 | Indicateur | Valeur |
 |---|---|
-| Utilisateurs totaux | 21 |
+| Utilisateurs total | 21 |
 | Nouveaux utilisateurs (24h) | 0 |
 | Leads qualifiés | 0 |
 | MRR estimé | 0 € |
+| ARR estimé | 0 € |
 | Abonnés Pro | 0 |
 | Abonnés Business | 0 |
 | Utilisateurs en essai | 0 |
+| Articles de blog | 64 |
 | Recettes créées | 64 |
 | Ingrédients référencés | 442 |
-| Pages Blog | 64 |
 
 ## Analyse
 
-Pas de nouveaux inscrits sur les 24 dernières heures. Le produit reste en phase d'acquisition précoce (21 comptes, 0 abonné payant). La base de contenu continue de croître (64 recettes, 442 ingrédients) ce qui indique une utilisation active des comptes existants.
+Aucun mouvement sur 24h. La base utilisateurs reste stable à 21 comptes. Aucun abonné payant à ce stade.
+
+Volume de contenu solide : 64 articles blog indexés, socle SEO en place.
 
 ## Action du jour
 
-Post social publié dans `docs/marketing/social-posts/2026-12-07.md`.
+Post social publié : food cost des fêtes de fin d'année (5 conseils concrets, CTA calculateur food cost).
+Fichier : `docs/marketing/social-posts/2026-12-12.md`
 
-Thème : maîtrise du food cost — 4 réflexes concrets, exemples chiffrés indicatifs, CTA vers le calculateur public.
+## Priorités
 
-Le post respecte la règle CLAUDE.md : aucun témoignage, aucun nombre d'utilisateurs, aucun résultat attribué à un client. Les chiffres (28-35 % food cost, 20 g de variation, 100 couverts) sont des exemples de référence du secteur, sourcéables.
-
-## Priorité à surveiller
-
-L'absence de conversion (0 essai, 0 abonné) suggère un problème d'activation plutôt que de trafic. À investiguer : tunnel d'onboarding, clarté de la proposition de valeur, friction à l'inscription.
+- Conversion : aucun lead actif, aucun essai en cours — l'enjeu est l'activation des 21 comptes existants
+- SEO : 64 pages blog, surveiller les premiers positionnements organiques
+- Acquisition : maintenir la cadence des posts sociaux, sans fabrication de preuve sociale

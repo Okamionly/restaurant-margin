@@ -153,7 +153,7 @@ export default function DlcTracker() {
             </p>
           </div>
           <button
-            onClick={() => { setShowForm(v => !v); setError(''); }}
+            onClick={() => { if (showForm) setForm(EMPTY_FORM); setShowForm(v => !v); setError(''); }}
             className="flex items-center gap-2 px-4 py-2.5 bg-teal-600 hover:bg-teal-500 text-white rounded-xl text-sm font-semibold transition-colors"
           >
             {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
@@ -248,7 +248,7 @@ export default function DlcTracker() {
               </div>
             </div>
             <div className="flex justify-end gap-3">
-              <button onClick={() => { setShowForm(false); setError(''); }} className="px-4 py-2 text-sm text-[#737373] dark:text-[#A3A3A3] hover:text-[#111111] dark:hover:text-white transition-colors">
+              <button onClick={() => { setShowForm(false); setForm(EMPTY_FORM); setError(''); }} className="px-4 py-2 text-sm text-[#737373] dark:text-[#A3A3A3] hover:text-[#111111] dark:hover:text-white transition-colors">
                 Annuler
               </button>
               <button onClick={handleAdd} className="px-5 py-2 bg-teal-600 hover:bg-teal-500 text-white rounded-xl text-sm font-semibold transition-colors">

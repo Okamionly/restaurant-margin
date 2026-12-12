@@ -146,3 +146,49 @@ Prochaine étape Balance (jeudi) : capture avec un ingrédient sélectionné et 
 (la mesure n'a pas d'ingrédients : vérifier la carte de stock et l'aperçu sous le cadran) ;
 bouton d'effacement de la recherche trop petit (≈ 22 px) ; décision du fondateur sur le cadran
 sombre en thème clair.
+
+### 2026-12-12 (samedi) — Cuisine : mode kiosque et onglets de statut
+
+Mesure (Cuisine, 360 / 390 / tablette 800) :
+
+| Indicateur | Avant | Après |
+|---|---|---|
+| Cibles tactiles < 44 px | 6 / 6 / 22 | 1 / 1 / 1 |
+| Textes < 12 px | 3 / 3 / 11 | 0 / 0 / 0 |
+
+La cible restante est le lien d'évitement « Aller au contenu principal » (invisible, clavier
+seulement). Balance (0/0/0) et Factures (5/5/21) inchangées ; site inchangé. Aucun débordement,
+aucune erreur JS. Captures complémentaires avec les données de démo (800, 390, 1280 paysage).
+
+Vu sur les captures AVANT : la bulle d'aide « Affichez les fiches techniques… » masquait la barre
+d'outils (bouton « Commande » coupé) ; au téléphone, la barre de navigation du bas et la bulle IA
+recouvraient « Données démo » ; en portrait, les trois colonnes s'empilaient (il fallait faire
+défiler toutes les « Nouvelles » pour voir ce qui était prêt) ; les actions Modifier / Scinder /
+Imprimer / Supprimer n'apparaissaient qu'au survol de la souris (introuvables au doigt) ; le menu
+des réglages s'ouvrait vers le haut, hors de l'écran, et était rogné ; « BUMP », « HOLD »,
+« RUSH HOUR », « Prets », « Tps moy », « Donnees demo » ; « cible » en 10 px gris foncé.
+
+Ce qui a changé :
+- **Mode kiosque** (`AppLayout.tsx`, `ecranKiosque`) : sur `/kitchen-mode`, ni menu latéral, ni
+  en-tête mobile, ni fil d'Ariane, ni barre du bas, ni bulle IA, ni bulle d'aide, ni enquête NPS.
+  Le retour se fait par la flèche de l'écran Cuisine.
+- **Onglets de statut sous 1024 px** (`KitchenMode.tsx`) : trois gros boutons de 64 px
+  « Nouvelles / En cours / Prêtes » avec leur compteur et leur couleur ; une seule colonne
+  affichée. On peut aussi glisser une commande sur un onglet. En paysage (≥ 1024 px), les trois
+  colonnes restent côte à côte.
+- **Bouton de statut d'un plat** : l'icône est complétée par la prochaine action écrite
+  (« Lancer », « Prêt », « Servir ») ; 84 × 64 px.
+- **Menu Plus** sur chaque carte (bouton « … » de 56 px) : Modifier, Scinder, Imprimer, Supprimer,
+  libellés, 56 px. Aucune fonction supprimée.
+- « BUMP » → « Tout envoyer », « Pause » → « Mettre en pause » (contraste relevé), « HOLD » →
+  « PAUSE », « BUMPED » → « Envoyée », « RUSH HOUR » → « Coup de feu ».
+- Réglages : bouton de 48 px libellé, menu ouvert vers le bas, entrées de 52 px ; plus de rognage.
+- Barre de stats : « En prépa », « Temps moyen », « Prêts » ; « En attente » et « Prêts » masqués
+  sous 1024 px (ils sont dans les onglets) — « Stats » n'est plus coupé.
+- Accents : préparation, prêt, allergène(s), entrée, végétarien, œufs, crustacés, céleri,
+  sésame, démo, vue complète ; noms accessibles sur les boutons icônes (son, plein écran, postes,
+  tables, retour, rappel).
+
+Prochaine étape Cuisine (mercredi) : carte au téléphone (le badge RUSH et le nom du serveur se
+replient sur trois lignes ; envisager de masquer le numéro de commande sous 400 px) ; fenêtres
+Nouvelle commande, Tables, Statistiques à vérifier au doigt. Prochain passage : dimanche, site.

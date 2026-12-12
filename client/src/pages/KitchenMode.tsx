@@ -7,7 +7,7 @@ import {
   CheckCircle2, Eye, Flame, Volume2, VolumeX, Printer,
   Star, Users, MicOff, Zap,
   SplitSquareHorizontal, BarChart3, TrendingUp, Award, Archive,
-  ShieldAlert, Megaphone, Undo2, ArrowDown, PauseCircle,
+  ShieldAlert, Megaphone, Undo2, ArrowDown, PauseCircle, MoreHorizontal,
   Settings, Edit3, Scissors, LayoutGrid, MapPin, XCircle
 } from 'lucide-react';
 import { fetchRecipes } from '../services/api';
@@ -108,12 +108,12 @@ const ALLERGEN_KEYWORDS: Record<string, string> = {
   'gluten': 'GLUTEN', 'ble': 'GLUTEN', 'lactose': 'LACTOSE', 'lait': 'LACTOSE',
   'noix': 'NOIX', 'noisette': 'NOIX', 'amande': 'NOIX',
   'arachide': 'ARACHIDES', 'arachides': 'ARACHIDES', 'cacahuete': 'ARACHIDES',
-  'oeuf': 'OEUFS', 'oeufs': 'OEUFS', 'poisson': 'POISSON',
-  'crustace': 'CRUSTACES', 'crustaces': 'CRUSTACES', 'soja': 'SOJA',
-  'celeri': 'CELERI', 'moutarde': 'MOUTARDE', 'sesame': 'SESAME',
+  'oeuf': 'ŒUFS', 'oeufs': 'ŒUFS', 'poisson': 'POISSON',
+  'crustace': 'CRUSTACÉS', 'crustaces': 'CRUSTACÉS', 'soja': 'SOJA',
+  'celeri': 'CÉLERI', 'moutarde': 'MOUTARDE', 'sesame': 'SÉSAME',
   'sulfite': 'SULFITES', 'sulfites': 'SULFITES', 'lupin': 'LUPIN',
   'mollusque': 'MOLLUSQUES', 'mollusques': 'MOLLUSQUES',
-  'allergie': 'ALLERGIE', 'vegetarien': 'VEGETARIEN', 'vegan': 'VEGAN',
+  'allergie': 'ALLERGIE', 'vegetarien': 'VÉGÉTARIEN', 'vegan': 'VEGAN',
   'sans gluten': 'SANS GLUTEN',
 };
 
@@ -324,7 +324,7 @@ function getWaitColor(elapsedSeconds: number): string {
 
 function getCourseColor(course: string): { bg: string; text: string; label: string } {
   switch (course) {
-    case 'entree': return { bg: 'bg-[#1e3a5f]', text: 'text-[#60a5fa]', label: 'ENTREE' };
+    case 'entree': return { bg: 'bg-[#1e3a5f]', text: 'text-[#60a5fa]', label: 'ENTRÉE' };
     case 'plat': return { bg: 'bg-[#78350f]', text: 'text-[#fb923c]', label: 'PLAT' };
     case 'dessert': return { bg: 'bg-[#4a1942]', text: 'text-[#f0abfc]', label: 'DESSERT' };
     default: return { bg: 'bg-mono-300', text: 'text-[#a1a1aa]', label: 'AUTRE' };
@@ -429,7 +429,7 @@ function generateDemoOrders(recipes: Recipe[], startCounter: number): { orders: 
     },
     {
       id: uid(), orderNumber: ++counter, tableNumber: 5, serverName: srv(), createdAt: now - 25 * 60 * 1000,
-      notes: 'Vegetarien strict', priority: 'normal', source: 'kitchen', holdStatus: 'active',
+      notes: 'Végétarien strict', priority: 'normal', source: 'kitchen', holdStatus: 'active',
       dishes: [
         makeDish({ status: 'pret', prepTimeMinutes: 12, startedAt: now - 20 * 60 * 1000, completedAt: now - 3 * 60 * 1000, category: 'salade', course: 'entree' }),
         makeDish({ quantity: 2, status: 'pret', prepTimeMinutes: 10, startedAt: now - 18 * 60 * 1000, completedAt: now - 4 * 60 * 1000, category: 'entree', course: 'entree' }),
@@ -478,12 +478,12 @@ function DishProgressBar({ dish, now }: { dish: OrderDish; now: number }) {
 // ══════════════════════════════════════════════════════════════════════════
 function DishTimer({ dish, now }: { dish: OrderDish; now: number }) {
   if (dish.status === 'servi') return <span className="text-mono-350 font-mono text-xl line-through">--:--</span>;
-  if (dish.status === 'pret') return <span className="text-[#34d399] font-mono text-xl font-bold">PRET</span>;
+  if (dish.status === 'pret') return <span className="text-[#34d399] font-mono text-xl font-bold">PRÊT</span>;
   if (dish.status === 'attente') {
     return (
       <div className="text-right">
         <span className="text-[#71717a] font-mono text-xl">{dish.prepTimeMinutes}:00</span>
-        <div className="text-xs text-mono-350">cible</div>
+        <div className="text-sm text-[#a1a1aa]">cible</div>
       </div>
     );
   }
@@ -503,7 +503,7 @@ function DishTimer({ dish, now }: { dish: OrderDish; now: number }) {
       }`}>
         {isOvertime ? '+' : ''}{formatElapsed(Math.abs(remaining))}
       </span>
-      <div className="text-xs text-mono-400 font-mono">{dish.prepTimeMinutes}m cible</div>
+      <div className="text-sm text-[#a1a1aa] font-mono">{dish.prepTimeMinutes} min cible</div>
     </div>
   );
 }
@@ -533,7 +533,7 @@ function PrepTimeEstimator({ order, now }: { order: Order; now: number }) {
     <div className="px-5 py-2 bg-[#1e3a5f]/30 border-t border-[#1e3a5f]/40 flex items-center gap-2">
       <Timer className="w-5 h-5 text-[#60a5fa]" />
       <span className="text-[#60a5fa] text-lg font-bold">
-        Pret dans ~{mins} min
+        Prêt dans ~{mins} min
       </span>
     </div>
   );
@@ -551,7 +551,7 @@ function AllergenBanner({ notes }: { notes: string }) {
       style={{ animation: 'kds-allergen-flash 1s ease-in-out infinite', background: 'linear-gradient(90deg, rgba(239,68,68,0.15) 0%, rgba(239,68,68,0.25) 50%, rgba(239,68,68,0.15) 100%)' }}>
       <div className="flex items-center gap-2 flex-wrap">
         <ShieldAlert className="w-6 h-6 text-[#ef4444] animate-bounce" />
-        <span className="text-[#ef4444] text-lg font-black uppercase tracking-wider">ALLERGENE</span>
+        <span className="text-[#ef4444] text-lg font-black uppercase tracking-wider">ALLERGÈNE</span>
         {allergens.map(a => (
           <span key={a} className="px-3 py-1.5 bg-[#ef4444] text-white rounded-lg text-sm font-black shadow-lg shadow-red-500/30">{a}</span>
         ))}
@@ -596,7 +596,7 @@ function RecipeQuickView({ recipe, onClose }: { recipe: Recipe; onClose: () => v
         {recipe.ingredients?.some((ri: any) => ri.ingredient?.allergens?.length > 0) && (
           <div className="bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-xl p-4 mb-6">
             <div className="flex items-center gap-2 text-[#ef4444] text-xl font-bold mb-2">
-              <AlertTriangle className="w-6 h-6" />ALLERGENES
+              <AlertTriangle className="w-6 h-6" />ALLERGÈNES
             </div>
             <div className="flex flex-wrap gap-2">
               {Array.from(new Set(recipe.ingredients?.flatMap((ri: any) => ri.ingredient?.allergens || []) || [])).map((a: any, i: number) => (
@@ -819,6 +819,10 @@ function OrderCard({
   const isOnHold = order.holdStatus === 'hold';
   const isBumped = !!order.bumpedAt;
   const isWaitingLong = elapsedMs > PULSE_THRESHOLD_MS && !allServed && !isOnHold;
+  // Menu « Plus » de la carte : Modifier, Scinder, Imprimer, Supprimer. Avant, ces boutons
+  // n'apparaissaient qu'au survol de la souris (introuvables au doigt sur tablette) et
+  // encombraient l'en-tete au telephone (2026-12-12).
+  const [actionsOuvertes, setActionsOuvertes] = useState(false);
 
   // Table badge color by column
   const tableBadgeBg = isBumped || allServed
@@ -883,7 +887,7 @@ function OrderCard({
               )}
               {isOnHold && (
                 <span className="px-2.5 py-1 rounded-lg bg-[#f59e0b]/20 text-[#f59e0b] text-base font-black uppercase">
-                  <PauseCircle className="w-4 h-4 inline mr-0.5" />HOLD
+                  <PauseCircle className="w-4 h-4 inline mr-0.5" />PAUSE
                 </span>
               )}
               {order.source === 'service-tracker' && (
@@ -906,39 +910,51 @@ function OrderCard({
           <span className="text-[#71717a] text-lg font-mono">
             {order.dishes.filter(d => d.status === 'pret' || d.status === 'servi').length}/{order.dishes.length}
           </span>
-          {/* Secondary actions: hidden by default, visible on card hover */}
-          <div className="flex sm:hidden sm:group-hover:flex items-center gap-1.5">
-            {!allServed && !isBumped && onEditOrder && (
-              <button onClick={() => onEditOrder(order)} title="Modifier"
-                className="p-2 rounded-lg bg-mono-200 hover:bg-[#14b8a6]/10 text-[#71717a] hover:text-[#14b8a6] kds-transition min-w-[48px] min-h-[48px] flex items-center justify-center">
-                <Edit3 className="w-5 h-5" />
-              </button>
-            )}
-            {!allServed && !isBumped && onSplitOrder && order.dishes.length > 1 && (
-              <button onClick={() => onSplitOrder(order)} title="Scinder"
-                className="p-2 rounded-lg bg-mono-200 hover:bg-[#a78bfa]/10 text-[#71717a] hover:text-[#a78bfa] kds-transition min-w-[48px] min-h-[48px] flex items-center justify-center">
-                <Scissors className="w-5 h-5" />
-              </button>
-            )}
-            <button onClick={() => onPrint(order)} title="Imprimer"
-              className="p-2 rounded-lg bg-mono-200 hover:bg-mono-300 text-[#71717a] hover:text-white kds-transition min-w-[48px] min-h-[48px] flex items-center justify-center">
-              <Printer className="w-5 h-5" />
+          {!allServed && !isBumped && (
+            <button onClick={() => setActionsOuvertes(v => !v)}
+              aria-expanded={actionsOuvertes}
+              aria-label={actionsOuvertes ? 'Fermer les actions de la commande' : 'Plus d\'actions : modifier, scinder, imprimer, supprimer'}
+              className={`rounded-xl min-w-[56px] min-h-[56px] flex items-center justify-center kds-transition
+                ${actionsOuvertes ? 'bg-[#14b8a6]/20 text-[#14b8a6]' : 'bg-mono-200 text-[#a1a1aa] hover:bg-mono-300 hover:text-white'}`}>
+              {actionsOuvertes ? <X className="w-6 h-6" /> : <MoreHorizontal className="w-6 h-6" />}
             </button>
-            {!allServed && !isBumped && onDeleteOrder && (
-              <button onClick={() => { if (confirm('Supprimer cette commande ?')) onDeleteOrder(order.id); }} title="Supprimer"
-                className="p-2 rounded-lg bg-mono-200 hover:bg-[#ef4444]/10 text-[#71717a] hover:text-[#ef4444] kds-transition min-w-[48px] min-h-[48px] flex items-center justify-center">
-                <Trash2 className="w-5 h-5" />
-              </button>
-            )}
-          </div>
+          )}
           {(allServed || isBumped) && (
-            <button onClick={() => onRemoveOrder(order.id)}
+            <button onClick={() => onRemoveOrder(order.id)} aria-label="Retirer la commande de l'écran"
               className="p-2 rounded-lg bg-mono-200 hover:bg-[#ef4444]/10 text-mono-400 hover:text-[#ef4444] kds-transition min-w-[48px] min-h-[48px] flex items-center justify-center">
               <Trash2 className="w-5 h-5" />
             </button>
           )}
         </div>
       </div>
+
+      {/* ── Menu Plus : actions secondaires, libellees, au doigt ── */}
+      {actionsOuvertes && !allServed && !isBumped && (
+        <div className="px-3 py-3 bg-mono-50 border-t border-mono-200 grid grid-cols-2 sm:flex gap-2">
+          {onEditOrder && (
+            <button onClick={() => { setActionsOuvertes(false); onEditOrder(order); }}
+              className="sm:flex-1 min-h-[56px] rounded-xl bg-mono-200 hover:bg-[#14b8a6]/10 text-[#d4d4d8] hover:text-[#14b8a6] flex items-center justify-center gap-2 text-base font-bold kds-transition">
+              <Edit3 className="w-5 h-5 shrink-0" />Modifier
+            </button>
+          )}
+          {onSplitOrder && order.dishes.length > 1 && (
+            <button onClick={() => { setActionsOuvertes(false); onSplitOrder(order); }}
+              className="sm:flex-1 min-h-[56px] rounded-xl bg-mono-200 hover:bg-[#a78bfa]/10 text-[#d4d4d8] hover:text-[#a78bfa] flex items-center justify-center gap-2 text-base font-bold kds-transition">
+              <Scissors className="w-5 h-5 shrink-0" />Scinder
+            </button>
+          )}
+          <button onClick={() => { setActionsOuvertes(false); onPrint(order); }}
+            className="sm:flex-1 min-h-[56px] rounded-xl bg-mono-200 hover:bg-mono-300 text-[#d4d4d8] hover:text-white flex items-center justify-center gap-2 text-base font-bold kds-transition">
+            <Printer className="w-5 h-5 shrink-0" />Imprimer
+          </button>
+          {onDeleteOrder && (
+            <button onClick={() => { if (confirm('Supprimer cette commande ?')) { setActionsOuvertes(false); onDeleteOrder(order.id); } }}
+              className="sm:flex-1 min-h-[56px] rounded-xl bg-mono-200 hover:bg-[#ef4444]/10 text-[#f87171] flex items-center justify-center gap-2 text-base font-bold kds-transition">
+              <Trash2 className="w-5 h-5 shrink-0" />Supprimer
+            </button>
+          )}
+        </div>
+      )}
 
       {/* ── Allergen Banner ── */}
       {!allServed && !isBumped && <AllergenBanner notes={order.notes} />}
@@ -995,7 +1011,8 @@ function OrderCard({
                   <button
                     onClick={() => nextStatus && !isOnHold && onDishStatusChange(order.id, dish.id)}
                     disabled={!nextStatus || isOnHold}
-                    className={`min-w-[64px] min-h-[64px] rounded-xl flex items-center justify-center kds-transition
+                    aria-label={nextStatus ? `${dish.recipeName} : ${nextStatus === 'preparation' ? 'lancer la préparation' : nextStatus === 'pret' ? 'marquer prêt' : 'marquer servi'}` : `${dish.recipeName} : servi`}
+                    className={`w-[84px] shrink-0 min-h-[64px] rounded-xl flex flex-col items-center justify-center gap-0.5 kds-transition
                       ${dish.status === 'attente' ? 'bg-[#27272a] hover:bg-[#78350f]/40 text-[#a1a1aa] hover:text-[#fbbf24] active:scale-95' : ''}
                       ${dish.status === 'preparation' ? 'bg-[#78350f]/50 hover:bg-[#064e3b]/50 text-[#fbbf24] hover:text-[#34d399] active:scale-95' : ''}
                       ${dish.status === 'pret' ? 'bg-[#064e3b]/50 hover:bg-[#27272a] text-[#34d399] hover:text-[#a1a1aa] active:scale-95' : ''}
@@ -1006,6 +1023,10 @@ function OrderCard({
                     {dish.status === 'preparation' && <Flame className="w-6 h-6" />}
                     {dish.status === 'pret' && <CheckCircle2 className="w-6 h-6" />}
                     {dish.status === 'servi' && <UtensilsCrossed className="w-6 h-6" />}
+                    {/* La prochaine action, ecrite : on sait ce que fait le geste avant de toucher. */}
+                    <span className="text-sm font-black leading-none">
+                      {dish.status === 'attente' ? 'Lancer' : dish.status === 'preparation' ? 'Prêt' : dish.status === 'pret' ? 'Servir' : 'Servi'}
+                    </span>
                   </button>
 
                   <div className="flex-1 min-w-0">
@@ -1016,17 +1037,17 @@ function OrderCard({
                     </div>
                     <div className="flex items-center gap-2 mt-0.5">
                       {/* Course color badge */}
-                      <span className={`text-xs px-2 py-0.5 rounded-md font-bold ${courseColor.bg} ${courseColor.text}`}>
+                      <span className={`text-sm px-2 py-0.5 rounded-md font-bold ${courseColor.bg} ${courseColor.text}`}>
                         {courseColor.label}
                       </span>
-                      <span className="text-sm font-medium" style={{
+                      <span className="text-base font-medium" style={{
                         color: dish.status === 'attente' ? '#a1a1aa' :
                                dish.status === 'preparation' ? '#fbbf24' :
                                dish.status === 'pret' ? '#34d399' : '#525252'
                       }}>
                         {dish.status === 'attente' ? 'En attente' :
-                         dish.status === 'preparation' ? 'En preparation' :
-                         dish.status === 'pret' ? 'Pret' : 'Servi'}
+                         dish.status === 'preparation' ? 'En préparation' :
+                         dish.status === 'pret' ? 'Prêt' : 'Servi'}
                       </span>
                     </div>
                     {/* Progress bar for dishes in preparation */}
@@ -1052,7 +1073,7 @@ function OrderCard({
       {isBumped && (
         <div className="px-5 py-4 bg-[#064e3b]/20 border-t border-[#064e3b]/30 text-center">
           <CheckCircle2 className="w-8 h-8 text-[#34d399] mx-auto mb-1" />
-          <span className="text-[#34d399] text-xl font-bold">BUMPED</span>
+          <span className="text-[#34d399] text-xl font-bold">Envoyée</span>
         </div>
       )}
 
@@ -1061,20 +1082,20 @@ function OrderCard({
         <div className="px-4 py-3 bg-mono-50 border-t border-mono-200 flex flex-col gap-2">
           {/* BUMP button - full width, tall, neon glow */}
           <button onClick={() => onBump(order.id)}
-            aria-label="Marquer comme pret"
+            aria-label="Tout envoyer : tous les plats de la commande sont servis"
             className="w-full py-4 rounded-xl bg-[#059669] hover:bg-[#10b981] active:scale-[0.97] text-white text-lg font-black uppercase tracking-wider flex items-center justify-center gap-2 kds-transition"
             style={{ boxShadow: '0 0 20px rgba(16, 185, 129, 0.4), 0 0 40px rgba(16, 185, 129, 0.15)' }}>
             <ArrowDown className="w-7 h-7" />
-            BUMP
+            Tout envoyer
           </button>
           {/* HOLD button */}
           <button onClick={() => onHold(order.id)}
             aria-label={isOnHold ? 'Reprendre la commande' : 'Mettre la commande en pause'}
             className={`w-full min-h-[48px] rounded-xl kds-transition flex items-center justify-center gap-2
-              ${isOnHold ? 'bg-[#f59e0b]/20 text-[#f59e0b] hover:bg-[#f59e0b]/30' : 'bg-mono-200 text-[#71717a] hover:bg-mono-300 hover:text-[#f59e0b]'}`}
+              ${isOnHold ? 'bg-[#f59e0b]/20 text-[#f59e0b] hover:bg-[#f59e0b]/30' : 'bg-mono-200 text-[#d4d4d8] hover:bg-mono-300 hover:text-[#f59e0b]'}`}
             title={isOnHold ? 'Reprendre' : 'Mettre en pause'}>
             {isOnHold ? <Play className="w-5 h-5" /> : <PauseCircle className="w-5 h-5" />}
-            <span className="text-sm font-bold">{isOnHold ? 'Reprendre' : 'Pause'}</span>
+            <span className="text-base font-bold">{isOnHold ? 'Reprendre' : 'Mettre en pause'}</span>
           </button>
         </div>
       )}
@@ -1085,9 +1106,9 @@ function OrderCard({
 // ══════════════════════════════════════════════════════════════════════════
 // ██  COLUMN HEADER  ██████████████████████████████████████████████████████
 // ══════════════════════════════════════════════════════════════════════════
-function ColumnHeader({ title, count, color, icon }: { title: string; count: number; color: string; icon: React.ReactNode }) {
+function ColumnHeader({ title, count, color, icon, masquerSousLg = false }: { title: string; count: number; color: string; icon: React.ReactNode; masquerSousLg?: boolean }) {
   return (
-    <div className="flex items-center justify-between px-5 py-4 mb-2">
+    <div className={`${masquerSousLg ? 'hidden lg:flex' : 'flex'} items-center justify-between px-5 py-4 mb-2`}>
       <div className="flex items-center gap-3">
         <div className="w-5 h-5 rounded-full" style={{ backgroundColor: color }} />
         {icon}
@@ -1106,9 +1127,9 @@ function RushHourBanner() {
     <div className="px-4 py-3 flex flex-wrap items-center justify-center gap-3 shrink-0 text-center"
       style={{ animation: 'kds-rush-pulse 2s ease-in-out infinite' }}>
       <Zap className="w-7 h-7 text-white animate-bounce" />
-      <span className="text-white text-2xl font-black uppercase tracking-[0.2em]">RUSH HOUR</span>
+      <span className="text-white text-2xl font-black uppercase tracking-[0.2em]">Coup de feu</span>
       <Zap className="w-7 h-7 text-white animate-bounce" />
-      <span className="text-white/80 text-lg font-bold hidden sm:inline ml-2">Prioritisez les commandes urgentes!</span>
+      <span className="text-white/80 text-lg font-bold hidden sm:inline ml-2">Priorité aux commandes urgentes !</span>
     </div>
   );
 }
@@ -1335,35 +1356,35 @@ function StatsBar({ orders, stats, onOpenStats }: { orders: Order[]; stats: Dail
 
   return (
     <div className="bg-mono-50 border-t-2 border-mono-300 px-3 md:px-6 py-2 md:py-3 shrink-0 cursor-pointer hover:bg-mono-100 kds-transition"
-      onClick={onOpenStats} title="Cliquer pour voir les stats detaillees">
+      onClick={onOpenStats} title="Voir les statistiques détaillées" role="button" aria-label="Voir les statistiques détaillées">
       <div className="flex items-center justify-around gap-3 md:gap-6 max-w-full">
         <div className="flex items-center gap-1.5 md:gap-2 shrink-0">
           <div className="w-2.5 md:w-3 h-2.5 md:h-3 rounded-full bg-[#22c55e]" />
-          <span className="text-[#a1a1aa] text-xs md:text-base">Servis</span>
+          <span className="text-[#a1a1aa] text-sm md:text-base">Servis</span>
           <span className="text-white text-lg md:text-2xl font-black font-mono">{stats.platsServis}</span>
         </div>
         <div className="flex items-center gap-1.5 md:gap-2 shrink-0">
           <div className="w-2.5 md:w-3 h-2.5 md:h-3 rounded-full bg-[#fbbf24]" />
-          <span className="text-[#a1a1aa] text-xs md:text-base">Prep</span>
+          <span className="text-[#a1a1aa] text-sm md:text-base">En prépa</span>
           <span className="text-[#fbbf24] text-lg md:text-2xl font-black font-mono">{enPrep}</span>
         </div>
         <div className="flex items-center gap-1.5 md:gap-2 shrink-0">
           <Clock className="w-4 md:w-5 h-4 md:h-5 text-[#71717a]" />
-          <span className="text-[#a1a1aa] text-xs md:text-base hidden sm:inline">Tps moy</span>
+          <span className="text-[#a1a1aa] text-sm md:text-base hidden sm:inline">Temps moyen</span>
           <span className="text-white text-lg md:text-2xl font-black font-mono">{formatElapsed(avgTime)}</span>
         </div>
-        <div className="hidden md:flex items-center gap-2 shrink-0">
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
           <div className="w-3 h-3 rounded-full bg-[#71717a]" />
           <span className="text-[#a1a1aa] text-base">En attente</span>
           <span className="text-white text-2xl font-black font-mono">{enAttente}</span>
         </div>
-        <div className="hidden md:flex items-center gap-2 shrink-0">
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
           <div className="w-3 h-3 rounded-full bg-[#34d399]" />
-          <span className="text-[#a1a1aa] text-base">Prets</span>
+          <span className="text-[#a1a1aa] text-base">Prêts</span>
           <span className="text-[#34d399] text-2xl font-black font-mono">{prets}</span>
         </div>
         <div className="flex items-center gap-1 shrink-0">
-          <BarChart3 className="w-4 md:w-5 h-4 md:h-5 text-[#14b8a6]" /><span className="text-[#14b8a6] text-xs md:text-sm font-bold">STATS</span>
+          <BarChart3 className="w-4 md:w-5 h-4 md:h-5 text-[#14b8a6]" /><span className="text-[#14b8a6] text-sm font-bold">Stats</span>
         </div>
       </div>
     </div>
@@ -1507,7 +1528,7 @@ ${separator}
 // ══════════════════════════════════════════════════════════════════════════
 function StationViewTabs({ current, onChange }: { current: StationView; onChange: (v: StationView) => void }) {
   const tabs: { key: StationView; label: string; icon: React.ReactNode; color: string }[] = [
-    { key: 'complete', label: 'Vue complete', icon: <SplitSquareHorizontal className="w-5 h-5" />, color: '#14b8a6' },
+    { key: 'complete', label: 'Vue complète', icon: <SplitSquareHorizontal className="w-5 h-5" />, color: '#14b8a6' },
     { key: 'chaud', label: 'Chaud', icon: <Flame className="w-5 h-5" />, color: '#f97316' },
     { key: 'froid', label: 'Froid', icon: <UtensilsCrossed className="w-5 h-5" />, color: '#60a5fa' },
     { key: 'passe', label: 'Passe', icon: <CheckCircle2 className="w-5 h-5" />, color: '#34d399' },
@@ -1566,7 +1587,7 @@ function TablePanel({
           status === 'occupee' ? 'text-[#fbbf24]/70' : 'text-[#ef4444]/70'
         }`}>{status === 'libre' ? 'Libre' : status === 'occupee' ? 'Occupee' : 'Attente'}</span>
         {orderCount > 0 && (
-          <span className="text-[10px] text-[#a1a1aa]">{orderCount} cmd - {formatElapsed(elapsed)}</span>
+          <span className="text-xs text-[#a1a1aa]">{orderCount} cmd · {formatElapsed(elapsed)}</span>
         )}
         {status !== 'libre' && (
           <button
@@ -1875,7 +1896,7 @@ function TableConfigModal({ config, onSave, onClose }: {
                 className={`p-2 rounded-lg text-center kds-transition border
                   ${t.section === 'salle' ? 'border-[#14b8a6]/30 bg-[#14b8a6]/10 text-[#14b8a6]' : 'border-[#f97316]/30 bg-[#f97316]/10 text-[#f97316]'}`}>
                 <span className="text-lg font-bold block">{t.number}</span>
-                <span className="text-[10px] uppercase font-bold">{t.section === 'salle' ? 'Salle' : 'Terr.'}</span>
+                <span className="text-xs uppercase font-bold">{t.section === 'salle' ? 'Salle' : 'Terrasse'}</span>
               </button>
             ))}
           </div>
@@ -1911,44 +1932,47 @@ function QuickActionsBar({
     if (confirmClear) { const t = setTimeout(() => setConfirmClear(false), 3000); return () => clearTimeout(t); }
   }, [confirmClear]);
 
+  // Plus d'overflow-x-auto ici : il rognait le menu des reglages, qui s'ouvrait en plus vers le
+  // HAUT, hors de l'ecran (2026-12-12). Le menu s'ouvre maintenant vers le bas.
   return (
-    <div className="bg-mono-50/80 border-b border-mono-300 px-4 py-2 flex items-center gap-3 shrink-0 overflow-x-auto">
+    <div className="relative z-30 bg-mono-50 border-b border-mono-300 px-4 py-2 flex flex-wrap items-center gap-3 shrink-0">
       {/* Table counter */}
-      <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-mono-200 text-sm shrink-0">
+      <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-mono-200 text-base shrink-0">
         <LayoutGrid className="w-4 h-4 text-[#14b8a6]" />
         <span className="text-[#14b8a6] font-bold">{occupiedTables}/{tableConfig.tableCount}</span>
-        <span className="text-[#71717a]">tables</span>
+        <span className="text-[#a1a1aa]">tables</span>
       </div>
       {/* Order counter */}
-      <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-mono-200 text-sm shrink-0">
+      <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-mono-200 text-base shrink-0">
         <ChefHat className="w-4 h-4 text-[#fbbf24]" />
         <span className="text-[#fbbf24] font-bold">{activeOrders}</span>
-        <span className="text-[#71717a]">actives</span>
+        <span className="text-[#a1a1aa]">actives</span>
       </div>
       {/* Settings gear with dropdown menu */}
       <div className="ml-auto relative shrink-0">
         <button onClick={() => setShowSettingsMenu(v => !v)}
-          className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-bold kds-transition
-            ${showSettingsMenu ? 'bg-mono-300 text-white' : 'bg-mono-200 text-[#71717a] hover:bg-mono-300 hover:text-white'}`}>
-          <Settings className="w-4 h-4" />
+          aria-expanded={showSettingsMenu} aria-label="Réglages : tables, démo, vider" title="Réglages"
+          className={`min-h-[48px] min-w-[48px] flex items-center justify-center gap-2 px-3 rounded-xl text-base font-bold kds-transition
+            ${showSettingsMenu ? 'bg-mono-300 text-white' : 'bg-mono-200 text-[#a1a1aa] hover:bg-mono-300 hover:text-white'}`}>
+          <Settings className="w-5 h-5" /><span className="hidden sm:inline">Réglages</span>
         </button>
         {showSettingsMenu && (
           <>
             <div className="fixed inset-0 z-40" onClick={() => setShowSettingsMenu(false)} />
-            <div className="absolute right-0 bottom-full mb-1 z-50 bg-mono-200 border border-[#333333] rounded-xl shadow-2xl shadow-black/50 py-2 min-w-[200px]">
+            <div className="absolute right-0 top-full mt-2 z-50 bg-mono-200 border border-[#333333] rounded-xl shadow-2xl shadow-black/50 py-2 min-w-[240px]">
               <button onClick={() => { onOpenTableConfig(); setShowSettingsMenu(false); }}
-                className="w-full flex items-center gap-2 px-4 py-3 text-sm font-bold text-[#a1a1aa] hover:bg-mono-300 hover:text-white kds-transition">
-                <Settings className="w-4 h-4" />Config tables
+                className="w-full min-h-[52px] flex items-center gap-3 px-4 py-3 text-base font-bold text-[#d4d4d8] hover:bg-mono-300 hover:text-white kds-transition">
+                <Settings className="w-5 h-5" />Configurer les tables
               </button>
               <button onClick={() => { onLoadDemo(); setShowSettingsMenu(false); }}
-                className="w-full flex items-center gap-2 px-4 py-3 text-sm font-bold text-[#a1a1aa] hover:bg-[#78350f]/30 hover:text-[#fbbf24] kds-transition">
-                <Flame className="w-4 h-4" />Charger demo
+                className="w-full min-h-[52px] flex items-center gap-3 px-4 py-3 text-base font-bold text-[#d4d4d8] hover:bg-[#78350f]/30 hover:text-[#fbbf24] kds-transition">
+                <Flame className="w-5 h-5" />Charger la démo
               </button>
               <div className="border-t border-[#333333] my-1" />
               <button onClick={() => { if (confirmClear) { onClearAll(); setConfirmClear(false); setShowSettingsMenu(false); } else setConfirmClear(true); }}
-                className={`w-full flex items-center gap-2 px-4 py-3 text-sm font-bold kds-transition
-                  ${confirmClear ? 'bg-[#ef4444] text-white animate-pulse' : 'text-[#71717a] hover:bg-[#ef4444]/10 hover:text-[#ef4444]'}`}>
-                <Trash2 className="w-4 h-4" />{confirmClear ? 'Confirmer suppression ?' : 'Vider tout'}
+                className={`w-full min-h-[52px] flex items-center gap-3 px-4 py-3 text-base font-bold kds-transition
+                  ${confirmClear ? 'bg-[#ef4444] text-white animate-pulse' : 'text-[#f87171] hover:bg-[#ef4444]/10 hover:text-[#ef4444]'}`}>
+                <Trash2 className="w-5 h-5" />{confirmClear ? 'Confirmer la suppression ?' : 'Tout vider'}
               </button>
             </div>
           </>
@@ -1989,6 +2013,10 @@ export default function KitchenMode() {
   const [orderCounter, setOrderCounter] = useState(0);
   const [draggedOrderId, setDraggedOrderId] = useState<string | null>(null);
   const [showTablePanel, setShowTablePanel] = useState(false);
+  // Tablette portrait et telephone : une colonne a la fois, choisie par trois gros onglets de
+  // statut (avant : les trois colonnes empilees, il fallait defiler tout « Nouvelles » pour
+  // voir ce qui etait pret au passe).
+  const [colonneVisible, setColonneVisible] = useState<'new' | 'preparing' | 'ready'>('new');
   const [tableFilter, setTableFilter] = useState<number | null>(null);
   const [tableConfig, setTableConfig] = useState<TableConfig>(() => {
     try {
@@ -2548,12 +2576,12 @@ export default function KitchenMode() {
   const hasServed = orders.some(o => o.dishes.every(d => d.status === 'servi') || o.bumpedAt);
 
   // ── Render Column ─────────────────────────────────────────────────
-  const renderColumn = (title: string, count: number, color: string, icon: React.ReactNode, ordersList: Order[], column: 'new' | 'preparing' | 'ready', emptyMsg: string) => (
+  const renderColumn = (title: string, count: number, color: string, icon: React.ReactNode, ordersList: Order[], column: 'new' | 'preparing' | 'ready', emptyMsg: string, masquerEnTeteSousLg = false) => (
     <div className="flex flex-col overflow-hidden"
       onDragOver={handleDragOver}
       onDrop={e => handleDrop(e, column)}>
-      <ColumnHeader title={title} count={count} color={color} icon={icon} />
-      <div className="flex-1 overflow-y-auto px-3 pb-3 space-y-3">
+      <ColumnHeader title={title} count={count} color={color} icon={icon} masquerSousLg={masquerEnTeteSousLg} />
+      <div className="flex-1 overflow-y-auto px-3 pt-3 lg:pt-0 pb-3 space-y-3">
         {ordersList.map(order => (
           <OrderCard
             key={order.id}
@@ -2577,7 +2605,7 @@ export default function KitchenMode() {
           />
         ))}
         {ordersList.length === 0 && (
-          <div className="flex items-center justify-center h-32 text-[#333333]">
+          <div className="flex items-center justify-center h-32 text-[#71717a]">
             <p className="text-xl">{emptyMsg}</p>
           </div>
         )}
@@ -2600,7 +2628,7 @@ export default function KitchenMode() {
       <div className="bg-mono-50 border-b-2 border-mono-300 px-4 py-2 shrink-0">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           {!isFullscreen && (
-            <button onClick={() => navigate('/dashboard')}
+            <button onClick={() => navigate('/dashboard')} aria-label="Retour au tableau de bord"
               className="min-w-[56px] min-h-[56px] rounded-xl bg-mono-200 hover:bg-mono-300 text-[#a1a1aa] hover:text-white flex items-center justify-center kds-transition shrink-0">
               <ArrowLeft className="w-6 h-6 flex-shrink-0" />
             </button>
@@ -2626,18 +2654,18 @@ export default function KitchenMode() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <button onClick={() => setShowNewOrder(true)}
+            <button onClick={() => setShowNewOrder(true)} aria-label="Nouvelle commande"
               className="min-w-[56px] min-h-[56px] rounded-xl bg-[#0d9488] hover:bg-[#14b8a6] text-white flex items-center justify-center gap-2 px-4 kds-transition">
               <Plus className="w-6 h-6 flex-shrink-0" /><span className="hidden sm:inline text-lg font-bold">Commande</span>
             </button>
 
-            <button onClick={() => setShowTablePanel(v => !v)}
+            <button onClick={() => setShowTablePanel(v => !v)} aria-label="Gestion des tables" aria-pressed={showTablePanel}
               className={`relative min-w-[56px] min-h-[56px] rounded-xl flex items-center justify-center gap-2 px-4 kds-transition
                 ${showTablePanel ? 'bg-[#14b8a6]/20 text-[#14b8a6]' : 'bg-mono-200 text-[#a1a1aa] hover:bg-mono-300'}`}
               title="Gestion des tables">
               <LayoutGrid className="w-6 h-6 flex-shrink-0" /><span className="hidden sm:inline text-lg font-bold">Tables</span>
               {tableFilter !== null && (
-                <span className="absolute -top-1 -right-1 text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#14b8a6] text-white">
+                <span className="absolute -top-1 -right-1 text-xs font-black px-1.5 py-0.5 rounded-full bg-[#14b8a6] text-white">
                   T{tableFilter}
                 </span>
               )}
@@ -2647,7 +2675,7 @@ export default function KitchenMode() {
             {bumpedOrders.length > 0 && (
               <button onClick={() => { const last = bumpedOrders[0]; if (last) recallOrder(last.id); }}
                 className="min-w-[56px] min-h-[56px] rounded-xl bg-[#f59e0b]/20 hover:bg-[#f59e0b]/30 text-[#f59e0b] flex items-center justify-center kds-transition relative"
-                title="Rappeler derniere commande bumpee">
+                title="Rappeler la dernière commande envoyée" aria-label="Rappeler la dernière commande envoyée">
                 <Undo2 className="w-6 h-6 flex-shrink-0" />
                 <span className="absolute -top-1 -right-1 text-xs font-black px-1.5 py-0.5 rounded-full bg-[#f59e0b] text-black min-w-[20px] text-center">
                   {bumpedOrders.length}
@@ -2657,23 +2685,26 @@ export default function KitchenMode() {
 
             {/* Mobile station view toggle */}
             <button onClick={() => setStationView(v => v === 'complete' ? 'chaud' : v === 'chaud' ? 'froid' : v === 'froid' ? 'passe' : 'complete')}
-              className={`min-w-[56px] min-h-[56px] rounded-xl flex items-center justify-center kds-transition lg:hidden relative
+              aria-label="Changer de poste : complet, chaud, froid, passe" title="Changer de poste"
+              className={`min-w-[56px] min-h-[56px] px-4 rounded-xl flex items-center justify-center kds-transition lg:hidden relative
                 ${stationView !== 'complete' ? 'bg-[#14b8a6]/20 text-[#14b8a6]' : 'bg-mono-200 text-[#a1a1aa] hover:bg-mono-300'}`}>
-              <SplitSquareHorizontal className="w-6 h-6 flex-shrink-0" />
+              <SplitSquareHorizontal className="w-6 h-6 flex-shrink-0" /><span className="hidden sm:inline text-lg font-bold ml-2">Postes</span>
               {stationView !== 'complete' && (
-                <span className="absolute -top-1 -right-1 text-[10px] font-black px-1.5 py-0.5 rounded-full bg-mono-200 border border-current uppercase">
-                  {stationView === 'chaud' ? 'HOT' : stationView === 'froid' ? 'COLD' : 'PASS'}
+                <span className="absolute -top-1 -right-1 text-xs font-black px-1.5 py-0.5 rounded-full bg-mono-200 border border-current uppercase">
+                  {stationView === 'chaud' ? 'Chaud' : stationView === 'froid' ? 'Froid' : 'Passe'}
                 </span>
               )}
             </button>
 
             <button onClick={() => setSoundEnabled(s => !s)}
+              aria-label={soundEnabled ? 'Couper le son' : 'Activer le son'} aria-pressed={soundEnabled}
               className={`min-w-[56px] min-h-[56px] rounded-xl flex items-center justify-center kds-transition
                 ${soundEnabled ? 'bg-[#0d9488]/20 text-[#14b8a6] hover:bg-[#0d9488]/30' : 'bg-mono-200 text-mono-400 hover:bg-mono-300'}`}>
               {soundEnabled ? <Volume2 className="w-6 h-6 flex-shrink-0" /> : <VolumeX className="w-6 h-6 flex-shrink-0" />}
             </button>
 
             <button onClick={toggleFullscreen}
+              aria-label={isFullscreen ? 'Quitter le plein écran' : 'Plein écran'} title={isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
               className="min-w-[56px] min-h-[56px] rounded-xl bg-mono-200 hover:bg-mono-300 text-[#a1a1aa] hover:text-white flex items-center justify-center kds-transition">
               {isFullscreen ? <Minimize2 className="w-6 h-6 flex-shrink-0" /> : <Maximize2 className="w-6 h-6 flex-shrink-0" />}
             </button>
@@ -2685,7 +2716,7 @@ export default function KitchenMode() {
           <div className="flex items-center gap-3 mt-2 pb-1 lg:hidden">
             {(['chaud', 'froid', 'passe'] as StationView[]).map(sv => (
               <button key={sv} onClick={() => setStationView(sv)}
-                className={`flex-1 py-2 rounded-lg text-lg font-bold kds-transition
+                className={`flex-1 min-h-[48px] py-2 rounded-lg text-lg font-bold kds-transition
                   ${stationView === sv
                     ? sv === 'chaud' ? 'bg-[#f97316]/20 text-[#f97316] border border-[#f97316]/40'
                     : sv === 'froid' ? 'bg-[#60a5fa]/20 text-[#60a5fa] border border-[#60a5fa]/40'
@@ -2696,8 +2727,8 @@ export default function KitchenMode() {
                 {sv === 'passe' && <><CheckCircle2 className="w-4 h-4 inline mr-1" />PASSE</>}
               </button>
             ))}
-            <button onClick={() => setStationView('complete')}
-              className="px-4 py-2 rounded-lg text-sm font-bold bg-mono-200 text-[#71717a] hover:text-white kds-transition">
+            <button onClick={() => setStationView('complete')} aria-label="Revenir à la vue complète"
+              className="min-h-[48px] min-w-[48px] px-4 py-2 rounded-lg text-sm font-bold bg-mono-200 text-[#71717a] hover:text-white kds-transition">
               <X className="w-4 h-4 inline" />
             </button>
           </div>
@@ -2731,30 +2762,57 @@ export default function KitchenMode() {
       {tableFilter !== null && (
         <div className="bg-[#14b8a6]/10 border-b border-[#14b8a6]/30 px-4 py-2 flex items-center justify-center gap-3 shrink-0">
           <LayoutGrid className="w-5 h-5 text-[#14b8a6]" />
-          <span className="text-[#14b8a6] text-lg font-bold">Filtre actif: Table {tableFilter}</span>
+          <span className="text-[#14b8a6] text-lg font-bold">Filtre actif : table {tableFilter}</span>
           <button onClick={() => setTableFilter(null)}
-            className="px-3 py-1 rounded-lg bg-[#14b8a6]/20 hover:bg-[#14b8a6]/30 text-[#14b8a6] text-sm font-bold kds-transition">
+            className="min-h-[48px] px-4 py-1 rounded-lg bg-[#14b8a6]/20 hover:bg-[#14b8a6]/30 text-[#14b8a6] text-sm font-bold kds-transition">
             <X className="w-4 h-4 inline mr-1" />Retirer le filtre
           </button>
+        </div>
+      )}
+
+      {/* ── ONGLETS DE STATUT (sous 1024 px) ── */}
+      {hasAnyOrders && stationView !== 'passe' && (
+        <div className="lg:hidden grid grid-cols-3 gap-2 px-3 py-2 bg-mono-50 border-b border-mono-300 shrink-0" role="tablist" aria-label="Statut des commandes">
+          {([
+            { cle: 'new', libelle: 'Nouvelles', nb: filterByStation(newOrders).length, couleur: '#ef4444', fond: 'bg-[#ef4444]/15', icone: Clock },
+            { cle: 'preparing', libelle: 'En cours', nb: filterByStation(preparingOrders).length, couleur: '#fbbf24', fond: 'bg-[#fbbf24]/15', icone: Flame },
+            { cle: 'ready', libelle: 'Prêtes', nb: filterByStation(readyOrders).length, couleur: '#34d399', fond: 'bg-[#34d399]/15', icone: CheckCircle2 },
+          ] as const).map(o => {
+            const actif = colonneVisible === o.cle;
+            const Icone = o.icone;
+            return (
+              <button key={o.cle} role="tab" aria-selected={actif}
+                onClick={() => setColonneVisible(o.cle)}
+                onDragOver={handleDragOver}
+                onDrop={e => handleDrop(e, o.cle)}
+                className={`min-h-[64px] rounded-xl border-2 flex items-center justify-center gap-2 px-2 kds-transition
+                  ${actif ? `${o.fond} text-white` : 'bg-mono-200 border-transparent text-[#a1a1aa]'}`}
+                style={actif ? { borderColor: o.couleur } : undefined}>
+                <Icone className="w-5 h-5 shrink-0 hidden sm:block" style={{ color: o.couleur }} />
+                <span className="text-base sm:text-lg font-bold leading-tight">{o.libelle}</span>
+                <span className="text-2xl sm:text-3xl font-black font-mono leading-none" style={{ color: o.couleur }}>{o.nb}</span>
+              </button>
+            );
+          })}
         </div>
       )}
 
       {/* ── 3-COLUMN KDS BOARD ── */}
       <div className="flex-1 overflow-y-auto lg:overflow-hidden">
         {!hasAnyOrders ? (
-          <div className="flex flex-col items-center justify-center h-full gap-8 py-20">
+          <div className="flex flex-col items-center justify-center h-full gap-8 py-20 px-4 text-center">
             <ChefHat className="w-24 h-24 text-mono-300 animate-pulse" />
             <p className="text-3xl text-mono-400 font-black">Aucune commande en cours</p>
-            <p className="text-xl text-mono-350">Ajoutez une commande ou chargez des donnees demo</p>
-            <div className="flex gap-4">
+            <p className="text-xl text-[#a1a1aa]">Ajoutez une commande ou chargez des données de démonstration</p>
+            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto max-w-md sm:max-w-none">
               <button onClick={() => setShowNewOrder(true)}
                 className="min-h-[72px] px-10 rounded-xl bg-[#0d9488] hover:bg-[#14b8a6] text-white text-xl font-bold kds-transition"
                 style={{ boxShadow: '0 0 20px rgba(13, 148, 136, 0.3)' }}>
-                <Plus className="w-7 h-7 inline mr-2" />Nouvelle Commande
+                <Plus className="w-7 h-7 inline mr-2" />Nouvelle commande
               </button>
               <button onClick={addDemoOrders}
-                className="min-h-[72px] px-10 rounded-xl bg-mono-200 hover:bg-mono-300 text-[#a1a1aa] text-xl font-bold kds-transition border border-[#333333]">
-                <Flame className="w-6 h-6 inline mr-2" />Donnees demo
+                className="min-h-[72px] px-10 rounded-xl bg-mono-200 hover:bg-mono-300 text-[#d4d4d8] text-xl font-bold kds-transition border border-[#333333]">
+                <Flame className="w-6 h-6 inline mr-2" />Données de démo
               </button>
             </div>
           </div>
@@ -2762,7 +2820,7 @@ export default function KitchenMode() {
           /* PASSE VIEW: Only ready orders in single column */
           <div className="h-full overflow-hidden">
             {renderColumn(
-              'Passe - Prets a servir',
+              'Passe — prêts à servir',
               filterByStation(readyOrders).length,
               '#34d399',
               <CheckCircle2 className="w-6 h-6 text-[#34d399]" />,
@@ -2774,25 +2832,25 @@ export default function KitchenMode() {
         ) : (
           /* FULL / CHAUD / FROID: 3 columns */
           <div className="grid grid-cols-1 lg:grid-cols-3 lg:h-full">
-            <div className="border-r-0 lg:border-r-2 border-mono-200 flex flex-col overflow-hidden bg-red-950/30">
+            <div className={`${colonneVisible === 'new' ? 'flex' : 'hidden'} lg:flex border-r-0 lg:border-r-2 border-mono-200 flex-col overflow-hidden bg-red-950/30`}>
               {renderColumn(
                 'Nouvelles', filterByStation(newOrders).length, '#ef4444',
                 <Clock className="w-6 h-6 text-[#ef4444]" />,
-                filterByStation(newOrders), 'new', 'Aucune commande en attente'
+                filterByStation(newOrders), 'new', 'Aucune commande en attente', true
               )}
             </div>
-            <div className="border-r-0 lg:border-r-2 border-mono-200 flex flex-col overflow-hidden bg-amber-950/30">
+            <div className={`${colonneVisible === 'preparing' ? 'flex' : 'hidden'} lg:flex border-r-0 lg:border-r-2 border-mono-200 flex-col overflow-hidden bg-amber-950/30`}>
               {renderColumn(
-                'En preparation', filterByStation(preparingOrders).length, '#fbbf24',
+                'En préparation', filterByStation(preparingOrders).length, '#fbbf24',
                 <Flame className="w-6 h-6 text-[#fbbf24]" />,
-                filterByStation(preparingOrders), 'preparing', 'Rien en preparation'
+                filterByStation(preparingOrders), 'preparing', 'Rien en préparation', true
               )}
             </div>
-            <div className="flex flex-col overflow-hidden bg-emerald-950/30">
+            <div className={`${colonneVisible === 'ready' ? 'flex' : 'hidden'} lg:flex flex-col overflow-hidden bg-emerald-950/30`}>
               {renderColumn(
-                'Prets a servir', filterByStation(readyOrders).length, '#34d399',
+                'Prêts à servir', filterByStation(readyOrders).length, '#34d399',
                 <CheckCircle2 className="w-6 h-6 text-[#34d399]" />,
-                filterByStation(readyOrders), 'ready', 'Aucun plat pret'
+                filterByStation(readyOrders), 'ready', 'Aucun plat prêt', true
               )}
             </div>
           </div>

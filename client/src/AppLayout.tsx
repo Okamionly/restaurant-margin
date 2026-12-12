@@ -203,6 +203,10 @@ export default function AppLayout() {
     () => localStorage.getItem('sidebar_advanced_mode') === 'expanded'
   );
   const location = useLocation();
+  // Ecran Cuisine (KDS) : plein ecran fixe par-dessus l'appli. Le menu lateral, la barre du bas,
+  // la bulle IA, les bulles d'aide et l'enquete NPS passaient PAR-DESSUS ses commandes
+  // (captures 2026-12-12) : en mode kiosque on ne les monte pas du tout.
+  const ecranKiosque = location.pathname === '/kitchen-mode';
   const navigate = useNavigate();
 
   // Check if onboarding wizard should show (first login, no recipes, not completed)
@@ -710,9 +714,11 @@ export default function AppLayout() {
         Aller au contenu principal
       </a>
       {/* Sidebar — always full width with labels (desktop + tablet) */}
+      {!ecranKiosque && (
       <aside className="hidden md:flex flex-col fixed top-0 left-0 w-64 sidebar-glass z-30 no-print" style={{ top: '2px', height: 'calc(100dvh - 2px)' }}>
         {sidebarContent(false)}
       </aside>
+      )}
 
       {/* Mobile overlay sidebar */}
       {mobileMenuOpen && (
@@ -749,6 +755,7 @@ export default function AppLayout() {
             descendait : il fallait remonter en haut de page pour naviguer. sticky top-0
             le garde accessible en permanence. z-30 le place sous le panneau (z-50) et
             son fond (z-40), pour qu'il ne passe pas par-dessus le menu ouvert. */}
+        {!ecranKiosque && (
         <header className="md:hidden sticky top-0 z-30 bg-white dark:bg-mono-50 border-b border-mono-900 dark:border-mono-200 px-4 py-3 flex items-center justify-between no-print">
           <button
             onClick={() => setMobileMenuOpen(true)}
@@ -766,6 +773,7 @@ export default function AppLayout() {
               <Suspense fallback={null}><NotificationCenter /></Suspense>
             </div>
         </header>
+        )}
 
         {/* Connectivity + offline sync bars — lazy app-shell chrome (invisible fallback) */}
         <Suspense fallback={null}>
@@ -912,7 +920,7 @@ export default function AppLayout() {
 
         {/* Content */}
         <main id="main-content" key={selectedRestaurant?.id ?? 'no-restaurant'} className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-20 md:pb-6 premium-content">
-          <Breadcrumbs />
+          {!ecranKiosque && <Breadcrumbs />}
           <Suspense fallback={null}><WorkingIndicator /></Suspense>
           <div key={location.pathname} className="animate-premium-page-in">
           <Suspense fallback={<div className="flex items-center justify-center h-64"><Loader2 className="w-8 h-8 animate-spin text-teal-500" /></div>}>
@@ -1003,6 +1011,7 @@ export default function AppLayout() {
           Behavior unchanged : same mount lifecycle, just fetched as async chunks. */}
       <Suspense fallback={null}>
         <ShortcutsModal open={showShortcutsModal} onClose={() => setShowShortcutsModal(false)} />
+        {!ecranKiosque && (<>
         {/* Contextual tooltips for first-visit pages */}
         <ContextualTooltips />
         {/* Floating FAB bubble — single button that expands */}
@@ -1011,6 +1020,7 @@ export default function AppLayout() {
         <MobileBottomNav />
         {/* NPS survey — shows at J+14 after first login, once per user */}
         <NPSModal />
+        </>)}
       </Suspense>
 
       {/* Onboarding Wizard for new users — lazy-loaded (only rendered when needed) */}

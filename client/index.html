@@ -159,13 +159,26 @@
       Si une FAQ globale est souhaitee un jour : afficher les questions sur la
       page d'accueil, puis injecter le schema via SEOHead depuis Landing.tsx.
     -->
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-656H54T9RS"></script>
+    <!--
+      Google Analytics 4 — 2026-12-12 : gtag.js differe apres l'evenement load.
+      Mesure prod : 185 Ko transferes / 552 Ko de JS brut, charge en async dans
+      le head il concurrencait les chunks de la page (bande passante + parse
+      pendant le rendu, TBT). La file dataLayer reste inline : gtag('js') et
+      gtag('config') sont empiles tout de suite et rejoues des que le script
+      arrive, donc le page_view part toujours. Seule perte : une visite qui
+      quitte avant load (non mesuree, comme avec Sentry).
+    -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-656H54T9RS');
+      window.addEventListener('load', function() {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-656H54T9RS';
+        document.head.appendChild(s);
+      });
     </script>
     <!--
       Sentry Error Tracking (differe : apres load, puis au premier temps mort).

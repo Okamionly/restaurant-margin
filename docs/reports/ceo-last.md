@@ -1,6 +1,6 @@
-# Digest RestauMargin — 2026-12-07
+# Digest RestauMargin — 2026-12-12
 
-## Santé — site, base, IA, CI
+## Santé
 
 | Service    | État |
 |------------|------|
@@ -8,65 +8,56 @@
 | Base de données | ✅ ok |
 | IA         | ✅ ok (claude-sonnet-4-6) |
 | API        | ✅ ok |
-| Temps de réponse | 718 ms |
+| CI (main)  | ✅ success (d6684cb) |
 
-CI GitHub Actions : 3 derniers runs sur `main` → **success** (sha `a1783d1`)
+Temps de réponse /api/health : 684 ms. Uptime : 1 j. Aucune anomalie détectée.
 
-## Chiffres — MRR, inscriptions 24h, essais, commits 24h
+## Chiffres
 
 | Indicateur | Valeur |
-|---|---|
+|------------|--------|
 | MRR | 0 € |
-| ARR | 0 € |
-| Abonnés Pro | 0 |
-| Abonnés Business | 0 |
-| Trials actifs | 0 |
+| Abonnés payants (Pro + Business) | 0 |
+| Essais actifs | 0 |
 | Leads qualifiés | 0 |
 | Nouveaux inscrits (24h) | 0 |
 | Utilisateurs totaux | 21 |
 | Recettes créées | 64 |
 | Ingrédients référencés | 442 |
-| Commits (24h) | 14 |
+| Commits (24h) | 2 |
 
-> J+73 sans abonné payant (correction mesure Stripe du 2026-09-25 : MRR réinitialisé à 0 ce jour-là).
+> J+78 sans abonné payant depuis la correction de mesure du 2026-09-25 (0 € = réel, non une perte).
 
 ## Rapports C-suite
 
-| Agent | Date rapport | Statut |
-|-------|-------------|--------|
-| CTO   | 2026-12-06  | ✅ à jour |
-| CMO   | 2026-12-06  | ✅ à jour |
-| CFO   | 2026-12-06  | ✅ à jour |
-| COO   | 2026-12-06  | ✅ à jour |
-| QA    | 2026-12-06  | ✅ à jour |
+| Agent | Date rapport | État |
+|-------|-------------|------|
+| CTO | 2026-12-07 | ⚠️ EN PANNE (5 j — > 48 h) |
+| CMO | 2026-12-07 | ⚠️ EN PANNE (5 j — > 48 h) |
+| CFO | 2026-12-11 | ✅ ok (1 j) |
+| COO | 2026-12-07 | ⚠️ EN PANNE (5 j — > 48 h) |
+| QA  | 2026-12-11 | ✅ ok (1 j) |
 
-Tous les agents ont rapporté hier (< 48h). Pipeline nominal.
+Cause probable des pannes CTO/CMO/COO : quota hebdomadaire Claude épuisé.
 
-## Actions des agents (24h)
+## Actions des agents (24 h)
 
-Les 14 commits de la journée couvrent :
-- `fix(balance)` : station Balance lisible au téléphone (en-tête, onglets, étapes, catégories fusionnées, accents, prix à la française)
-- `feat(site)` : site public utilisable au doigt — curseurs tactiles, fil d'Ariane unique, liens 44 px
-- `chore(tablette)` : outil de mesure mobile des 3 stations + journal de bord tablette cuisine
-- `feat(recettes)` : menu du jour entrée + plat + dessert avec fiche de création
-- `fix(ux)` : remplacer `window.confirm()` par confirmation inline dans DlcTracker
-- `seo(eat)` : sources non vérifiables retirées (formation personnel, FAQ marge)
-- `docs(seo)` : bilan semaine 49
-- Rapports cto, cmo, cfo, coo, qa, ceo du 2026-12-06
+- **d6684cb** — `qa: tests quotidiens` (QA — 15/15 pages HTTP 200, API auth 401 ✅)
+- **51f202d** — `cfo: analyse quotidienne` (CFO — tableau comparatif J/J-1, zéro variation)
+
+Journaux d'action : seuls des logs Outreach Bot (juillet–août 2026) présents dans docs/actions/ — aucune action agent récente enregistrée dans ce répertoire.
 
 ## Top 3 actions du jour
 
-1. **Mobile/tablette** : station Balance remise en forme tactile complète + journal de bord cuisine — priorité opérationnelle directe pour les brigades.
-2. **UX** : suppression des `window.confirm()` natifs — expérience plus propre sur mobile.
-3. **SEO/EAT** : sources non vérifiables retirées — conformité du contenu améliorée.
+1. **Surveiller la reprise CTO/CMO/COO** — 3 agents muets depuis 5 jours (quota probable). Vérifier si le quota se recharge automatiquement ou si une intervention manuelle est nécessaire.
+2. **Pipeline acquisition** — 0 lead, 0 trial, 0 inscrit en 24h. Base figée à 21 utilisateurs. L'outreach bot est bloqué depuis mai 2026 (tous les contacts dans prospects.csv sont fictifs). 155 vrais contacts disponibles dans `docs/campaigns/remaining-contacts.csv` — activation possible sans développement.
+3. **QA stable** — 15/15 pages publiques répondent en 200. Aucun H1 manquant. Aucune régression détectée.
 
 ## Risques
 
-| Risque | Niveau | Note |
-|--------|--------|------|
-| 0 inscrit en 24h | 🔴 Critique | Base figée à 21 utilisateurs, aucune acquisition organique visible |
-| 0 trial actif | 🔴 Critique | Pipeline conversion vide : aucun prospect en cours d'évaluation |
-| J+73 sans MRR | 🔴 Critique | Viabilité financière absente — aucun revenu Stripe |
-| Actions docs/actions/ | 🟡 Mineur | Derniers journaux datent d'août 2026 — agents blog hors boucle |
-
-> **Action recommandée** : plan acquisition à lancer. Le produit est stabilisé (CI vert, mobile opérationnel, SEO sain) mais aucune traction commerciale.
+| Risque | Niveau | Détail |
+|--------|--------|--------|
+| Acquisition figée | 🔴 Élevé | 0 nouvel inscrit, 0 trial, 0 lead depuis plusieurs jours. Aucun flux entrant actif. |
+| Agents CTO/CMO/COO muets | 🟠 Moyen | Pas de rapport depuis 5 j. Quota Claude potentiellement épuisé. Surveillance aveugle sur la partie produit et marketing. |
+| Outreach bot bloqué | 🟠 Moyen | Bloqué depuis mai 2026 (> 200 jours). 155 vrais contacts disponibles mais non activés. |
+| Pas d'abonné payant | 🔴 Élevé | J+78 sans conversion. MRR = 0 €. Viabilité à confirmer. |

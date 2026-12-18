@@ -331,7 +331,8 @@ function renderBlock(block: Block, key: string): ReactNode {
 // Rendu markdown léger. Contenu mal formé : on retombe sur du texte brut.
 export default function RichText({ content }: { content: string }): ReactNode {
   try {
-    const blocks = parseBlocks(content);
+    // Typographie française : « : ; ! ? » ne doivent jamais partir seuls à la ligne.
+    const blocks = parseBlocks(content.replace(/ ([:;!?])(?=\s|$)/g, '\u00A0$1'));
     if (blocks.length === 0) {
       return <span className="whitespace-pre-wrap break-words">{content}</span>;
     }

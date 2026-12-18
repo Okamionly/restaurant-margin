@@ -146,15 +146,21 @@ export default function UserManagement() {
   async function handleBulkDelete() {
     const ids = Array.from(selectedUsers).filter(id => id !== user?.id);
     if (ids.length === 0) return;
+    let deleted = 0;
     for (const id of ids) {
       try {
-        await fetch(`${API_BASE}/auth/users/${id}`, {
+        const res = await fetch(`${API_BASE}/auth/users/${id}`, {
           method: 'DELETE',
           headers: authHeaders(),
         });
+        if (res.ok) deleted++;
       } catch (err) { console.error(err); }
     }
-    showToast(`${ids.length} utilisateur(s) supprimé(s)`, 'success');
+    if (deleted === ids.length) {
+      showToast(`${deleted} ${t('Utilisateur supprimé')}`, 'success');
+    } else {
+      showToast(`${t('Erreur lors de la suppression')} (${deleted}/${ids.length})`, 'error');
+    }
     setSelectedUsers(new Set());
     setShowBulkActions(false);
     loadUsers();

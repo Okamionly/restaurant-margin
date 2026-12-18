@@ -51,7 +51,7 @@ export default function Breadcrumbs() {
         <li>
           <Link
             to="/dashboard"
-            className="breadcrumb-link text-[#9CA3AF] dark:text-mono-500 hover:text-teal-500 dark:hover:text-teal-400 transition-colors flex items-center gap-1"
+            className="breadcrumb-link text-[#9CA3AF] dark:text-mono-500 hover:text-teal-500 dark:hover:text-teal-400 transition-colors flex items-center gap-1 [@media(pointer:coarse)]:min-h-[44px]"
           >
             <Home className="w-3.5 h-3.5" />
             <span>Accueil</span>

@@ -192,3 +192,43 @@ Ce qui a changé :
 Prochaine étape Cuisine (mercredi) : carte au téléphone (le badge RUSH et le nom du serveur se
 replient sur trois lignes ; envisager de masquer le numéro de commande sous 400 px) ; fenêtres
 Nouvelle commande, Tables, Statistiques à vérifier au doigt. Prochain passage : dimanche, site.
+
+### 2026-12-18 (vendredi) — Factures : la photo d'abord
+
+Mesure (Factures, 360 / 390 / tablette 800) :
+
+| Indicateur | Avant | Après |
+|---|---|---|
+| Cibles tactiles < 44 px | 5 / 5 / 21 | 1 / 1 / 1 |
+| Textes < 12 px | 3 / 3 / 11 | 0 / 0 / 0 |
+
+La cible restante est le lien d'évitement (invisible, clavier). Balance 0/0/0 et Cuisine 1/1/1
+inchangées ; site inchangé. Aucun débordement, aucune erreur JS.
+
+Vu sur les captures AVANT : au téléphone, la bulle d'aide « Scannez vos factures… » masquait le
+titre, l'enquête NPS et la bulle « + » recouvraient les onglets, « OCR Manuel » sortait de
+l'écran (onglets en `w-fit`) ; le bouton « Prendre en photo » n'apparaissait qu'après les 4
+statistiques, sous la ligne de flottaison, et n'existait pas du tout sur tablette (`sm:hidden`) ;
+en tablette, les 21 petites cibles venaient du menu latéral (liens de 36 px).
+
+Ce qui a changé :
+- **Écran d'accueil du scanner** (`InvoiceScanner.tsx`) : un grand bouton teal de 96 px
+  « Photographier la facture » (appareil photo arrière), puis « Choisir un fichier » (64 px),
+  sur téléphone ET tablette. Le glisser-déposer reste actif (texte visible dès 1024 px).
+- Les 4 statistiques passent **sous** le parcours en dessous de 1024 px (inchangées au-delà).
+- Onglets en grille pleine largeur, 52 px, icône au-dessus au téléphone : « Scanner »,
+  « Historique », « Saisie texte » (ex « OCR Manuel », c'est un collage de texte).
+- En-tête : « Ajouter une facture » (envoi multiple) → « Ajouter des factures », bouton
+  secondaire de 48 px pour ne pas concurrencer la photo.
+- Vérification : libellés 11 px → 12 px ; accents (Ingrédient à mettre à jour, Évolution,
+  récente(s), détectée, différent, Comment ça marche) ; bouton de fermeture des alertes 48 px.
+- **Stations sans bulles** (`AppLayout.tsx`, `ecranStation`) : sur `/station` et
+  `/scanner-factures`, ni bulle d'aide, ni bulle « + », ni enquête NPS ; menu latéral et barre
+  du bas conservés. La Cuisine reste en kiosque complet.
+- Cadre commun (profite à toutes les pages) : liens du menu latéral, « Outils avancés », boutons
+  thème/déconnexion et fil d'Ariane à 44 px sur écran tactile (`pointer: coarse`, inchangés à la
+  souris) ; cloche 44 px ; textes 9-11 px du menu et de la barre du bas → 12 px.
+
+Prochaine étape Factures (mardi) : capture d'une facture scannée (API simulée renvoyant des
+lignes) pour juger l'écran de vérification au doigt : lignes éditables, validation en un gros
+bouton en bas, et l'onglet Historique (filtres, cartes). Prochain passage : samedi, Cuisine.

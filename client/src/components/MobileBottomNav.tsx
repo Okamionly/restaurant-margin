@@ -126,7 +126,7 @@ export default function MobileBottomNav() {
                 <>
                   <tab.icon className={`w-5 h-5 transition-transform duration-200 ${isActive ? 'scale-110' : ''}`} aria-hidden="true" />
                   {isActive ? (
-                    <span className="text-[10px] font-semibold leading-tight">{tab.label}</span>
+                    <span className="text-xs font-semibold leading-tight">{tab.label}</span>
                   ) : (
                     <span className="sr-only">{tab.label}</span>
                   )}
@@ -149,7 +149,7 @@ export default function MobileBottomNav() {
           >
             <MoreHorizontal className={`w-5 h-5 transition-transform duration-200 ${drawerOpen ? 'rotate-90' : ''}`} aria-hidden="true" />
             {(isMoreActive || drawerOpen) ? (
-              <span className="text-[10px] font-semibold leading-tight">Plus</span>
+              <span className="text-xs font-semibold leading-tight">Plus</span>
             ) : (
               <span className="sr-only">Plus</span>
             )}

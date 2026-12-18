@@ -208,6 +208,9 @@ export default function AppLayout() {
   // la bulle IA, les bulles d'aide et l'enquete NPS passaient PAR-DESSUS ses commandes
   // (captures 2026-12-12) : en mode kiosque on ne les monte pas du tout.
   const ecranKiosque = location.pathname === '/kitchen-mode';
+  // Stations Balance et Factures (2026-12-18) : on garde la navigation, mais aucune bulle
+  // (aide, assistant flottant, enquete NPS) ne doit couvrir le titre, les onglets ou la photo.
+  const ecranStation = ecranKiosque || location.pathname === '/station' || location.pathname === '/scanner-factures';
   const navigate = useNavigate();
 
   // Check if onboarding wizard should show (first login, no recipes, not completed)
@@ -466,7 +469,7 @@ export default function AppLayout() {
           title={collapsed ? item.label : t('common.comingSoon')}
           data-tooltip={collapsed ? item.label : undefined}
           onClick={() => showToast(t('common.comingSoon'), 'info')}
-          className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group w-full opacity-50 cursor-not-allowed ${
+          className={`flex items-center gap-3 px-3 py-2 [@media(pointer:coarse)]:min-h-[44px] rounded-lg text-sm font-medium transition-all duration-200 group w-full opacity-50 cursor-not-allowed ${
             collapsed ? 'justify-center nav-tooltip-premium' : ''
           } text-[#9CA3AF] dark:text-mono-500`}
         >
@@ -495,7 +498,7 @@ export default function AppLayout() {
         title={collapsed ? item.label : undefined}
         data-tooltip={!collapsed ? item.label : undefined}
         className={({ isActive }) =>
-          `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group nav-item-premium nav-tooltip-premium ${
+          `flex items-center gap-3 px-3 py-2 [@media(pointer:coarse)]:min-h-[44px] rounded-lg text-sm font-medium transition-all duration-200 group nav-item-premium nav-tooltip-premium ${
             collapsed ? 'justify-center' : ''
           } ${
             isActive
@@ -558,7 +561,7 @@ export default function AppLayout() {
           to="/station"
           title="Station Balance"
           aria-label="Station Balance"
-          className={`${collapsed ? 'flex items-center justify-center px-3 py-2.5' : 'flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-tight text-center'} rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-colors w-full overflow-hidden`}
+          className={`${collapsed ? 'flex items-center justify-center px-3 py-2.5' : 'flex flex-col items-center justify-center gap-1 px-1 py-2 text-xs leading-tight text-center'} rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-colors w-full overflow-hidden`}
         >
           <Scale className="w-5 h-5 flex-shrink-0" />
           {!collapsed && <span className="sidebar-label truncate max-w-full">Balance</span>}
@@ -567,7 +570,7 @@ export default function AppLayout() {
           to="/kitchen-mode"
           title="Cuisine KDS"
           aria-label="Cuisine KDS"
-          className={`${collapsed ? 'flex items-center justify-center px-3 py-2.5' : 'flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-tight text-center'} rounded-lg bg-mono-100 dark:bg-white hover:bg-[#333] dark:hover:bg-[#E5E5E5] text-white dark:text-mono-100 font-semibold transition-colors w-full overflow-hidden`}
+          className={`${collapsed ? 'flex items-center justify-center px-3 py-2.5' : 'flex flex-col items-center justify-center gap-1 px-1 py-2 text-xs leading-tight text-center'} rounded-lg bg-mono-100 dark:bg-white hover:bg-[#333] dark:hover:bg-[#E5E5E5] text-white dark:text-mono-100 font-semibold transition-colors w-full overflow-hidden`}
         >
           <ChefHat className="w-5 h-5 flex-shrink-0" />
           {!collapsed && <span className="sidebar-label truncate max-w-full">Cuisine</span>}
@@ -576,7 +579,7 @@ export default function AppLayout() {
           to="/scanner-factures"
           title="Station Factures"
           aria-label="Station Factures"
-          className={`${collapsed ? 'flex items-center justify-center px-3 py-2.5' : 'flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-tight text-center'} rounded-lg bg-amber-500 hover:bg-amber-400 text-white font-semibold transition-colors w-full overflow-hidden`}
+          className={`${collapsed ? 'flex items-center justify-center px-3 py-2.5' : 'flex flex-col items-center justify-center gap-1 px-1 py-2 text-xs leading-tight text-center'} rounded-lg bg-amber-500 hover:bg-amber-400 text-white font-semibold transition-colors w-full overflow-hidden`}
         >
           <Receipt className="w-5 h-5 flex-shrink-0" />
           {!collapsed && <span className="sidebar-label truncate max-w-full">Factures</span>}
@@ -590,7 +593,7 @@ export default function AppLayout() {
           <div key={section.title} className={idx > 0 ? 'pt-4' : ''}>
             {!collapsed && idx > 0 && <div className="border-t border-mono-900/60 dark:border-white/5 mb-3" />}
             {!collapsed && (
-              <div className="px-3 py-1.5 text-[9px] font-semibold tracking-[0.18em] text-[#9CA3AF] dark:text-mono-400 uppercase sidebar-label font-satoshi">
+              <div className="px-3 py-1.5 text-xs font-semibold tracking-[0.14em] text-[#9CA3AF] dark:text-mono-400 uppercase sidebar-label font-satoshi">
                 {section.title}
               </div>
             )}
@@ -610,7 +613,7 @@ export default function AppLayout() {
               onClick={toggleAdvancedMode}
               aria-expanded={advancedMode}
               aria-controls="sidebar-advanced-tools"
-              className="flex items-center gap-2 w-full px-3 py-1.5 text-[11px] font-medium text-[#9CA3AF] dark:text-mono-400 hover:text-mono-100 dark:hover:text-white transition-colors rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-1 group"
+              className="flex items-center gap-2 w-full px-3 py-1.5 [@media(pointer:coarse)]:min-h-[44px] text-xs font-medium text-[#9CA3AF] dark:text-mono-400 hover:text-mono-100 dark:hover:text-white transition-colors rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-1 group"
             >
               <ChevronDown
                 className={`w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200 ${advancedMode ? 'rotate-180' : ''}`}
@@ -619,7 +622,7 @@ export default function AppLayout() {
                 {advancedMode ? 'Masquer les outils' : 'Outils avancés'}
               </span>
               {!advancedMode && (
-                <span className="ml-auto text-[9px] font-semibold bg-mono-950 dark:bg-mono-200 text-[#9CA3AF] dark:text-mono-400 px-1.5 py-0.5 rounded-full">
+                <span className="ml-auto text-xs font-semibold bg-mono-950 dark:bg-mono-200 text-[#9CA3AF] dark:text-mono-400 px-1.5 py-0.5 rounded-full">
                   +{advancedSections.reduce((acc, s) => acc + s.items.length, 0)}
                 </span>
               )}
@@ -634,7 +637,7 @@ export default function AppLayout() {
               <div key={section.title} className="pt-4">
                 {!collapsed && <div className="border-t border-mono-900/40 dark:border-white/[0.04] mb-3" />}
                 {!collapsed && (
-                  <div className="px-3 py-1.5 text-[9px] font-semibold tracking-[0.18em] text-[#C4C4C4] dark:text-mono-350 uppercase sidebar-label font-satoshi">
+                  <div className="px-3 py-1.5 text-xs font-semibold tracking-[0.14em] text-[#C4C4C4] dark:text-mono-350 uppercase sidebar-label font-satoshi">
                     {section.title}
                   </div>
                 )}
@@ -650,7 +653,7 @@ export default function AppLayout() {
         <div className="pt-4">
           {!collapsed && <div className="border-t border-mono-900/60 dark:border-white/5 mb-3" />}
           {!collapsed && (
-            <div className="px-3 py-1.5 text-[9px] font-semibold tracking-[0.18em] text-[#9CA3AF] dark:text-mono-400 uppercase sidebar-label font-satoshi">
+            <div className="px-3 py-1.5 text-xs font-semibold tracking-[0.14em] text-[#9CA3AF] dark:text-mono-400 uppercase sidebar-label font-satoshi">
               Compte
             </div>
           )}
@@ -680,7 +683,7 @@ export default function AppLayout() {
           {!collapsed && (
             <div className="flex-1 min-w-0 sidebar-label">
               <div className="text-sm font-semibold text-mono-100 dark:text-white truncate">{user?.name || user?.email}</div>
-              <div className="text-[11px] text-[#737373] dark:text-mono-500 truncate">
+              <div className="text-xs text-[#737373] dark:text-mono-500 truncate">
                 {user?.role === 'admin' ? 'Administrateur' : 'Utilisateur'}
               </div>
             </div>
@@ -689,7 +692,7 @@ export default function AppLayout() {
             onClick={() => setDarkMode(!darkMode)}
             title={darkMode ? 'Mode clair' : 'Mode sombre'}
             aria-label={darkMode ? 'Activer le mode clair' : 'Activer le mode sombre'}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-[#6B7280] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717] hover:text-mono-100 dark:hover:text-white transition-colors flex-shrink-0"
+            className="inline-flex items-center justify-center w-9 h-9 [@media(pointer:coarse)]:w-11 [@media(pointer:coarse)]:h-11 rounded-lg text-[#6B7280] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717] hover:text-mono-100 dark:hover:text-white transition-colors flex-shrink-0"
           >
             <span className="dark-mode-icon" key={darkMode ? 'sun' : 'moon'}>
               {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
@@ -699,7 +702,7 @@ export default function AppLayout() {
             onClick={logout}
             title="Déconnexion"
             aria-label="Déconnexion"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg hover:bg-red-500/10 text-[#9CA3AF] dark:text-mono-500 hover:text-red-400 transition-colors flex-shrink-0"
+            className="inline-flex items-center justify-center w-9 h-9 [@media(pointer:coarse)]:w-11 [@media(pointer:coarse)]:h-11 rounded-lg hover:bg-red-500/10 text-[#9CA3AF] dark:text-mono-500 hover:text-red-400 transition-colors flex-shrink-0"
           >
             <LogOut className="w-4 h-4" />
           </button>
@@ -1014,16 +1017,16 @@ export default function AppLayout() {
           Behavior unchanged : same mount lifecycle, just fetched as async chunks. */}
       <Suspense fallback={null}>
         <ShortcutsModal open={showShortcutsModal} onClose={() => setShowShortcutsModal(false)} />
-        {!ecranKiosque && (<>
+        {!ecranStation && (<>
         {/* Contextual tooltips for first-visit pages */}
         <ContextualTooltips />
         {/* Floating FAB bubble — single button that expands */}
         <FloatingActionBubble />
-        {/* Mobile bottom navigation bar */}
-        <MobileBottomNav />
         {/* NPS survey — shows at J+14 after first login, once per user */}
         <NPSModal />
         </>)}
+        {/* Mobile bottom navigation bar */}
+        {!ecranKiosque && <MobileBottomNav />}
       </Suspense>
 
       {/* Onboarding Wizard for new users — lazy-loaded (only rendered when needed) */}

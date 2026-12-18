@@ -1030,7 +1030,9 @@ export default function InvoiceScanner() {
   /* ─── Render ─── */
 
   return (
-    <div className="space-y-6">
+    // Tablette / telephone (captures 2026-12-18) : les 4 statistiques poussaient la prise de photo
+    // sous l'ecran. Sous 1024 px elles passent en bas (order-last) ; l'action vient d'abord.
+    <div className="flex flex-col gap-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -1047,12 +1049,12 @@ export default function InvoiceScanner() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="px-4 py-2.5 bg-black dark:bg-white text-white dark:text-black rounded-xl
-                       hover:bg-black/80 dark:hover:bg-white/80 text-sm font-medium
-                       flex items-center gap-2 transition-colors"
+            className="min-h-[48px] px-4 py-2.5 bg-white dark:bg-black text-black dark:text-white border border-black/15 dark:border-white/20 rounded-xl
+                       hover:bg-black/5 dark:hover:bg-white/10 text-sm font-medium
+                       flex items-center gap-2 whitespace-nowrap transition-colors"
           >
             <Plus className="w-4 h-4" />
-            Ajouter une facture
+            Ajouter des factures
           </button>
           <input
             ref={fileInputRef}
@@ -1069,7 +1071,7 @@ export default function InvoiceScanner() {
       </div>
 
       {/* Summary cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="order-last lg:order-none grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: 'Total factures', value: totalCount, icon: FileText, color: 'bg-black dark:bg-white', iconColor: 'text-white dark:text-black' },
           { label: 'Ce mois-ci', value: thisMonth, icon: Calendar, color: 'bg-emerald-500', iconColor: 'text-white' },
@@ -1094,22 +1096,24 @@ export default function InvoiceScanner() {
       </div>
 
       {/* Tab bar */}
-      <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 rounded-2xl p-1 w-fit">
+      <div role="tablist" className="grid grid-cols-3 sm:flex sm:w-fit items-stretch gap-1 bg-black/5 dark:bg-white/5 rounded-2xl p-1">
         {([
-          { key: 'scanner' as const, label: 'Scanner IA', icon: Zap },
+          { key: 'scanner' as const, label: 'Scanner', icon: Zap },
           { key: 'historique' as const, label: 'Historique', icon: FolderOpen },
-          { key: 'ocr' as const, label: 'OCR Manuel', icon: ScanLine },
+          { key: 'ocr' as const, label: 'Saisie texte', icon: ScanLine },
         ]).map((tab) => (
           <button
             key={tab.key}
+            role="tab"
+            aria-selected={activeTab === tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl transition-all ${
+            className={`min-h-[52px] flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-5 py-2 text-sm font-medium rounded-xl transition-all ${
               activeTab === tab.key
                 ? 'bg-black dark:bg-white text-white dark:text-black shadow-lg'
-                : 'text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white'
+                : 'text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white'
             }`}
           >
-            <tab.icon className="w-4 h-4" />
+            <tab.icon className="w-5 h-5 sm:w-4 sm:h-4" />
             {tab.label}
           </button>
         ))}
@@ -1129,12 +1133,12 @@ export default function InvoiceScanner() {
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-red-700 dark:text-red-300">
-                      {priceAlerts.length} hausse(s) de prix recente(s)
+                      {priceAlerts.length} hausse(s) de prix récente(s)
                     </p>
-                    <p className="text-xs text-red-600/70 dark:text-red-400/70">Detectees a partir de l'historique fournisseurs</p>
+                    <p className="text-xs text-red-600/70 dark:text-red-400/70">Détectées à partir de l'historique fournisseurs</p>
                   </div>
                 </div>
-                <button onClick={() => setAlertsDismissed(true)} className="p-1.5 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/40 text-red-400" aria-label="Fermer">
+                <button onClick={() => setAlertsDismissed(true)} className="w-12 h-12 -m-2 flex items-center justify-center rounded-lg hover:bg-red-100 dark:hover:bg-red-900/40 text-red-400" aria-label="Fermer">
                   <X className="w-4 h-4" />
                 </button>
               </div>
@@ -1158,7 +1162,7 @@ export default function InvoiceScanner() {
               onDrop={handleScanDrop}
               onDragOver={handleScanDragOver}
               onDragLeave={handleScanDragLeave}
-              className={`relative border-2 border-dashed rounded-2xl p-12 text-center cursor-pointer
+              className={`relative border-2 border-dashed rounded-2xl p-4 sm:p-8 lg:p-12 text-center cursor-pointer
                          transition-all duration-300 ${
                 isDragOver
                   ? 'border-black dark:border-white bg-black/5 dark:bg-white/5 scale-[1.01]'
@@ -1166,57 +1170,55 @@ export default function InvoiceScanner() {
               }`}
               onClick={() => scanFileInputRef.current?.click()}
             >
-              <div className="flex flex-col items-center gap-4">
-                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center transition-colors ${
-                  isDragOver ? 'bg-black dark:bg-white' : 'bg-black/5 dark:bg-white/5'
-                }`}>
-                  <Upload className={`w-8 h-8 transition-colors ${
-                    isDragOver ? 'text-white dark:text-black' : 'text-black/40 dark:text-white/40'
-                  }`} />
-                </div>
-                <div>
-                  <p className="text-lg font-semibold text-black dark:text-white">
-                    Glissez vos factures ici
-                  </p>
-                  <p className="text-sm text-black/50 dark:text-white/50 mt-1">
-                    ou{' '}
-                    <span
-                      className="text-black dark:text-white underline underline-offset-2 cursor-pointer hover:text-black/70 dark:hover:text-white/70"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        scanFileInputRef.current?.click();
-                      }}
-                    >
-                      cliquez pour parcourir
-                    </span>
-                  </p>
-                </div>
-                <div className="flex items-center gap-3 mt-2">
-                  {[
-                    { ext: 'PDF', icon: FileText, color: 'text-red-500' },
-                    { ext: 'JPG', icon: Image, color: 'text-blue-500' },
-                    { ext: 'PNG', icon: Image, color: 'text-emerald-500' },
-                  ].map((ft) => (
-                    <span key={ft.ext} className="flex items-center gap-1 text-xs text-black/40 dark:text-white/40">
-                      <ft.icon className={`w-3.5 h-3.5 ${ft.color}`} />
-                      .{ft.ext.toLowerCase()}
-                    </span>
-                  ))}
-                </div>
-                {/* Mobile camera button */}
+              {/* Parcours au doigt (2026-12-18) : 1. photo -> 2. verification -> 3. validation.
+                  La photo est l'action principale, en tres gros ; le fichier juste dessous.
+                  Le glisser-deposer reste possible partout (texte visible a partir de 1024 px). */}
+              <div className="flex flex-col items-center gap-3 sm:gap-4 max-w-xl mx-auto">
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     scanCameraInputRef.current?.click();
                   }}
-                  className="mt-2 px-5 py-2.5 bg-black dark:bg-white text-white dark:text-black rounded-xl
-                             hover:bg-black/80 dark:hover:bg-white/80 text-sm font-medium
-                             flex items-center gap-2 transition-colors sm:hidden"
+                  className="w-full min-h-[96px] px-5 py-4 bg-teal-600 hover:bg-teal-500 active:scale-[0.98] text-white rounded-2xl
+                             flex items-center justify-center gap-4 shadow-lg shadow-teal-600/20 transition-all"
                 >
-                  <Camera className="w-4 h-4" />
-                  Prendre en photo
+                  <span className="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center flex-shrink-0">
+                    <Camera className="w-8 h-8" />
+                  </span>
+                  <span className="text-left">
+                    <span className="block text-xl font-bold font-satoshi">Photographier la facture</span>
+                    <span className="block text-sm text-white/85">ou le bon de livraison</span>
+                  </span>
                 </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    scanFileInputRef.current?.click();
+                  }}
+                  className="w-full min-h-[64px] px-5 py-3 bg-white dark:bg-black border border-black/15 dark:border-white/20 text-black dark:text-white
+                             hover:bg-black/5 dark:hover:bg-white/10 active:scale-[0.98] rounded-2xl text-base font-semibold
+                             flex items-center justify-center gap-3 transition-all"
+                >
+                  <Upload className="w-5 h-5" />
+                  Choisir un fichier
+                </button>
+                <div className="flex items-center justify-center flex-wrap gap-x-4 gap-y-1 text-sm text-[#737373] dark:text-[#A3A3A3]">
+                  <span className={`hidden lg:inline font-medium ${isDragOver ? 'text-black dark:text-white' : ''}`}>
+                    ou glissez vos factures ici
+                  </span>
+                  {[
+                    { ext: 'PDF', icon: FileText, color: 'text-red-500' },
+                    { ext: 'JPG', icon: Image, color: 'text-blue-500' },
+                    { ext: 'PNG', icon: Image, color: 'text-emerald-500' },
+                  ].map((ft) => (
+                    <span key={ft.ext} className="flex items-center gap-1">
+                      <ft.icon className={`w-4 h-4 ${ft.color}`} />
+                      {ft.ext}
+                    </span>
+                  ))}
+                </div>
               </div>
               <input
                 ref={scanCameraInputRef}
@@ -1491,7 +1493,7 @@ export default function InvoiceScanner() {
                       <th className="text-left px-4 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider">Produit facture</th>
                       <th className="text-center px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider w-24">Qte</th>
                       <th className="text-center px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider w-28">Prix facture</th>
-                      <th className="text-left px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider w-56">Ingredient a mettre a jour</th>
+                      <th className="text-left px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider w-56">Ingrédient à mettre à jour</th>
                       <th className="text-center px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider w-44">Evolution du prix</th>
                     </tr>
                   </thead>
@@ -1508,10 +1510,10 @@ export default function InvoiceScanner() {
                           <div className="font-medium text-black dark:text-white">{r.name || '—'}</div>
                           <div className="flex items-center gap-2 mt-0.5">
                             {r.packaging && (
-                              <span className="text-[11px] px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 text-black/50 dark:text-white/50">{r.packaging}</span>
+                              <span className="text-xs px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 text-black/50 dark:text-white/50">{r.packaging}</span>
                             )}
                             {r.confidence != null && r.confidence < 0.6 && (
-                              <span className="text-[11px] text-amber-600 dark:text-amber-400 flex items-center gap-0.5">
+                              <span className="text-xs text-amber-600 dark:text-amber-400 flex items-center gap-0.5">
                                 <AlertCircle className="w-3 h-3" /> a verifier
                               </span>
                             )}
@@ -1535,7 +1537,7 @@ export default function InvoiceScanner() {
                             ))}
                           </select>
                           {r.unitMismatch && (
-                            <div className="mt-1 text-[11px] text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                            <div className="mt-1 text-xs text-amber-600 dark:text-amber-400 flex items-center gap-1">
                               <AlertCircle className="w-3 h-3" /> Unite facture "{r.unit}" differe de l'ingredient
                             </div>
                           )}
@@ -1586,10 +1588,10 @@ export default function InvoiceScanner() {
                         <div className="font-medium text-black dark:text-white break-words">{r.name || '—'}</div>
                         <div className="flex flex-wrap items-center gap-2 mt-0.5">
                           {r.packaging && (
-                            <span className="text-[11px] px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 text-black/50 dark:text-white/50">{r.packaging}</span>
+                            <span className="text-xs px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 text-black/50 dark:text-white/50">{r.packaging}</span>
                           )}
                           {r.confidence != null && r.confidence < 0.6 && (
-                            <span className="text-[11px] text-amber-600 dark:text-amber-400 flex items-center gap-0.5">
+                            <span className="text-xs text-amber-600 dark:text-amber-400 flex items-center gap-0.5">
                               <AlertCircle className="w-3 h-3" /> a verifier
                             </span>
                           )}
@@ -1599,7 +1601,7 @@ export default function InvoiceScanner() {
                           <span><span className="text-black/40 dark:text-white/40">Prix facture :</span> <span className="font-medium text-black dark:text-white">{r.unitPrice != null ? `${formatEuro(r.unitPrice)}/${r.unit || 'u'}` : '--'}</span></span>
                         </div>
                         <div className="mt-2">
-                          <label className="block text-[11px] text-black/40 dark:text-white/40 uppercase tracking-wider mb-1">Ingredient a mettre a jour</label>
+                          <label className="block text-xs text-black/40 dark:text-white/40 uppercase tracking-wider mb-1">Ingrédient à mettre à jour</label>
                           <select
                             value={r.ingredientId ?? ''}
                             onChange={(e) => setRowIngredient(r.lineIndex, e.target.value ? parseInt(e.target.value) : null)}
@@ -1611,13 +1613,13 @@ export default function InvoiceScanner() {
                             ))}
                           </select>
                           {r.unitMismatch && (
-                            <div className="mt-1 text-[11px] text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                            <div className="mt-1 text-xs text-amber-600 dark:text-amber-400 flex items-center gap-1">
                               <AlertCircle className="w-3 h-3" /> Unite facture "{r.unit}" differe de l'ingredient
                             </div>
                           )}
                         </div>
                         <div className="mt-2 flex flex-wrap items-center gap-2">
-                          <span className="text-[11px] text-black/40 dark:text-white/40 uppercase tracking-wider">Evolution</span>
+                          <span className="text-xs text-black/40 dark:text-white/40 uppercase tracking-wider">Évolution</span>
                           {r.mode === 'create' ? (
                             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400">
                               <Plus className="w-3 h-3" /> Creation
@@ -1732,16 +1734,16 @@ export default function InvoiceScanner() {
           {scanResult && scanResult.items.length === 0 && !scanError && (
             <div className="text-center py-12 text-black/40 dark:text-white/40">
               <AlertCircle className="w-12 h-12 mx-auto mb-3 opacity-50" />
-              <p className="text-sm font-medium">Aucune ligne produit detectee.</p>
-              <p className="text-xs mt-1">Essayez avec une photo plus nette ou un angle different.</p>
+              <p className="text-sm font-medium">Aucune ligne produit détectée.</p>
+              <p className="text-xs mt-1">Essayez avec une photo plus nette ou un angle différent.</p>
             </div>
           )}
 
           {/* How it works - when no file selected */}
           {!scanFile && (
             <div className="bg-white dark:bg-black border border-black/10 dark:border-white/10 rounded-2xl p-6">
-              <h3 className="text-sm font-semibold text-black dark:text-white mb-4">Comment ca marche ?</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <h3 className="text-sm font-semibold text-black dark:text-white mb-4">Comment ça marche ?</h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {[
                   { step: '1', icon: Camera, title: 'Photographiez', desc: 'Prenez en photo votre facture ou bon de livraison' },
                   { step: '2', icon: Sparkles, title: "L'IA analyse", desc: 'Extraction automatique des produits, prix et totaux' },
@@ -2256,19 +2258,19 @@ export default function InvoiceScanner() {
                       </button>
                     </div>
                     <div className="grid grid-cols-2 gap-2 mt-2">
-                      <label className="text-[11px] text-black/40 dark:text-white/40 uppercase tracking-wider">
+                      <label className="text-xs text-black/40 dark:text-white/40 uppercase tracking-wider">
                         Qte
                         <input type="number" step="0.01" value={item.qty} onChange={(e) => handleOcrItemChange(item.id, 'qty', e.target.value)} className="mt-0.5 w-full px-2.5 py-1.5 text-sm rounded-lg border border-black/10 dark:border-white/10 bg-transparent text-black dark:text-white focus:ring-2 focus:ring-black dark:focus:ring-white transition-all" />
                       </label>
-                      <label className="text-[11px] text-black/40 dark:text-white/40 uppercase tracking-wider">
+                      <label className="text-xs text-black/40 dark:text-white/40 uppercase tracking-wider">
                         Unite
                         <input type="text" value={item.unit} onChange={(e) => handleOcrItemChange(item.id, 'unit', e.target.value)} className="mt-0.5 w-full px-2.5 py-1.5 text-sm rounded-lg border border-black/10 dark:border-white/10 bg-transparent text-black dark:text-white focus:ring-2 focus:ring-black dark:focus:ring-white transition-all" />
                       </label>
-                      <label className="text-[11px] text-black/40 dark:text-white/40 uppercase tracking-wider">
+                      <label className="text-xs text-black/40 dark:text-white/40 uppercase tracking-wider">
                         Prix unitaire
                         <input type="number" step="0.01" value={item.prixUnitaire} onChange={(e) => handleOcrItemChange(item.id, 'prixUnitaire', e.target.value)} className="mt-0.5 w-full px-2.5 py-1.5 text-sm rounded-lg border border-black/10 dark:border-white/10 bg-transparent text-black dark:text-white focus:ring-2 focus:ring-black dark:focus:ring-white transition-all" />
                       </label>
-                      <label className="text-[11px] text-black/40 dark:text-white/40 uppercase tracking-wider">
+                      <label className="text-xs text-black/40 dark:text-white/40 uppercase tracking-wider">
                         Total
                         <input type="number" step="0.01" value={item.total} onChange={(e) => handleOcrItemChange(item.id, 'total', e.target.value)} className="mt-0.5 w-full px-2.5 py-1.5 text-sm rounded-lg border border-black/10 dark:border-white/10 bg-transparent text-black dark:text-white focus:ring-2 focus:ring-black dark:focus:ring-white transition-all" />
                       </label>

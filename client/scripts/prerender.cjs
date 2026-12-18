@@ -145,6 +145,11 @@ const ROUTES = [
     description: "Guide et outil pour calculer les marges de votre bar à vin. Food cost vins naturels et bio, marge au verre vs à la bouteille, gestion des pertes sur bouteilles ouvertes, accord mets-vins et optimisation de la rentabilité par référence.",
   },
   {
+    path: '/guide-marge/salon-de-the',
+    title: "Calcul de marge salon de thé : guide complet 2026",
+    description: "Guide et outil pour calculer les marges de votre salon de thé. Food cost pâtisseries maison, marge sur thés et infusions premium, gestion des invendus en fin de journée et optimisation de la rentabilité par référence.",
+  },
+  {
     path: '/demo',
     title: 'Démo — RestauMargin',
     description: 'Testez RestauMargin gratuitement. Découvrez la plateforme de gestion de marge pour restaurateurs avec fiches techniques, food cost et IA.',

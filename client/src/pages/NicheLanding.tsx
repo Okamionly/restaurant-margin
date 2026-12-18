@@ -750,6 +750,48 @@ const NICHES: Record<string, NicheConfig> = {
       },
     ],
   },
+  'salon-de-the': {
+    slug: 'salon-de-the',
+    title: 'Calcul de marge salon de thé : guide complet 2026',
+    h1: 'Optimisez la marge de votre salon de thé',
+    tagline: 'Logiciel de gestion spécialisé pour salons de thé et tea rooms',
+    description: "Guide et outil pour calculer les marges de votre salon de thé. Food cost pâtisseries maison, marge sur thés et infusions premium, gestion des invendus en fin de journée et optimisation de la rentabilité par référence.",
+    heroSubtitle: "Un éclair au chocolat vendu 5,80 € avec 1,65 € de coût matière affiche 71 % de marge brute — sauf si 20 % finissent invendus chaque soir. RestauMargin mesure votre marge réelle, en intégrant les pertes et les variations du prix du beurre et des oeufs.",
+    avgMargin: '65-74%',
+    avgFoodCost: '28-36%',
+    avgCoef: '3 à 4,5',
+    challenges: [
+      "Pâtisseries maison : food cost en hausse constante (beurre, oeufs, fruits frais) et main-d'oeuvre intensive — le prix de vente reste difficile à augmenter sans perdre la clientèle fidélisée",
+      "Thés et infusions premium (oolongs taïwanais, darjeeling first flush, matchas de cérémonie) : prix d'achat 3 à 10 fois supérieur aux références courantes, coefficient à recalculer référence par référence",
+      "Service concentré sur l'après-midi : charges fixes (loyer, personnel) élevées sur un créneau court sans service midi complet ni service soir",
+      "Invendus pâtisseries fraîches en fin de journée : gaspillage structurel qui renchérit le food cost réel de 15 à 25% si non maîtrisé",
+      "Saisonnalité marquée — creux estival en centre-ville, pic de décembre — : gestion des achats matière et de la masse salariale sur les périodes creuses",
+    ],
+    stats: [
+      { label: 'Food cost moyen', value: '32%', color: 'teal' },
+      { label: 'Marge brute cible', value: '70%', color: 'emerald' },
+      { label: 'Coefficient type', value: '3,8x', color: 'amber' },
+      { label: 'Ticket moyen', value: '15-28€', color: 'rose' },
+    ],
+    faqs: [
+      {
+        q: "Quelle est la marge moyenne d'un salon de thé ?",
+        a: "La marge brute d'un salon de thé se situe entre 65% et 74%, avec des disparités importantes selon le format : un salon de thé de centre-ville haut de gamme proposant des pâtisseries maison et des thés d'exception se positionne généralement à 68-74% de marge brute, tandis qu'un concept hybride salon de thé-épicerie fine tournant avec des pâtisseries de sous-traitant affiche 65-70%. Le principal déterminant de la marge est le taux d'invendus sur les pâtisseries fraîches : un salon qui vend 100% de sa production avant fermeture atteint facilement 72-74% de marge brute, tandis qu'un taux d'écoulement de 80% tire la marge réelle vers 66-68%. Les thés et infusions haut de gamme (food cost 20-30% pour les références courantes, jusqu'à 40% sur les thés d'exception servis en théière de 50 cl) offrent généralement une meilleure marge brute que les pâtisseries sur un seul poste, mais le ticket moyen total (15-28€) reste inférieur à un déjeuner de restaurant. La marge nette après charges oscille entre 6% et 14% selon l'emplacement, le niveau de qualité de la pâtisserie et la maîtrise des pertes.",
+      },
+      {
+        q: "Comment calculer le food cost d'une pâtisserie maison dans un salon de thé ?",
+        a: "Le calcul se fait fiche technique par fiche technique, en intégrant tous les ingrédients au gramme près. Pour un éclair au chocolat de 90 g : pâte à choux (farine 25 g, beurre 20 g, oeufs 50 g, eau 25 g) = 0,52 €, crème pâtissière chocolat (lait 90 ml, sucre 15 g, oeufs 20 g, cacao 8 g, fécule 5 g) = 0,38 €, glaçage fondant chocolat 20 g = 0,22 €, packaging pochette 0,08 € = 1,20 € de coût matière brut. Vendu 5,80 €, food cost de 20,7%. Mais si 18% des éclairs produits sont invendus et non valorisés, le coût matière réel par éclair vendu monte à 1,46 € et le food cost réel à 25,2%. RestauMargin intègre un taux de perte paramétrable par référence : vous saisissez votre taux d'écoulement historique (85% pour les éclairs, 92% pour les macarons) et le logiciel calcule automatiquement le food cost réel corrigé des pertes pour chaque pâtisserie. Pour les recettes de base utilisées dans plusieurs pâtisseries (pâte à choux, crème pâtissière, pâte feuilletée), la gestion des sous-recettes évite la double saisie et propage instantanément toute variation de prix fournisseur à toutes les fiches qui les utilisent.",
+      },
+      {
+        q: "Comment réduire le gaspillage des pâtisseries invendues en fin de journée ?",
+        a: "Les invendus de pâtisseries fraîches sont la principale fuite de rentabilité dans un salon de thé : ils renchérissent le food cost réel de 15 à 25% si la production n'est pas ajustée aux ventes. Quatre leviers pour réduire structurellement les pertes : (1) analyser les ventes par référence et par créneau horaire sur les 4 à 6 dernières semaines — RestauMargin permet d'exporter vos données de caisse et d'identifier les pâtisseries qui s'écoulent en totalité avant 17h vs celles qui restent systématiquement invendues, afin d'ajuster les quantités produites ; (2) différencier les pâtisseries du matin (viennoiseries, cakes tranchés) qui restent vendables toute la journée des pâtisseries du soir (entremets, tartes aux fruits frais) dont la durée de vie est courte, et planifier deux productions séparées ; (3) valoriser les invendus du jour en fin d'après-midi (réduction de 20-30% sur les pièces restantes, vente à emporter en barquette, offre formule thé + pâtisserie du jour à prix réduit après 17h30) plutôt que de les jeter ; (4) proposer à la vente des pâtisseries de conservation (sablés, cakes moelleux, macarons) qui amortissent les pics de production sans risque de perte. Ces leviers combinés permettent de ramener le taux de perte de 15-20% à 5-8% sur une saison normale.",
+      },
+      {
+        q: "RestauMargin convient-il aux salons de thé qui proposent aussi brunchs et déjeuners légers ?",
+        a: "Oui, RestauMargin est particulièrement adapté aux salons de thé hybrides qui élargissent leur créneau au-delà de l'après-midi : brunchs du week-end, déjeuners légers en semaine (soupes, tartines, salades), ou formules goûter-anniversaire privatisées. Ces établissements gèrent deux logiques de marge en parallèle : la logique pâtisserie-thé (food cost 25-35%, ticket 10-18€) et la logique déjeuner-brunch (food cost 28-38%, ticket 18-32€). Le dashboard RestauMargin vous permet de suivre la marge brute de chaque catégorie séparément — pâtisseries, boissons chaudes, salé-déjeuner, brunchs — et d'identifier lequel est votre moteur de rentabilité. Certains salons de thé découvrent que le brunch du dimanche, malgré un food cost plus élevé, génère plus de marge absolue que toute la semaine de pâtisserie grâce à un ticket convive supérieur. Pour la gestion des thés, RestauMargin permet de créer une fiche technique par référence (thé en feuilles 3 g par tasse, théière 2 tasses à 6 g) et de suivre le food cost réel à la portion servie, indépendamment du conditionnement d'achat fournisseur (boîtes de 100 g ou 250 g). RestauMargin (19 €/mois, offre unique) couvre un salon de thé avec jusqu'à 80 références pâtisseries et boissons et 2 utilisateurs ; la même offre, sans supplément, convient aussi pour un salon de thé avec espace boutique épicerie fine ou plusieurs tables privatisables.",
+      },
+    ],
+  },
   'restaurant-seminaire-groupe': {
     slug: 'restaurant-seminaire-groupe',
     title: 'Calcul de marge restaurant séminaire et groupe : guide complet 2026',

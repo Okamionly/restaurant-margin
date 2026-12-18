@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import Anthropic from '@anthropic-ai/sdk';
+import { creerClaudeAvecSecours } from '../llm';
 import { Resend } from 'resend';
 import { prisma, authWithRestaurant } from '../middleware';
 import { buildOrderEmail } from '../utils/emailTemplates';
@@ -8,7 +9,7 @@ import { getUnitDivisor } from '../utils/unitConversion';
 const router = Router();
 
 // ── AI Client & Rate Limiting ──
-const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || '' });
+const anthropic = creerClaudeAvecSecours();
 const aiRateLimit = new Map<number, { count: number; resetAt: number }>();
 const aiRateLimitPerRestaurant = new Map<number, { count: number; resetAt: number }>();
 

@@ -1,7 +1,7 @@
 // ══════════════════════════════════════════════════════════════════════════
-// Routeur LLM multi-fournisseurs — gratuit d'abord, payant en dernier recours.
+// Routeur LLM multi-fournisseurs — Claude d abord, IA gratuites en secours d urgence.
 //
-// Ordre d'essai : GROQ (gratuit) -> NVIDIA NIM (gratuit) -> Anthropic (payant).
+// Ordre d essai (18/12) : Claude (Anthropic) -> GROQ -> NVIDIA NIM, ces deux-la en secours.
 // Groq et NVIDIA exposent tous les deux une API *compatible OpenAI*, donc un
 // seul code les couvre : seuls l'URL de base, la cle et le nom du modele changent.
 // Le premier fournisseur qui repond gagne ; si l'un tombe (quota, panne, cle
@@ -11,8 +11,10 @@
 // simplement saute) :
 //   GROQ_API_KEY       -> https://console.groq.com  (gratuit)
 //   NVIDIA_API_KEY     -> https://build.nvidia.com  (gratuit)
-//   ANTHROPIC_API_KEY  -> secours (deja configure sur ce projet)
+//   ANTHROPIC_API_KEY  -> fournisseur principal (deja configure sur ce projet)
 // ══════════════════════════════════════════════════════════════════════════
+
+import Anthropic from '@anthropic-ai/sdk';
 
 export type LlmResult = { text: string; provider: string; model: string };
 
@@ -136,14 +138,18 @@ export async function llmComplete(opts: {
   const maxTokens = opts.maxTokens ?? 1024;
   const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS;
 
+  // Claude d'abord (decision du fondateur, 18/12) ; Groq puis NVIDIA seulement en secours.
+  const claude = await callAnthropic(opts.system, opts.user, maxTokens, timeoutMs);
+  if (claude) return claude;
   for (const p of OPENAI_COMPATIBLE) {
     const out = await callOpenAiCompatible(p, opts.system, opts.user, maxTokens, timeoutMs);
-    if (out) return out;
+    if (out) {
+      console.warn(`[LLM] Claude indisponible : reponse de secours par ${p.name}`);
+      return out;
+    }
   }
-  const fallback = await callAnthropic(opts.system, opts.user, maxTokens, timeoutMs);
-  if (fallback) return fallback;
 
-  throw new Error('Aucun fournisseur LLM disponible (verifier GROQ_API_KEY / NVIDIA_API_KEY / ANTHROPIC_API_KEY)');
+  throw new Error('Aucun fournisseur LLM disponible (verifier ANTHROPIC_API_KEY / GROQ_API_KEY / NVIDIA_API_KEY)');
 }
 
 /**
@@ -180,6 +186,135 @@ export function llmProvidersStatus() {
     groq: !!process.env.GROQ_API_KEY,
     nvidia: !!process.env.NVIDIA_API_KEY,
     anthropic: !!process.env.ANTHROPIC_API_KEY,
-    ordre: ['groq', 'nvidia', 'anthropic'],
+    ordre: ['anthropic', 'groq', 'nvidia'],
   };
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// Client Claude « resilient » : meme interface que `new Anthropic(...)`, donc
+// les routes l'utilisent sans changer une ligne d'appel. Chaque
+// `messages.create` part chez Claude ; si Claude echoue (panne, surcharge 529,
+// quota 429, credit epuise, cle absente ou reseau), la meme demande est rejouee
+// chez Groq puis NVIDIA et la reponse est remise au format Anthropic.
+//
+// Pas de secours pour : les outils (`tools`) et les PDF, que ces modeles ne
+// savent pas traiter de la meme facon. Les images passent par le modele de
+// vision de Groq (GROQ_VISION_MODEL). Si aucun secours ne repond, l'erreur
+// Claude d'origine remonte telle quelle.
+// ══════════════════════════════════════════════════════════════════════════
+
+const GROQ_VISION_MODEL = process.env.GROQ_VISION_MODEL || 'meta-llama/llama-4-scout-17b-16e-instruct';
+
+function texteDesBlocs(contenu: any): string {
+  if (typeof contenu === 'string') return contenu;
+  if (!Array.isArray(contenu)) return '';
+  return contenu.filter((b: any) => b?.type === 'text').map((b: any) => b.text).join('\n');
+}
+
+// Messages Anthropic -> messages OpenAI ; null si la demande n'a pas d'equivalent.
+function versOpenAi(params: any): { messages: any[]; vision: boolean } | null {
+  if (params?.tools?.length) return null;
+  let vision = false;
+  const messages: any[] = [];
+  const systeme = texteDesBlocs(params?.system);
+  if (systeme) messages.push({ role: 'system', content: systeme });
+  for (const m of params?.messages || []) {
+    if (typeof m.content === 'string') { messages.push({ role: m.role, content: m.content }); continue; }
+    const parties: any[] = [];
+    let image = false;
+    for (const b of m.content || []) {
+      if (b?.type === 'text') parties.push({ type: 'text', text: b.text });
+      else if (b?.type === 'image' && b.source?.type === 'base64') {
+        image = true;
+        parties.push({ type: 'image_url', image_url: { url: `data:${b.source.media_type};base64,${b.source.data}` } });
+      } else if (b?.type === 'image' && b.source?.type === 'url') {
+        image = true;
+        parties.push({ type: 'image_url', image_url: { url: b.source.url } });
+      } else return null; // document PDF, tool_result... : pas de secours fiable
+    }
+    if (image) vision = true;
+    // Les modeles texte veulent une chaine ; un message avec image garde ses parties.
+    messages.push({ role: m.role, content: image ? parties : parties.map((p) => p.text).join('\n') });
+  }
+  return { messages, vision };
+}
+
+async function secoursOpenAi(params: any): Promise<any | null> {
+  const demande = versOpenAi(params);
+  if (!demande) return null;
+  const fournisseurs = demande.vision
+    ? OPENAI_COMPATIBLE.filter((p) => p.name === 'groq').map((p) => ({ ...p, model: GROQ_VISION_MODEL }))
+    : OPENAI_COMPATIBLE;
+  for (const p of fournisseurs) {
+    const cle = process.env[p.envKey];
+    if (!cle) continue;
+    try {
+      const r = await fetch(p.baseUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cle}` },
+        body: JSON.stringify({
+          model: p.model,
+          messages: demande.messages,
+          max_tokens: Math.min(params?.max_tokens ?? 1024, 8192),
+          temperature: params?.temperature ?? 0.4,
+        }),
+        signal: AbortSignal.timeout(45000),
+      });
+      if (!r.ok) { console.warn(`[LLM secours] ${p.name} HTTP ${r.status}`); continue; }
+      const data: any = await r.json();
+      const texte = data?.choices?.[0]?.message?.content;
+      if (!texte) continue;
+      console.warn(`[LLM secours] Claude indisponible : reponse fournie par ${p.name} (${p.model})`);
+      return {
+        id: `secours_${p.name}_${Date.now()}`,
+        type: 'message',
+        role: 'assistant',
+        model: `${p.name}:${p.model}`,
+        content: [{ type: 'text', text: texte }],
+        stop_reason: data?.choices?.[0]?.finish_reason === 'length' ? 'max_tokens' : 'end_turn',
+        stop_sequence: null,
+        usage: {
+          input_tokens: data?.usage?.prompt_tokens ?? 0,
+          output_tokens: data?.usage?.completion_tokens ?? 0,
+        },
+      };
+    } catch (e: any) {
+      console.warn(`[LLM secours] ${p.name} erreur:`, e?.message || e);
+    }
+  }
+  return null;
+}
+
+/**
+ * Remplace `new Anthropic({ apiKey })` : Claude d'abord, secours automatique ensuite.
+ * `messages.stream` reste chez Claude (les routes qui l'utilisent retombent deja
+ * sur `messages.create` en cas d'echec, donc sur le secours).
+ */
+export function creerClaudeAvecSecours(): Anthropic {
+  const brut = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || 'cle-absente' });
+  const create = async (params: any, options?: any) => {
+    try {
+      if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY absente');
+      return await brut.messages.create(params, options);
+    } catch (erreurClaude: any) {
+      if (params?.stream) throw erreurClaude;
+      console.warn('[LLM] Claude a echoue :', erreurClaude?.status || '', erreurClaude?.message || erreurClaude);
+      const secours = await secoursOpenAi(params);
+      if (secours) return secours;
+      throw erreurClaude;
+    }
+  };
+  return new Proxy(brut, {
+    get(cible, prop, recepteur) {
+      if (prop !== 'messages') return Reflect.get(cible, prop, recepteur);
+      const messages: any = cible.messages;
+      return new Proxy(messages, {
+        get(m, p, r) {
+          if (p === 'create') return create;
+          const v = Reflect.get(m, p, r);
+          return typeof v === 'function' ? v.bind(m) : v;
+        },
+      });
+    },
+  }) as Anthropic;
 }

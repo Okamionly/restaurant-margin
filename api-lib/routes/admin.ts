@@ -1,5 +1,8 @@
 import { Router } from 'express';
 import { prisma, authMiddleware } from '../middleware';
+import { creerClaudeAvecSecours } from '../llm';
+
+const claude = creerClaudeAvecSecours();
 
 const router = Router();
 
@@ -719,30 +722,16 @@ Si tu ne trouves pas de plat principal clair avec un prix, repond exactement :
 {"dish": "", "price_eur": null}`;
 
   try {
-    const aiRes = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'x-api-key': process.env.ANTHROPIC_API_KEY,
-        'anthropic-version': '2023-06-01',
-        'content-type': 'application/json',
-      },
-      body: JSON.stringify({
-        // FIX 2026-05-07 : claude-haiku-4-5-20251001 retourne 404 (probablement
-        // pas dispo sur ce compte API). On bascule sur Sonnet 4 qui marche.
-        // Cout : ~5x plus cher mais reste raisonnable a ~$0.01 par enrichissement.
-        model: 'claude-sonnet-4-6',
-        max_tokens: 200,
-        messages: [{ role: 'user', content: prompt }],
-      }),
-      signal: AbortSignal.timeout(20000),
-    });
-
-    if (!aiRes.ok) {
-      const errText = await aiRes.text();
-      return res.json({ ok: false, error: `claude api ${aiRes.status}`, detail: errText.slice(0, 200) });
+    let data: any;
+    try {
+      // Claude d'abord, Groq / NVIDIA en secours (api-lib/llm.ts).
+      data = await claude.messages.create(
+        { model: 'claude-sonnet-4-6', max_tokens: 200, messages: [{ role: 'user', content: prompt }] },
+        { timeout: 20000 },
+      );
+    } catch (e: any) {
+      return res.json({ ok: false, error: `claude api ${e?.status || 'erreur'}`, detail: String(e?.message || e).slice(0, 200) });
     }
-
-    const data: any = await aiRes.json();
     const text: string = data.content?.[0]?.text || '{}';
 
     // Extract JSON object

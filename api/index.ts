@@ -9,7 +9,7 @@ import jwt from 'jsonwebtoken';
 import { Resend } from 'resend';
 import Anthropic from '@anthropic-ai/sdk';
 import Stripe from 'stripe';
-import { llmComplete, llmJson, llmProvidersStatus } from '../api-lib/llm';
+import { llmComplete, llmJson, llmProvidersStatus, creerClaudeAvecSecours } from '../api-lib/llm';
 import { ciblesDuJour, estAgregateur, domaineDe, extraireEmails, choisirEmail, composerMessage } from '../api-lib/utils/prospection';
 import { ratelimit } from '../api-lib/ratelimit';
 import authRoutes from '../api-lib/routes/auth';
@@ -37,7 +37,8 @@ import { buildOnboardingDay1Email, buildOnboardingDay3Email, buildOnboardingDay7
 const app = express();
 // Remove X-Powered-By: Express header (fingerprinting / CWE-200)
 app.disable('x-powered-by');
-const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || '' });
+// Claude pour tous les appels IA ; Groq puis NVIDIA en secours si Claude ne répond pas.
+const anthropic = creerClaudeAvecSecours();
 
 // Cache partagé pour le health check — déclaré ici pour être accessible au warm-up.
 const dbHealthCache: { status: string; cachedAt: number } = { status: 'ok', cachedAt: 0 };

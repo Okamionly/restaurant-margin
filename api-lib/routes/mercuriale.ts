@@ -1,10 +1,11 @@
 import { Router } from 'express';
 import Anthropic from '@anthropic-ai/sdk';
+import { creerClaudeAvecSecours } from '../llm';
 import { prisma, authMiddleware, authWithRestaurant } from '../middleware';
 import { checkAiRateLimit } from './ai';
 
 const router = Router();
-const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || '' });
+const anthropic = creerClaudeAvecSecours();
 
 // GET /api/mercuriale/latest — Public (no auth needed) — latest publication + all data
 router.get('/latest', async (_req, res) => {

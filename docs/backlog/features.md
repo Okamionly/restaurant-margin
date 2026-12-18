@@ -8,8 +8,6 @@ Triées par impact décroissant. La feature en cours est retirée par le Feature
 
 ### BUSINESS
 
-- **Calculateur rendement matière** — Saisir plusieurs ingrédients (prix/kg, taux de perte à la coupe) → coût net/kg après perte, coût par portion, coefficient de vente conseillé. Très demandé par les chefs.
-
 - **Simulateur impact hausse charges fixes** — Charges fixes actuelles + % hausse → nouveau seuil de rentabilité et impact sur le CA nécessaire.
 
 - **Calculateur rentabilité événement/privatisation** — Couverts, ticket moyen, food cost %, coûts extra → marge événement vs service classique côte à côte.
@@ -37,6 +35,8 @@ Triées par impact décroissant. La feature en cours est retirée par le Feature
 ---
 
 ## Complétées
+
+- ✅ **Calculateur rendement matière** (2026-12-18) — Page `/rendement-matiere` dans BUSINESS. Saisie de N ingrédients (nom, prix brut €/kg, taux de perte %, grammage portion g) → coût net/kg après perte, coût par portion, prix de vente indicatif à 30 % food cost, coefficient de vente. Fourchettes de perte indicatives par catégorie. Ajout/suppression de lignes dynamiques.
 
 - ✅ **Comparateur rentabilité plateformes livraison** (2026-11-04) — Page `/livraison-rentabilite` dans BUSINESS. CA livraison mensuel + répartition par canal (Uber Eats, Deliveroo, Just Eat, En direct) + commissions → revenu net par canal, perte totale en commissions, recommandation optimisation.
 

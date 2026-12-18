@@ -581,14 +581,14 @@ app.get('/api/health', async (req: any, res) => {
     const aiProbe: Promise<{ status: string; detail?: string }> =
       deep && process.env.ANTHROPIC_API_KEY && !aiCacheHit
         ? anthropic.messages.create({
-            model: 'claude-sonnet-4-6',
+            model: 'claude-sonnet-5-5',
             max_tokens: 5,
             messages: [{ role: 'user', content: 'ping' }],
           // Un appel qui NE JETTE PAS = modele joignable + cle valide.
           // On teste r.id, pas content.length (max_tokens bas peut renvoyer content vide).
           }).then((r) => ({
             status: r?.id ? 'ok' : 'error',
-            detail: 'claude-sonnet-4-6' as string | undefined,
+            detail: 'claude-sonnet-5-5' as string | undefined,
           })).catch((e: any) => ({
             status: 'error',
             detail: `${e?.status || ''} ${(e?.error?.error?.message || e?.message || 'unknown').slice(0, 120)}`.trim() as string | undefined,
@@ -983,7 +983,7 @@ Format JSON STRICT (réponds UNIQUEMENT avec le JSON, pas de texte avant/après)
 ]`;
 
     const aiRes = await anthropic.messages.create({
-      model: 'claude-sonnet-4-6',
+      model: 'claude-sonnet-5-5',
       max_tokens: menu ? 12000 : 4096,
       messages: [{ role: 'user', content: prompt }],
     });
@@ -1337,8 +1337,8 @@ Contraintes : produits de saison (${month}) ; 6 à 12 ingrédients chiffrés ave
       try { return JSON.parse(clean); } catch { return null; }
     };
     const [dataMsg, recipeMsg] = await Promise.all([
-      anthropic.messages.create({ model: 'claude-haiku-4-5-20251001', max_tokens: 3000, messages: [{ role: 'user', content: promptData }] }),
-      anthropic.messages.create({ model: 'claude-sonnet-4-6', max_tokens: 2000, messages: [{ role: 'user', content: promptRecipe }] }),
+      anthropic.messages.create({ model: 'claude-haiku-5-5', max_tokens: 3000, messages: [{ role: 'user', content: promptData }] }),
+      anthropic.messages.create({ model: 'claude-sonnet-5-5', max_tokens: 2000, messages: [{ role: 'user', content: promptRecipe }] }),
     ]);
     const digest: any = parseJson(dataMsg);
     const recipeData: any = parseJson(recipeMsg);
@@ -1434,7 +1434,7 @@ Contraintes : produits de saison (${month}) ; 6 à 12 ingrédients chiffrés ave
       commodityCount: (digest.commodityPrices || []).length,
       newsCount: (digest.news || []).length,
       seasonalCount: (digest.seasonal || []).length,
-      recipe: { title: recipeObj.title, suggested_price: suggestedPrice, margin_percent: marginPercent, model: recipeData ? 'sonnet-4-6' : 'none' },
+      recipe: { title: recipeObj.title, suggested_price: suggestedPrice, margin_percent: marginPercent, model: recipeData ? 'sonnet-5-5' : 'none' },
       sourcesScanned: sources.length,
       emailSent,
     });
@@ -3436,7 +3436,7 @@ Regles :
     }
 
     const response = await anthropic.messages.create({
-      model: 'claude-sonnet-4-6',
+      model: 'claude-sonnet-5-5',
       max_tokens: 8192,
       system: "Tu es un expert-comptable specialise en restauration (CHR). Tu lis des factures et bons de livraison fournisseurs et tu extrais les donnees en JSON strict. Tu ramenes systematiquement chaque prix a l'unite de base (kg, L ou unite) pour qu'il soit directement comparable au cout matiere d'un ingredient. Reponds UNIQUEMENT avec un objet JSON valide : pas de markdown, pas de commentaire, pas d'explication.",
       messages: [{ role: 'user', content }],
@@ -5884,7 +5884,7 @@ Génère 5 à 7 actualités personnalisées en JSON. Réponds UNIQUEMENT avec un
 [{"title":"...", "content":"...", "type":"price_alert|opportunity|trend|tip", "priority":"high|normal|low"}]`;
 
     const response = await anthropic.messages.create({
-      model: 'claude-sonnet-4-6', max_tokens: 2048,
+      model: 'claude-sonnet-5-5', max_tokens: 2048,
       messages: [{ role: 'user', content: prompt }],
     });
     const rawText = response.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('');

@@ -17,9 +17,18 @@
 
 import { prisma } from '../middleware';
 
-// Tarifs Anthropic (USD par million de tokens) — 2026-04
-// Source: https://www.anthropic.com/pricing
+// Tarifs Anthropic (USD par million de tokens) — 5.5 relevés le 2026-12-18
+// Source: https://platform.claude.com/docs/en/about-claude/pricing
+// Haiku 5.5 : tarif des prompts de moins de 100 000 jetons (cas du site).
 const PRICING_USD_PER_MTOK: Record<string, { input: number; output: number }> = {
+  'claude-sonnet-5-5': { input: 2.0, output: 10.0 },
+  'claude-haiku-5-5': { input: 0.1, output: 0.5 },
+  'claude-opus-5-5': { input: 4.0, output: 20.0 },
+  'claude-sonnet-4-6': { input: 3.0, output: 15.0 },
+  'claude-opus-4-6': { input: 5.0, output: 25.0 },
+  // Secours gratuits (api-lib/llm.ts) : le modèle est enregistré « groq:… » / « nvidia:… ».
+  'groq:': { input: 0, output: 0 },
+  'nvidia:': { input: 0, output: 0 },
   'claude-opus-4': { input: 15.0, output: 75.0 },
   'claude-sonnet-4-5': { input: 3.0, output: 15.0 },
   'claude-sonnet-4': { input: 3.0, output: 15.0 },
@@ -48,7 +57,7 @@ function computeCost(model: string, tokensIn: number, tokensOut: number) {
   const key = Object.keys(PRICING_USD_PER_MTOK).find((k) =>
     model.toLowerCase().startsWith(k.toLowerCase())
   );
-  const pricing = key ? PRICING_USD_PER_MTOK[key] : PRICING_USD_PER_MTOK['claude-sonnet-4-5'];
+  const pricing = key ? PRICING_USD_PER_MTOK[key] : PRICING_USD_PER_MTOK['claude-sonnet-5-5'];
   const costUsd = (tokensIn / 1_000_000) * pricing.input + (tokensOut / 1_000_000) * pricing.output;
   const costEur = costUsd * USD_TO_EUR;
   return { costUsd, costEur };

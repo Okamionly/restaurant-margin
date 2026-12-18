@@ -536,6 +536,16 @@ export async function getMe(): Promise<User> {
   const res = await fetch(`${API_BASE}/auth/me`, {
     headers: authHeaders(),
   });
+  // FIX 2026-12-19 : getMe est la verification AU DEMARRAGE. Un jeton perime garde
+  // dans le navigateur passait par handleResponse, qui le prenait pour une session
+  // ouverte (getToken() vrai) : toast « session expiree » + renvoi vers /login, et
+  // le visiteur ne voyait jamais la page d'accueil. Ici, on nettoie en silence et
+  // on laisse la page demandee s'afficher ; les routes protegees renvoient
+  // d'elles-memes vers /login.
+  if (res.status === 401) {
+    removeToken();
+    throw new Error('Non authentifie');
+  }
   return handleResponse<User>(res);
 }
 

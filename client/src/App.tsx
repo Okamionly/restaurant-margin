@@ -194,7 +194,7 @@ const SEGMENTS_APPLICATION = new Set([
   'feedback', 'financial-intelligence', 'fournisseur', 'gaspillage', 'haccp', 'ingredients', 'integrations',
   'inventory', 'kitchen-mode', 'livraison-rentabilite', 'marketplace', 'menu', 'menu-calendar', 'menu-engineering', 'mercuriale',
   'mes-parrainages', 'messagerie', 'mon-score', 'negociation-ia', 'planning', 'prime-saisonniere', 'qr-menu',
-  'reactivation', 'recettes-semaine', 'recipes', 'rentabilite', 'restaurants', 'rfqs', 'roi-equipement',
+  'reactivation', 'recettes-semaine', 'recipes', 'rendement-matiere', 'rentabilite', 'restaurants', 'rfqs', 'roi-equipement',
   'saisonnalite', 'scanner-factures', 'seminaires', 'service-tracker', 'settings', 'simulateur-prix',
   'suppliers', 'users',
 ]);

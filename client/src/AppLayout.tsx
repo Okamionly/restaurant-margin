@@ -96,6 +96,7 @@ const SaisonnaliteIngredients = lazyRetry(() => import('./pages/SaisonnaliteIngr
 const RoiEquipement = lazyRetry(() => import('./pages/RoiEquipement'));
 const CoutCouvert = lazyRetry(() => import('./pages/CoutCouvert'));
 const LivraisonRentabilite = lazyRetry(() => import('./pages/LivraisonRentabilite'));
+const RendementMatiere = lazyRetry(() => import('./pages/RendementMatiere'));
 
 function SidebarRestaurantSelector() {
   const { restaurants, selectedRestaurant, switchRestaurant } = useRestaurant();
@@ -431,6 +432,7 @@ export default function AppLayout() {
         { to: '/roi-equipement', icon: TrendingUp, label: 'ROI Équipement' },
         { to: '/cout-couvert', icon: Utensils, label: 'Coût par couvert' },
         { to: '/livraison-rentabilite', icon: Truck, label: 'Rentabilité livraison' },
+        { to: '/rendement-matiere', icon: Scale, label: 'Rendement matière' },
         // Integrations masqué pour l'instant
         { to: '/restaurants', icon: Building2, label: 'Restaurants' },
         { to: '/abonnement', icon: CreditCard, label: 'Mon abonnement' },
@@ -974,6 +976,7 @@ export default function AppLayout() {
               <Route path="/roi-equipement" element={<RoiEquipement />} />
               <Route path="/cout-couvert" element={<CoutCouvert />} />
               <Route path="/livraison-rentabilite" element={<LivraisonRentabilite />} />
+              <Route path="/rendement-matiere" element={<RendementMatiere />} />
               <Route path="/bon-cadeau" element={<BonCadeau />} />
               <Route path="/restaurants" element={<TrialPaywallGuard feature="Multi-restaurant"><Restaurants /></TrialPaywallGuard>} />
               <Route path="/pricing" element={<Pricing />} />

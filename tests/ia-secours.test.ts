@@ -71,5 +71,21 @@ describe('creerClaudeAvecSecours', () => {
     const r = await llmComplete({ system: 's', user: 'u' });
     expect(r.provider).toBe('anthropic');
     expect(String(fetchMock.mock.calls[0][0])).toContain('api.anthropic.com');
+    // Sans cela, Sonnet 5.5 réfléchit sur le budget de la réponse et la coupe (19/12/2026).
+    const corps = JSON.parse(String(fetchMock.mock.calls[0][1].body));
+    expect(corps.model).toBe('claude-sonnet-5-5');
+    expect(corps.thinking).toEqual({ type: 'between_tools' });
+  });
+});
+
+describe('sansReflexion', () => {
+  it('coupe la réflexion avec le réglage accepté par chaque modèle 5.5', async () => {
+    const { sansReflexion } = await import('../api-lib/llm');
+    expect(sansReflexion({ model: 'claude-sonnet-5-5' }).thinking).toEqual({ type: 'between_tools' });
+    expect(sansReflexion({ model: 'claude-opus-5-5' }).thinking).toEqual({ type: 'between_tools' });
+    expect(sansReflexion({ model: 'claude-haiku-5-5' }).thinking).toEqual({ type: 'disabled' });
+    expect(sansReflexion({ model: 'claude-sonnet-4-6' }).thinking).toBeUndefined();
+    const voulu = { type: 'adaptive' };
+    expect(sansReflexion({ model: 'claude-sonnet-5-5', thinking: voulu }).thinking).toBe(voulu);
   });
 });

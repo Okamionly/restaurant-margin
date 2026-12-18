@@ -83,6 +83,23 @@ async function callOpenAiCompatible(
   }
 }
 
+/**
+ * Les modeles Claude 5.5 REFLECHISSENT par defaut avant de repondre, et cette
+ * reflexion est decomptee de max_tokens : avec nos petits budgets (200 a 500),
+ * les reponses sortaient coupees au milieu d'un mot (mesure le 19/12/2026 :
+ * 245 jetons de reflexion sur 500). Nos appels sont des reponses directes :
+ * on coupe la reflexion, sauf si l'appelant la demande explicitement.
+ *  - Sonnet 5.5 / Opus 5.5 : { type: 'between_tools' } ('disabled' est refuse)
+ *  - Haiku 5.5 : { type: 'disabled' } ('between_tools' est refuse)
+ */
+export function sansReflexion(params: any): any {
+  if (!params || params.thinking !== undefined) return params;
+  const model = String(params.model || '');
+  if (/^claude-haiku-5/.test(model)) return { ...params, thinking: { type: 'disabled' } };
+  if (/^claude-(sonnet|opus)-5/.test(model)) return { ...params, thinking: { type: 'between_tools' } };
+  return params;
+}
+
 async function callAnthropic(
   system: string,
   user: string,
@@ -100,12 +117,12 @@ async function callAnthropic(
         'x-api-key': key,
         'anthropic-version': '2023-06-01',
       },
-      body: JSON.stringify({
+      body: JSON.stringify(sansReflexion({
         model,
         max_tokens: maxTokens,
         system,
         messages: [{ role: 'user', content: user }],
-      }),
+      })),
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!r.ok) {
@@ -291,11 +308,12 @@ async function secoursOpenAi(params: any): Promise<any | null> {
  * sur `messages.create` en cas d'echec, donc sur le secours).
  */
 export function creerClaudeAvecSecours(): Anthropic {
+  // Voir sansReflexion() : appliquee a create ET a stream.
   const brut = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || 'cle-absente' });
   const create = async (params: any, options?: any) => {
     try {
       if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY absente');
-      return await brut.messages.create(params, options);
+      return await brut.messages.create(sansReflexion(params), options);
     } catch (erreurClaude: any) {
       if (params?.stream) throw erreurClaude;
       console.warn('[LLM] Claude a echoue :', erreurClaude?.status || '', erreurClaude?.message || erreurClaude);
@@ -311,6 +329,7 @@ export function creerClaudeAvecSecours(): Anthropic {
       return new Proxy(messages, {
         get(m, p, r) {
           if (p === 'create') return create;
+          if (p === 'stream') return (params: any, options?: any) => m.stream(sansReflexion(params), options);
           const v = Reflect.get(m, p, r);
           return typeof v === 'function' ? v.bind(m) : v;
         },

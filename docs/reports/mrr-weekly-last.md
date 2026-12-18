@@ -1,63 +1,64 @@
-# Rapport MRR Hebdo — 2026-12-07
+# Rapport MRR Hebdo — 2026-12-18
 
-> Source : `/api/agents/data` — 2026-12-07 07:02 UTC  
-> API disponible (réponse directe, pas de cache)
+> Source : `/api/agents/data` — 2026-12-18 22:38 UTC (réponse mise en cache)
 
 ---
 
-## ⚠️ ALERTE — MRR = 0 € · Aucun nouvel inscrit sur la semaine (4e semaine consécutive)
+## ⚠️ ALERTE — MRR = 0 € (5e semaine consécutive)
+
+Signal positif isolé : 1 nouvel inscrit et 1 essai actif cette semaine — première progression depuis 4 semaines.
 
 ---
 
 ## Métriques clés
 
-| Indicateur             | Valeur aujourd'hui | Variation 7 j (vs 11-30) |
-|------------------------|--------------------|--------------------------|
-| MRR                    | **0 €**            | = 0 € (inchangé)         |
-| → Pro (29 €/mois)      | 0 abonné           | —                        |
-| → Business             | 0 abonné           | —                        |
-| ARR projeté            | **0 €**            | —                        |
-| Essais actifs          | **0**              | = 0 (inchangé)           |
-| Nouveaux inscrits 48 h | **0**              | —                        |
-| Comptes totaux         | **21**             | **0** (inchangé, 21→21)  |
-| Leads qualifiés        | **0**              | = 0 (inchangé)           |
+| Indicateur             | Valeur aujourd'hui | Variation 7 j (vs 2026-12-07) |
+|------------------------|--------------------|-------------------------------|
+| MRR                    | **0 €**            | = 0 € (inchangé)              |
+| → Pro (29 €/mois)      | 0 abonné           | —                             |
+| → Business             | 0 abonné           | —                             |
+| ARR projeté            | **0 €**            | —                             |
+| Essais actifs          | **1**              | **+1** (0 → 1) ✓              |
+| Nouveaux inscrits 48 h | **0**              | —                             |
+| Comptes totaux         | **22**             | **+1** (21 → 22) ✓            |
+| Leads qualifiés        | **0**              | = 0 (inchangé)                |
 
 ---
 
 ## Analyse
 
-**Quatrième semaine consécutive** à 0 inscription et 0 MRR. Le produit reste
-bloqué à 21 comptes ; aucun essai actif, aucune conversion. Les 64 recettes
-et 442 ingrédients enregistrés attestent d'une utilisation réelle par les
-comptes existants, mais le funnel d'acquisition est entièrement à l'arrêt.
+Après quatre semaines à zéro inscription, **un nouveau compte** a été créé cette
+semaine et **un essai est en cours**. Ce sont les premiers signaux positifs depuis
+fin novembre. Le MRR reste à 0 € — l'essai n'a pas encore converti — mais la
+dynamique d'acquisition n'est plus entièrement à l'arrêt.
 
-Quatre semaines sans nouveau compte est un signal structurel clair : le
-trafic vers le produit est insuffisant ou les points d'entrée ne convertissent
-pas. Sans intervention sur l'acquisition ou la visibilité, la courbe ne
-bougera pas.
+L'essai actif est une fenêtre courte : un utilisateur en phase d'évaluation prend
+une décision en 3 à 7 jours. Sans accompagnement proactif cette semaine, la
+probabilité de conversion reste faible. C'est l'action prioritaire immédiate.
+
+Le profil d'utilisation reste cohérent (65 recettes, 446 ingrédients) : les
+comptes existants utilisent l'outil. Le frein n'est pas l'utilité perçue en phase
+active — il est en amont (acquisition) ou au moment de la décision d'achat
+(conversion essai → payant).
 
 ---
 
 ## Recommandations actionnables
 
-1. **CTA « Essai gratuit » sur `/outils/calculateur-food-cost` — délai maximum : cette semaine.**
-   Recommandé trois semaines de suite, toujours non fait. Cette page reçoit
-   du trafic organique ; un bouton en bas de page est la conversion la plus
-   directe possible, coût zéro. Sans ce CTA, le trafic existant ne se
-   transforme jamais en inscrit.
+1. **Contacter l'utilisateur en essai aujourd'hui — pas demain.**
+   Un message court (3 phrases max) : « Avez-vous pu calculer votre première
+   marge ? Un blocage ? » L'objectif n'est pas de vendre, c'est de savoir si
+   l'essai avance. Un essai silencieux se termine sans conversion.
 
-2. **Contacter directement 5 des 21 comptes pour comprendre le frein à la souscription.**
-   Après quatre semaines à zéro, les hypothèses sur l'acquisition ne suffisent
-   plus. Un e-mail court (3 questions, 2 minutes de réponse) aux utilisateurs
-   actifs (ceux qui ont enregistré recettes et ingrédients) permettrait
-   d'identifier si le frein est le prix, le manque de fonctionnalités ou
-   autre chose.
+2. **CTA « Essai gratuit » sur `/outils/calculateur-food-cost` — délai maximum : cette semaine.**
+   Recommandé depuis 4 semaines. Le nouvel inscrit de la semaine prouve que le
+   funnel peut fonctionner. Cette page reçoit du trafic organique ; sans CTA
+   visible, ce trafic reste non converti. Coût zéro, impact immédiat.
 
-3. **Publier une démonstration courte (60–90 s) sur LinkedIn ou Instagram cette semaine.**
-   Montrer le calcul d'une marge réelle depuis l'interface, sans script.
-   Coût nul, impact potentiel immédiat sur les inscriptions organiques. Avec
-   zéro acquisition depuis un mois, c'est l'action à déclencheur le plus
-   rapide disponible.
+3. **Publier une démonstration courte (60–90 s) sur LinkedIn ou Instagram d'ici jeudi.**
+   Le timing est favorable : un essai en cours signifie que quelqu'un cherche
+   activement ce type d'outil. Une démo publiée cette semaine peut catalyser
+   d'autres inscriptions sur la même fenêtre temporelle.
 
 ---
 

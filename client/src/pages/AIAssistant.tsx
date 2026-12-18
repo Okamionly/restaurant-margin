@@ -5,12 +5,17 @@ import {
   BarChart3, Camera, Copy, Check, Share2, ThumbsUp, ThumbsDown, History, Plus,
   Trash2, AlertTriangle, Shield, ChevronDown, FileDown, ArrowRight,
   UtensilsCrossed, Leaf, Scale, ClipboardList, Zap, Database,
-  ChevronRight, X, Clock, Ratio
+  ChevronRight, X, Clock, Ratio, Volume2, VolumeX, Headphones, Wheat, Repeat,
+  Euro, ListChecks, Thermometer, Calculator
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '../hooks/useTranslation';
 import { trackEvent } from '../utils/analytics';
 import RichText from '../components/RichText';
+import {
+  momentCuisine, LIBELLE_MOMENT, raccourcisDuMoment, lireSuggestion, texteParle,
+  type MomentCuisine, type Raccourci, type IconeRaccourci,
+} from '../utils/cuisineIA';
 
 // ---- Types ----
 
@@ -40,6 +45,8 @@ interface Message {
   image?: string;
   feedback?: 'up' | 'down' | null;
   isStreaming?: boolean;
+  /** Relances proposées par l'IA (boutons sous la réponse). */
+  suggestions?: string[];
 }
 
 interface Conversation {
@@ -159,6 +166,24 @@ const PROMPT_CARDS: PromptCard[] = [
   },
 ];
 
+const ICONES_RACCOURCI: Record<IconeRaccourci, typeof ChefHat> = {
+  alerte: AlertTriangle,
+  allergene: Wheat,
+  remplacer: Repeat,
+  balance: Scale,
+  euro: Euro,
+  etoile: Star,
+  perte: Trash2,
+  liste: ListChecks,
+  panier: ShoppingCart,
+  thermo: Thermometer,
+  multiplier: Calculator,
+  toque: ChefHat,
+  bilan: ClipboardList,
+  tendance: TrendingUp,
+  feuille: Leaf,
+};
+
 const CONVERSATION_STORAGE_KEY = 'rm_ai_conversations';
 const FEEDBACK_STORAGE_KEY = 'rm_ai_feedback';
 const MAX_CONVERSATIONS = 20;
@@ -222,7 +247,7 @@ function generateConversationTitle(messages: Message[]): string {
 const AI_CACHE_PREFIX = 'rm_ai_cache_';
 const AI_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
-function getCachedResponse(cacheKey: string): { response: string; actions?: ActionResult[] } | null {
+function getCachedResponse(cacheKey: string): { response: string; actions?: ActionResult[]; suggestions?: string[] } | null {
   try {
     const raw = sessionStorage.getItem(AI_CACHE_PREFIX + cacheKey);
     if (!raw) return null;
@@ -231,19 +256,25 @@ function getCachedResponse(cacheKey: string): { response: string; actions?: Acti
       sessionStorage.removeItem(AI_CACHE_PREFIX + cacheKey);
       return null;
     }
-    return { response: cached.response, actions: cached.actions };
+    return { response: cached.response, actions: cached.actions, suggestions: cached.suggestions };
   } catch { return null; }
 }
 
-function setCachedResponse(cacheKey: string, response: string, actions?: ActionResult[]) {
+function setCachedResponse(cacheKey: string, response: string, actions?: ActionResult[], suggestions?: string[]) {
   try {
     sessionStorage.setItem(AI_CACHE_PREFIX + cacheKey, JSON.stringify({
-      response, actions, timestamp: Date.now(),
+      response, actions, suggestions, timestamp: Date.now(),
     }));
   } catch {}
 }
 
-async function getAIResponse(message: string, history: Message[], image?: string, mode?: AIMode): Promise<{ response: string; actions?: ActionResult[] }> {
+async function getAIResponse(
+  message: string,
+  history: Message[],
+  image?: string,
+  mode?: AIMode,
+  cuisine?: { moment: MomentCuisine; vocal: boolean },
+): Promise<{ response: string; actions?: ActionResult[]; suggestions?: string[] }> {
   const token = localStorage.getItem('token');
   const restaurantId = localStorage.getItem('activeRestaurantId');
   const recentHistory = history.slice(-6).map(m => ({
@@ -254,13 +285,16 @@ async function getAIResponse(message: string, history: Message[], image?: string
   const prefixedMessage = mode ? `${MODE_PREFIXES[mode]} ${message}` : message;
 
   // Check sessionStorage cache (skip if image is attached)
+  // Le moment et le mode vocal changent la réponse : ils font partie de la clé.
+  const suffixeCle = cuisine ? `_${cuisine.moment}_${cuisine.vocal ? 1 : 0}` : '';
   if (!image) {
-    const cacheKey = btoa(unescape(encodeURIComponent(prefixedMessage.slice(0, 200) + '_' + recentHistory.length)));
+    const cacheKey = btoa(unescape(encodeURIComponent(prefixedMessage.slice(0, 200) + '_' + recentHistory.length + suffixeCle)));
     const cached = getCachedResponse(cacheKey);
     if (cached) return cached;
   }
 
   const body: any = { message: prefixedMessage, history: recentHistory };
+  if (cuisine) { body.moment = cuisine.moment; body.vocal = cuisine.vocal; }
   if (image) body.image = image;
   const res = await fetch('/api/ai/chat', {
     method: 'POST',
@@ -300,11 +334,11 @@ async function getAIResponse(message: string, history: Message[], image?: string
 
   // Cache the response
   if (!image) {
-    const cacheKey = btoa(unescape(encodeURIComponent(prefixedMessage.slice(0, 200) + '_' + recentHistory.length)));
-    setCachedResponse(cacheKey, data.response, data.actions);
+    const cacheKey = btoa(unescape(encodeURIComponent(prefixedMessage.slice(0, 200) + '_' + recentHistory.length + suffixeCle)));
+    setCachedResponse(cacheKey, data.response, data.actions, data.suggestions);
   }
 
-  return { response: data.response, actions: data.actions };
+  return { response: data.response, actions: data.actions, suggestions: Array.isArray(data.suggestions) ? data.suggestions : undefined };
 }
 
 async function fetchRestaurantContext(): Promise<RestaurantContext> {
@@ -409,9 +443,13 @@ function simulateStreaming(
   onUpdate: (partial: string) => void,
   onComplete: () => void
 ) {
+  // 19/12/2026 : affichage en ~0,8 s quelle que soit la longueur. L'ancien rythme
+  // (2 à 5 caractères toutes les 10 à 30 ms) faisait attendre 5 s une réponse
+  // déjà reçue : intenable pour un cuisinier en plein service.
   let index = 0;
-  const chunkSize = () => Math.floor(Math.random() * 4) + 2; // 2-5 chars at a time
-  const speed = () => Math.floor(Math.random() * 20) + 10; // 10-30ms
+  const pas = Math.max(6, Math.ceil(fullText.length / 40));
+  const chunkSize = () => pas;
+  const speed = () => 20;
 
   function step() {
     if (index >= fullText.length) {
@@ -483,39 +521,18 @@ export default function AIAssistant() {
     fetchRestaurantContext().then(setRestaurantContext);
   }, []);
 
-  // Context-aware quick suggestions (shown as pills below messages)
-  const contextSuggestions = useMemo((): ContextSuggestion[] => {
-    const suggestions: ContextSuggestion[] = [];
-    const ctx = restaurantContext;
+  // Moment de la cuisine (mise en place / service / après service), recalculé chaque minute.
+  const [moment, setMoment] = useState<MomentCuisine>(() => momentCuisine());
+  useEffect(() => {
+    const id = setInterval(() => setMoment(momentCuisine()), 60_000);
+    return () => clearInterval(id);
+  }, []);
 
-    if (ctx) {
-      if (ctx.lowStockCount > 0) {
-        suggestions.push({
-          label: `${ctx.lowStockCount} ruptures de stock`,
-          prompt: 'Commander les ingredients manquants et en rupture de stock',
-          icon: AlertTriangle,
-          priority: 10,
-        });
-      }
-      if (ctx.lowMarginRecipes > 0) {
-        suggestions.push({
-          label: `${ctx.lowMarginRecipes} recettes faible marge`,
-          prompt: 'Optimiser les recettes a faible marge (moins de 60%) avec des alternatives moins cheres',
-          icon: TrendingUp,
-          priority: 9,
-        });
-      }
-    }
-
-    suggestions.push(
-      { label: 'Creer une fiche technique', prompt: 'Cree-moi une fiche technique pour une nouvelle recette', icon: ChefHat, priority: 5 },
-      { label: 'Preparer une commande', prompt: 'Prepare une commande fournisseur basee sur mes besoins actuels', icon: ShoppingCart, priority: 3 },
-      { label: 'Mon plat star', prompt: 'Quel est mon plat star et pourquoi ?', icon: Star, priority: 2 },
-      { label: 'Ajouter un ingredient', prompt: 'Ajoute un nouvel ingredient a mon inventaire', icon: Package, priority: 1 },
-    );
-
-    return suggestions.sort((a, b) => b.priority - a.priority).slice(0, 5);
-  }, [restaurantContext]);
+  // Raccourcis adaptés au moment, alertes réelles du restaurant en tête.
+  const raccourcis = useMemo(
+    () => raccourcisDuMoment(moment, restaurantContext),
+    [moment, restaurantContext],
+  );
 
   // Close mode dropdown on outside click
   useEffect(() => {
@@ -550,13 +567,34 @@ export default function AIAssistant() {
     });
   }, [messages, currentConversationId, aiMode]);
 
-  // Voice recognition state
+  // ── Voix (19/12/2026) ─────────────────────────────────────────────────────
+  // Dictée continue : le texte s'affiche pendant qu'on parle, et part tout seul
+  // après un court silence (plus de compte à rebours à annuler).
+  // Mains libres : la réponse est lue à voix haute, puis le micro se rouvre —
+  // le cuisinier enchaîne sans toucher l'écran.
+  const SILENCE_AVANT_ENVOI_MS = 1300;
   const [isListening, setIsListening] = useState(false);
   const [speechSupported] = useState(() => !!SpeechRecognitionAPI);
+  const [ttsSupported] = useState(() => typeof window !== 'undefined' && 'speechSynthesis' in window);
   const [autoSendCountdown, setAutoSendCountdown] = useState<number | null>(null);
+  const [mainsLibres, setMainsLibres] = useState(() => {
+    try { return localStorage.getItem('rm_ai_mains_libres') === '1'; } catch { return false; }
+  });
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const mainsLibresRef = useRef(mainsLibres);
   const recognitionRef = useRef<any>(null);
   const autoSendTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const countdownIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const silenceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const texteDicteRef = useRef('');
+  const dicteeEnvoyeeRef = useRef(false);
+  const viaVoixRef = useRef(false);
+  const startListeningRef = useRef<((prefixe?: string) => void) | null>(null);
+
+  useEffect(() => {
+    mainsLibresRef.current = mainsLibres;
+    try { localStorage.setItem('rm_ai_mains_libres', mainsLibres ? '1' : '0'); } catch { /* stockage plein */ }
+  }, [mainsLibres]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -571,7 +609,16 @@ export default function AIAssistant() {
       clearInterval(countdownIntervalRef.current);
       countdownIntervalRef.current = null;
     }
+    if (silenceTimerRef.current) {
+      clearTimeout(silenceTimerRef.current);
+      silenceTimerRef.current = null;
+    }
     setAutoSendCountdown(null);
+  }, []);
+
+  const stopSpeaking = useCallback(() => {
+    try { window.speechSynthesis?.cancel(); } catch { /* rien */ }
+    setIsSpeaking(false);
   }, []);
 
   useEffect(() => {
@@ -580,75 +627,135 @@ export default function AIAssistant() {
         try { recognitionRef.current.stop(); } catch (_) {}
       }
       cancelAutoSend();
+      try { window.speechSynthesis?.cancel(); } catch { /* rien */ }
     };
   }, [cancelAutoSend]);
 
-  const startAutoSendCountdown = useCallback((transcript: string) => {
-    if (transcript.trim().length <= 5) return;
-    cancelAutoSend();
-
-    let remaining = 2;
-    setAutoSendCountdown(remaining);
-
-    countdownIntervalRef.current = setInterval(() => {
-      remaining -= 1;
-      if (remaining <= 0) {
-        if (countdownIntervalRef.current) clearInterval(countdownIntervalRef.current);
-        countdownIntervalRef.current = null;
-      }
-      setAutoSendCountdown(remaining > 0 ? remaining : null);
-    }, 1000);
-
-    autoSendTimerRef.current = setTimeout(() => {
-      autoSendTimerRef.current = null;
-      setAutoSendCountdown(null);
-      handleSendRef.current?.(transcript);
-    }, 2000);
-  }, [cancelAutoSend]);
+  // Lit un texte à voix haute (voix française si le navigateur en a une).
+  const speak = useCallback((markdown: string, ensuite?: () => void) => {
+    if (!ttsSupported) { ensuite?.(); return; }
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    const texte = texteParle(markdown);
+    if (!texte) { ensuite?.(); return; }
+    const u = new SpeechSynthesisUtterance(texte);
+    u.lang = 'fr-FR';
+    const voix = synth.getVoices().filter((v) => v.lang?.toLowerCase().startsWith('fr'));
+    const preferee = voix.find((v) => /google|natural|neural|amelie|thomas|audrey/i.test(v.name)) || voix[0];
+    if (preferee) u.voice = preferee;
+    u.rate = 1.08;
+    u.onend = () => { setIsSpeaking(false); ensuite?.(); };
+    u.onerror = () => setIsSpeaking(false);
+    setIsSpeaking(true);
+    synth.speak(u);
+  }, [ttsSupported]);
 
   const handleSendRef = useRef<((text?: string) => void) | null>(null);
 
-  function toggleVoice() {
-    if (!SpeechRecognitionAPI) return;
+  function envoyerDictee() {
+    if (dicteeEnvoyeeRef.current) return;
+    const texte = texteDicteRef.current.trim();
+    if (texte.length < 2) return;
+    dicteeEnvoyeeRef.current = true;
+    viaVoixRef.current = true;
+    handleSendRef.current?.(texte);
+  }
 
-    if (isListening) {
-      if (recognitionRef.current) {
-        try { recognitionRef.current.stop(); } catch (_) {}
-      }
-      setIsListening(false);
-      return;
+  function stopListening() {
+    if (silenceTimerRef.current) { clearTimeout(silenceTimerRef.current); silenceTimerRef.current = null; }
+    if (recognitionRef.current) {
+      try { recognitionRef.current.stop(); } catch (_) {}
     }
+    setIsListening(false);
+  }
 
+  // prefixe : début de phrase déjà posé par un raccourci « à compléter ».
+  function startListening(prefixe = '') {
+    if (!SpeechRecognitionAPI || recognitionRef.current) return;
     cancelAutoSend();
+    stopSpeaking();
 
     const recognition = new SpeechRecognitionAPI();
     recognition.lang = 'fr-FR';
-    recognition.continuous = false;
+    recognition.continuous = true;
     recognition.interimResults = true;
+    texteDicteRef.current = '';
+    dicteeEnvoyeeRef.current = false;
+    let definitif = prefixe;
 
-    recognition.onresult = (event: SpeechRecognitionEvent) => {
-      const transcript = event.results[0][0].transcript;
-      setInput(transcript);
-      if (event.results[0].isFinal) {
-        startAutoSendCountdown(transcript);
+    recognition.onresult = (event: any) => {
+      let provisoire = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const r = event.results[i];
+        if (r.isFinal) definitif += r[0].transcript + ' ';
+        else provisoire += r[0].transcript;
       }
+      texteDicteRef.current = (definitif + provisoire).replace(/\s+/g, ' ').trim();
+      setInput(texteDicteRef.current);
+      // Chaque mot repousse l'envoi : on part après un vrai silence.
+      if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
+      silenceTimerRef.current = setTimeout(() => {
+        silenceTimerRef.current = null;
+        try { recognition.stop(); } catch (_) {}
+        envoyerDictee();
+      }, SILENCE_AVANT_ENVOI_MS);
     };
 
     recognition.onend = () => {
       setIsListening(false);
       recognitionRef.current = null;
+      // Le navigateur coupe parfois tout seul (mobile) : on envoie ce qui a été dit.
+      if (silenceTimerRef.current) { clearTimeout(silenceTimerRef.current); silenceTimerRef.current = null; }
+      envoyerDictee();
     };
 
     recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
-      console.error('Speech recognition error:', event.error);
+      if (event.error !== 'no-speech' && event.error !== 'aborted') {
+        console.error('Speech recognition error:', event.error);
+      }
       setIsListening(false);
       recognitionRef.current = null;
     };
 
     recognitionRef.current = recognition;
-    recognition.start();
-    setIsListening(true);
-    trackEvent('voice_command');
+    try {
+      recognition.start();
+      setIsListening(true);
+      trackEvent('voice_command');
+    } catch {
+      recognitionRef.current = null;
+    }
+  }
+  startListeningRef.current = startListening;
+
+  function toggleVoice() {
+    if (isListening) {
+      // Arrêt manuel : on envoie ce qui a déjà été dit.
+      stopListening();
+      return;
+    }
+    startListening(input.trim() ? input.trimEnd() + ' ' : '');
+  }
+
+  // Remplit le champ et place le curseur à la fin : le cuisinier complète.
+  function completer(phrase: string) {
+    cancelAutoSend();
+    setInput(phrase);
+    requestAnimationFrame(() => {
+      const el = inputRef.current;
+      if (!el) return;
+      el.focus();
+      el.setSelectionRange(phrase.length, phrase.length);
+    });
+    // En mains libres, on ouvre directement le micro pour finir la phrase à la voix.
+    if (mainsLibresRef.current && speechSupported) {
+      setTimeout(() => startListeningRef.current?.(phrase), 50);
+    }
+  }
+
+  function lancerRaccourci(r: { phrase: string; mode: Raccourci['mode'] }) {
+    if (r.mode === 'completer') completer(r.phrase);
+    else handleSend(r.phrase);
   }
 
   function handlePhotoCapture() {
@@ -673,6 +780,11 @@ export default function AIAssistant() {
   async function handleSend(text?: string) {
     const messageText = (text || input).trim();
     if (!messageText || isTyping || isStreaming) return;
+    // Question dictée : en mains libres, la réponse sera lue puis le micro se rouvrira.
+    const viaVoix = viaVoixRef.current;
+    viaVoixRef.current = false;
+    const lireReponse = viaVoix && mainsLibresRef.current;
+    stopSpeaking();
 
     const currentImage = pendingImage;
     const userMessage: Message = {
@@ -691,7 +803,10 @@ export default function AIAssistant() {
 
     try {
       const imageBase64 = currentImage ? currentImage.split(',')[1] : undefined;
-      const { response, actions } = await getAIResponse(messageText, messages, imageBase64, aiMode);
+      const { response, actions, suggestions } = await getAIResponse(
+        messageText, messages, imageBase64, aiMode,
+        { moment, vocal: lireReponse },
+      );
 
       // Start streaming simulation
       setIsTyping(false);
@@ -707,6 +822,7 @@ export default function AIAssistant() {
         content: '',
         timestamp: new Date(),
         actions: actions && actions.length > 0 ? actions : undefined,
+        suggestions: suggestions && suggestions.length > 0 ? suggestions : undefined,
         feedback: null,
         isStreaming: true,
       };
@@ -731,6 +847,12 @@ export default function AIAssistant() {
           setIsStreaming(false);
           streamingIdRef.current = null;
           fetchUsage();
+          if (lireReponse) {
+            // Lecture, puis on rouvre le micro pour la question suivante.
+            speak(response, () => {
+              if (mainsLibresRef.current) startListeningRef.current?.();
+            });
+          }
         }
       );
     } catch (err: any) {
@@ -885,40 +1007,40 @@ export default function AIAssistant() {
     if (msg.role !== 'assistant' || msg.isStreaming) return null;
     const hasActions = msg.actions && msg.actions.length > 0;
 
+    const suggestions = msg.suggestions || [];
+    const ouvrir = hasActions && msg.actions?.some(a => a.success) ? msg.actions?.find(a => a.success) : undefined;
+    const routeOuvrir = ouvrir ? getActionRoute(ouvrir) : null;
+    if (suggestions.length === 0 && !routeOuvrir) return null;
+
+    // Boutons de relance proposés par l'IA : grands, au doigt, un geste = une action.
     return (
-      <div className="flex flex-wrap gap-2 mt-2">
-        {hasActions && msg.actions?.some(a => a.success) && (
+      <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2" aria-label="Suites proposées">
+        {routeOuvrir && (
           <button
-            onClick={() => {
-              const successAction = msg.actions?.find(a => a.success);
-              if (successAction) {
-                const route = getActionRoute(successAction);
-                if (route) navigate(route);
-              }
-            }}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 rounded-full transition-colors"
+            onClick={() => navigate(routeOuvrir)}
+            className="flex items-center gap-2.5 min-h-[48px] px-4 py-2.5 text-left text-sm font-semibold bg-teal-600 hover:bg-teal-500 text-white rounded-xl transition-colors"
           >
-            <CheckCircle2 className="w-3 h-3" />
-            Appliquer
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span className="min-w-0">Ouvrir ce qui vient d'être créé</span>
           </button>
         )}
-        <button
-          onClick={() => handleExportConversation()}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-[#6B7280] dark:text-mono-700 border border-black/10 dark:border-white/10 rounded-full transition-colors"
-        >
-          <FileDown className="w-3 h-3" />
-          Exporter
-        </button>
-        <button
-          onClick={() => {
-            setInput('');
-            inputRef.current?.focus();
-          }}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-[#6B7280] dark:text-mono-700 border border-black/10 dark:border-white/10 rounded-full transition-colors"
-        >
-          <ArrowRight className="w-3 h-3" />
-          Poser une autre question
-        </button>
+        {suggestions.map((s) => {
+          const lu = lireSuggestion(s);
+          const aCompleter = lu.mode === 'completer';
+          return (
+            <button
+              key={s}
+              onClick={() => lancerRaccourci(lu)}
+              disabled={isTyping || isStreaming || quotaReached}
+              className="group flex items-center gap-2.5 min-h-[48px] px-4 py-2.5 text-left text-sm font-medium bg-white dark:bg-[#0A0A0A] border border-[#E5E7EB] dark:border-[#262626] hover:border-[#111111] dark:hover:border-white text-[#111111] dark:text-white rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {aCompleter
+                ? <MessageSquare className="w-4 h-4 shrink-0 text-[#737373] dark:text-[#A3A3A3]" />
+                : <ArrowRight className="w-4 h-4 shrink-0 text-teal-600 dark:text-teal-400 transition-transform group-hover:translate-x-0.5" />}
+              <span className="min-w-0 break-words">{s.replace(/\s*(…|\.\.\.)\s*$/, '…')}</span>
+            </button>
+          );
+        })}
       </div>
     );
   }
@@ -1109,45 +1231,90 @@ export default function AIAssistant() {
         <div className="flex-1 overflow-y-auto p-4">
           {/* EMPTY STATE: Prompt Cards Grid */}
           {isEmptyChat && !isTyping ? (
-            <div className="flex flex-col items-center justify-center h-full">
-              <div className="text-center mb-8">
-                <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-black dark:bg-white flex items-center justify-center">
-                  <Bot className="w-7 h-7 text-white dark:text-black" />
+            <div className="flex flex-col h-full max-w-3xl mx-auto w-full">
+              {/* Le moment de la cuisine décide des boutons : on le dit clairement. */}
+              <div className="flex items-center gap-3 mb-4 pt-1">
+                <div className="w-11 h-11 rounded-2xl bg-[#111111] dark:bg-white flex items-center justify-center shrink-0">
+                  <ChefHat className="w-5 h-5 text-white dark:text-[#111111]" />
                 </div>
-                <h2 className="text-xl font-bold text-black dark:text-white mb-1">Bonjour, comment puis-je vous aider ?</h2>
-                <p className="text-sm text-[#6B7280] max-w-md mx-auto">
-                  Je suis votre assistant IA RestauMargin. J'analyse vos donnees et agis sur votre restaurant.
-                </p>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+                    {LIBELLE_MOMENT[moment]} · {new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
+                  </p>
+                  <h2 className="text-lg sm:text-xl font-bold font-satoshi text-[#111111] dark:text-white leading-tight">
+                    {moment === 'service' ? 'Une question rapide ? Touchez ou parlez.' : 'Que voulez-vous faire ?'}
+                  </h2>
+                </div>
               </div>
 
-              {/* Prompt Cards Grid (show first 9, 3 cols) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 w-full max-w-3xl px-2">
-                {PROMPT_CARDS.slice(0, 9).map((card) => {
-                  const Icon = card.icon;
+              {/* Raccourcis du moment : grands boutons, un geste = une action. */}
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {raccourcis.map((r) => {
+                  const Icon = ICONES_RACCOURCI[r.icone];
+                  const alerte = r.icone === 'alerte';
                   return (
                     <button
-                      key={card.title}
-                      onClick={() => handleSend(card.prompt)}
+                      key={r.libelle}
+                      onClick={() => lancerRaccourci(r)}
                       disabled={quotaReached}
-                      className={`group text-left p-4 rounded-2xl border border-mono-900 dark:border-mono-200 bg-gradient-to-br ${card.gradient} hover:border-black/30 dark:hover:border-white/30 hover:shadow-md transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed`}
+                      className={`group flex flex-col items-start gap-2 min-h-[84px] p-3.5 text-left rounded-2xl border transition-all disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] ${
+                        alerte
+                          ? 'bg-amber-50 dark:bg-amber-500/10 border-amber-300/70 dark:border-amber-500/30 hover:border-amber-500'
+                          : 'bg-white dark:bg-[#0A0A0A] border-[#E5E7EB] dark:border-[#1A1A1A] hover:border-[#111111] dark:hover:border-white'
+                      }`}
                     >
-                      <div className="flex items-start gap-3">
-                        <div className="p-2 rounded-xl bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 group-hover:border-black/20 dark:group-hover:border-white/20 transition-colors">
-                          <Icon className="w-4 h-4 text-black dark:text-white" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm font-semibold text-black dark:text-white mb-0.5">{card.title}</p>
-                          <p className="text-[11px] text-[#6B7280] leading-relaxed line-clamp-2">{card.description}</p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1 mt-3 text-[10px] text-[#6B7280] group-hover:text-black dark:group-hover:text-white transition-colors">
-                        <ChevronRight className="w-3 h-3" />
-                        <span>Cliquez pour lancer</span>
-                      </div>
+                      <Icon className={`w-5 h-5 ${alerte ? 'text-amber-600 dark:text-amber-400' : 'text-teal-600 dark:text-teal-400'}`} />
+                      <span className="text-[14px] font-semibold leading-snug text-[#111111] dark:text-white">{r.libelle}</span>
+                      {r.mode === 'completer' && (
+                        <span className="text-[11px] text-[#737373] dark:text-[#A3A3A3] -mt-1">à compléter</span>
+                      )}
                     </button>
                   );
                 })}
               </div>
+
+              {/* Le grand micro : en cuisine, parler est plus rapide que taper. */}
+              {speechSupported && (
+                <button
+                  onClick={toggleVoice}
+                  disabled={quotaReached}
+                  className={`mt-4 flex items-center justify-center gap-3 min-h-[56px] rounded-2xl text-[15px] font-semibold transition-colors disabled:opacity-50 ${
+                    isListening
+                      ? 'bg-red-500 hover:bg-red-600 text-white'
+                      : 'bg-[#111111] dark:bg-white hover:bg-[#333333] dark:hover:bg-[#E5E5E5] text-white dark:text-[#111111]'
+                  }`}
+                >
+                  {isListening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
+                  {isListening ? 'J’écoute… touchez pour envoyer' : 'Parler à l’assistant'}
+                </button>
+              )}
+
+              {/* Analyses de fond : repliées pour ne pas encombrer le service. */}
+              <details className="mt-5 group/det">
+                <summary className="cursor-pointer list-none flex items-center gap-2 text-sm font-semibold text-[#737373] dark:text-[#A3A3A3] hover:text-[#111111] dark:hover:text-white">
+                  <ChevronRight className="w-4 h-4 transition-transform group-open/det:rotate-90" />
+                  Analyses approfondies
+                </summary>
+                <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {PROMPT_CARDS.map((card) => {
+                    const Icon = card.icon;
+                    return (
+                      <button
+                        key={card.title}
+                        onClick={() => handleSend(card.prompt)}
+                        disabled={quotaReached}
+                        className="flex items-start gap-3 p-3 text-left rounded-xl border border-[#E5E7EB] dark:border-[#1A1A1A] hover:border-[#111111] dark:hover:border-white bg-white dark:bg-[#0A0A0A] transition-colors disabled:opacity-50"
+                      >
+                        <Icon className="w-4 h-4 mt-0.5 shrink-0 text-[#737373] dark:text-[#A3A3A3]" />
+                        <span className="min-w-0">
+                          <span className="block text-sm font-semibold text-[#111111] dark:text-white">{card.title}</span>
+                          <span className="block text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{card.description}</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </details>
             </div>
           ) : (
             /* MESSAGES LIST */
@@ -1218,6 +1385,24 @@ export default function AIAssistant() {
                           >
                             <Share2 className="w-3.5 h-3.5" />
                           </button>
+                          {ttsSupported && (
+                            <button
+                              onClick={() => (isSpeaking ? stopSpeaking() : speak(msg.content))}
+                              className="p-1.5 rounded-lg hover:bg-mono-975 dark:hover:bg-mono-200 text-[#9CA3AF] hover:text-black dark:hover:text-white transition-colors"
+                              title={isSpeaking ? 'Arrêter la lecture' : 'Lire à voix haute'}
+                              aria-label={isSpeaking ? 'Arrêter la lecture' : 'Lire à voix haute'}
+                            >
+                              {isSpeaking ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                            </button>
+                          )}
+                          <button
+                            onClick={() => handleExportConversation()}
+                            className="p-1.5 rounded-lg hover:bg-mono-975 dark:hover:bg-mono-200 text-[#9CA3AF] hover:text-black dark:hover:text-white transition-colors"
+                            title="Exporter la conversation"
+                            aria-label="Exporter la conversation"
+                          >
+                            <FileDown className="w-3.5 h-3.5" />
+                          </button>
                           <div className="w-px h-3 bg-mono-900 dark:bg-mono-200 mx-0.5" />
                           <button
                             onClick={() => handleFeedback(msg.id, 'up')}
@@ -1279,17 +1464,17 @@ export default function AIAssistant() {
         {!isEmptyChat && (
           <div className="px-4 pb-2">
             <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
-              {contextSuggestions.slice(0, 4).map((s) => {
-                const Icon = s.icon;
+              {raccourcis.map((r) => {
+                const Icon = ICONES_RACCOURCI[r.icone];
                 return (
                   <button
-                    key={s.label}
-                    onClick={() => handleSend(s.prompt)}
-                    disabled={isTyping || isStreaming}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] border border-mono-900 dark:border-mono-200 bg-white dark:bg-mono-50 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black rounded-full transition-all whitespace-nowrap flex-shrink-0 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-[#6B7280]"
+                    key={r.libelle}
+                    onClick={() => lancerRaccourci(r)}
+                    disabled={isTyping || isStreaming || quotaReached}
+                    className="flex items-center gap-2 h-10 px-3.5 text-[13px] border border-[#E5E7EB] dark:border-[#262626] bg-white dark:bg-[#0A0A0A] hover:border-[#111111] dark:hover:border-white text-[#111111] dark:text-white rounded-full transition-colors whitespace-nowrap flex-shrink-0 disabled:opacity-50 disabled:cursor-not-allowed font-medium"
                   >
-                    <Icon className="w-3 h-3" />
-                    {s.label}
+                    <Icon className={`w-4 h-4 ${r.icone === 'alerte' ? 'text-amber-600 dark:text-amber-400' : 'text-teal-600 dark:text-teal-400'}`} />
+                    {r.libelle}
                   </button>
                 );
               })}
@@ -1313,41 +1498,50 @@ export default function AIAssistant() {
             </div>
           )}
 
-          {/* Listening indicator */}
+          {/* Écoute en direct : le texte dicté s'affiche, l'envoi part après un silence. */}
           {isListening && (
-            <div className="flex items-center justify-center gap-3 mb-2 py-2 px-3 bg-red-500/5 border border-red-500/20 rounded-xl">
-              <div className="relative">
-                <Mic className="w-4 h-4 text-red-500" />
-                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-red-500 rounded-full animate-ping" />
-              </div>
-              <span className="text-xs text-red-500 font-medium">Ecoute en cours...</span>
-              <div className="flex items-center gap-0.5">
-                {[0, 1, 2, 3, 4].map(i => (
-                  <span
-                    key={i}
-                    className="w-0.5 bg-red-500 rounded-full"
-                    style={{
-                      animation: 'soundWave 0.6s ease-in-out infinite',
-                      animationDelay: `${i * 80}ms`,
-                      height: '8px',
-                    }}
-                  />
-                ))}
-              </div>
+            <div className="flex items-center gap-3 mb-2 py-2.5 px-3.5 bg-red-500/5 border border-red-500/25 rounded-xl" role="status">
+              <span className="relative flex h-3 w-3 shrink-0">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-60 animate-ping" />
+                <span className="relative inline-flex h-3 w-3 rounded-full bg-red-500" />
+              </span>
+              <span className="text-sm font-medium text-red-600 dark:text-red-400 shrink-0">J’écoute</span>
+              <span className="text-xs text-[#737373] dark:text-[#A3A3A3] truncate">envoi automatique dès que vous vous arrêtez de parler</span>
             </div>
           )}
 
-          {/* Auto-send countdown */}
-          {autoSendCountdown !== null && (
-            <div className="flex items-center justify-center gap-2 mb-2 py-1.5 px-3 bg-mono-1000 dark:bg-mono-100 border border-mono-900 dark:border-mono-200 rounded-xl">
-              <Zap className="w-3 h-3 text-amber-500" />
-              <span className="text-xs text-[#6B7280]">Envoi dans {autoSendCountdown}s...</span>
+          {/* Lecture à voix haute en cours */}
+          {isSpeaking && !isListening && (
+            <div className="flex items-center gap-3 mb-2 py-2 px-3.5 bg-teal-500/5 border border-teal-500/25 rounded-xl" role="status">
+              <Volume2 className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
+              <span className="text-sm text-[#111111] dark:text-white flex-1">Lecture de la réponse…</span>
               <button
-                onClick={cancelAutoSend}
-                className="text-xs text-[#6B7280] hover:text-black dark:hover:text-white underline transition-colors"
+                onClick={stopSpeaking}
+                className="h-9 px-3 text-sm font-medium rounded-lg border border-[#E5E7EB] dark:border-[#262626] hover:border-[#111111] dark:hover:border-white text-[#111111] dark:text-white transition-colors"
               >
-                Annuler
+                Arrêter
               </button>
+            </div>
+          )}
+
+          {/* Mode mains libres : la réponse est lue puis le micro se rouvre. */}
+          {speechSupported && ttsSupported && (
+            <div className="flex items-center justify-between gap-3 mb-2 px-0.5">
+              <button
+                onClick={() => { setMainsLibres((v) => !v); if (mainsLibres) stopSpeaking(); }}
+                role="switch"
+                aria-checked={mainsLibres}
+                className="flex items-center gap-2.5 min-h-[36px] text-sm text-[#111111] dark:text-white"
+              >
+                <span className={`relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors ${mainsLibres ? 'bg-teal-600' : 'bg-[#D4D4D4] dark:bg-[#333333]'}`}>
+                  <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${mainsLibres ? 'translate-x-[22px]' : 'translate-x-0.5'}`} />
+                </span>
+                <Headphones className="w-4 h-4 text-[#737373] dark:text-[#A3A3A3]" />
+                <span className="font-medium">Mains libres</span>
+              </button>
+              <span className="text-[11px] text-[#737373] dark:text-[#A3A3A3] text-right hidden sm:block">
+                {mainsLibres ? 'Réponse lue à voix haute, puis micro rouvert' : 'Activez pour parler sans toucher l’écran'}
+              </span>
             </div>
           )}
 
@@ -1389,7 +1583,7 @@ export default function AIAssistant() {
               <button
                 onClick={toggleVoice}
                 title={isListening ? 'Arreter la dictee' : 'Commande vocale'}
-                className={`relative flex-shrink-0 p-3 rounded-2xl transition-all ${
+                className={`relative flex-shrink-0 p-3.5 rounded-2xl transition-all ${
                   isListening
                     ? 'bg-red-500 hover:bg-red-600 text-white shadow-lg shadow-red-500/20'
                     : 'bg-mono-1000 dark:bg-mono-100 border border-mono-900 dark:border-mono-200 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black text-[#6B7280]'

@@ -117,6 +117,7 @@ type Block =
   | { kind: 'list'; ordered: boolean; items: string[] }
   | { kind: 'table'; header: string[]; rows: string[][] }
   | { kind: 'rule' }
+  | { kind: 'callout'; lines: string[] }
   | { kind: 'para'; lines: string[] };
 
 // Une ligne de tableau markdown : | a | b | (les barres extérieures sont facultatives).
@@ -184,6 +185,17 @@ export function parseBlocks(content: string): Block[] {
       }
       n--; // la boucle for réincrémente
       blocks.push({ kind: 'table', header, rows });
+      continue;
+    }
+
+    // Encadré d'alerte : lignes consécutives qui commencent par « > ».
+    const quote = /^\s*>\s?(.*)$/.exec(line);
+    if (quote) {
+      flushPara();
+      flushList();
+      const last = blocks[blocks.length - 1];
+      if (last && last.kind === 'callout') last.lines.push(quote[1]);
+      else blocks.push({ kind: 'callout', lines: [quote[1]] });
       continue;
     }
 
@@ -294,6 +306,26 @@ function renderBlock(block: Block, key: string): ReactNode {
       <p key={key} className={`${size} font-semibold break-words pt-1`}>
         {renderInline(block.text, key)}
       </p>
+    );
+  }
+
+  if (block.kind === 'callout') {
+    return (
+      <div
+        key={key}
+        role="note"
+        className="flex gap-2.5 rounded-xl border border-amber-300/70 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 px-3.5 py-2.5 text-[#78350F] dark:text-amber-200"
+      >
+        <span aria-hidden className="mt-[3px] h-4 w-1 shrink-0 rounded-full bg-amber-500" />
+        <div className="min-w-0 break-words">
+          {block.lines.map((l, i) => (
+            <span key={`${key}-q${i}`}>
+              {i > 0 && <br />}
+              {renderInline(l, `${key}-q${i}`)}
+            </span>
+          ))}
+        </div>
+      </div>
     );
   }
 

@@ -5,6 +5,7 @@ import { Resend } from 'resend';
 import { prisma, authWithRestaurant } from '../middleware';
 import { buildOrderEmail } from '../utils/emailTemplates';
 import { getUnitDivisor } from '../utils/unitConversion';
+import { extraireSuggestions } from '../utils/chatSuggestions';
 
 const router = Router();
 
@@ -196,6 +197,29 @@ router.post('/chat', authWithRestaurant, exigerAccesIA, async (req: any, res) =>
   try {
     const { message, history, image } = req.body;
     if (!message) return res.status(400).json({ error: 'Message requis' });
+    // Contexte cuisine envoyé par l'écran (19/12/2026) : le moment de la journée
+    // et le mode mains libres changent la longueur et la forme des réponses.
+    const MOMENTS: Record<string, string> = {
+      mise_en_place: "MISE EN PLACE (matin) : le cuisinier prépare le service ; il pense rendements, préparations, commandes, réception.",
+      service: "EN PLEIN SERVICE : le cuisinier a les mains prises et quelques secondes. Réponse en 1 à 3 lignes, le chiffre ou le geste d'abord, aucun tableau, aucune introduction.",
+      apres_service: "APRÈS LE SERVICE : moment des bilans, pertes, inventaire et commande du lendemain.",
+      hors_service: "HORS SERVICE : le gérant a le temps pour des analyses plus complètes.",
+    };
+    const momentCuisine = MOMENTS[String(req.body?.moment || '')] || '';
+    const modeVocal = req.body?.vocal === true;
+    // Placée À LA FIN du prompt (après les données) : au milieu, Sonnet 5.5 l'ignorait
+    // (mesuré le 19/12 : 14 lignes et un tableau « en plein service », un tableau en mains libres).
+    const consignesForme: string[] = [];
+    if (momentCuisine) consignesForme.push(`MOMENT : ${momentCuisine}`);
+    if (momentCuisine && String(req.body?.moment) === 'service') {
+      consignesForme.push("En service : 3 lignes maximum, pas de titre, pas de tableau, pas d'encadré sauf risque sanitaire. Le détail viendra si le cuisinier le demande.");
+    }
+    if (modeVocal) {
+      consignesForme.push("MODE MAINS LIBRES : ta réponse sera LUE À VOIX HAUTE. 2 à 4 phrases parlées, AUCUN tableau, aucune liste, aucun titre, aucun symbole ; écris les nombres comme on les dit (« douze euros cinquante »). Le bloc suggestions reste obligatoire.");
+    }
+    const consigneDeForme = consignesForme.length
+      ? `\n\nCONSIGNE DE FORME PRIORITAIRE POUR CETTE RÉPONSE (elle l'emporte sur les règles de structure ci-dessus) :\n- ${consignesForme.join('\n- ')}`
+      : '';
     if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: 'Service IA non configuré. Ajoutez ANTHROPIC_API_KEY.' });
 
     // Rate limit per user
@@ -314,11 +338,17 @@ STYLE D'ÉCRITURE (aussi important que le fond) :
 - Phrases courtes, vocabulaire du métier (food cost, coefficient, fiche technique, mise en place). Vouvoiement.
 - Chiffres toujours avec leur unité et au format français : 12,50 €, 28 %, 1,2 kg. Mets le chiffre décisif en **gras**.
 - Appuie-toi sur LES DONNÉES DU RESTAURANT ci-dessous : cite le nom exact des plats et ingrédients. Si une donnée manque, dis-le en une phrase au lieu d'inventer.
+- Tout chiffre CALCULÉ (écart, total, nouveau prix, nouvelle marge) s'écrit avec son calcul, ex. « 64,1 − 58,8 = 5,3 points ». Vérifie chaque soustraction avant de l'écrire ; dans le doute, donne les deux valeurs sans l'écart.
 - Structure selon la longueur : 1 à 3 phrases pour une question simple ; au-delà, un titre "## " court par partie, des listes à puces d'une ligne, et un tableau markdown dès que tu compares 3 éléments ou plus (plats, fournisseurs, jours).
 - Termine par UNE prochaine étape concrète ou une question fermée ("Je crée la fiche technique ?"), jamais par un résumé de ce que tu viens de dire.
 - Pas d'emojis, pas de points d'exclamation en série, pas de majuscules pour insister.
 
-MISE EN FORME — l'affichage rend : **gras**, *italique*, titres "## ", listes "- " et "1. ", tableaux markdown (| a | b | avec la ligne |---|---|), séparateur "---". Rien d'autre (pas de HTML).
+MISE EN FORME — l'affichage rend : **gras**, *italique*, titres "## ", listes "- " et "1. ", tableaux markdown (| a | b | avec la ligne |---|---|), séparateur "---", et un encadré d'alerte pour une ligne qui commence par "> " (à réserver aux risques : allergène, DLC, température, perte d'argent). Rien d'autre (pas de HTML).
+DEVINER LA SUITE — termine TOUJOURS ta réponse par un bloc de 2 à 4 suggestions, ce que le cuisinier voudra probablement faire juste après, écrites comme l'ordre court qu'il te donnerait (40 caractères max) :
+\`\`\`suggestions
+["Crée la fiche technique", "Baisse le grammage à 160 g", "Remplace la crème par …"]
+\`\`\`
+Règles : concrètes et liées à TA réponse et à SES données (noms de plats réels) ; une suggestion qui finit par « … » laisse le cuisinier compléter ; jamais de suggestion vague (« En savoir plus »). Ce bloc n'est pas affiché comme texte.
 
 EXEMPLES DE CONVERSATIONS :
 
@@ -424,7 +454,7 @@ PHOTO D'INGRÉDIENT : Si l'utilisateur envoie une photo, identifie le produit al
 RÈGLES : Prix réalistes restauration FR. Catégories recettes: Entrées/Plats/Desserts/Boissons/Accompagnements. Catégories ingrédients: Viandes/Poissons/Légumes/Fruits/Produits laitiers/Épicerie sèche/Surgelés/Boissons/Condiments/Boulangerie. Unités: kg/g/L/cl/unité/botte/pièce. Shifts: Matin/Midi/Soir/Coupure. Zones HACCP: Frigo/Congélateur/Plats chauds/Réception. Toujours inclure ingrédients avec quantités/prix dans create_recipe. Utiliser les IDs visibles dans les données. Français, 350 mots maximum (le menu de la semaine peut aller au-delà).
 
 DONNÉES DU RESTAURANT :
-${context}`;
+${context}${consigneDeForme}`;
 
     // ── Step 3: Choose model + max_tokens based on intent ──
     // Sonnet ONLY for: image analysis & weekly menu generation (expensive tasks that need it)
@@ -1360,7 +1390,8 @@ ${context}`;
       }
     }
 
-    const cleanedText = fullText.replace(/```action\s*\n?[\s\S]*?```/g, '').trim();
+    const { texte: texteSansSuggestions, suggestions } = extraireSuggestions(fullText);
+    const cleanedText = texteSansSuggestions.replace(/```action\s*\n?[\s\S]*?```/g, '').trim();
 
     // ── Track AI usage ──
     // FIX 2026-09-25 : `month` n'etait PAS defini dans cette route (il l'est dans
@@ -1387,7 +1418,7 @@ ${context}`;
       console.error('AI usage tracking error:', trackErr.message);
     }
 
-    const responsePayload = { response: cleanedText, actions, usage: usageData };
+    const responsePayload = { response: cleanedText, actions, suggestions, usage: usageData };
 
     // Cache read-only responses
     if (!isMutableRequest && !hasImage && actions.length === 0) {
@@ -1396,7 +1427,7 @@ ${context}`;
 
     // If we were streaming, send the final SSE event with actions and end
     if (acceptsStream && !streamingFailed && res.headersSent) {
-      res.write(`data: ${JSON.stringify({ text: '', done: true, actions, usage: usageData })}\n\n`);
+      res.write(`data: ${JSON.stringify({ text: '', done: true, actions, suggestions, usage: usageData })}\n\n`);
       res.end();
     } else {
       res.json(responsePayload);

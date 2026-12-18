@@ -10,6 +10,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '../hooks/useTranslation';
 import { trackEvent } from '../utils/analytics';
+import RichText from '../components/RichText';
 
 // ---- Types ----
 
@@ -838,63 +839,6 @@ export default function AIAssistant() {
 
   // ---- Rendering helpers ----
 
-  function formatContent(content: string) {
-    return content.split('\n').map((line, i) => {
-      // Handle bullet points
-      const bulletMatch = line.match(/^(\s*)([-*])\s(.+)/);
-      if (bulletMatch) {
-        const indent = bulletMatch[1].length;
-        const text = bulletMatch[3];
-        return (
-          <div key={i} className="flex gap-2 items-start" style={{ marginLeft: indent * 8 }}>
-            <span className="w-1.5 h-1.5 rounded-full bg-black dark:bg-white mt-2 flex-shrink-0" />
-            <span>{formatInline(text)}</span>
-          </div>
-        );
-      }
-
-      // Handle numbered lists
-      const numberedMatch = line.match(/^(\s*)(\d+)\.\s(.+)/);
-      if (numberedMatch) {
-        const indent = numberedMatch[1].length;
-        const num = numberedMatch[2];
-        const text = numberedMatch[3];
-        return (
-          <div key={i} className="flex gap-2 items-start" style={{ marginLeft: indent * 8 }}>
-            <span className="text-xs font-bold text-black dark:text-white mt-0.5 min-w-[1.2rem] flex-shrink-0">{num}.</span>
-            <span>{formatInline(text)}</span>
-          </div>
-        );
-      }
-
-      // Handle headings (### or ##)
-      if (line.startsWith('### ')) {
-        return <p key={i} className="font-bold text-sm text-black dark:text-white mt-2 mb-1">{formatInline(line.slice(4))}</p>;
-      }
-      if (line.startsWith('## ')) {
-        return <p key={i} className="font-bold text-base text-black dark:text-white mt-3 mb-1">{formatInline(line.slice(3))}</p>;
-      }
-
-      if (line.trim() === '') return <br key={i} />;
-
-      return <div key={i}>{formatInline(line)}</div>;
-    });
-  }
-
-  function formatInline(text: string) {
-    // Bold **text**, italic *text*, code `text`
-    const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/).map((part, j) => {
-      if (part.startsWith('**') && part.endsWith('**')) {
-        return <strong key={j} className="font-semibold text-black dark:text-white">{part.slice(2, -2)}</strong>;
-      }
-      if (part.startsWith('`') && part.endsWith('`')) {
-        return <code key={j} className="px-1.5 py-0.5 bg-black/5 dark:bg-white/10 rounded text-xs font-mono">{part.slice(1, -1)}</code>;
-      }
-      return <span key={j}>{part}</span>;
-    });
-    return <>{parts}</>;
-  }
-
   function renderActions(actions: ActionResult[]) {
     return (
       <div className="mt-3 space-y-2">
@@ -1229,12 +1173,12 @@ export default function AIAssistant() {
                   </div>
 
                   {/* Message content */}
-                  <div className={`${msg.role === 'user' ? 'max-w-[75%]' : 'max-w-[85%] flex-1'}`}>
+                  <div className={`min-w-0 ${msg.role === 'user' ? 'max-w-[80%]' : 'max-w-[92%] sm:max-w-[85%] flex-1'}`}>
                     <div
-                      className={`rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                      className={`rounded-2xl ${
                         msg.role === 'user'
-                          ? 'bg-black dark:bg-white text-white dark:text-black rounded-tr-md'
-                          : 'bg-mono-1000 dark:bg-mono-100 text-[#374151] dark:text-mono-800 rounded-tl-md border-l-2 border-l-emerald-500'
+                          ? 'px-4 py-2.5 text-[15px] leading-relaxed bg-[#111111] dark:bg-white text-white dark:text-[#111111] rounded-tr-md'
+                          : 'px-4 py-3.5 sm:px-5 sm:py-4 text-[15px] leading-7 bg-white dark:bg-[#0A0A0A] text-[#111111] dark:text-[#E5E5E5] border border-[#E5E7EB] dark:border-[#1A1A1A] rounded-tl-md shadow-[0_1px_2px_rgba(0,0,0,0.04)]'
                       }`}
                     >
                       {msg.image && (
@@ -1244,7 +1188,7 @@ export default function AIAssistant() {
                           className="w-40 h-40 object-cover rounded-xl mb-2 border border-white/20"
                         />
                       )}
-                      {formatContent(msg.content)}
+                      <RichText content={msg.content} />
                       {msg.isStreaming && (
                         <span className="inline-block w-2 h-4 bg-emerald-500 rounded-sm ml-0.5 animate-pulse" />
                       )}

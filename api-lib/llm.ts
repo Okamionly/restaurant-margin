@@ -91,7 +91,7 @@ async function callAnthropic(
 ): Promise<LlmResult | null> {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return null;
-  const model = process.env.ANTHROPIC_FALLBACK_MODEL || 'claude-haiku-5-5';
+  const model = process.env.ANTHROPIC_FALLBACK_MODEL || 'claude-sonnet-5-5';
   try {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',

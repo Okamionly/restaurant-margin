@@ -2,9 +2,25 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+// Perf 2026-12-19 : les commentaires de dev de index.html (9 Ko sur 19 Ko,
+// mesure) partaient dans le <head> des ~132 pages prerendues. Brotli du HTML :
+// 6,1 Ko -> 2,6 Ko sans eux. On les retire au BUILD seulement (la source garde
+// la doc). Exceptions : les marqueurs <!--prerender:root--> lus par
+// scripts/prerender.cjs, et le <noscript> n'est pas concerne (pas un commentaire).
+const stripHtmlComments = {
+  name: 'strip-html-comments',
+  apply: 'build' as const,
+  transformIndexHtml: {
+    order: 'post' as const,
+    handler: (html: string) =>
+      html.replace(/<!--(?!\/?prerender:)[\s\S]*?-->\s*/g, ''),
+  },
+};
+
 export default defineConfig({
   plugins: [
     react(),
+    stripHtmlComments,
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'icon-192.png', 'icon-512.png'],

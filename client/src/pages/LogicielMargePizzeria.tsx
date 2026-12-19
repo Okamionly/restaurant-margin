@@ -8,7 +8,7 @@ import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
    Page niche SEO — "Logiciel de marge pour pizzeria"
-   Mots-cles cibles : marge pizzeria / food cost pizza / rentabilite pizzeria
+   Mots-cles cibles : marge pizzeria / food cost pizza / rentabilité pizzeria
    ~2 700 mots — mode clair, fond blanc, theme W&B
    ═══════════════════════════════════════════════════════════════ */
 

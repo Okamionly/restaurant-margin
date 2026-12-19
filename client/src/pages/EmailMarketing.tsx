@@ -246,9 +246,8 @@ export default function EmailMarketing() {
       ? manualEmails.split(/[,;\n]/).map(e => e.trim()).filter(Boolean)
       : [];
 
-    const recipientCount = recipientType === 'all' ? 342
-      : recipientType === 'segment' ? (segment === 'vip' ? 67 : segment === 'inactifs' ? 89 : 28)
-      : emails.length;
+    // Aucun chiffre inventé (règle du dépôt) : le nombre n'est connu que pour une liste saisie.
+    const recipientCount = recipientType === 'manual' ? emails.length : 0;
 
     try {
       if (scheduleType === 'now') {
@@ -349,7 +348,7 @@ export default function EmailMarketing() {
     { id: 'builder',   label: 'Campagne',    icon: Send },
     { id: 'history',   label: 'Historique',   icon: Clock },
     { id: 'widget',    label: 'Widget',       icon: Code },
-    { id: 'sequences', label: 'Sequences',    icon: Zap },
+    { id: 'sequences', label: 'Séquences',    icon: Zap },
     { id: 'analytics', label: 'Analytiques',  icon: BarChart3 },
   ];
 
@@ -372,17 +371,13 @@ export default function EmailMarketing() {
             Email Marketing
           </h1>
           <p className="text-mono-500 dark:text-mono-700 text-sm mt-1">
-            Creez, envoyez et analysez vos campagnes email
+            Créez, envoyez et analysez vos campagnes email
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 px-3 py-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl text-emerald-700 dark:text-emerald-400 text-sm font-medium">
-            <Users className="w-4 h-4" />
-            <span>342 abonnes</span>
-          </div>
+        <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => setActiveTab('builder')}
-            className="flex items-center gap-2 px-4 py-2.5 bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold rounded-xl transition-colors"
+            className="flex items-center gap-2 min-h-[40px] px-4 py-2.5 bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold rounded-xl transition-colors"
           >
             <Plus className="w-4 h-4" />
             Nouvelle campagne
@@ -391,21 +386,21 @@ export default function EmailMarketing() {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 bg-mono-975 dark:bg-[#171717] rounded-xl p-1 overflow-x-auto">
+      <div className="grid grid-cols-3 sm:grid-cols-5 gap-1 bg-mono-975 dark:bg-[#171717] rounded-xl p-1">
         {tabs.map(tab => {
           const Icon = tab.icon;
           return (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
+              className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 min-h-[44px] min-w-0 px-1 sm:px-3 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all ${
                 activeTab === tab.id
                   ? 'bg-white dark:bg-mono-50 text-mono-100 dark:text-white shadow-sm'
                   : 'text-mono-500 dark:text-mono-700 hover:text-mono-100 dark:hover:text-white'
               }`}
             >
-              <Icon className="w-4 h-4" />
-              {tab.label}
+              <Icon className="w-4 h-4 shrink-0" />
+              <span className="truncate max-w-full">{tab.label}</span>
             </button>
           );
         })}
@@ -477,16 +472,16 @@ export default function EmailMarketing() {
               <label className="block text-sm font-semibold text-mono-100 dark:text-white mb-3">
                 Destinataires
               </label>
-              <div className="flex gap-2 mb-3">
+              <div className="grid grid-cols-3 gap-2 mb-3">
                 {([
-                  { id: 'all' as RecipientType, label: 'Tous', count: 342 },
+                  { id: 'all' as RecipientType, label: 'Tous', count: null },
                   { id: 'segment' as RecipientType, label: 'Segment', count: null },
                   { id: 'manual' as RecipientType, label: 'Manuel', count: null },
                 ]).map(opt => (
                   <button
                     key={opt.id}
                     onClick={() => setRecipientType(opt.id)}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                    className={`flex items-center justify-center gap-1.5 min-h-[40px] min-w-0 px-2 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                       recipientType === opt.id
                         ? 'bg-mono-100 dark:bg-white text-white dark:text-mono-100'
                         : 'bg-mono-975 dark:bg-mono-300 text-mono-500 dark:text-mono-700 hover:bg-mono-900 dark:hover:bg-[#333]'
@@ -501,9 +496,9 @@ export default function EmailMarketing() {
               {recipientType === 'segment' && (
                 <div className="grid grid-cols-3 gap-2">
                   {([
-                    { id: 'vip' as SegmentType, label: 'VIP', icon: Star, count: 67, color: 'text-amber-500' },
-                    { id: 'inactifs' as SegmentType, label: 'Inactifs', icon: AlertCircle, count: 89, color: 'text-red-500' },
-                    { id: 'nouveaux' as SegmentType, label: 'Nouveaux', icon: UserPlus, count: 28, color: 'text-blue-500' },
+                    { id: 'vip' as SegmentType, label: 'VIP', icon: Star, count: null, color: 'text-amber-500' },
+                    { id: 'inactifs' as SegmentType, label: 'Inactifs', icon: AlertCircle, count: null, color: 'text-red-500' },
+                    { id: 'nouveaux' as SegmentType, label: 'Nouveaux', icon: UserPlus, count: null, color: 'text-blue-500' },
                   ]).map(s => {
                     const SIcon = s.icon;
                     return (
@@ -518,7 +513,7 @@ export default function EmailMarketing() {
                       >
                         <SIcon className={`w-5 h-5 ${s.color}`} />
                         <span className="text-xs font-medium text-mono-100 dark:text-white">{s.label}</span>
-                        <span className="text-xs text-mono-500 dark:text-mono-700">{s.count}</span>
+                        {s.count != null && <span className="text-xs text-mono-500 dark:text-mono-700">{s.count}</span>}
                       </button>
                     );
                   })}
@@ -678,9 +673,9 @@ export default function EmailMarketing() {
                 <div
                   key={campaign.id}
                   onClick={() => setSelectedCampaign(selectedCampaign?.id === campaign.id ? null : campaign)}
-                  className="bg-white dark:bg-mono-50/50 border border-mono-900 dark:border-mono-200 rounded-2xl p-5 hover:border-teal-300 dark:hover:border-teal-700 transition-colors cursor-pointer"
+                  className="bg-white dark:bg-mono-50/50 border border-mono-900 dark:border-mono-200 rounded-2xl p-4 sm:p-5 hover:border-teal-300 dark:hover:border-teal-700 transition-colors cursor-pointer"
                 >
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
                     <div className="flex items-start gap-3 min-w-0">
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
                         campaign.status === 'sent' ? 'bg-emerald-50 dark:bg-emerald-900/20'
@@ -693,7 +688,7 @@ export default function EmailMarketing() {
                       </div>
                       <div className="min-w-0">
                         <h3 className="text-sm font-semibold text-mono-100 dark:text-white truncate">{campaign.name}</h3>
-                        <div className="flex items-center gap-3 mt-1 text-xs text-mono-500 dark:text-mono-700">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-xs text-mono-500 dark:text-mono-700">
                           <span>{meta.label}</span>
                           <span>·</span>
                           <span>{campaign.recipientCount} destinataires</span>
@@ -702,13 +697,13 @@ export default function EmailMarketing() {
                             {campaign.sentAt
                               ? new Date(campaign.sentAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
                               : campaign.scheduledAt
-                              ? `Programme: ${new Date(campaign.scheduledAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}`
+                              ? `Programmée : ${new Date(campaign.scheduledAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}`
                               : 'Brouillon'}
                           </span>
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 shrink-0 self-end sm:self-auto">
                       <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${
                         campaign.status === 'sent' ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400'
                         : campaign.status === 'finished' ? 'bg-mono-975 dark:bg-mono-300 text-mono-400 dark:text-mono-700'
@@ -716,14 +711,15 @@ export default function EmailMarketing() {
                         : campaign.status === 'failed' ? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400'
                         : 'bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400'
                       }`}>
-                        {campaign.status === 'sent' ? 'Envoyee' : campaign.status === 'finished' ? 'Terminee' : campaign.status === 'scheduled' ? 'Programmee' : campaign.status === 'failed' ? 'Echouee' : 'Brouillon'}
+                        {campaign.status === 'sent' ? 'Envoyée' : campaign.status === 'finished' ? 'Terminée' : campaign.status === 'scheduled' ? 'Programmée' : campaign.status === 'failed' ? 'Échouée' : 'Brouillon'}
                       </span>
                       {(campaign.status === 'sent' || campaign.status === 'finished') && (
                         <span className="text-sm font-semibold text-mono-100 dark:text-white">{openRate}%</span>
                       )}
                       <button
                         onClick={e => { e.stopPropagation(); handleDeleteCampaign(campaign.id); }}
-                        className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-mono-500 hover:text-red-500 transition-colors"
+                        aria-label="Supprimer la campagne"
+                        className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-mono-500 hover:text-red-500 transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -736,11 +732,11 @@ export default function EmailMarketing() {
                     <div className="mt-4 pt-4 border-t border-mono-900 dark:border-mono-200">
                       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                         {[
-                          { label: 'Envoyes', value: campaign.stats.sent, color: 'text-mono-100 dark:text-white' },
-                          { label: 'Delivres', value: campaign.stats.delivered, color: 'text-blue-500' },
+                          { label: 'Envoyés', value: campaign.stats.sent, color: 'text-mono-100 dark:text-white' },
+                          { label: 'Délivrés', value: campaign.stats.delivered, color: 'text-blue-500' },
                           { label: 'Ouverts', value: campaign.stats.opened, color: 'text-emerald-500' },
-                          { label: 'Cliques', value: campaign.stats.clicked, color: 'text-teal-500' },
-                          { label: 'Echoues', value: campaign.stats.failed, color: 'text-red-500' },
+                          { label: 'Cliqués', value: campaign.stats.clicked, color: 'text-teal-500' },
+                          { label: 'Échoués', value: campaign.stats.failed, color: 'text-red-500' },
                         ].map(stat => (
                           <div key={stat.label} className="text-center p-3 bg-mono-975 dark:bg-[#171717] rounded-xl">
                             <div className={`text-lg font-bold ${stat.color}`}>{stat.value}</div>
@@ -757,7 +753,7 @@ export default function EmailMarketing() {
             {filteredHistory.length === 0 && (
               <div className="text-center py-12 text-mono-500 dark:text-mono-700">
                 <Mail className="w-12 h-12 mx-auto mb-3 opacity-30" />
-                <p className="font-medium">Aucune campagne trouvee</p>
+                <p className="font-medium">Aucune campagne trouvée</p>
                 <p className="text-sm mt-1">Creez votre premiere campagne dans l'onglet "Campagne"</p>
               </div>
             )}
@@ -977,11 +973,11 @@ export default function EmailMarketing() {
           {/* KPI Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {[
-              { label: 'Envoyes', value: analyticsData.totalSent, icon: Send, color: 'text-mono-100 dark:text-white', bg: 'bg-mono-975 dark:bg-[#171717]' },
-              { label: 'Delivres', value: analyticsData.totalDelivered, icon: Check, color: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-900/20' },
+              { label: 'Envoyés', value: analyticsData.totalSent, icon: Send, color: 'text-mono-100 dark:text-white', bg: 'bg-mono-975 dark:bg-[#171717]' },
+              { label: 'Délivrés', value: analyticsData.totalDelivered, icon: Check, color: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-900/20' },
               { label: 'Ouverts', value: analyticsData.totalOpened, icon: Eye, color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
-              { label: 'Cliques', value: analyticsData.totalClicked, icon: Target, color: 'text-teal-500', bg: 'bg-teal-50 dark:bg-teal-900/20' },
-              { label: 'Echoues', value: analyticsData.totalFailed, icon: X, color: 'text-red-500', bg: 'bg-red-50 dark:bg-red-900/20' },
+              { label: 'Cliqués', value: analyticsData.totalClicked, icon: Target, color: 'text-teal-500', bg: 'bg-teal-50 dark:bg-teal-900/20' },
+              { label: 'Échoués', value: analyticsData.totalFailed, icon: X, color: 'text-red-500', bg: 'bg-red-50 dark:bg-red-900/20' },
             ].map(kpi => {
               const KIcon = kpi.icon;
               return (

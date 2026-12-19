@@ -15,7 +15,7 @@ const STORAGE_KEY = 'chatbot-history';
 const WELCOME_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
-  text: "Bonjour Chef ! Je suis votre assistant IA. Posez-moi une question sur vos recettes, ingredients ou marges.",
+  text: "Bonjour Chef ! Je suis votre assistant IA. Posez-moi une question sur vos recettes, ingrédients ou marges.",
   timestamp: Date.now(),
 };
 
@@ -105,12 +105,12 @@ async function handleBestMargin(): Promise<string> {
     .filter((r) => r.margin)
     .sort((a, b) => (b.margin?.marginPercent ?? 0) - (a.margin?.marginPercent ?? 0));
 
-  if (!sorted.length) return "Aucune recette avec des donnees de marge.";
+  if (!sorted.length) return "Aucune recette avec des données de marge.";
 
   const top3 = sorted.slice(0, 3);
   const lines = top3.map(
     (r, i) =>
-      `${i + 1}. ${r.name} - marge ${r.margin?.marginPercent?.toFixed(1) ?? '?'}% (cout ${r.margin?.foodCost != null ? formatCurrency(r.margin.foodCost) : '?'}, prix ${r.sellingPrice != null ? formatCurrency(r.sellingPrice) : '?'})`
+      `${i + 1}. ${r.name} - marge ${r.margin?.marginPercent?.toFixed(1) ?? '?'}% (coût ${r.margin?.foodCost != null ? formatCurrency(r.margin.foodCost) : '?'}, prix ${r.sellingPrice != null ? formatCurrency(r.sellingPrice) : '?'})`
   );
   return `Voici vos 3 plats les plus rentables :\n${lines.join('\n')}`;
 }
@@ -123,12 +123,12 @@ async function handleLowStock(): Promise<string> {
     (item: InventoryItem) =>
       `- ${item.ingredient.name}: ${item.currentStock} ${item.unit} (min: ${item.minStock})`
   );
-  return `Ingredients en stock bas :\n${lines.join('\n')}${alerts.length > 5 ? `\n... et ${alerts.length - 5} autre(s)` : ''}`;
+  return `Ingrédients en stock bas :\n${lines.join('\n')}${alerts.length > 5 ? `\n... et ${alerts.length - 5} autre(s)` : ''}`;
 }
 
 async function handleRecipeCount(): Promise<string> {
   const recipes = await fetchRecipes();
-  return `Vous avez ${recipes.length} recette${recipes.length !== 1 ? 's' : ''} enregistree${recipes.length !== 1 ? 's' : ''}.`;
+  return `Vous avez ${recipes.length} recette${recipes.length !== 1 ? 's' : ''} enregistrée${recipes.length !== 1 ? 's' : ''}.`;
 }
 
 async function handleSuggestIngredient(ingredient: string): Promise<string> {
@@ -149,14 +149,14 @@ async function handleSuggestIngredient(ingredient: string): Promise<string> {
 async function handleAverageCost(): Promise<string> {
   const recipes = await fetchRecipes();
   const withMargin = recipes.filter((r) => r.margin);
-  if (!withMargin.length) return "Aucune recette avec des donnees de marge.";
+  if (!withMargin.length) return "Aucune recette avec des données de marge.";
 
   const avg =
     withMargin.reduce((sum, r) => sum + (r.margin?.marginPercent ?? 0), 0) / withMargin.length;
   const avgCost =
     withMargin.reduce((sum, r) => sum + (r.margin?.foodCost ?? 0), 0) / withMargin.length;
 
-  return `Sur ${withMargin.length} recette${withMargin.length !== 1 ? 's' : ''} :\n- Cout matiere moyen : ${formatCurrency(avgCost)}\n- Marge moyenne : ${avg.toFixed(1)}%`;
+  return `Sur ${withMargin.length} recette${withMargin.length !== 1 ? 's' : ''} :\n- Coût matiere moyen : ${formatCurrency(avgCost)}\n- Marge moyenne : ${avg.toFixed(1)}%`;
 }
 
 const UNKNOWN_RESPONSE =
@@ -282,7 +282,7 @@ export default function ChatbotAssistant() {
       const errorMsg: ChatMessage = {
         id: crypto.randomUUID?.() || String(Date.now() + 1),
         role: 'assistant',
-        text: "Desolee, une erreur s'est produite. Reessayez dans un instant.",
+        text: "Desolee, une erreur s'est produite. Réessayez dans un instant.",
         timestamp: Date.now(),
       };
       setMessages((prev) => [...prev, errorMsg]);
@@ -312,7 +312,7 @@ export default function ChatbotAssistant() {
             <ChefHat className="w-6 h-6 flex-shrink-0" />
             <div className="flex-1 min-w-0">
               <h3 className="text-sm font-semibold">Assistant Chef IA</h3>
-              <p className="text-[11px] text-blue-100 opacity-80">Toujours pret a vous aider</p>
+              <p className="text-[11px] text-blue-100 opacity-80">Toujours prêt a vous aider</p>
             </div>
             <button
               onClick={clearHistory}

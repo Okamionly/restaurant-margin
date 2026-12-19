@@ -27,32 +27,32 @@ export const CHECKLIST_STEPS: ChecklistStep[] = [
   },
   {
     id: 'premiere_recette',
-    label: 'Creer votre premiere recette',
+    label: 'Créer votre première recette',
     description: 'Ajoutez une recette et decouvrez votre food cost en temps reel.',
     icon: ChefHat,
     route: '/recipes',
-    cta: 'Creer une recette',
+    cta: 'Créer une recette',
   },
   {
     id: 'premier_cout_matiere',
-    label: 'Saisir un premier cout matiere',
-    description: 'Entrez le prix de vos ingredients principaux pour calculer vos marges.',
+    label: 'Saisir un premier coût matiere',
+    description: 'Entrez le prix de vos ingrédients principaux pour calculer vos marges.',
     icon: ShoppingBasket,
     route: '/ingredients',
-    cta: 'Ajouter des ingredients',
+    cta: 'Ajouter des ingrédients',
   },
   {
     id: 'fournisseur',
     label: 'Ajouter un fournisseur',
-    description: 'Associez vos fournisseurs a vos ingredients pour suivre les variations de prix.',
+    description: 'Associez vos fournisseurs a vos ingrédients pour suivre les variations de prix.',
     icon: Truck,
     route: '/suppliers',
     cta: 'Ajouter un fournisseur',
   },
   {
     id: 'fiche_technique',
-    label: 'Generer une fiche technique',
-    description: 'Exportez votre premiere fiche technique avec composition et marges.',
+    label: 'Générer une fiche technique',
+    description: 'Exportez votre première fiche technique avec composition et marges.',
     icon: FileText,
     route: '/recipes',
     cta: 'Voir les fiches',
@@ -245,7 +245,7 @@ export default function OnboardingChecklist({
               aria-valuenow={progressPercent}
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-label={`${progressPercent}% de la configuration terminee`}
+              aria-label={`${progressPercent}% de la configuration terminée`}
             />
           </div>
 
@@ -307,7 +307,7 @@ export default function OnboardingChecklist({
             {allDone && showCelebration ? (
               <>
                 <Trophy className="w-5 h-5 text-amber-500" aria-hidden="true" />
-                Vous etes pret !
+                Vous êtes prêt !
               </>
             ) : (
               <>
@@ -317,8 +317,8 @@ export default function OnboardingChecklist({
           </h2>
           <p className="text-sm text-[#9CA3AF] dark:text-mono-500 mt-0.5">
             {allDone
-              ? 'Toutes les etapes sont completees. Explorez vos marges !'
-              : `${progressCount} sur ${totalCount} etapes completees`}
+              ? 'Toutes les étapes sont completees. Explorez vos marges !'
+              : `${progressCount} sur ${totalCount} étapes complétées`}
           </p>
         </div>
         <button
@@ -434,7 +434,7 @@ export default function OnboardingChecklist({
             <Trophy className="w-6 h-6 text-amber-500 flex-shrink-0" aria-hidden="true" />
             <div>
               <p className="text-sm font-semibold text-teal-700 dark:text-teal-300">
-                Configuration terminee !
+                Configuration terminée !
               </p>
               <p className="text-xs text-teal-600/70 dark:text-teal-400/70 mt-0.5">
                 Explorez vos marges et optimisez votre carte a partir du tableau de bord.

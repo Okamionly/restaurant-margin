@@ -1263,7 +1263,7 @@ export default function Clients() {
           )}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 pt-4 border-t border-mono-950 dark:border-mono-200">
+        <div className="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-mono-950 dark:border-mono-200">
           <div className="text-center">
             <div className="text-base font-bold text-mono-100 dark:text-white">{fmt(c.caTotal)}</div>
             <div className="text-[10px] text-[#9CA3AF] dark:text-mono-500">Total</div>
@@ -1285,17 +1285,17 @@ export default function Clients() {
         </div>
 
         {/* Quick Actions */}
-        <div className="flex items-center gap-2 mt-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+        <div className="flex flex-wrap items-center gap-2 mt-4 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-within:opacity-100 transition-opacity">
           <button onClick={(e) => { e.stopPropagation(); openEmailModal(c); }}
-            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#F9FAFB] dark:bg-mono-50/30 text-mono-100 dark:text-mono-700 hover:bg-mono-950 dark:hover:bg-mono-50/50 transition-colors">
+            className="flex-1 flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-2 rounded-xl text-xs font-medium bg-[#F9FAFB] dark:bg-mono-50/30 text-mono-100 dark:text-mono-700 hover:bg-mono-950 dark:hover:bg-mono-50/50 transition-colors">
             <Send className="w-3.5 h-3.5" /> Email
           </button>
           <button onClick={(e) => { e.stopPropagation(); openLoyaltyPanel(c); }}
-            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/30 transition-colors">
+            className="flex-1 flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-2 rounded-xl text-xs font-medium bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/30 transition-colors">
             <Gem className="w-3.5 h-3.5" /> Points
           </button>
           <button onClick={(e) => { e.stopPropagation(); openNPSModal(c); }}
-            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900/30 transition-colors">
+            className="flex-1 flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-2 rounded-xl text-xs font-medium bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900/30 transition-colors">
             <ThumbsUp className="w-3.5 h-3.5" /> NPS
           </button>
         </div>
@@ -1685,19 +1685,19 @@ export default function Clients() {
 
         {/* ── Segment Filter Tabs ────────────────────────────────────── */}
         <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-1.5">
-          <div className="flex gap-1 overflow-x-auto">
-            {(['tous', 'vip', 'reguliers', 'nouveaux', 'inactifs'] as SegmentId[]).map(seg => (
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-1">
+            {(['tous', 'vip', 'reguliers', 'nouveaux', 'inactifs'] as SegmentId[]).map((seg, segIdx) => (
               <button
                 key={seg}
                 onClick={() => setActiveSegment(seg)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap ${
+                className={`flex items-center justify-center gap-1.5 min-h-[40px] min-w-0 px-2 py-2.5 rounded-xl text-sm font-medium transition-all ${segIdx === 0 ? 'col-span-2 sm:col-span-1' : ''} ${
                   activeSegment === seg
                     ? 'bg-mono-100 dark:bg-white text-white dark:text-black shadow-sm'
                     : 'text-[#9CA3AF] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]'
                 }`}
               >
                 {segmentIcons[seg]}
-                <span>{segmentLabels[seg]}</span>
+                <span className="truncate">{segmentLabels[seg]}</span>
                 <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-medium ${
                   activeSegment === seg
                     ? 'bg-white/20 dark:bg-black/20'
@@ -1740,13 +1740,14 @@ export default function Clients() {
             {/* Sort */}
             <div className="flex items-center gap-1">
               <select value={sortField} onChange={e => setSortField(e.target.value as SortField)}
-                className="px-3 py-2.5 rounded-xl border border-mono-900 dark:border-mono-200 bg-[#F9FAFB] dark:bg-black text-sm text-[#9CA3AF] dark:text-mono-500">
+                className="flex-1 md:flex-none min-w-0 px-3 py-2.5 rounded-xl border border-mono-900 dark:border-mono-200 bg-[#F9FAFB] dark:bg-black text-sm text-[#9CA3AF] dark:text-mono-500">
                 <option value="nom">Tri par nom</option>
                 <option value="caTotal">Tri par CA</option>
                 <option value="derniereVisite">Tri par visite</option>
               </select>
               <button onClick={() => setSortAsc(!sortAsc)}
-                className="p-2.5 rounded-xl border border-mono-900 dark:border-mono-200 bg-[#F9FAFB] dark:bg-black hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors">
+                aria-label={sortAsc ? 'Tri croissant' : 'Tri décroissant'}
+                className="shrink-0 w-10 h-10 flex items-center justify-center rounded-xl border border-mono-900 dark:border-mono-200 bg-[#F9FAFB] dark:bg-black hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors">
                 {sortAsc ? <ChevronUp className="w-4 h-4 text-[#9CA3AF] dark:text-mono-500" /> : <ChevronDown className="w-4 h-4 text-[#9CA3AF] dark:text-mono-500" />}
               </button>
             </div>
@@ -1760,13 +1761,15 @@ export default function Clients() {
             )}
 
             {/* View toggle */}
-            <div className="flex items-center bg-mono-950 dark:bg-[#171717] rounded-xl p-0.5">
+            <div className="flex items-center self-start md:self-auto bg-mono-950 dark:bg-[#171717] rounded-xl p-0.5">
               <button onClick={() => setViewMode('cards')}
-                className={`p-2.5 rounded-lg transition-colors ${viewMode === 'cards' ? 'bg-white dark:bg-[#333] shadow-sm text-mono-100 dark:text-white' : 'text-[#9CA3AF] dark:text-mono-500 hover:text-[#4B5563]'}`}>
+                aria-label="Vue en cartes"
+                className={`w-10 h-10 flex items-center justify-center rounded-lg transition-colors ${viewMode === 'cards' ? 'bg-white dark:bg-[#333] shadow-sm text-mono-100 dark:text-white' : 'text-[#9CA3AF] dark:text-mono-500 hover:text-[#4B5563]'}`}>
                 <LayoutGrid className="w-4 h-4" />
               </button>
               <button onClick={() => setViewMode('table')}
-                className={`p-2.5 rounded-lg transition-colors ${viewMode === 'table' ? 'bg-white dark:bg-[#333] shadow-sm text-mono-100 dark:text-white' : 'text-[#9CA3AF] dark:text-mono-500 hover:text-[#4B5563]'}`}>
+                aria-label="Vue en tableau"
+                className={`w-10 h-10 flex items-center justify-center rounded-lg transition-colors ${viewMode === 'table' ? 'bg-white dark:bg-[#333] shadow-sm text-mono-100 dark:text-white' : 'text-[#9CA3AF] dark:text-mono-500 hover:text-[#4B5563]'}`}>
                 <List className="w-4 h-4" />
               </button>
             </div>
@@ -1782,7 +1785,7 @@ export default function Clients() {
         {/* Results count */}
         {filtered.length !== clients.length && (
           <p className="text-sm text-[#9CA3AF] dark:text-mono-500">
-            {filtered.length} resultat{filtered.length > 1 ? 's' : ''} sur {clients.length} clients
+            {filtered.length} résultat{filtered.length > 1 ? 's' : ''} sur {clients.length} clients
           </p>
         )}
 
@@ -1810,16 +1813,16 @@ export default function Clients() {
         {viewMode === 'table' && clients.length > 0 && (
           <>
           {/* Desktop : table */}
-          <div className="hidden md:block bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 overflow-x-auto">
+          <div className="hidden xl:block bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-mono-900 dark:border-mono-200 bg-[#F9FAFB] dark:bg-black/50">
                   <th className="text-left px-4 py-3 font-medium text-[#9CA3AF] dark:text-mono-500">Client</th>
-                  <th className="text-left px-4 py-3 font-medium text-[#9CA3AF] dark:text-mono-500">Fidelite</th>
+                  <th className="text-left px-4 py-3 font-medium text-[#9CA3AF] dark:text-mono-500">Fidélité</th>
                   <th className="text-left px-4 py-3 font-medium text-[#9CA3AF] dark:text-mono-500">Tags</th>
                   <th className="text-right px-4 py-3 font-medium text-[#9CA3AF] dark:text-mono-500">CA Total</th>
                   <th className="text-center px-4 py-3 font-medium text-[#9CA3AF] dark:text-mono-500">Commandes</th>
-                  <th className="text-left px-4 py-3 font-medium text-[#9CA3AF] dark:text-mono-500">Derniere visite</th>
+                  <th className="text-left px-4 py-3 font-medium text-[#9CA3AF] dark:text-mono-500">Dernière visite</th>
                   <th className="text-center px-4 py-3 font-medium text-[#9CA3AF] dark:text-mono-500">Actions</th>
                 </tr>
               </thead>
@@ -1875,7 +1878,7 @@ export default function Clients() {
           </div>
 
           {/* Mobile : une carte par ligne */}
-          <div className="md:hidden space-y-3">
+          <div className="xl:hidden space-y-3">
             {filtered.map(c => (
               <div key={c.id}
                 onClick={() => openSidebar(c)}
@@ -1908,7 +1911,7 @@ export default function Clients() {
                     <div className="font-medium text-[#6B7280] dark:text-mono-700">{c.nbCommandes}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-[#9CA3AF] dark:text-mono-500">Derniere visite</div>
+                    <div className="text-[10px] text-[#9CA3AF] dark:text-mono-500">Dernière visite</div>
                     <div className="font-medium text-[#6B7280] dark:text-mono-700">{fmtDate(c.derniereVisite)}</div>
                   </div>
                 </div>
@@ -1942,12 +1945,16 @@ export default function Clients() {
 
       {/* ── Client Detail Sidebar ──────────────────────────────────────── */}
       {sidebarClient && (
-        <div className="w-[380px] lg:w-[420px] flex-shrink-0 ml-6 hidden md:block">
-          <div className="sticky top-6 bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 overflow-hidden max-h-[calc(100vh-120px)] overflow-y-auto">
+        <div
+          className="fixed inset-0 z-50 bg-black/40 p-3 sm:p-6 overflow-y-auto xl:static xl:inset-auto xl:z-auto xl:bg-transparent xl:p-0 xl:overflow-visible xl:w-[420px] xl:flex-shrink-0 xl:ml-6"
+          onClick={e => { if (e.target === e.currentTarget) closeSidebar(); }}
+        >
+          <div className="relative w-full max-w-lg mx-auto xl:max-w-none xl:sticky xl:top-6 bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 overflow-hidden max-h-[calc(100vh-24px)] sm:max-h-[calc(100vh-48px)] xl:max-h-[calc(100vh-120px)] overflow-y-auto">
             {/* Sidebar Header */}
             <div className="relative p-5 border-b border-mono-950 dark:border-mono-200">
               <button onClick={closeSidebar}
-                className="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors">
+                aria-label="Fermer la fiche client"
+                className="absolute top-2 right-2 w-10 h-10 flex items-center justify-center rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors">
                 <X className="w-4 h-4 text-[#9CA3AF]" />
               </button>
               <div className="flex items-start gap-4">
@@ -2303,16 +2310,16 @@ export default function Clients() {
             </div>
 
             {/* Tabs */}
-            <div className="flex gap-1 border-b border-mono-900 dark:border-mono-200 mb-4 overflow-x-auto">
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-1 border-b border-mono-900 dark:border-mono-200 mb-4">
               {([
                 { id: 'infos' as TabId, label: 'Informations' },
-                { id: 'preferences' as TabId, label: 'Preferences' },
+                { id: 'preferences' as TabId, label: 'Préférences' },
                 { id: 'historique' as TabId, label: 'Historique' },
                 { id: 'documents' as TabId, label: 'Documents' },
                 { id: 'rgpd' as TabId, label: 'RGPD' },
               ]).map(tab => (
                 <button key={tab.id} onClick={() => setDetailTab(tab.id)}
-                  className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
+                  className={`min-h-[40px] min-w-0 px-2 py-2 text-xs sm:text-sm font-medium border-b-2 transition-colors truncate ${
                     detailTab === tab.id
                       ? 'border-mono-100 text-mono-100 dark:text-mono-700 dark:border-[#333]'
                       : 'border-transparent text-[#9CA3AF] dark:text-mono-500 hover:text-[#374151]'

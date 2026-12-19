@@ -265,7 +265,7 @@ function AIDailyInsight({ recipes, ingredients }: { recipes: Recipe[]; ingredien
     // Recipe count encouragement
     if (recipes.length > 0 && recipes.length < 5) insights.push(`Vous avez ${recipes.length} recette${recipes.length > 1 ? 's' : ''} — ajoutez-en pour une analyse plus précise`);
 
-    if (insights.length === 0) return 'Ajoutez des recettes et ingredients pour recevoir des insights IA quotidiens';
+    if (insights.length === 0) return 'Ajoutez des recettes et ingrédients pour recevoir des insights IA quotidiens';
     return insights[dayOfYear % insights.length];
   }, [recipes, ingredients]);
 
@@ -291,7 +291,7 @@ function SmartAlerts({ recipes, ingredients, navigate }: {
     const result: SmartAlert[] = [];
 
     if (recipes.length === 0) {
-      result.push({ type: 'info', message: 'Commencez par creer votre premiere recette', link: '/recipes?action=new' });
+      result.push({ type: 'info', message: 'Commencez par créer votre première recette', link: '/recipes?action=new' });
       return result;
     }
 
@@ -409,11 +409,11 @@ function TodayFocus({ recipes, navigate }: { recipes: Recipe[]; navigate: (path:
     let suggestion: string;
     if (marginPct < 30) {
       const targetPrice = currentCost / 0.30; // price needed for 70% margin
-      suggestion = `Augmentez le prix de vente a ${targetPrice.toFixed(2)} ou reduisez les ingredients couteux`;
+      suggestion = `Augmentez le prix de vente a ${targetPrice.toFixed(2)} ou réduisez les ingrédients coûteux`;
     } else if (marginPct < 50) {
-      suggestion = `Cherchez des ingredients alternatifs moins chers ou augmentez legerement le prix`;
+      suggestion = `Cherchez des ingrédients alternatifs moins chers ou augmentez légèrement le prix`;
     } else {
-      suggestion = `Optimisez les portions ou negociez les prix fournisseurs pour gagner quelques points`;
+      suggestion = `Optimisez les portions ou négociez les prix fournisseurs pour gagner quelques points`;
     }
 
     return { recipe: worst, marginPct, suggestion, recipeId: worst.id };
@@ -486,7 +486,7 @@ function QuickActionsWidget({ navigate }: { navigate: (path: string) => void }) 
 // ── Onboarding Steps ───────────────────────────────────────────────────────
 const ONBOARDING_STEPS = [
   { id: 'restaurant', label: 'Nommez votre restaurant', icon: Building2, link: '/settings' },
-  { id: 'ingredient', label: 'Ajoutez votre premier ingredient', icon: ShoppingBasket, link: '/ingredients' },
+  { id: 'ingredient', label: 'Ajoutez votre premier ingrédient', icon: ShoppingBasket, link: '/ingredients' },
   { id: 'recipe', label: 'Creez une recette avec l\'IA', icon: Sparkles, link: '/assistant' },
   { id: 'voice', label: 'Testez la commande vocale', icon: Mic, link: '/assistant' },
   { id: 'mercuriale', label: 'Explorez la mercuriale', icon: TrendingUp, link: '/mercuriale' },
@@ -545,10 +545,10 @@ function OnboardingChecklist({ restaurantName, ingredientCount, recipeCount, nav
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="text-lg font-bold text-mono-100 dark:text-white font-satoshi">
-            {allDone ? 'Bravo ! Vous etes pret' : 'Premiers pas avec RestauMargin'}
+            {allDone ? 'Bravo ! Vous êtes prêt' : 'Premiers pas avec RestauMargin'}
           </h3>
           <p className="text-sm text-[#737373] dark:text-mono-500 mt-0.5">
-            {allDone ? 'Toutes les etapes sont completees.' : `${completedSteps.length}/${ONBOARDING_STEPS.length} etapes completees`}
+            {allDone ? 'Toutes les étapes sont completees.' : `${completedSteps.length}/${ONBOARDING_STEPS.length} étapes complétées`}
           </p>
         </div>
         {allDone && (
@@ -915,7 +915,7 @@ export default function Dashboard() {
         </h1>
         <div className="rounded-2xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black">
           <ErrorState
-            message="Impossible de charger vos recettes et ingredients. Verifiez votre connexion, puis reessayez."
+            message="Impossible de charger vos recettes et ingredients. Vérifiez votre connexion, puis reessayez."
             onRetry={loadData}
           />
         </div>
@@ -988,7 +988,7 @@ export default function Dashboard() {
           <button
             onClick={fetchWeeklyReport}
             disabled={reportLoading}
-            aria-label="Generer le rapport IA hebdomadaire"
+            aria-label="Générer le rapport IA hebdomadaire"
             className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-mono-100 dark:bg-white text-white dark:text-black text-sm font-medium rounded-xl hover:bg-[#333] dark:hover:bg-[#E5E5E5] transition-colors no-print disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {reportLoading
@@ -1244,7 +1244,7 @@ export default function Dashboard() {
                 <div className="text-5xl mb-3">&#128104;&#8205;&#127859;</div>
                 <h3 className="text-xl font-bold text-mono-100 dark:text-white font-satoshi mb-1">Commencez ici</h3>
                 <p className="text-sm text-[#737373] dark:text-mono-500 max-w-sm mx-auto">
-                  3 etapes simples pour maitriser vos marges et optimiser votre restaurant
+                  3 étapes simples pour maîtriser vos marges et optimiser votre restaurant
                 </p>
               </div>
 
@@ -1255,10 +1255,10 @@ export default function Dashboard() {
                   <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                     <ShoppingBasket className="w-6 h-6 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                   </div>
-                  <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 mb-1">Etape 1</div>
-                  <h4 className="text-sm font-bold text-mono-100 dark:text-white mb-1">Ajoutez vos ingredients</h4>
+                  <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 mb-1">Étape 1</div>
+                  <h4 className="text-sm font-bold text-mono-100 dark:text-white mb-1">Ajoutez vos ingrédients</h4>
                   <p className="text-xs text-[#737373] dark:text-mono-500 leading-relaxed">
-                    Saisissez vos ingredients et leurs prix fournisseur
+                    Saisissez vos ingrédients et leurs prix fournisseur
                   </p>
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 group-hover:gap-2 transition-all">
                     Commencer <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -1270,10 +1270,10 @@ export default function Dashboard() {
                   <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                     <ClipboardList className="w-6 h-6 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                   </div>
-                  <div className="text-xs font-bold text-blue-600 dark:text-blue-400 mb-1">Etape 2</div>
+                  <div className="text-xs font-bold text-blue-600 dark:text-blue-400 mb-1">Étape 2</div>
                   <h4 className="text-sm font-bold text-mono-100 dark:text-white mb-1">Creez vos fiches techniques</h4>
                   <p className="text-xs text-[#737373] dark:text-mono-500 leading-relaxed">
-                    Associez ingredients et prix de vente pour chaque plat
+                    Associez ingrédients et prix de vente pour chaque plat
                   </p>
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400 group-hover:gap-2 transition-all">
                     Créer <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -1285,7 +1285,7 @@ export default function Dashboard() {
                   <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                     <TrendingUp className="w-6 h-6 text-amber-600 dark:text-amber-400" aria-hidden="true" />
                   </div>
-                  <div className="text-xs font-bold text-amber-600 dark:text-amber-400 mb-1">Etape 3</div>
+                  <div className="text-xs font-bold text-amber-600 dark:text-amber-400 mb-1">Étape 3</div>
                   <h4 className="text-sm font-bold text-mono-100 dark:text-white mb-1">Analysez vos marges</h4>
                   <p className="text-xs text-[#737373] dark:text-mono-500 leading-relaxed">
                     Visualisez food cost, marges et rentabilité en un clic
@@ -1715,7 +1715,7 @@ export default function Dashboard() {
                     {reportCopied ? <><Check className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" /> Copie !</> : <><Copy className="w-3.5 h-3.5" aria-hidden="true" /> Copier</>}
                   </button>
                   <button onClick={sendReportByEmail} disabled={reportEmailSending} className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] text-xs font-medium rounded-lg bg-white dark:bg-[#171717] text-[#737373] dark:text-[#E5E5E5] border border-mono-900 dark:border-mono-200 hover:bg-mono-950 dark:hover:bg-mono-300 transition-colors disabled:opacity-50">
-                    {reportEmailSending ? <><Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> Envoi...</> : reportEmailSent ? <><Check className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" /> Envoye !</> : <><Mail className="w-3.5 h-3.5" aria-hidden="true" /> Email</>}
+                    {reportEmailSending ? <><Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> Envoi...</> : reportEmailSent ? <><Check className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" /> Envoyé !</> : <><Mail className="w-3.5 h-3.5" aria-hidden="true" /> Email</>}
                   </button>
                   <button onClick={() => window.print()} className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] text-xs font-medium rounded-lg bg-mono-100 dark:bg-white text-white dark:text-black hover:bg-[#333] dark:hover:bg-[#E5E5E5] transition-colors">
                     <Download className="w-3.5 h-3.5" aria-hidden="true" /> PDF

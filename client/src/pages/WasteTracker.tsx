@@ -2390,9 +2390,9 @@ export default function WasteTracker() {
           </div>
         </div>
 
-        {/* Desktop / tablette (>= md) : tableau dense */}
-        <div className="hidden md:block overflow-x-auto">
-          <table className="w-full text-sm">
+        {/* Ordinateur (>= lg) : tableau dense */}
+        <div className="hidden lg:block overflow-x-auto">
+          <table className="w-full text-sm tabular-nums">
             <thead>
               <tr className="border-b border-mono-900 dark:border-mono-200">
                 <th className="text-left py-2 px-3 text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase">{t('wasteTracker.date')}</th>
@@ -2408,7 +2408,7 @@ export default function WasteTracker() {
             <tbody>
               {loadingEntries ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-[#9CA3AF] dark:text-mono-500">
+                  <td colSpan={8} className="py-8 text-center text-[#9CA3AF] dark:text-mono-500">
                     <Loader2 className="w-5 h-5 animate-spin mx-auto" />
                   </td>
                 </tr>
@@ -2487,8 +2487,8 @@ export default function WasteTracker() {
           </table>
         </div>
 
-        {/* Mobile (< md) : une carte par ligne */}
-        <div className="md:hidden">
+        {/* Téléphone et tablette (< lg) : une carte par ligne, 2 colonnes dès sm */}
+        <div className="lg:hidden">
           {loadingEntries ? (
             <div className="py-8 text-center text-[#9CA3AF] dark:text-mono-500">
               <Loader2 className="w-5 h-5 animate-spin mx-auto" />
@@ -2498,7 +2498,7 @@ export default function WasteTracker() {
               {t('wasteTracker.noWasteForPeriod')}
             </p>
           ) : (
-            <div className="space-y-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {recentEntries.map(e => {
                 const photo = getWastePhoto(e.id);
                 return (

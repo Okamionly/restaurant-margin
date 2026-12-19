@@ -655,7 +655,7 @@ export default function ComparatifLogicielsRestaurant() {
               category="Mobile / kiosk"
               winners={[
                 { name: 'Sunday', desc: '0 EUR + 1.4 % par transaction, paiement à table par QR code, expérience client moderne, déployé en France et UK.' },
-                { name: 'Pi Electronique', desc: 'Bornes de commande et caisses tactiles spécialisées, fort sur boulangerie et brasserie volume, hardware robuste.' },
+                { name: 'Pi Électronique', desc: 'Bornes de commande et caisses tactiles spécialisées, fort sur boulangerie et brasserie volume, hardware robuste.' },
                 { name: 'RestauMargin', desc: 'PWA mobile native avec mode kiosk balance Bluetooth pour pesage temps réel en cuisine. Inclus dans l\'offre unique à 19 EUR/mois.' },
               ]}
             />

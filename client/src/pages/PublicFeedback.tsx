@@ -38,7 +38,7 @@ export default function PublicFeedback() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (rating === 0) {
-      setError('Veuillez selectionner une note');
+      setError('Veuillez sélectionner une note');
       return;
     }
     setError('');
@@ -163,11 +163,11 @@ export default function PublicFeedback() {
             </div>
             {rating > 0 && (
               <p className="text-xs text-[#6B7280] dark:text-mono-700 mt-2">
-                {rating === 1 && 'Tres insatisfait'}
+                {rating === 1 && 'Très insatisfait'}
                 {rating === 2 && 'Insatisfait'}
                 {rating === 3 && 'Correct'}
                 {rating === 4 && 'Satisfait'}
-                {rating === 5 && 'Tres satisfait'}
+                {rating === 5 && 'Très satisfait'}
               </p>
             )}
           </div>

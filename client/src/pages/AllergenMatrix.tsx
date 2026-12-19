@@ -477,7 +477,7 @@ export default function AllergenMatrix() {
             onChange={(e) => setCategoryFilter(e.target.value)}
             className="px-3 py-2 text-sm rounded-xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-mono-50 text-mono-100 dark:text-white focus:ring-2 focus:ring-mono-100 dark:focus:ring-white outline-none"
           >
-            <option value="all">Toutes categories</option>
+            <option value="all">Toutes catégories</option>
             {categories.map((cat) => (
               <option key={cat} value={cat}>{cat}</option>
             ))}
@@ -747,7 +747,7 @@ export default function AllergenMatrix() {
 
       {/* ── Summary Stats ─────────────────────────────────────────────── */}
       <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-4">
-        <h3 className="text-xs font-bold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider mb-3">Resume</h3>
+        <h3 className="text-xs font-bold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider mb-3">Résumé</h3>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="text-center p-3 rounded-2xl bg-mono-950 dark:bg-[#171717]">
             <div className="text-2xl font-black text-mono-100 dark:text-white">{data.recipes.length}</div>

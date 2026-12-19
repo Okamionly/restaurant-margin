@@ -7,8 +7,8 @@ import PublicHeader from '../components/public/PublicHeader';
 import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
-   Blog SEO — "Cout energie restaurant 2026 : guide complet + 25 actions"
-   Mots-cles : cout energie restaurant, economie energie cuisine pro
+   Blog SEO — "Coût energie restaurant 2026 : guide complet + 25 actions"
+   Mots-cles : coût energie restaurant, economie energie cuisine pro
    ~3 200 mots — mode clair, fond blanc, theme W&B teal-600
    ═══════════════════════════════════════════════════════════════ */
 
@@ -460,7 +460,7 @@ export default function BlogEnergieRestaurant() {
             </ol>
 
             <Callout type="info">
-              <strong>Outil RestauMargin :</strong> notre module suivi des charges enregistre
+              <strong>Outil RestauMargin :</strong> notre module suivi des charges enregistré
               automatiquement vos consommations mensuelles et calcule votre ratio kWh/couvert
               en temps réel. Vous voyez immédiatement si vous dérivez vs vos objectifs.
             </Callout>
@@ -795,7 +795,7 @@ function CTABlock() {
         <Zap className="w-12 h-12 mx-auto mb-4 opacity-90" />
         <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">Suivez vos charges énergie avec RestauMargin</h2>
         <p className="text-teal-50 max-w-xl mx-auto mb-8 leading-relaxed">
-          Notre module suivi des charges enregistre vos consommations électricité, gaz et eau,
+          Notre module suivi des charges enregistré vos consommations électricité, gaz et eau,
           calcule votre ratio kWh/couvert en temps réel et alerte dès qu'une dérive dépasse votre seuil.
         </p>
         <Link to="/login?mode=register" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-teal-700 font-bold rounded-full hover:bg-teal-50 transition-colors">

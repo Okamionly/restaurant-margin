@@ -167,7 +167,7 @@ export default function CommandPalette() {
       },
       {
         id: 'qa-new-ingredient',
-        name: 'Nouvel ingredient',
+        name: 'Nouvel ingrédient',
         icon: Plus,
         shortcut: 'Ctrl+I',
         action: () => go('/ingredients?action=new'),
@@ -264,7 +264,7 @@ export default function CommandPalette() {
       { id: 'ai-assistant', name: "Ouvrir l'assistant IA", icon: Sparkles, action: () => go('/assistant'), category: 'ia' },
       { id: 'ai-margins', name: 'Optimiser les marges', icon: Target, action: () => go('/assistant?prompt=optimiser-marges'), category: 'ia' },
       { id: 'ai-foodcost', name: 'Analyser le food cost', icon: Receipt, action: () => go('/assistant?prompt=analyser-food-cost'), category: 'ia' },
-      { id: 'ai-report', name: 'Generer rapport complet', icon: Brain, action: () => go('/assistant?prompt=rapport-complet'), category: 'ia' },
+      { id: 'ai-report', name: 'Générer rapport complet', icon: Brain, action: () => go('/assistant?prompt=rapport-complet'), category: 'ia' },
     ],
     [go]
   );

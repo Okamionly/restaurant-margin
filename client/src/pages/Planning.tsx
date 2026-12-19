@@ -1601,8 +1601,8 @@ export default function Planning() {
             <UserPlus className="w-3.5 h-3.5" /> {t('common.add')}
           </button>
         </div>
-        <div className="hidden md:block overflow-x-auto -mx-4 sm:mx-0">
-          <table className="w-full text-sm min-w-[700px]">
+        <div className="hidden lg:block print:block overflow-x-auto">
+          <table className="w-full text-sm tabular-nums">
             <thead>
               <tr className="bg-mono-1000 dark:bg-mono-50">
                 <th className="px-4 py-2.5 text-left text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase">{t('planning.employee')}</th>
@@ -1681,8 +1681,8 @@ export default function Planning() {
             </tbody>
           </table>
         </div>
-        {/* Mobile: cartes empilees (une par employe) */}
-        <div className="md:hidden p-3 space-y-2">
+        {/* Téléphone et tablette (< lg) : une carte par employé, 2 colonnes dès sm */}
+        <div className="lg:hidden print:hidden p-3 grid grid-cols-1 sm:grid-cols-2 gap-2 tabular-nums">
           {employees.map(emp => {
             const hours = employeeWeeklyHours.get(emp.id) || 0;
             const isOver35 = hours > 35;
@@ -1736,14 +1736,14 @@ export default function Planning() {
                   </div>
                 </div>
                 <div className="flex gap-1 mt-3 no-print">
-                  <button onClick={() => openAvailabilityManager(emp)} className="flex-1 min-h-[44px] flex items-center justify-center gap-1 rounded-lg border border-mono-900 dark:border-mono-200 hover:bg-mono-950 dark:hover:bg-[#171717] transition text-xs text-[#6B7280] dark:text-mono-700" title="Disponibilites">
+                  <button onClick={() => openAvailabilityManager(emp)} className="flex-1 min-h-[44px] flex items-center justify-center gap-1 rounded-lg border border-mono-900 dark:border-mono-200 hover:bg-mono-950 dark:hover:bg-[#171717] transition text-xs text-[#6B7280] dark:text-mono-700" title="Disponibilités">
                     <Clock className="w-4 h-4" /> Dispo
                   </button>
                   <button onClick={() => openEditEmployee(emp)} className="flex-1 min-h-[44px] flex items-center justify-center gap-1 rounded-lg border border-mono-900 dark:border-mono-200 hover:bg-mono-950 dark:hover:bg-[#171717] transition text-xs text-[#6B7280] dark:text-mono-700">
                     <Edit className="w-4 h-4" /> Modifier
                   </button>
                   <button onClick={() => deleteEmployee(emp.id)} className="flex-1 min-h-[44px] flex items-center justify-center gap-1 rounded-lg border border-red-500/30 hover:bg-red-100 dark:hover:bg-red-900/20 transition text-xs text-red-500">
-                    <Trash2 className="w-4 h-4" /> Suppr
+                    <Trash2 className="w-4 h-4" /> Supprimer
                   </button>
                 </div>
               </div>
@@ -1759,8 +1759,8 @@ export default function Planning() {
             <Clock className="w-4 h-4 text-amber-400" /> {t('planning.weeklySummary')}
           </h3>
         </div>
-        <div className="hidden md:block overflow-x-auto">
-          <table className="w-full text-sm">
+        <div className="hidden lg:block print:block overflow-x-auto">
+          <table className="w-full text-sm tabular-nums">
             <thead>
               <tr className="bg-mono-1000 dark:bg-mono-50">
                 <th className="px-4 py-2.5 text-left text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase">{t('planning.employee')}</th>
@@ -1835,8 +1835,8 @@ export default function Planning() {
             </tbody>
           </table>
         </div>
-        {/* Mobile: cartes empilees (recap par employe) */}
-        <div className="md:hidden p-3 space-y-2">
+        {/* Téléphone et tablette (< lg) : récap par employé, 2 colonnes dès sm */}
+        <div className="lg:hidden print:hidden p-3 grid grid-cols-1 sm:grid-cols-2 gap-2 tabular-nums">
           {summaryRows.map(row => {
             const isOver35 = row.total > 35;
             const isOver48 = row.total > 48;
@@ -1871,11 +1871,22 @@ export default function Planning() {
               </div>
             );
           })}
-          <div className="bg-mono-1000 dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-3">
+          <div className="sm:col-span-2 bg-mono-1000 dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-3">
             <div className="flex items-center justify-between text-sm">
               <span className="font-semibold text-mono-100 dark:text-white">Total semaine</span>
-              <span className="font-semibold text-indigo-400">{totalRow.total}h -- {formatCurrency(totalRow.cost ?? 0)}</span>
+              <span className="font-semibold text-indigo-400">{totalRow.total}h · {formatCurrency(totalRow.cost ?? 0)}</span>
             </div>
+            {/* Lignes Total et Coût/jour du tableau : heures puis coût par jour */}
+            <div className="grid grid-cols-7 gap-1 mt-2">
+              {totalRow.days.map((h, i) => (
+                <div key={i} className="text-center">
+                  <div className="text-[9px] text-[#9CA3AF] dark:text-mono-500 uppercase">{JOURS[i]}</div>
+                  <div className="text-xs font-medium text-[#6B7280] dark:text-mono-700">{h > 0 ? `${h}h` : '-'}</div>
+                  <div className="text-[10px] text-[#9CA3AF] dark:text-mono-500" title={t('planning.costPerDay')}>{dailyCosts[i] > 0 ? `${dailyCosts[i].toFixed(0)}` : '-'}</div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-1 text-[10px] text-[#9CA3AF] dark:text-mono-500">Ligne 1 : heures · ligne 2 : {t('planning.costPerDay')}</p>
           </div>
         </div>
       </div>
@@ -3078,8 +3089,8 @@ function PointageTab({
             </button>
           </div>
         </div>
-        <div className="hidden md:block overflow-x-auto -mx-4 sm:mx-0">
-          <table className="w-full text-sm min-w-[700px]">
+        <div className="hidden lg:block print:block overflow-x-auto">
+          <table className="w-full text-sm tabular-nums">
             <thead>
               <tr className="bg-mono-1000 dark:bg-mono-50">
                 <th className="px-4 py-2.5 text-left text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase">Employe</th>
@@ -3154,8 +3165,8 @@ function PointageTab({
             </tbody>
           </table>
         </div>
-        {/* Mobile: cartes empilees (recap pointage par employe) */}
-        <div className="md:hidden p-3 space-y-2">
+        {/* Téléphone et tablette (< lg) : récap pointage par employé, 2 colonnes dès sm */}
+        <div className="lg:hidden print:hidden p-3 grid grid-cols-1 sm:grid-cols-2 gap-2 tabular-nums">
           {timeclockSummary.length > 0 ? (
             <>
               {timeclockSummary.map(emp => {
@@ -3188,18 +3199,32 @@ function PointageTab({
                   </div>
                 );
               })}
-              <div className="bg-mono-1000 dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-3">
+              <div className="sm:col-span-2 bg-mono-1000 dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-3">
                 <div className="flex items-center justify-between text-sm">
                   <span className="font-semibold text-mono-100 dark:text-white">Total</span>
                   <span className="font-semibold text-mono-100 dark:text-white">
-                    {timeclockSummary.reduce((s, e) => s + e.totalHours, 0).toFixed(1)}h -- {formatCurrency(timeclockSummary.reduce((s, e) => s + e.totalCost, 0))}
+                    {timeclockSummary.reduce((s, e) => s + e.totalHours, 0).toFixed(1)}h · {formatCurrency(timeclockSummary.reduce((s, e) => s + e.totalCost, 0))}
                   </span>
+                </div>
+                {/* Ligne Total du tableau : heures pointées par jour */}
+                <div className="grid grid-cols-7 gap-1 mt-2">
+                  {weekDays.map((d, i) => {
+                    const dayStr = d && !isNaN(d.getTime()) ? d.toISOString().slice(0, 10) : '';
+                    const dayMinutes = timeclockSummary.reduce((sum, emp) => sum + (emp.days[dayStr] || 0), 0);
+                    const h = Math.round((dayMinutes / 60) * 10) / 10;
+                    return (
+                      <div key={i} className="text-center">
+                        <div className="text-[9px] text-[#9CA3AF] dark:text-mono-500 uppercase">{JOURS_SHORT[i]}</div>
+                        <div className="text-xs font-medium text-[#6B7280] dark:text-mono-700">{h > 0 ? `${h}h` : '-'}</div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </>
           ) : (
-            <div className="px-2 py-8 text-center text-[#9CA3AF] dark:text-mono-500 text-sm">
-              Aucun pointage enregistre cette semaine.
+            <div className="sm:col-span-2 px-2 py-8 text-center text-[#9CA3AF] dark:text-mono-500 text-sm">
+              Aucun pointage enregistré cette semaine.
             </div>
           )}
         </div>

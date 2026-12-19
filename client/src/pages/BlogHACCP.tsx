@@ -186,7 +186,7 @@ export default function BlogHACCP() {
             <p>
               Équipez-vous d'un thermomètre à sonde digital (entre 20 et 50 EUR) et d'un thermomètre
               enregistreur pour chaque chambre froide. Notez les relevés dans un cahier dédié ou,
-              mieux encore, utilisez une solution digitale qui enregistre automatiquement les
+              mieux encore, utilisez une solution digitale qui enregistré automatiquement les
               températures et vous alerte en cas de dépassement.
             </p>
           </div>

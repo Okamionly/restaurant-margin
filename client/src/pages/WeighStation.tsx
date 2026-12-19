@@ -504,7 +504,7 @@ export default function WeighStation() {
       const updated = [entry, ...history].slice(0, 200);
       setHistory(updated);
       saveHistory(updated);
-      showToast(`Pesee enregistree : ${netConverted} ${displayUnit}`, 'success');
+      showToast(`Pesee enregistrée : ${netConverted} ${displayUnit}`, 'success');
       setTare(0);
       setQuickMode(false);
       return;
@@ -576,7 +576,7 @@ export default function WeighStation() {
               const created = await createRes.json();
               stockAfter = netConverted;
               setIngredientStock({ stock: netConverted, unit: selected.unit, itemId: created.id });
-              showToast(`Stock cree pour ${selected.name} : ${netConverted} ${selected.unit}`, 'success');
+              showToast(`Stock créé pour ${selected.name} : ${netConverted} ${selected.unit}`, 'success');
             } else {
               throw new Error('Erreur creation stock');
             }
@@ -1233,7 +1233,7 @@ export default function WeighStation() {
       {status === 'reconnecting' && !useSimulation && (
         <div className="flex items-center gap-2 px-6 py-2.5 bg-teal-900/40 text-teal-300 text-sm border-b border-teal-800/50">
           <RefreshCw className="w-4 h-4 shrink-0 animate-spin" />
-          Reconnexion en cours... La balance a ete deconnectee.
+          Reconnexion en cours... La balance a été deconnectee.
         </div>
       )}
 
@@ -1252,7 +1252,7 @@ export default function WeighStation() {
               <span>{alert.message}</span>
               {alert.type === 'reorder' && (
                 <button
-                  onClick={() => showToast('Demande de commande enregistree', 'success')}
+                  onClick={() => showToast('Demande de commande enregistrée', 'success')}
                   className="ml-auto px-3 py-1 bg-teal-600 hover:bg-teal-500 text-white text-xs rounded-lg font-medium transition-all active:scale-95"
                 >
                   Commander
@@ -1271,7 +1271,7 @@ export default function WeighStation() {
             <h3 className="text-lg font-bold text-mono-100 dark:text-white mb-2">Scanner code-barres</h3>
             <p className="text-sm text-[#6B7280] dark:text-mono-700 mb-4">
               Cette fonctionnalite utilisera la camera de votre tablette pour scanner les codes-barres
-              des ingredients et les selectionner automatiquement.
+              des ingrédients et les sélectionner automatiquement.
             </p>
             <button
               onClick={() => setShowCameraPlaceholder(false)}
@@ -1518,7 +1518,7 @@ export default function WeighStation() {
                           selectIngredient(newIng);
                           setShowNewIngredient(false);
                           setNewIngForm({ name: '', category: 'Légumes', unit: 'kg', pricePerUnit: '' });
-                          showToast(`Ingredient "${created.name}" cree et selectionne`, 'success');
+                          showToast(`Ingrédient "${created.name}" créé et sélectionné`, 'success');
                         } catch {
                           showToast('Erreur lors de la création de l\'ingrédient', 'error');
                         }
@@ -1527,7 +1527,7 @@ export default function WeighStation() {
                       className="w-full flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed rounded-xl text-white font-medium text-sm transition-all active:scale-95"
                     >
                       <PlusCircle className="w-4 h-4" />
-                      {creatingIngredient ? 'Creation...' : 'Creer et selectionner'}
+                      {creatingIngredient ? 'Creation...' : 'Créer et sélectionner'}
                     </button>
                   </div>
                 </div>
@@ -2243,7 +2243,7 @@ export default function WeighStation() {
                 <div className="p-4 border-b border-mono-900 dark:border-mono-200/60">
                   <p className="text-sm font-semibold text-mono-100 dark:text-white mb-2 flex items-center gap-2">
                     <BookOpen className="w-4 h-4 text-teal-400" />
-                    Selectionner une recette
+                    Sélectionner une recette
                   </p>
                   <select
                     value={selectedRecipe?.id || ''}
@@ -2255,7 +2255,7 @@ export default function WeighStation() {
                   >
                     <option value="">-- Choisir une recette --</option>
                     {recipes.map(r => (
-                      <option key={r.id} value={r.id}>{r.name} ({r.ingredients?.length || 0} ingredients)</option>
+                      <option key={r.id} value={r.id}>{r.name} ({r.ingredients?.length || 0} ingrédients)</option>
                     ))}
                   </select>
                 </div>
@@ -2267,7 +2267,7 @@ export default function WeighStation() {
                       <h3 className="text-lg font-bold text-mono-100 dark:text-white">{selectedRecipe.name}</h3>
                       <div className="flex items-center gap-3 mt-1">
                         <span className="text-xs text-[#9CA3AF] dark:text-mono-500">{selectedRecipe.category}</span>
-                        <span className="text-xs text-teal-400">{selectedRecipe.ingredients.length} ingredients</span>
+                        <span className="text-xs text-teal-400">{selectedRecipe.ingredients.length} ingrédients</span>
                         <span className="text-xs text-emerald-400">{formatEuros(selectedRecipe.sellingPrice ?? 0)}</span>
                       </div>
                     </div>
@@ -2326,7 +2326,7 @@ export default function WeighStation() {
                   {/* Progress bar */}
                   <div className="mb-2">
                     <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="text-[#6B7280] dark:text-mono-700">{recipeWeighedCount}/{recipeTotalCount} ingredients peses</span>
+                      <span className="text-[#6B7280] dark:text-mono-700">{recipeWeighedCount}/{recipeTotalCount} ingrédients peses</span>
                       <span className="text-teal-400 font-medium">{Math.round(recipeProgress)}%</span>
                     </div>
                     <div className="h-2.5 bg-mono-950 dark:bg-[#171717] rounded-full overflow-hidden">
@@ -2474,9 +2474,9 @@ export default function WeighStation() {
                     <div className={`flex items-center gap-2 px-4 py-2 rounded-xl border ${getAccuracyClasses(color)}`}>
                       <AccuracyIcon className="w-5 h-5" />
                       <span className="text-sm font-medium">
-                        {color === 'green' ? 'Quantite correcte' :
-                         color === 'amber' ? `Ecart de ${diffPct}% — acceptable` :
-                         `Ecart de ${diffPct}% — trop important`}
+                        {color === 'green' ? 'Quantité correcte' :
+                         color === 'amber' ? `Écart de ${diffPct}% — acceptable` :
+                         `Écart de ${diffPct}% — trop important`}
                       </span>
                     </div>
                   );
@@ -2530,7 +2530,7 @@ export default function WeighStation() {
             ) : recipeSession ? (
               <div className="text-center">
                 <CheckCircle2 className="w-16 h-16 text-emerald-400 mx-auto mb-4" />
-                <h3 className="text-2xl font-bold text-mono-100 dark:text-white mb-2">Pesee terminee !</h3>
+                <h3 className="text-2xl font-bold text-mono-100 dark:text-white mb-2">Pesee terminée !</h3>
                 <p className="text-[#6B7280] dark:text-mono-700 mb-4">
                   {recipeWeighedCount}/{recipeTotalCount} ingredients peses
                 </p>
@@ -2560,7 +2560,7 @@ export default function WeighStation() {
             ) : (
               <div className="text-center text-[#6B7280] dark:text-mono-700">
                 <BookOpen className="w-16 h-16 mx-auto mb-4 opacity-30" />
-                <p className="text-lg">Selectionnez une recette dans le panneau de gauche</p>
+                <p className="text-lg">Sélectionnez une recette dans le panneau de gauche</p>
               </div>
             )}
           </div>
@@ -2724,7 +2724,7 @@ export default function WeighStation() {
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center text-[#9CA3AF] dark:text-mono-500">
                 <Calendar className="w-16 h-16 mb-4 opacity-30" />
-                <p className="text-lg">Selectionnez une date dans le calendrier</p>
+                <p className="text-lg">Sélectionnez une date dans le calendrier</p>
                 <p className="text-sm mt-1">Les jours avec des pesées sont marqués en vert</p>
               </div>
             )}
@@ -2770,7 +2770,7 @@ export default function WeighStation() {
                   <span className="text-xs text-[#9CA3AF] dark:text-mono-500 uppercase font-medium">Pesées</span>
                 </div>
                 <p className="text-3xl font-black text-mono-100 dark:text-white tabular-nums">{dailyReport.totalWeighs}</p>
-                <p className="text-xs text-[#6B7280] dark:text-mono-700 mt-1">{dailyReport.uniqueIngredients} ingredients differents</p>
+                <p className="text-xs text-[#6B7280] dark:text-mono-700 mt-1">{dailyReport.uniqueIngredients} ingrédients differents</p>
               </div>
 
               <div className="bg-white dark:bg-mono-50/50 border border-mono-900 dark:border-mono-200 rounded-2xl p-4">
@@ -2815,7 +2815,7 @@ export default function WeighStation() {
                 <div className="flex items-center justify-between px-4 py-3 border-b border-mono-900 dark:border-mono-200">
                   <p className="text-sm font-semibold text-mono-100 dark:text-white flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-amber-400" />
-                    Ecarts detectes (attendu vs reel)
+                    Ecarts detectes (attendu vs réel)
                   </p>
                   <button
                     onClick={() => navigate('/gaspillage')}
@@ -2858,7 +2858,7 @@ export default function WeighStation() {
                 <AlertCircle className="w-6 h-6 text-red-400 shrink-0" />
                 <div>
                   <p className="text-sm font-semibold text-red-400">{dailyReport.errorCount} erreur{dailyReport.errorCount > 1 ? 's' : ''} de pesée</p>
-                  <p className="text-xs text-[#9CA3AF] dark:text-mono-500">Verifiez la connexion de la balance et les niveaux de stock</p>
+                  <p className="text-xs text-[#9CA3AF] dark:text-mono-500">Vérifiez la connexion de la balance et les niveaux de stock</p>
                 </div>
               </div>
             )}

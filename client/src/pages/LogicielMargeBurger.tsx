@@ -9,7 +9,7 @@ import PublicFooter from '../components/public/PublicFooter';
 /* ═══════════════════════════════════════════════════════════════
    Page niche SEO — "Logiciel de marge pour restaurant burger"
    Mots-cles cibles : marge burger restaurant / food cost smash burger /
-   rentabilite burger restaurant
+   rentabilité burger restaurant
    ~2 600 mots — mode clair, fond blanc, theme W&B + accent amber
    ═══════════════════════════════════════════════════════════════ */
 

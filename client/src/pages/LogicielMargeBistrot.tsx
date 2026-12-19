@@ -32,7 +32,7 @@ import PublicFooter from '../components/public/PublicFooter';
 /* ═══════════════════════════════════════════════════════════════
    Landing niche SEO — Logiciel marge bistrot et brasserie
    Mots-cles cibles : marge bistrot, marge brasserie, food cost
-   bistrot francais, rentabilite brasserie
+   bistrot francais, rentabilité brasserie
    ~2 700 mots, ton expert cuisine francaise
    ═══════════════════════════════════════════════════════════════ */
 

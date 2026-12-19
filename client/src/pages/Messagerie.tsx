@@ -40,9 +40,9 @@ interface Conversation {
 
 // ── Quick reply templates ────────────────────────────────────────────────────
 const QUICK_REPLIES = [
-  'Merci, commande recue',
+  'Merci, commande reçue',
   'Peux-tu confirmer le prix?',
-  'Livraison prevue quand?',
+  'Livraison prévue quand?',
   'OK parfait',
 ];
 
@@ -194,10 +194,10 @@ function EmptyConversationState({ onCompose }: { onCompose: () => void }) {
       </div>
 
       <h3 className="text-lg font-semibold text-mono-100 dark:text-white mb-2">
-        Selectionnez une conversation
+        Sélectionnez une conversation
       </h3>
       <p className="text-sm text-[#6B7280] dark:text-mono-500 text-center max-w-xs mb-6 leading-relaxed">
-        ou demarrez-en une nouvelle pour communiquer avec vos fournisseurs et votre equipe
+        ou demarrez-en une nouvelle pour communiquer avec vos fournisseurs et votre équipe
       </p>
 
       <button
@@ -484,7 +484,7 @@ export default function Messagerie() {
   async function handleAiDraft() {
     if (!activeId || aiLoading) return;
     // Ne jamais perdre du texte deja tape sans accord explicite
-    if (inputText.trim() && !window.confirm("Remplacer le texte deja saisi par le brouillon de l'IA ?")) return;
+    if (inputText.trim() && !window.confirm("Remplacer le texte déjà saisi par le brouillon de l'IA ?")) return;
 
     setAiLoading(true);
     setAiNotice(null);
@@ -515,10 +515,10 @@ export default function Messagerie() {
           res.status === 404 ? 'Conversation introuvable.'
           : res.status === 400 ? "Cette conversation ne contient aucun message a analyser."
           : res.status === 401 ? 'Session expiree, reconnectez-vous.'
-          : res.status === 429 ? 'Quota IA depasse, reessayez plus tard.'
+          : res.status === 429 ? 'Quota IA depasse, réessayez plus tard.'
           : res.status === 503 ? "L'assistant IA est indisponible pour le moment."
-          : res.status === 502 || res.status === 504 ? "La generation a pris trop de temps. Reessayez dans un instant."
-          : parseFailed ? "Reponse illisible du serveur (mise a jour en cours ?). Reessayez dans un instant."
+          : res.status === 502 || res.status === 504 ? "La generation a pris trop de temps. Réessayez dans un instant."
+          : parseFailed ? "Reponse illisible du serveur (mise a jour en cours ?). Réessayez dans un instant."
           : `Erreur serveur (${res.status}).`;
         throw new Error(errorDetail || statusText);
       }
@@ -542,8 +542,8 @@ export default function Messagerie() {
       setAiNotice({
         kind: 'draft',
         text: data?.provider
-          ? `Brouillon genere par l'IA (${data.provider}) — relisez avant d'envoyer.`
-          : "Brouillon genere par l'IA — relisez avant d'envoyer.",
+          ? `Brouillon généré par l'IA (${data.provider}) — relisez avant d'envoyer.`
+          : "Brouillon généré par l'IA — relisez avant d'envoyer.",
       });
       setTimeout(() => { resizeInput(); inputRef.current?.focus(); }, 50);
     } catch (err: any) {
@@ -1045,7 +1045,7 @@ export default function Messagerie() {
                     onClick={handleAiDraft}
                     disabled={aiLoading}
                     className="flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-sm"
-                    title="Generer un brouillon de reponse avec l'IA"
+                    title="Générer un brouillon de reponse avec l'IA"
                   >
                     {aiLoading
                       ? <Loader2 className="w-4 h-4 animate-spin flex-shrink-0" />

@@ -32,7 +32,7 @@ import PublicFooter from '../components/public/PublicFooter';
 /* ════════════════════════════════════════════════════════════════════════════
    Blog SEO — "Rotation des stocks en restaurant : guide complet 2026"
    Mot-cles principaux : rotation stocks restaurant, coefficient rotation
-                         stocks, stock dormant restaurant, reduire stock cuisine
+                         stocks, stock dormant restaurant, réduire stock cuisine
    ~3 200 mots — mode clair, fond blanc, typo lisible
    ════════════════════════════════════════════════════════════════════════════ */
 

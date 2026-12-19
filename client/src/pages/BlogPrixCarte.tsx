@@ -19,7 +19,7 @@ const faqItems = [
   },
   {
     question: "Quel coefficient appliquer pour un food truck ou snacking ?",
-    answer: "Plus bas qu'un restaurant traditionnel (2,8 à 3,2) car le client compare au prix d'un kebab, d'une salade Picard ou d'un sandwich Pret a Manger. Mais vos charges fixes sont aussi plus basses (pas de salle, pas de service). La marge nette d'un food truck bien géré atteint 12 à 18 %, supérieure à la restauration traditionnelle (5-10 %).",
+    answer: "Plus bas qu'un restaurant traditionnel (2,8 à 3,2) car le client compare au prix d'un kebab, d'une salade Picard ou d'un sandwich Prêt a Manger. Mais vos charges fixes sont aussi plus basses (pas de salle, pas de service). La marge nette d'un food truck bien géré atteint 12 à 18 %, supérieure à la restauration traditionnelle (5-10 %).",
   },
   {
     question: "Mon coefficient idéal donne un prix bizarre (24,30 EUR). Que faire ?",

@@ -32,7 +32,7 @@ import PublicFooter from '../components/public/PublicFooter';
 /* ═══════════════════════════════════════════════════════════════
    Landing niche SEO — Logiciel marge cafe / bar / brasserie de quartier
    Mots-cles cibles : marge cafe, marge bar, coefficient boissons,
-   logiciel cafe bar, rentabilite bar de quartier
+   logiciel cafe bar, rentabilité bar de quartier
    ~2 700 mots, ton expert bar / coffee shop
    ═══════════════════════════════════════════════════════════════ */
 

@@ -42,7 +42,7 @@ const TESTIMONIALS: Testimonial[] = [
     savings: "2h/semaine gagnees",
   },
   {
-    quote: "Avec 3 restaurants a gerer, RestauMargin est indispensable. Je vois les marges de chaque etablissement en un clin d'oeil. Le rapport IA hebdomadaire me donne des insights que je n'aurais jamais trouves seul.",
+    quote: "Avec 3 restaurants a gérer, RestauMargin est indispensable. Je vois les marges de chaque établissement en un clin d'oeil. Le rapport IA hebdomadaire me donne des insights que je n'aurais jamais trouves seul.",
     name: "Karim Benali",
     role: "Directeur multi-sites",
     restaurant: "Groupe K&B",
@@ -61,7 +61,7 @@ const TESTIMONIALS: Testimonial[] = [
     cuisine: "Gastronomique",
   },
   {
-    quote: "L'IA m'a suggere de remplacer un ingredient qui faisait exploser mon food cost. Resultat : meme gout, 4 euros de moins par plat. Sur 80 couverts/jour, ca fait une enorme difference.",
+    quote: "L'IA m'a suggere de remplacer un ingrédient qui faisait exploser mon food cost. Resultat : meme gout, 4 euros de moins par plat. Sur 80 couverts/jour, ca fait une enorme difference.",
     name: "Lucas Petit",
     role: "Chef executif",
     restaurant: "Brasserie Lucas",
@@ -72,7 +72,7 @@ const TESTIMONIALS: Testimonial[] = [
     savings: "4EUR/plat economises",
   },
   {
-    quote: "Le module HACCP digital m'a permis de passer mon controle sanitaire sans stress. Tout est trace, tout est propre. L'inspecteur etait impressionne.",
+    quote: "Le module HACCP digital m'a permis de passer mon contrôle sanitaire sans stress. Tout est trace, tout est propre. L'inspecteur etait impressionne.",
     name: "Amelie Rousseau",
     role: "Proprietaire",
     restaurant: "Le Potager d'Amelie",
@@ -81,7 +81,7 @@ const TESTIMONIALS: Testimonial[] = [
     cuisine: "Vegetarienne",
   },
   {
-    quote: "J'utilise la commande vocale pour creer mes recettes pendant que je cuisine. Je dicte les ingredients et les quantites, et la fiche technique se cree toute seule.",
+    quote: "J'utilise la commande vocale pour créer mes recettes pendant que je cuisine. Je dicte les ingrédients et les quantités, et la fiche technique se créé toute seule.",
     name: "Pierre Martin",
     role: "Chef patissier",
     restaurant: "Patisserie Martin",
@@ -91,7 +91,7 @@ const TESTIMONIALS: Testimonial[] = [
     savings: "30 min/recette",
   },
   {
-    quote: "La Mercuriale m'a permis de detecter que mon fournisseur de saumon avait augmente ses prix de 15% en douce. Grace a l'alerte, j'ai pu negocier immediatement.",
+    quote: "La Mercuriale m'a permis de detecter que mon fournisseur de saumon avait augmente ses prix de 15% en douce. Grace a l'alerte, j'ai pu négocier immediatement.",
     name: "Nadia Khelil",
     role: "Directrice",
     restaurant: "Sushi Nadia",
@@ -101,7 +101,7 @@ const TESTIMONIALS: Testimonial[] = [
     hasVideo: true,
   },
   {
-    quote: "Pour un pizzaiolo comme moi, savoir exactement combien coute chaque pizza est essentiel. RestauMargin me donne ce chiffre en temps reel, et je peux ajuster mes prix en consequence.",
+    quote: "Pour un pizzaiolo comme moi, savoir exactement combien coute chaque pizza est essentiel. RestauMargin me donne ce chiffre en temps réel, et je peux ajuster mes prix en consequence.",
     name: "Marco Rossi",
     role: "Pizzaiolo",
     restaurant: "Da Marco",
@@ -120,7 +120,7 @@ const TESTIMONIALS: Testimonial[] = [
     cuisine: "Bistronomique",
   },
   {
-    quote: "Le Menu Engineering m'a montre que 3 de mes plats les plus vendus avaient les pires marges. J'ai ajuste les portions et les prix : +5 000 EUR de benefice ce trimestre.",
+    quote: "Le Menu Engineering m'a montre que 3 de mes plats les plus vendus avaient les pires marges. J'ai ajuste les portions et les prix : +5 000 EUR de bénéfice ce trimestre.",
     name: "David Chen",
     role: "Restaurateur",
     restaurant: "Le Dragon d'Or",
@@ -132,7 +132,7 @@ const TESTIMONIALS: Testimonial[] = [
   {
     quote: "Nous avons teste plusieurs logiciels avant de trouver RestauMargin. C'est le seul qui comprend vraiment les besoins d'un restaurant. Le support est reactif et les mises a jour regulieres.",
     name: "Isabelle Laurent",
-    role: "Directrice operations",
+    role: "Directrice opérations",
     restaurant: "Groupe Laurent",
     city: "Lille",
     rating: 5,
@@ -216,7 +216,7 @@ export default function Temoignages() {
               Temoignages
             </p>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-black dark:text-white leading-tight mb-12">
-              Ils ont repris le controle de leurs marges
+              Ils ont repris le contrôle de leurs marges
             </h1>
 
             {/* Featured card */}
@@ -398,7 +398,7 @@ export default function Temoignages() {
               Rejoignez-les
             </h2>
             <p className="text-white/50 text-sm sm:text-base mb-8 max-w-md mx-auto">
-              Plus de 150 restaurants optimisent deja leurs marges avec RestauMargin. A votre tour.
+              Plus de 150 restaurants optimisent déjà leurs marges avec RestauMargin. A votre tour.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <a

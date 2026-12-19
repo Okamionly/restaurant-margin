@@ -282,14 +282,14 @@ export default function NotificationCenter() {
 
   function formatAuditAction(action: string, entityType: string): string {
     const actionMap: Record<string, string> = {
-      create: 'a cree',
+      create: 'a créé',
       update: 'a modifie',
       delete: 'a supprime',
       import: 'a importe',
     };
     const entityMap: Record<string, string> = {
       recipe: 'la recette',
-      ingredient: "l'ingredient",
+      ingredient: "l'ingrédient",
       inventory: "l'inventaire",
       supplier: 'le fournisseur',
       menu: 'le menu',
@@ -596,7 +596,7 @@ export default function NotificationCenter() {
             <div className="flex items-center gap-2 mb-3">
               <BarChart3 className="w-4 h-4 text-white" />
               <span className="text-xs font-bold text-white uppercase tracking-wider">
-                Resume du jour
+                Résumé du jour
               </span>
             </div>
 
@@ -634,7 +634,7 @@ export default function NotificationCenter() {
                 <div className="flex items-center gap-2 bg-red-500/20 rounded-lg px-3 py-1.5">
                   <AlertCircle className="w-3.5 h-3.5 text-red-300 flex-shrink-0" />
                   <span className="text-[11px] text-white/90">
-                    Stock critique : <strong className="text-red-200">{dailySummary.criticalStockCount} ingredient{dailySummary.criticalStockCount > 1 ? 's' : ''}</strong>
+                    Stock critique : <strong className="text-red-200">{dailySummary.criticalStockCount} ingrédient{dailySummary.criticalStockCount > 1 ? 's' : ''}</strong>
                   </span>
                 </div>
               )}

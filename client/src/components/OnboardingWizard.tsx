@@ -47,9 +47,9 @@ const RESTAURANT_PACK_MAP: Record<string, string> = {
 };
 
 const GOALS = [
-  { value: 'reduce-costs', label: 'Reduire les couts', icon: TrendingDown, desc: 'Identifier les ingredients trop chers et trouver des alternatives' },
+  { value: 'reduce-costs', label: 'Réduire les coûts', icon: TrendingDown, desc: 'Identifier les ingrédients trop chers et trouver des alternatives' },
   { value: 'increase-margins', label: 'Augmenter les marges', icon: TrendingUp, desc: 'Optimiser vos prix de vente et votre food cost' },
-  { value: 'manage-stock', label: 'Mieux gerer le stock', icon: Package, desc: 'Suivre votre inventaire et eviter le gaspillage' },
+  { value: 'manage-stock', label: 'Mieux gérer le stock', icon: Package, desc: 'Suivre votre inventaire et eviter le gaspillage' },
   { value: 'all', label: 'Tout !', icon: Sparkles, desc: 'Profitez de toutes les fonctionnalites' },
 ];
 
@@ -460,7 +460,7 @@ export default function OnboardingWizard({ onComplete }: { onComplete: () => voi
     'Votre carte',
     'Votre objectif',
     'Ingredients',
-    'Premiere recette',
+    'Première recette',
     'Fiche technique',
   ];
 
@@ -547,7 +547,7 @@ export default function OnboardingWizard({ onComplete }: { onComplete: () => voi
                   Bienvenue ! Quel type de restaurant avez-vous ?
                 </h2>
                 <p className="text-[#6B7280] dark:text-mono-700 mt-2 text-sm">
-                  Nous adapterons RestauMargin a votre activite
+                  Nous adapterons RestauMargin a votre activité
                 </p>
               </div>
 
@@ -719,7 +719,7 @@ export default function OnboardingWizard({ onComplete }: { onComplete: () => voi
               <div className="text-center mb-5">
                 <div className="text-5xl sm:text-6xl mb-3">🧅</div>
                 <h2 className="text-xl sm:text-2xl font-bold text-mono-100 dark:text-white font-satoshi">
-                  Ajoutons votre premier ingredient
+                  Ajoutons votre premier ingrédient
                 </h2>
                 <p className="text-[#6B7280] dark:text-mono-700 mt-2 text-sm">
                   Modifiez les prix selon vos fournisseurs, ou ajoutez les votres
@@ -859,10 +859,10 @@ export default function OnboardingWizard({ onComplete }: { onComplete: () => voi
               <div className="text-center mb-5">
                 <div className="text-5xl sm:text-6xl mb-3">🍳</div>
                 <h2 className="text-xl sm:text-2xl font-bold text-mono-100 dark:text-white font-satoshi">
-                  Creons votre premiere recette !
+                  Creons votre première recette !
                 </h2>
                 <p className="text-[#6B7280] dark:text-mono-700 mt-2 text-sm">
-                  Selectionnez des ingredients et fixez votre prix de vente
+                  Sélectionnez des ingrédients et fixez votre prix de vente
                 </p>
               </div>
 
@@ -878,7 +878,7 @@ export default function OnboardingWizard({ onComplete }: { onComplete: () => voi
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#6B7280] dark:text-mono-700 mb-1">Categorie</label>
+                    <label className="block text-xs font-medium text-[#6B7280] dark:text-mono-700 mb-1">Catégorie</label>
                     <select
                       value={recipeCategory}
                       onChange={e => setRecipeCategory(e.target.value)}
@@ -904,7 +904,7 @@ export default function OnboardingWizard({ onComplete }: { onComplete: () => voi
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#6B7280] dark:text-mono-700 mb-2">Ingredients</label>
+                  <label className="block text-xs font-medium text-[#6B7280] dark:text-mono-700 mb-2">Ingrédients</label>
                   <div className="space-y-2 max-h-[180px] overflow-y-auto">
                     {ingredients.map((ing, idx) => {
                       const selected = selectedIngredientIndexes.includes(idx);
@@ -967,7 +967,7 @@ export default function OnboardingWizard({ onComplete }: { onComplete: () => voi
             <div className="text-center">
               <div className="text-5xl sm:text-6xl mb-3">🎉</div>
               <h2 className="text-xl sm:text-2xl font-bold text-mono-100 dark:text-white font-satoshi mb-2">
-                Voila votre premiere fiche technique !
+                Voila votre première fiche technique !
               </h2>
               <p className="text-[#6B7280] dark:text-mono-700 mb-6 text-sm">
                 Resultat pour <strong className="text-mono-100 dark:text-white">{recipeName}</strong>
@@ -1026,7 +1026,7 @@ export default function OnboardingWizard({ onComplete }: { onComplete: () => voi
                   <div>
                     <p className="text-sm font-medium text-mono-100 dark:text-white">
                       {marginData.margin >= 70
-                        ? 'Excellente marge ! Votre recette est tres rentable.'
+                        ? 'Excellente marge ! Votre recette est très rentable.'
                         : marginData.margin >= 60
                           ? 'Bonne marge. Vous pouvez encore optimiser les quantites.'
                           : 'Marge a ameliorer. Ajustez le prix ou les quantites.'}
@@ -1090,7 +1090,7 @@ export default function OnboardingWizard({ onComplete }: { onComplete: () => voi
                 onClick={goPrev}
                 className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium text-[#6B7280] dark:text-mono-700 hover:text-mono-100 dark:hover:text-white hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
               >
-                <ChevronLeft className="w-4 h-4" /> Precedent
+                <ChevronLeft className="w-4 h-4" /> Précédent
               </button>
             )}
           </div>

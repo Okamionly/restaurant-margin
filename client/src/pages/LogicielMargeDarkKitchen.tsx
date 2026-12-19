@@ -23,8 +23,8 @@ import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
    Landing niche transactionnelle — Dark kitchen / Ghost kitchen
-   Mots-cles cibles : "logiciel marge dark kitchen", "dark kitchen rentabilite",
-   "ghost kitchen marge", "cloud kitchen rentabilite", "delivery only restaurant"
+   Mots-cles cibles : "logiciel marge dark kitchen", "dark kitchen rentabilité",
+   "ghost kitchen marge", "cloud kitchen rentabilité", "delivery only restaurant"
    Volume estime : 300-500 recherches/mois cumule France (faible concurrence)
    Intent commercial fort (dark kitchen + outil)
    ═══════════════════════════════════════════════════════════════ */

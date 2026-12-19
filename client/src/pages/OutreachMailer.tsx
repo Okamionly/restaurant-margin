@@ -32,7 +32,7 @@ interface Template {
 
 const BLOG_ARTICLES: ArticleLink[] = [
   { title: 'Calcul de marge restaurant', url: 'https://www.restaumargin.fr/blog/calcul-marge-restaurant' },
-  { title: 'Reduire le food cost (10 strategies)', url: 'https://www.restaumargin.fr/blog/reduire-food-cost' },
+  { title: 'Réduire le food cost (10 strategies)', url: 'https://www.restaumargin.fr/blog/reduire-food-cost' },
   { title: 'L\'IA en restauration', url: 'https://www.restaumargin.fr/blog/ia-restauration' },
   { title: 'Fiche technique restaurant', url: 'https://www.restaumargin.fr/blog/fiche-technique-restaurant' },
   { title: 'Fixer son prix de vente', url: 'https://www.restaumargin.fr/blog/prix-de-vente-restaurant' },
@@ -41,9 +41,9 @@ const BLOG_ARTICLES: ArticleLink[] = [
   { title: 'Logiciel gestion restaurant', url: 'https://www.restaumargin.fr/blog/logiciel-gestion-restaurant' },
   { title: 'Logiciel de caisse enregistreuse', url: 'https://www.restaumargin.fr/blog/logiciel-caisse-enregistreuse-restaurant' },
   { title: '12 KPI essentiels restaurateur', url: 'https://www.restaumargin.fr/blog/kpi-essentiels-restaurateur' },
-  { title: 'Seuil de rentabilite restaurant', url: 'https://www.restaumargin.fr/blog/seuil-rentabilite-restaurant' },
+  { title: 'Seuil de rentabilité restaurant', url: 'https://www.restaumargin.fr/blog/seuil-rentabilite-restaurant' },
   { title: 'HACCP en restaurant', url: 'https://www.restaumargin.fr/blog/haccp-restaurant' },
-  { title: 'Reduire le gaspillage alimentaire', url: 'https://www.restaumargin.fr/blog/gaspillage-alimentaire' },
+  { title: 'Réduire le gaspillage alimentaire', url: 'https://www.restaumargin.fr/blog/gaspillage-alimentaire' },
 ];
 
 const TEMPLATES: Template[] = [
@@ -53,12 +53,12 @@ const TEMPLATES: Template[] = [
     to: 'contact@umih.fr',
     subject: 'Webinar gratuit pour vos adherents — Calcul de marge restaurant 2026',
     recipientName: 'Bonjour,',
-    intro: 'Je viens de lancer **RestauMargin**, plateforme SaaS qui aide les restaurateurs francais a maitriser leurs marges. Concretement, RestauMargin automatise 4 choses qui prenaient 3-4h/semaine en Excel : le calcul du food cost par plat, les fiches techniques (dictee vocale → 10 secondes), la mercuriale fournisseurs avec historique de prix, et l\'analyse de marge par recette en temps reel.',
+    intro: 'Je viens de lancer **RestauMargin**, plateforme SaaS qui aide les restaurateurs francais a maîtriser leurs marges. Concretement, RestauMargin automatise 4 choses qui prenaient 3-4h/semaine en Excel : le calcul du food cost par plat, les fiches techniques (dictee vocale → 10 secondes), la mercuriale fournisseurs avec historique de prix, et l\'analyse de marge par recette en temps reel.',
     pitch: `Je propose a l\'UMIH un **webinar gratuit** pour vos adherents independants :
 
 **"Calcul de marge en restauration : 7 pieges classiques + comment les eviter"**
 
-Pourquoi ce sujet maintenant : notre etude terrain montre que 7 restaurateurs sur 10 sous-estiment leur food cost reel de 4 a 7 points (soit plusieurs milliers d\'euros perdus/mois).
+Pourquoi ce sujet maintenant : notre etude terrain montre que 7 restaurateurs sur 10 sous-estiment leur food cost réel de 4 a 7 points (soit plusieurs milliers d\'euros perdus/mois).
 
 Format :
 - 45 min presentation + 15 min Q&A
@@ -77,7 +77,7 @@ Disponible immediatement pour brief si vous voulez en discuter.`,
     articles: [
       { title: 'Calcul de marge restaurant', url: 'https://www.restaumargin.fr/blog/calcul-marge-restaurant' },
       { title: '12 KPI essentiels pour piloter son restaurant', url: 'https://www.restaumargin.fr/blog/kpi-essentiels-restaurateur' },
-      { title: 'Seuil de rentabilite restaurant', url: 'https://www.restaumargin.fr/blog/seuil-rentabilite-restaurant' },
+      { title: 'Seuil de rentabilité restaurant', url: 'https://www.restaumargin.fr/blog/seuil-rentabilite-restaurant' },
     ],
   },
   {
@@ -86,7 +86,7 @@ Disponible immediatement pour brief si vous voulez en discuter.`,
     to: 'contact@gni-hcr.fr',
     subject: 'Webinar gratuit pour vos adherents independants — Calcul de marge 2026',
     recipientName: 'Bonjour,',
-    intro: 'Je viens de lancer **RestauMargin**, plateforme SaaS qui aide les restaurateurs francais a maitriser leurs marges. Concretement, RestauMargin automatise 4 choses qui prenaient 3-4h/semaine en Excel : le calcul du food cost par plat, les fiches techniques (dictee vocale → 10 secondes), la mercuriale fournisseurs avec historique de prix, et l\'analyse de marge par recette en temps reel.',
+    intro: 'Je viens de lancer **RestauMargin**, plateforme SaaS qui aide les restaurateurs francais a maîtriser leurs marges. Concretement, RestauMargin automatise 4 choses qui prenaient 3-4h/semaine en Excel : le calcul du food cost par plat, les fiches techniques (dictee vocale → 10 secondes), la mercuriale fournisseurs avec historique de prix, et l\'analyse de marge par recette en temps reel.',
     pitch: `Je propose au GNI un **webinar gratuit** pour vos adherents independants :
 
 **"Calcul de marge en restauration : 7 pieges classiques + comment les eviter"**
@@ -110,7 +110,7 @@ Disponible immediatement pour brief.`,
     articles: [
       { title: 'Calcul de marge restaurant', url: 'https://www.restaumargin.fr/blog/calcul-marge-restaurant' },
       { title: '12 KPI essentiels pour piloter son restaurant', url: 'https://www.restaumargin.fr/blog/kpi-essentiels-restaurateur' },
-      { title: 'Seuil de rentabilite restaurant', url: 'https://www.restaumargin.fr/blog/seuil-rentabilite-restaurant' },
+      { title: 'Seuil de rentabilité restaurant', url: 'https://www.restaumargin.fr/blog/seuil-rentabilite-restaurant' },
     ],
   },
   {
@@ -148,7 +148,7 @@ Available to chat any time. Looking forward to your thoughts.`,
   },
   {
     id: 'modeles-bp',
-    label: 'Modeles Business Plan (guest post)',
+    label: 'Modèles Business Plan (guest post)',
     to: 'contact@modelesdebusinessplan.com',
     subject: 'Article guest — Comment integrer le food cost dans son business plan restaurant',
     recipientName: 'Bonjour,',
@@ -162,19 +162,19 @@ Angle : pratique et chiffre, pour les futurs restaurateurs qui montent leur busi
 Sections proposees :
 1. Pourquoi le food cost est LE chiffre cle du BP restaurant (souvent neglige)
 2. Comment estimer son food cost realiste avant ouverture (par type : pizzeria, bistro, gastro, food truck)
-3. Modele Excel telechargeable inclus avec formules et benchmarks par segment
-4. Comment presenter le food cost a la banque pour un pret d\'amorcage
+3. Modèle Excel telechargeable inclus avec formules et benchmarks par segment
+4. Comment presenter le food cost a la banque pour un prêt d\'amorcage
 5. Erreurs courantes : les 5 hypotheses qui plantent un BP restaurant
 6. Cas pratique : BP pizzeria avec food cost optimise (ratios chiffres)
 
-Format : ~2000 mots, modele Excel offert, 100% pedagogique.
+Format : ~2000 mots, modèle Excel offert, 100% pedagogique.
 
 Backlink : 1 lien naturel vers restaumargin.fr dans le corps + bio auteur.
 
 Livrable sous 5 jours.`,
     articles: [
       { title: 'Calcul de marge restaurant', url: 'https://www.restaumargin.fr/blog/calcul-marge-restaurant' },
-      { title: 'Reduire le food cost', url: 'https://www.restaumargin.fr/blog/reduire-food-cost' },
+      { title: 'Réduire le food cost', url: 'https://www.restaumargin.fr/blog/reduire-food-cost' },
       { title: 'Comment ouvrir un restaurant', url: 'https://www.restaumargin.fr/blog/comment-ouvrir-restaurant-guide-complet' },
     ],
   },
@@ -192,8 +192,8 @@ L\'angle : montrer comment expert-comptable + logiciel SaaS travaillent ensemble
 Sections proposees :
 1. La marge brute en restauration : les 4 indicateurs cles (food cost, marge brute %, marge brute €, ratio matiere)
 2. Ce que voit le comptable (vue annuelle, fiscale, structurelle)
-3. Ce que voit le logiciel quotidien (vue temps reel, plat par plat, fournisseur par fournisseur)
-4. Pourquoi les 2 sont necessaires (ni l\'un ni l\'autre seul ne suffit)
+3. Ce que voit le logiciel quotidien (vue temps réel, plat par plat, fournisseur par fournisseur)
+4. Pourquoi les 2 sont nécessaires (ni l\'un ni l\'autre seul ne suffit)
 5. Cas pratique : restaurant 1M€ CA — comment passer de 33% a 28% de food cost en 6 mois
 6. Recommandations pour restaurateurs : quoi deleguer au comptable, quoi garder en main avec le logiciel
 
@@ -212,7 +212,7 @@ Publication possible :
 Disponible pour appel rapide si vous voulez en discuter.`,
     articles: [
       { title: 'Calcul de marge restaurant', url: 'https://www.restaumargin.fr/blog/calcul-marge-restaurant' },
-      { title: 'Seuil de rentabilite restaurant', url: 'https://www.restaumargin.fr/blog/seuil-rentabilite-restaurant' },
+      { title: 'Seuil de rentabilité restaurant', url: 'https://www.restaumargin.fr/blog/seuil-rentabilite-restaurant' },
       { title: 'Prime cost restaurant', url: 'https://www.restaumargin.fr/blog/prime-cost-restaurant' },
     ],
   },
@@ -268,7 +268,7 @@ export default function OutreachMailer() {
       if (res.ok && data.success) {
         setResult({ ok: true, msg: `Email envoye a ${to} ✓` });
       } else {
-        setResult({ ok: false, msg: data.error || 'Echec envoi' });
+        setResult({ ok: false, msg: data.error || 'Échec envoi' });
       }
     } catch (e: any) {
       setResult({ ok: false, msg: e.message || 'Erreur reseau' });

@@ -207,7 +207,7 @@ function CashFlowChart({ data }: { data: { day: string; balance: number }[] }) {
       {hasNegative && (
         <div className="flex items-center gap-1.5 mt-2 text-xs text-red-500 font-medium">
           <AlertTriangle className="w-3.5 h-3.5" />
-          Tresorerie negative detectee dans les projections
+          Trésorerie negative detectee dans les projections
         </div>
       )}
     </div>
@@ -437,7 +437,7 @@ export default function FinancialIntelligence() {
       const names = sortedIngredients.slice(0, 3).map(i => i.name).join(', ');
       suggestions.push({
         icon: 'negotiate',
-        text: `${names} representent ${pct}% de vos couts — negociez des remises volume avec vos fournisseurs`,
+        text: `${names} représentent ${pct}% de vos coûts — négociez des remises volume avec vos fournisseurs`,
         saving: `${formatCurrency(Math.round(top3Total * 0.1 * 30))}/mois potentiel`,
         impact: 'Negociation',
       });
@@ -541,7 +541,7 @@ export default function FinancialIntelligence() {
             Intelligence Financiere
           </h1>
           <p className="text-sm text-[#9CA3AF] dark:text-mono-500 mt-1">
-            Tableau de bord strategique — Donnees en temps reel
+            Tableau de bord stratégique — Données en temps réel
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -557,7 +557,7 @@ export default function FinancialIntelligence() {
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-mono-100 dark:bg-white text-white dark:text-black hover:bg-[#333333] dark:hover:bg-[#E5E5E5] transition-colors"
           >
             <Printer className="w-4 h-4" />
-            Generer rapport financier
+            Générer rapport financier
           </button>
         </div>
       </div>
@@ -567,7 +567,7 @@ export default function FinancialIntelligence() {
           <PieChart className="w-12 h-12 mx-auto text-[#9CA3AF] dark:text-mono-500 mb-4" />
           <p className="text-lg font-semibold text-mono-100 dark:text-white">Aucune donnee disponible</p>
           <p className="text-sm text-[#9CA3AF] dark:text-mono-500 mt-1">
-            Ajoutez des recettes et ingredients pour voir vos projections financieres
+            Ajoutez des recettes et ingrédients pour voir vos projections financières
           </p>
         </div>
       ) : (
@@ -675,7 +675,7 @@ export default function FinancialIntelligence() {
 
               <div className="mb-2">
                 <div className="flex justify-between text-xs text-[#9CA3AF] dark:text-mono-500 mb-1">
-                  <span>Evolution journaliere</span>
+                  <span>Évolution journalière</span>
                   <span>Jour {computations.dayOfMonth}</span>
                 </div>
                 <Sparkline data={computations.sparklineData} color="#10b981" height={48} />
@@ -698,7 +698,7 @@ export default function FinancialIntelligence() {
               <div className="flex items-center gap-2 mb-4">
                 <Target className="w-5 h-5 text-amber-500" />
                 <h2 className="text-lg font-bold text-mono-100 dark:text-white font-satoshi">
-                  Seuil de rentabilite
+                  Seuil de rentabilité
                 </h2>
               </div>
 
@@ -759,7 +759,7 @@ export default function FinancialIntelligence() {
                 <div className="flex items-center gap-2">
                   <PieChart className="w-5 h-5 text-blue-500" />
                   <h2 className="text-lg font-bold text-mono-100 dark:text-white font-satoshi">
-                    Matrice de rentabilite
+                    Matrice de rentabilité
                   </h2>
                 </div>
                 <div className="flex items-center gap-3 text-[10px]">
@@ -790,7 +790,7 @@ export default function FinancialIntelligence() {
               <div className="flex items-center gap-2 mb-4">
                 <BarChart3 className="w-5 h-5 text-teal-500" />
                 <h2 className="text-lg font-bold text-mono-100 dark:text-white font-satoshi">
-                  Prevision de tresorerie — 30 jours
+                  Prévision de trésorerie — 30 jours
                 </h2>
               </div>
 
@@ -841,7 +841,7 @@ export default function FinancialIntelligence() {
               <div className="flex items-center gap-2 mb-4">
                 <Lightbulb className="w-5 h-5 text-amber-500" />
                 <h2 className="text-lg font-bold text-mono-100 dark:text-white font-satoshi">
-                  Optimisation des couts
+                  Optimisation des coûts
                 </h2>
               </div>
 
@@ -940,7 +940,7 @@ export default function FinancialIntelligence() {
       )}
 
       {/* ══════════════════════════════════════════════════════════════════
-          MODAL: Recipe Detail (from BCG click)
+          MODAL: Recipe Détail (from BCG click)
       ══════════════════════════════════════════════════════════════════ */}
       {selectedDot && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setSelectedDot(null)}>
@@ -960,7 +960,7 @@ export default function FinancialIntelligence() {
 
             <div className="space-y-3">
               <div className="flex justify-between items-center py-2 border-b border-mono-950 dark:border-mono-200">
-                <span className="text-sm text-[#6B7280] dark:text-[#999999]">Categorie</span>
+                <span className="text-sm text-[#6B7280] dark:text-[#999999]">Catégorie</span>
                 <span className="text-sm font-semibold text-mono-100 dark:text-white">{selectedDot.category}</span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-mono-950 dark:border-mono-200">
@@ -968,7 +968,7 @@ export default function FinancialIntelligence() {
                 <span className="text-sm font-semibold text-mono-100 dark:text-white">{formatCurrency(selectedDot.sellingPrice)}</span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-mono-950 dark:border-mono-200">
-                <span className="text-sm text-[#6B7280] dark:text-[#999999]">Cout par portion</span>
+                <span className="text-sm text-[#6B7280] dark:text-[#999999]">Coût par portion</span>
                 <span className="text-sm font-semibold text-mono-100 dark:text-white">{formatCurrency(selectedDot.costPerPortion)}</span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-mono-950 dark:border-mono-200">

@@ -192,8 +192,39 @@ export default function PriceIncreaseSimulator() {
           <h3 className="font-semibold text-[#111111] dark:text-white font-satoshi text-sm mb-3">
             Tableau de sensibilité — gains à fréquentation constante
           </h3>
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left">
+          {/* Téléphone : une carte par scénario */}
+          <ul className="sm:hidden space-y-2">
+            {scenarios.map(pct => {
+              const h = pct / 100;
+              const fcR = fc / 100;
+              const couverts = ticket > 0 ? ca / ticket : 0;
+              const newT = ticket * (1 + h);
+              const costPer = ticket * fcR;
+              const gainMonth = couverts * (newT - costPer) - couverts * (ticket - costPer);
+              const bk = h / (1 + h - fcR);
+              const isSelected = pct === hausse;
+              return (
+                <li
+                  key={pct}
+                  className={`rounded-xl border p-3 ${isSelected ? 'bg-teal-50 dark:bg-teal-900/10 border-teal-200 dark:border-teal-900/40' : 'border-[#E5E7EB] dark:border-[#1A1A1A]'}`}
+                >
+                  <p className="font-bold text-teal-600 dark:text-teal-400 tabular-nums mb-1.5">Hausse de {pct} %</p>
+                  <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
+                    <dt className="text-[#737373] dark:text-[#A3A3A3]">Nouveau ticket</dt>
+                    <dd className="text-right tabular-nums text-[#111111] dark:text-white">{fmt(newT)}</dd>
+                    <dt className="text-[#737373] dark:text-[#A3A3A3]">Gain/mois</dt>
+                    <dd className="text-right tabular-nums font-medium text-emerald-600 dark:text-emerald-400">+{fmt(gainMonth)}</dd>
+                    <dt className="text-[#737373] dark:text-[#A3A3A3]">Gain/an</dt>
+                    <dd className="text-right tabular-nums font-medium text-emerald-600 dark:text-emerald-400">+{fmt(gainMonth * 12)}</dd>
+                    <dt className="text-[#737373] dark:text-[#A3A3A3]">Point mort clients</dt>
+                    <dd className="text-right tabular-nums text-[#111111] dark:text-white">{fmtPct(bk)}</dd>
+                  </dl>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="hidden sm:block overflow-x-auto">
+            <table className="w-full text-xs text-left tabular-nums">
               <thead>
                 <tr className="border-b border-[#E5E7EB] dark:border-[#1A1A1A]">
                   {['Hausse', 'Nouveau ticket', 'Gain/mois', 'Gain/an', 'Point mort clients'].map(h => (

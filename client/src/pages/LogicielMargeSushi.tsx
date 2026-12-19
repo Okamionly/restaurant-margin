@@ -8,7 +8,7 @@ import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
    Page niche SEO -- "Logiciel de marge pour restaurant sushi"
-   Mots-cles cibles : marge sushi restaurant / food cost sushi / rentabilite restaurant japonais
+   Mots-cles cibles : marge sushi restaurant / food cost sushi / rentabilité restaurant japonais
    ~2 600 mots -- mode clair, fond blanc, theme W&B avec accent rose (sushi)
    ═══════════════════════════════════════════════════════════════ */
 

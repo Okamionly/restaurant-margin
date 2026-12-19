@@ -7,12 +7,12 @@ import {
 // ── FAQ items ────────────────────────────────────────────────────────────────
 const FAQ_ITEMS = [
   {
-    question: 'Comment ajouter un ingredient ?',
-    answer: 'Allez dans la page Ingredients, cliquez sur "Ajouter" et remplissez le formulaire. L\'IA peut suggerer les prix du marche.',
+    question: 'Comment ajouter un ingrédient ?',
+    answer: 'Allez dans la page Ingrédients, cliquez sur "Ajouter" et remplissez le formulaire. L\'IA peut suggerer les prix du marche.',
   },
   {
     question: 'Comment calculer ma marge ?',
-    answer: 'Creez une fiche technique (recette) avec vos ingredients et un prix de vente. La marge se calcule automatiquement.',
+    answer: 'Creez une fiche technique (recette) avec vos ingrédients et un prix de vente. La marge se calcule automatiquement.',
   },
   {
     question: 'Comment scanner une facture ?',
@@ -20,7 +20,7 @@ const FAQ_ITEMS = [
   },
   {
     question: 'Comment exporter mes fiches techniques ?',
-    answer: 'Sur la page d\'une recette, cliquez sur l\'icone d\'impression ou export PDF pour generer une fiche technique professionnelle.',
+    answer: 'Sur la page d\'une recette, cliquez sur l\'icone d\'impression ou export PDF pour générer une fiche technique professionnelle.',
   },
   {
     question: 'Comment fonctionne l\'inventaire ?',
@@ -31,7 +31,7 @@ const FAQ_ITEMS = [
 // ── Video tutorials (placeholders) ───────────────────────────────────────────
 const VIDEOS = [
   { title: 'Demarrer avec RestauMargin', duration: '3 min', url: '#' },
-  { title: 'Creer votre premiere recette', duration: '2 min', url: '#' },
+  { title: 'Créer votre première recette', duration: '2 min', url: '#' },
   { title: 'Scanner vos factures', duration: '2 min', url: '#' },
   { title: 'Optimiser vos marges avec l\'IA', duration: '4 min', url: '#' },
 ];

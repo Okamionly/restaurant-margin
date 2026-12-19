@@ -195,7 +195,7 @@ export default function FoodCostCalculator() {
       <main className="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
 
         {/* ══════════════════════════════════════════════
-            1. INTERACTIVE CALCULATOR — Ingredients
+            1. INTERACTIVE CALCULATOR — Ingrédients
         ══════════════════════════════════════════════ */}
         <section className="bg-white rounded-2xl border border-[#e5e5e5] shadow-sm p-4 sm:p-6 mb-6">
           <h2 className="text-lg font-bold text-[#000000] mb-4 font-satoshi">

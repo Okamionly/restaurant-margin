@@ -255,7 +255,7 @@ function playRushAlarm() {
 function announceReady(tableNumber: number) {
   try {
     if (!('speechSynthesis' in window)) return;
-    const utterance = new SpeechSynthesisUtterance(`Table ${tableNumber}, commande prete!`);
+    const utterance = new SpeechSynthesisUtterance(`Table ${tableNumber}, commande prête!`);
     utterance.lang = 'fr-FR';
     utterance.rate = 1.1;
     utterance.pitch = 1.0;
@@ -606,7 +606,7 @@ function RecipeQuickView({ recipe, onClose }: { recipe: Recipe; onClose: () => v
           </div>
         )}
         <h3 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
-          <UtensilsCrossed className="w-6 h-6 text-[#fbbf24]" />Ingredients
+          <UtensilsCrossed className="w-6 h-6 text-[#fbbf24]" />Ingrédients
         </h3>
         <div className="space-y-2 mb-6">
           {recipe.ingredients?.map((ri: any) => (
@@ -710,7 +710,7 @@ function NewOrderModal({ recipes, onAdd, onClose }: { recipes: Recipe[]; onAdd: 
             <label className="text-lg text-[#a1a1aa] mb-2 block">Serveur</label>
             <input value={serverName} onChange={e => setServerName(e.target.value)} placeholder="Nom du serveur..."
               className="w-full bg-mono-200 border border-[#333333] rounded-xl px-4 py-3 text-xl text-white placeholder-mono-400 focus:border-[#0d9488] focus:outline-none min-h-[64px] mb-4" />
-            <label className="text-lg text-[#a1a1aa] mb-2 block">Priorite</label>
+            <label className="text-lg text-[#a1a1aa] mb-2 block">Priorité</label>
             <div className="flex gap-2">
               {(['normal', 'rush', 'vip'] as OrderPriority[]).map(p => (
                 <button key={p} onClick={() => setPriority(p)}
@@ -1280,7 +1280,7 @@ function PerformanceStatsModal({ stats, orders, onClose }: { stats: DailyStats; 
         {categoryTimes.length > 0 && (
           <div className="mb-8">
             <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-              <Clock className="w-5 h-5 text-[#fbbf24]" />Temps moyen par categorie
+              <Clock className="w-5 h-5 text-[#fbbf24]" />Temps moyen par catégorie
             </h3>
             <div className="space-y-2">
               {categoryTimes.map(ct => (
@@ -1697,7 +1697,7 @@ function EditOrderModal({ order, onSave, onClose }: {
           </div>
 
           <div>
-            <label className="text-base text-[#a1a1aa] mb-2 block">Priorite</label>
+            <label className="text-base text-[#a1a1aa] mb-2 block">Priorité</label>
             <div className="flex gap-2">
               {(['normal', 'rush', 'vip'] as OrderPriority[]).map(p => (
                 <button key={p} onClick={() => setPriority(p)}
@@ -1770,7 +1770,7 @@ function SplitOrderModal({ order, onSplit, onClose }: {
           </button>
         </div>
 
-        <p className="text-[#a1a1aa] text-base mb-4">Selectionnez les plats a deplacer vers une nouvelle commande :</p>
+        <p className="text-[#a1a1aa] text-base mb-4">Sélectionnez les plats a deplacer vers une nouvelle commande :</p>
 
         <div className="space-y-2 mb-6 max-h-[40vh] overflow-y-auto">
           {order.dishes.map(dish => (

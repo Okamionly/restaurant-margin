@@ -268,7 +268,7 @@ const PROGRESS_STEPS = [
   { label: 'Analyse en cours...', pct: 30 },
   { label: 'Extraction des donnees...', pct: 65 },
   { label: 'Verification...', pct: 90 },
-  { label: 'Termine !', pct: 100 },
+  { label: 'Terminé !', pct: 100 },
 ];
 
 /* ─── Component ─── */
@@ -978,7 +978,7 @@ export default function InvoiceScanner() {
     }
     try { setIngredientsList(await fetchIngredients()); } catch { /* */ }
     setUpdatingPrices(false);
-    showToast(`${ok} prix ingredients mis a jour.`, 'success');
+    showToast(`${ok} prix ingrédients mis a jour.`, 'success');
   };
 
   const handleArchiveInvoice = (id: string) => {
@@ -1171,7 +1171,7 @@ export default function InvoiceScanner() {
               onClick={() => scanFileInputRef.current?.click()}
             >
               {/* Parcours au doigt (2026-12-18) : 1. photo -> 2. verification -> 3. validation.
-                  La photo est l'action principale, en tres gros ; le fichier juste dessous.
+                  La photo est l'action principale, en très gros ; le fichier juste dessous.
                   Le glisser-deposer reste possible partout (texte visible a partir de 1024 px). */}
               <div className="flex flex-col items-center gap-3 sm:gap-4 max-w-xl mx-auto">
                 <button
@@ -1347,7 +1347,7 @@ export default function InvoiceScanner() {
               <div className="px-6 py-4 border-b border-black/10 dark:border-white/10 flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-amber-500" />
                 <h3 className="text-sm font-semibold text-black dark:text-white">
-                  Donnees extraites
+                  Données extraites
                 </h3>
                 <span className="text-xs px-2 py-0.5 bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 rounded-full font-medium">
                   Editable
@@ -1386,7 +1386,7 @@ export default function InvoiceScanner() {
                   {/* Numero */}
                   <div>
                     <label className="block text-xs text-black/40 dark:text-white/40 uppercase tracking-wider mb-1.5 font-medium">
-                      Numero
+                      Numéro
                     </label>
                     <input
                       type="text"
@@ -1484,7 +1484,7 @@ export default function InvoiceScanner() {
                       <th className="px-3 py-3 w-10 text-center">
                         <input
                           type="checkbox"
-                          aria-label="Tout selectionner"
+                          aria-label="Tout sélectionner"
                           checked={reviewRows.length > 0 && reviewRows.every(r => r.apply)}
                           onChange={() => { const target = !reviewRows.every(r => r.apply); setReviewRows(prev => prev.map(r => ({ ...r, apply: target }))); }}
                           className="w-4 h-4 rounded accent-emerald-500 cursor-pointer"
@@ -1494,7 +1494,7 @@ export default function InvoiceScanner() {
                       <th className="text-center px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider w-24">Qte</th>
                       <th className="text-center px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider w-28">Prix facture</th>
                       <th className="text-left px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider w-56">Ingrédient à mettre à jour</th>
-                      <th className="text-center px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider w-44">Evolution du prix</th>
+                      <th className="text-center px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider w-44">Évolution du prix</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1514,7 +1514,7 @@ export default function InvoiceScanner() {
                             )}
                             {r.confidence != null && r.confidence < 0.6 && (
                               <span className="text-xs text-amber-600 dark:text-amber-400 flex items-center gap-0.5">
-                                <AlertCircle className="w-3 h-3" /> a verifier
+                                <AlertCircle className="w-3 h-3" /> a vérifier
                               </span>
                             )}
                           </div>
@@ -1531,14 +1531,14 @@ export default function InvoiceScanner() {
                             onChange={(e) => setRowIngredient(r.lineIndex, e.target.value ? parseInt(e.target.value) : null)}
                             className="w-full px-2.5 py-1.5 text-sm rounded-lg border border-black/10 dark:border-white/10 bg-white dark:bg-black text-black dark:text-white focus:ring-2 focus:ring-black dark:focus:ring-white"
                           >
-                            <option value="">➕ Nouvel ingredient</option>
+                            <option value="">➕ Nouvel ingrédient</option>
                             {ingredientsList.map((ing) => (
                               <option key={ing.id} value={ing.id}>{ing.name} ({ing.pricePerUnit}€/{ing.unit})</option>
                             ))}
                           </select>
                           {r.unitMismatch && (
                             <div className="mt-1 text-xs text-amber-600 dark:text-amber-400 flex items-center gap-1">
-                              <AlertCircle className="w-3 h-3" /> Unite facture "{r.unit}" differe de l'ingredient
+                              <AlertCircle className="w-3 h-3" /> Unite facture "{r.unit}" differe de l'ingrédient
                             </div>
                           )}
                         </td>
@@ -1592,7 +1592,7 @@ export default function InvoiceScanner() {
                           )}
                           {r.confidence != null && r.confidence < 0.6 && (
                             <span className="text-xs text-amber-600 dark:text-amber-400 flex items-center gap-0.5">
-                              <AlertCircle className="w-3 h-3" /> a verifier
+                              <AlertCircle className="w-3 h-3" /> a vérifier
                             </span>
                           )}
                         </div>
@@ -1607,14 +1607,14 @@ export default function InvoiceScanner() {
                             onChange={(e) => setRowIngredient(r.lineIndex, e.target.value ? parseInt(e.target.value) : null)}
                             className="w-full px-2.5 py-2 text-sm rounded-lg border border-black/10 dark:border-white/10 bg-white dark:bg-black text-black dark:text-white focus:ring-2 focus:ring-black dark:focus:ring-white"
                           >
-                            <option value="">➕ Nouvel ingredient</option>
+                            <option value="">➕ Nouvel ingrédient</option>
                             {ingredientsList.map((ing) => (
                               <option key={ing.id} value={ing.id}>{ing.name} ({ing.pricePerUnit}€/{ing.unit})</option>
                             ))}
                           </select>
                           {r.unitMismatch && (
                             <div className="mt-1 text-xs text-amber-600 dark:text-amber-400 flex items-center gap-1">
-                              <AlertCircle className="w-3 h-3" /> Unite facture "{r.unit}" differe de l'ingredient
+                              <AlertCircle className="w-3 h-3" /> Unite facture "{r.unit}" differe de l'ingrédient
                             </div>
                           )}
                         </div>
@@ -1685,7 +1685,7 @@ export default function InvoiceScanner() {
                 <p className="text-sm text-emerald-600 dark:text-emerald-400 mt-1">
                   {importResult
                     ? `${importResult.pricesUpdated} prix mis a jour${importResult.created > 0 ? `, ${importResult.created} ingredient(s) cree(s)` : ''}. Historique enregistre.`
-                    : 'Les prix des ingredients ont ete mis a jour.'}
+                    : 'Les prix des ingrédients ont été mis a jour.'}
                 </p>
               </div>
 
@@ -1887,7 +1887,7 @@ export default function InvoiceScanner() {
             <div className="text-center py-16 text-black/40 dark:text-white/40">
               <FolderOpen className="w-14 h-14 mx-auto mb-4 opacity-30" />
               <p className="font-medium">{t('invoiceScanner.noInvoicesFound')}</p>
-              <p className="text-xs mt-1">Scannez votre premiere facture pour commencer</p>
+              <p className="text-xs mt-1">Scannez votre première facture pour commencer</p>
             </div>
           ) : viewMode === 'grid' ? (
             /* Grid view */
@@ -2291,7 +2291,7 @@ export default function InvoiceScanner() {
               <div className="px-6 py-4 border-b border-black/10 dark:border-white/10 flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-black dark:text-white flex items-center gap-2">
                   <Link2 className="w-4 h-4 text-violet-500" />
-                  Matching ingredients
+                  Matching ingrédients
                 </h3>
                 <button
                   onClick={handleApplyPrices}
@@ -2309,10 +2309,10 @@ export default function InvoiceScanner() {
                     <tr className="border-b border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02]">
                       <th className="text-left px-4 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider">Produit facture</th>
                       <th className="text-center px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider">Match</th>
-                      <th className="text-left px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider">Ingredient</th>
+                      <th className="text-left px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider">Ingrédient</th>
                       <th className="text-center px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider">Prix actuel</th>
                       <th className="text-center px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider">Nouveau prix</th>
-                      <th className="text-center px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider">Ecart</th>
+                      <th className="text-center px-3 py-3 text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wider">Écart</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -2358,7 +2358,7 @@ export default function InvoiceScanner() {
             <div className="text-center py-12 text-black/40 dark:text-white/40">
               <AlertCircle className="w-12 h-12 mx-auto mb-3 opacity-30" />
               <p className="font-medium">{t('invoiceScanner.noLinesInText')}</p>
-              <p className="text-xs mt-1">Verifiez que chaque ligne suit le format : Nom  qte  unite  prix  total</p>
+              <p className="text-xs mt-1">Vérifiez que chaque ligne suit le format : Nom  qte  unite  prix  total</p>
             </div>
           )}
         </div>
@@ -2570,7 +2570,7 @@ export default function InvoiceScanner() {
                 <p className="text-sm font-medium text-black dark:text-white">{selectedInvoice.fournisseur}</p>
               </div>
               <div>
-                <p className="text-xs text-black/40 dark:text-white/40 uppercase tracking-wider mb-1">Numero</p>
+                <p className="text-xs text-black/40 dark:text-white/40 uppercase tracking-wider mb-1">Numéro</p>
                 <p className="text-sm font-medium text-black dark:text-white">{selectedInvoice.invoiceNumber || '--'}</p>
               </div>
               <div>

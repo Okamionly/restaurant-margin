@@ -32,8 +32,8 @@ function RatioGauge({ ratio }: { ratio: number }) {
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#737373] dark:text-[#A3A3A3]">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+        <span className="min-w-0 text-xs font-semibold uppercase tracking-wider text-[#737373] dark:text-[#A3A3A3]">
           Ratio masse salariale / CA
         </span>
         <div className={`flex items-center gap-1 font-bold text-sm ${textColor}`}>
@@ -78,10 +78,10 @@ export default function LaborCostCalculator() {
     <div className="min-h-screen bg-[#F9FAFB] dark:bg-black p-4 md:p-8">
       <div className="max-w-4xl mx-auto space-y-6">
 
-        <div className="flex items-start justify-between gap-4">
-          <div>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0 flex-1">
             <h1 className="text-2xl font-bold font-satoshi text-[#111111] dark:text-white flex items-center gap-2">
-              <Users className="w-6 h-6 text-teal-600" />
+              <Users className="w-6 h-6 text-teal-600 shrink-0" />
               Coût main d'œuvre
             </h1>
             <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mt-1">
@@ -90,16 +90,16 @@ export default function LaborCostCalculator() {
           </div>
           <button
             onClick={reset}
-            className="flex items-center gap-1.5 text-xs text-[#737373] dark:text-[#A3A3A3] hover:text-[#111111] dark:hover:text-white transition-colors border border-[#E5E7EB] dark:border-[#1A1A1A] rounded-lg px-3 py-2"
+            className="flex items-center gap-1.5 min-h-[40px] text-xs text-[#737373] dark:text-[#A3A3A3] hover:text-[#111111] dark:hover:text-white transition-colors border border-[#E5E7EB] dark:border-[#1A1A1A] rounded-lg px-3 py-2"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Réinitialiser
           </button>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
           {/* Inputs */}
-          <div className="space-y-4">
+          <div className="space-y-4 min-w-0">
             <div className="bg-white dark:bg-[#0A0A0A]/50 border border-[#E5E7EB] dark:border-[#1A1A1A] rounded-2xl p-5 space-y-4">
               <h2 className="font-semibold text-[#111111] dark:text-white font-satoshi text-sm">CA mensuel</h2>
               <div>
@@ -128,18 +128,21 @@ export default function LaborCostCalculator() {
                   <input
                     value={e.poste}
                     onChange={ev => updateEmploye(i, 'poste', ev.target.value)}
-                    className="flex-1 bg-[#F5F5F5] dark:bg-[#262626] border border-[#E5E7EB] dark:border-[#262626] rounded-lg px-3 py-1.5 text-sm text-[#111111] dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="flex-1 min-w-0 min-h-[40px] lg:min-h-0 bg-[#F5F5F5] dark:bg-[#262626] border border-[#E5E7EB] dark:border-[#262626] rounded-lg px-3 py-1.5 text-sm text-[#111111] dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
                     placeholder="Poste"
+                    aria-label="Poste"
                   />
                   <input
                     type="number" min={0} value={e.salaireBrut}
                     onChange={ev => updateEmploye(i, 'salaireBrut', Number(ev.target.value))}
-                    className="w-28 bg-[#F5F5F5] dark:bg-[#262626] border border-[#E5E7EB] dark:border-[#262626] rounded-lg px-3 py-1.5 text-sm text-right text-[#111111] dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    aria-label="Salaire brut mensuel (€)"
+                    className="w-24 sm:w-28 shrink-0 min-h-[40px] lg:min-h-0 bg-[#F5F5F5] dark:bg-[#262626] border border-[#E5E7EB] dark:border-[#262626] rounded-lg px-3 py-1.5 text-sm text-right text-[#111111] dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                   <button
                     onClick={() => removeEmploye(i)}
-                    className="text-[#737373] hover:text-red-500 transition-colors"
+                    className="shrink-0 w-10 h-10 lg:w-7 lg:h-7 flex items-center justify-center rounded-lg text-lg text-[#737373] hover:text-red-500 hover:bg-[#F5F5F5] dark:hover:bg-[#262626] transition-colors"
                     title="Supprimer"
+                    aria-label={`Supprimer ${e.poste}`}
                   >
                     ×
                   </button>
@@ -148,7 +151,7 @@ export default function LaborCostCalculator() {
 
               <button
                 onClick={addEmploye}
-                className="text-xs text-teal-600 hover:text-teal-500 font-medium transition-colors"
+                className="min-h-[40px] lg:min-h-0 text-xs text-teal-600 hover:text-teal-500 font-medium transition-colors"
               >
                 + Ajouter un employé
               </button>
@@ -156,7 +159,7 @@ export default function LaborCostCalculator() {
           </div>
 
           {/* Results */}
-          <div className="space-y-4">
+          <div className="space-y-4 min-w-0">
             <div className="bg-teal-600 border border-teal-500 rounded-2xl p-5 space-y-4 text-white">
               <RatioGauge ratio={ratio} />
               <div className="border-t border-teal-500 pt-3 space-y-2 text-sm">
@@ -168,7 +171,7 @@ export default function LaborCostCalculator() {
                   <span className="text-teal-100">Charges patronales (42%)</span>
                   <span className="font-semibold">{eur(totalCharges)}</span>
                 </div>
-                <div className="flex justify-between border-t border-teal-500 pt-2 font-bold text-base">
+                <div className="flex justify-between gap-3 border-t border-teal-500 pt-2 font-bold text-base">
                   <span>Masse salariale totale</span>
                   <span>{eur(masseSalariale)}</span>
                 </div>

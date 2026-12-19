@@ -9,7 +9,7 @@ import SEOHead from '../components/SEOHead';
 /* ═══════════════════════════════════════════════════════════════
    Demo Page — Mode demo pour les prospects (route publique /demo)
    DONNEES FICTIVES — Restaurant fictif "Le Bistrot de Marie"
-   Toutes les donnees ci-dessous sont inventees a des fins de
+   Toutes les données ci-dessous sont inventees a des fins de
    demonstration. Aucune API n'est appelee. Read-only.
    ═══════════════════════════════════════════════════════════════ */
 

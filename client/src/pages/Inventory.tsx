@@ -1694,10 +1694,10 @@ export default function Inventory() {
         </div>
       )}
 
-      {/* ══════ INVENTORY TABLE (desktop / tablette >= md) ══════ */}
-      <div className="hidden md:block bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 overflow-hidden">
+      {/* ══════ INVENTORY TABLE (ordinateur >= lg ; Expiration et Valeur en colonnes dès xl) ══════ */}
+      <div className="hidden lg:block bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm min-w-[800px]">
+          <table className="w-full text-sm tabular-nums">
             <thead>
               <tr className="bg-mono-1000 dark:bg-[#171717] text-left">
                 {/* Checkbox column */}
@@ -1715,9 +1715,9 @@ export default function Inventory() {
                 <th className="px-3 py-3 font-medium cursor-pointer select-none hover:bg-mono-950 dark:hover:bg-[#171717]" onClick={() => toggleSort('currentStock')}>
                   <span className="flex items-center gap-1">Stock <ArrowUpDown className="w-3 h-3" /></span>
                 </th>
-                <th className="px-3 py-3 font-medium w-40">Niveau</th>
-                <th className="px-3 py-3 font-medium hidden md:table-cell">Expiration</th>
-                <th className="px-3 py-3 font-medium cursor-pointer select-none hover:bg-mono-950 dark:hover:bg-[#171717] hidden sm:table-cell" onClick={() => toggleSort('value')}>
+                <th className="px-3 py-3 font-medium">Niveau</th>
+                <th className="px-3 py-3 font-medium hidden xl:table-cell">Expiration</th>
+                <th className="px-3 py-3 font-medium cursor-pointer select-none hover:bg-mono-950 dark:hover:bg-[#171717] hidden xl:table-cell" onClick={() => toggleSort('value')}>
                   <span className="flex items-center gap-1">Valeur <ArrowUpDown className="w-3 h-3" /></span>
                 </th>
                 <th className="px-3 py-3 font-medium cursor-pointer select-none hover:bg-mono-950 dark:hover:bg-[#171717]" onClick={() => toggleSort('status')}>
@@ -1808,6 +1808,17 @@ export default function Inventory() {
                           <div className="text-[10px] text-[#9CA3AF] dark:text-mono-500">
                             min {item.minStock}{item.maxStock ? ` / max ${item.maxStock}` : ''}
                           </div>
+                          {/* Entre lg et xl, Valeur et Expiration n'ont pas de colonne : on les garde ici */}
+                          <div className="xl:hidden text-[10px] text-[#9CA3AF] dark:text-mono-500">
+                            Valeur {formatCurrency(value)}
+                          </div>
+                          {meta.expirationDate && daysLeft !== null && (
+                            <div className={`xl:hidden flex items-center gap-1 text-[10px] font-semibold ${daysLeft <= 3 ? 'text-red-600 dark:text-red-400' : daysLeft <= 7 ? 'text-amber-500 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                              <Clock className="w-3 h-3" />
+                              {daysLeft <= 0 ? 'EXPIRÉ' : `${daysLeft}j restant${daysLeft > 1 ? 's' : ''}`}
+                              <span className="font-normal text-[#9CA3AF] dark:text-mono-500">· {new Date(meta.expirationDate).toLocaleDateString('fr-FR')}</span>
+                            </div>
+                          )}
                         </div>
                       )}
                     </td>
@@ -1882,7 +1893,7 @@ export default function Inventory() {
                     </td>
 
                     {/* ══════ 3. EXPIRY COUNTDOWN ══════ */}
-                    <td className="px-3 py-3 hidden md:table-cell">
+                    <td className="px-3 py-3 hidden xl:table-cell">
                       {meta.expirationDate ? (
                         <div className="flex flex-col gap-0.5">
                           {daysLeft !== null && (
@@ -1925,7 +1936,7 @@ export default function Inventory() {
                     </td>
 
                     {/* Value */}
-                    <td className="px-3 py-3 font-medium hidden sm:table-cell">{formatCurrency(value)}</td>
+                    <td className="px-3 py-3 font-medium hidden xl:table-cell">{formatCurrency(value)}</td>
 
                     {/* Status */}
                     <td className="px-3 py-3">
@@ -1974,10 +1985,10 @@ export default function Inventory() {
         </div>
       </div>
 
-      {/* ══════ INVENTORY CARDS (mobile < md) ══════ */}
-      <div className="md:hidden space-y-2">
+      {/* ══════ INVENTORY CARDS (téléphone et tablette < lg, 2 colonnes dès sm) ══════ */}
+      <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-2 tabular-nums">
         {filteredItems.length === 0 ? (
-          <div className="py-8 px-4 text-center text-[#9CA3AF] dark:text-mono-500 bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
+          <div className="sm:col-span-2 py-8 px-4 text-center text-[#9CA3AF] dark:text-mono-500 bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
             {items.length === 0 ? "Aucun article dans l'inventaire. Ajoutez des ingredients pour commencer." : 'Aucun resultat pour cette recherche.'}
           </div>
         ) : filteredItems.map(item => {
@@ -1991,7 +2002,7 @@ export default function Inventory() {
           return (
             <div key={item.id} className={`p-3 rounded-2xl border bg-white dark:bg-mono-50 ${expStatus === 'expired' ? 'border-red-300 dark:border-red-800' : 'border-mono-900 dark:border-mono-200'} ${isSelected ? 'ring-2 ring-teal-500' : ''}`}>
               <div className="flex items-start gap-2.5">
-                <button onClick={() => toggleSelect(item.id)} className="mt-0.5 p-0.5 rounded shrink-0" aria-label="Selectionner">
+                <button onClick={() => toggleSelect(item.id)} className="-m-2 inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded shrink-0" aria-label="Sélectionner">
                   {isSelected ? <CheckSquare className="w-4 h-4 text-teal-600 dark:text-teal-400" /> : <Square className="w-4 h-4 text-[#D1D5DB] dark:text-mono-350" />}
                 </button>
                 <span className="text-lg leading-none mt-0.5">{CATEGORY_EMOJIS[item.ingredient.category] || '📦'}</span>
@@ -2019,8 +2030,8 @@ export default function Inventory() {
                       {editingStockId === item.id ? (
                         <div className="flex items-center gap-1">
                           <input type="number" value={inlineStock} onChange={e => setInlineStock(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') handleInlineStockSave(item.id); if (e.key === 'Escape') setEditingStockId(null); }} className="w-20 px-2 py-1 text-sm border rounded border-mono-900 dark:border-mono-200 dark:bg-[#171717] focus:ring-2 focus:ring-teal-500 outline-none" autoFocus step="0.01" />
-                          <button onClick={() => handleInlineStockSave(item.id)} className="text-emerald-600 hover:text-emerald-700"><CheckCircle2 className="w-4 h-4" /></button>
-                          <button onClick={() => setEditingStockId(null)} className="text-[#9CA3AF] dark:text-mono-500"><XCircle className="w-4 h-4" /></button>
+                          <button onClick={() => handleInlineStockSave(item.id)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-emerald-600 hover:text-emerald-700" aria-label="Valider"><CheckCircle2 className="w-4 h-4" /></button>
+                          <button onClick={() => setEditingStockId(null)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-[#9CA3AF] dark:text-mono-500" aria-label="Annuler"><XCircle className="w-4 h-4" /></button>
                         </div>
                       ) : (
                         <span className="cursor-pointer hover:text-teal-600 transition-colors font-semibold" onClick={() => { setEditingStockId(item.id); setInlineStock(String(item.currentStock)); }} title="Cliquer pour modifier">
@@ -2034,11 +2045,11 @@ export default function Inventory() {
                     {quickRestockId === item.id ? (
                       <div className="flex items-center gap-1 shrink-0">
                         <input type="number" value={quickRestockQty} onChange={e => setQuickRestockQty(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') handleQuickRestock(item.id); if (e.key === 'Escape') { setQuickRestockId(null); setQuickRestockQty(''); } }} className="w-14 px-1.5 py-0.5 text-[11px] border rounded border-mono-900 dark:border-mono-200 dark:bg-[#171717] focus:ring-1 focus:ring-teal-500 outline-none" placeholder="qty" autoFocus step="0.1" />
-                        <button onClick={() => handleQuickRestock(item.id)} className="text-emerald-600"><CheckCircle2 className="w-3.5 h-3.5" /></button>
-                        <button onClick={() => { setQuickRestockId(null); setQuickRestockQty(''); }} className="text-[#9CA3AF]"><XCircle className="w-3.5 h-3.5" /></button>
+                        <button onClick={() => handleQuickRestock(item.id)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-emerald-600" aria-label="Valider le restock"><CheckCircle2 className="w-4 h-4" /></button>
+                        <button onClick={() => { setQuickRestockId(null); setQuickRestockQty(''); }} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-[#9CA3AF]" aria-label="Annuler"><XCircle className="w-4 h-4" /></button>
                       </div>
                     ) : (
-                      <button onClick={() => { setQuickRestockId(item.id); setQuickRestockQty(''); }} className="shrink-0 flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400" title="Restock rapide"><Plus className="w-2.5 h-2.5" /> Restock</button>
+                      <button onClick={() => { setQuickRestockId(item.id); setQuickRestockQty(''); }} className="shrink-0 flex items-center gap-1 px-3 min-h-[40px] rounded-lg text-xs font-medium bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400" title="Restock rapide"><Plus className="w-3.5 h-3.5" /> Restock</button>
                     )}
                   </div>
 
@@ -2051,11 +2062,11 @@ export default function Inventory() {
                   )}
 
                   <div className="mt-2 flex items-center gap-1">
-                    <button onClick={() => openWaste(item)} className="p-2 rounded hover:bg-red-50 dark:hover:bg-red-900/30 text-red-400 transition-colors" title="Declarer perte"><Trash className="w-4 h-4" /></button>
-                    <button onClick={() => setWeighTarget(item)} className="p-2 rounded hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 transition-colors" title="Peser avec la balance"><Scale className="w-4 h-4" /></button>
-                    <button onClick={() => openRestock(item)} className="p-2 rounded hover:bg-teal-50 dark:hover:bg-teal-900/30 text-teal-600 dark:text-teal-400 transition-colors" title="Reapprovisionner"><RefreshCw className="w-4 h-4" /></button>
-                    <button onClick={() => openEdit(item)} className="p-2 rounded hover:bg-mono-950 dark:hover:bg-[#171717] text-[#9CA3AF] dark:text-mono-500 transition-colors" title="Modifier"><Pencil className="w-4 h-4" /></button>
-                    <button onClick={() => setDeleteTarget(item.id)} className="p-2 rounded hover:bg-red-50 dark:hover:bg-red-900/30 text-red-500 transition-colors ml-auto" title="Supprimer"><Trash2 className="w-4 h-4" /></button>
+                    <button onClick={() => openWaste(item)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-400 transition-colors" title="Declarer perte"><Trash className="w-4 h-4" /></button>
+                    <button onClick={() => setWeighTarget(item)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 transition-colors" title="Peser avec la balance"><Scale className="w-4 h-4" /></button>
+                    <button onClick={() => openRestock(item)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg hover:bg-teal-50 dark:hover:bg-teal-900/30 text-teal-600 dark:text-teal-400 transition-colors" title="Reapprovisionner"><RefreshCw className="w-4 h-4" /></button>
+                    <button onClick={() => openEdit(item)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] text-[#9CA3AF] dark:text-mono-500 transition-colors" title="Modifier"><Pencil className="w-4 h-4" /></button>
+                    <button onClick={() => setDeleteTarget(item.id)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-500 transition-colors ml-auto" title="Supprimer"><Trash2 className="w-4 h-4" /></button>
                   </div>
                 </div>
               </div>

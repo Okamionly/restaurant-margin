@@ -9,7 +9,7 @@ import PublicFooter from '../components/public/PublicFooter';
 /* ═══════════════════════════════════════════════════════════════
    Page niche SEO — "Logiciel de marge pour restaurant italien"
    Mots-cles cibles : marge restaurant italien / food cost pates /
-   rentabilite trattoria / cout plat de pates / coefficient italien
+   rentabilité trattoria / coût plat de pates / coefficient italien
    ~3 100 mots — mode clair, fond blanc, theme W&B
    Distinct de la page Pizzeria : focus trattoria full-service
    (pates fraiches, antipasti, risotto, vins italiens, dolci)

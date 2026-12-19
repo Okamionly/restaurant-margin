@@ -743,21 +743,21 @@ function PriceComparisonEngine({ products }: { products: Product[] }) {
                 : '0';
 
               return (
-                <div key={offer.supplierId} className={`px-5 py-4 flex items-center gap-4 transition-colors ${isBest ? 'bg-emerald-50/50 dark:bg-emerald-950/10' : 'hover:bg-[#F9FAFB] dark:hover:bg-mono-50'}`}>
+                <div key={offer.supplierId} className={`px-3 sm:px-5 py-4 flex items-center gap-3 sm:gap-4 transition-colors ${isBest ? 'bg-emerald-50/50 dark:bg-emerald-950/10' : 'hover:bg-[#F9FAFB] dark:hover:bg-mono-50'}`}>
                   {/* Rank */}
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black ${
+                  <div className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-xs font-black ${
                     idx === 0 ? 'bg-emerald-500 text-white' : idx === 1 ? 'bg-mono-900 dark:bg-mono-300 text-mono-100 dark:text-white' : 'bg-mono-950 dark:bg-[#171717] text-[#9CA3AF] dark:text-mono-500'
                   }`}>
                     #{idx + 1}
                   </div>
 
                   {/* Supplier info */}
-                  <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-[#F9FAFB] dark:bg-mono-50 border border-mono-900 dark:border-mono-200 flex items-center justify-center text-sm font-bold text-[#6B7280] dark:text-mono-700">
+                  <div className="hidden sm:flex flex-shrink-0 w-10 h-10 rounded-xl bg-[#F9FAFB] dark:bg-mono-50 border border-mono-900 dark:border-mono-200 items-center justify-center text-sm font-bold text-[#6B7280] dark:text-mono-700">
                     {supplier.logo}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-semibold text-sm text-mono-100 dark:text-white">{supplier.name}</span>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="font-semibold text-sm text-mono-100 dark:text-white break-words">{supplier.name}</span>
                       {isBest && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/30">
                           <CheckCircle className="w-3 h-3" />
@@ -785,7 +785,7 @@ function PriceComparisonEngine({ products }: { products: Product[] }) {
                   </div>
 
                   {/* Savings badge */}
-                  <div className="flex-shrink-0 w-20 text-right">
+                  <div className="flex-shrink-0 w-16 sm:w-20 text-right">
                     {idx > 0 && Number(savingsVsWorst) > 0 ? (
                       <span className="text-[11px] font-medium text-[#9CA3AF] dark:text-mono-500">
                         -{savingsVsWorst}% vs max
@@ -901,18 +901,18 @@ function SupplierRatingSystem({ suppliers }: { suppliers: Supplier[] }) {
               isRecommended ? 'border-amber-300 dark:border-amber-800/40' : 'border-mono-900 dark:border-mono-200'
             }`}>
               {/* Header */}
-              <div className="px-5 py-4 flex items-center gap-4">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black ${
+              <div className="px-3 sm:px-5 py-4 flex items-center gap-3 sm:gap-4">
+                <div className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-xs font-black ${
                   idx === 0 ? 'bg-amber-400 text-white' : idx === 1 ? 'bg-[#D1D5DB] dark:bg-mono-350 text-white' : idx === 2 ? 'bg-orange-300 text-white' : 'bg-mono-950 dark:bg-[#171717] text-[#9CA3AF]'
                 }`}>
                   #{idx + 1}
                 </div>
-                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-[#F9FAFB] dark:bg-mono-50 border border-mono-900 dark:border-mono-200 flex items-center justify-center text-lg font-bold text-[#6B7280] dark:text-mono-700">
+                <div className="hidden sm:flex flex-shrink-0 w-12 h-12 rounded-xl bg-[#F9FAFB] dark:bg-mono-50 border border-mono-900 dark:border-mono-200 items-center justify-center text-lg font-bold text-[#6B7280] dark:text-mono-700">
                   {item.supplier.logo}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-bold text-sm text-mono-100 dark:text-white">{item.supplier.name}</h3>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <h3 className="font-bold text-sm text-mono-100 dark:text-white break-words">{item.supplier.name}</h3>
                     {isRecommended && (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-gradient-to-r from-amber-400 to-orange-400 text-white">
                         <ThumbsUp className="w-3 h-3" />
@@ -920,7 +920,7 @@ function SupplierRatingSystem({ suppliers }: { suppliers: Supplier[] }) {
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center gap-2 mt-0.5">
+                  <div className="flex flex-wrap items-center gap-x-2 mt-0.5">
                     <span className="text-2xl font-black text-mono-100 dark:text-white">{item.overall}</span>
                     <span className="text-xs text-[#9CA3AF] dark:text-mono-500">/ 5</span>
                     <div className="flex gap-0.5 ml-1">
@@ -932,7 +932,7 @@ function SupplierRatingSystem({ suppliers }: { suppliers: Supplier[] }) {
                 </div>
                 <button
                   onClick={() => isEditing ? saveRating() : startEdit(item.supplierId)}
-                  className={`px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all ${
+                  className={`shrink-0 min-h-[40px] px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all ${
                     isEditing
                       ? 'bg-emerald-500 hover:bg-emerald-600 text-white'
                       : 'bg-mono-950 dark:bg-[#171717] text-[#6B7280] dark:text-mono-700 hover:bg-mono-900 dark:hover:bg-mono-300'
@@ -949,14 +949,15 @@ function SupplierRatingSystem({ suppliers }: { suppliers: Supplier[] }) {
                   return (
                     <div key={criteria.key} className="flex items-center gap-3">
                       <criteria.icon className="w-3.5 h-3.5 text-[#9CA3AF] dark:text-mono-500 flex-shrink-0" />
-                      <span className="text-[11px] font-medium text-[#6B7280] dark:text-mono-700 w-28 flex-shrink-0">{criteria.label}</span>
+                      <span className="text-[11px] font-medium text-[#6B7280] dark:text-mono-700 w-20 sm:w-28 flex-shrink-0">{criteria.label}</span>
                       {isEditing && tempRating ? (
-                        <div className="flex items-center gap-1 flex-1">
+                        <div className="flex items-center flex-1 min-w-0">
                           {[1, 2, 3, 4, 5].map(n => (
                             <button
                               key={n}
                               onClick={() => setTempRating({ ...tempRating, [criteria.key]: n })}
-                              className="p-0.5"
+                              aria-label={`${n} sur 5`}
+                              className="w-8 h-10 sm:w-10 flex items-center justify-center"
                             >
                               <Star className={`w-5 h-5 transition-colors ${n <= value ? 'text-amber-400 fill-amber-400' : 'text-[#D1D5DB] dark:text-mono-350'}`} />
                             </button>
@@ -985,7 +986,7 @@ function SupplierRatingSystem({ suppliers }: { suppliers: Supplier[] }) {
       {suppliers.length === 0 && (
         <div className="text-center py-12 bg-[#F9FAFB] dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
           <Star className="w-10 h-10 text-[#D1D5DB] dark:text-mono-350 mx-auto mb-3" />
-          <p className="text-sm text-[#9CA3AF] dark:text-mono-500 font-medium">Aucun fournisseur a evaluer</p>
+          <p className="text-sm text-[#9CA3AF] dark:text-mono-500 font-medium">Aucun fournisseur à évaluer</p>
         </div>
       )}
     </div>
@@ -1028,7 +1029,7 @@ function OrderTimeline({ orders }: { orders: MarketplaceOrder[] }) {
   };
 
   const statusLabels: Record<string, string> = {
-    draft: 'Brouillon', sent: 'Envoye', confirmed: 'Confirme', received: 'Recu',
+    draft: 'Brouillon', sent: 'Envoyé', confirmed: 'Confirmé', received: 'Reçu',
   };
 
   return (
@@ -1044,10 +1045,10 @@ function OrderTimeline({ orders }: { orders: MarketplaceOrder[] }) {
       </div>
 
       {/* Supplier filter chips */}
-      <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+      <div className="flex flex-wrap gap-2">
         <button
           onClick={() => setSelectedSupplier(null)}
-          className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+          className={`min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
             !selectedSupplier ? 'bg-mono-100 dark:bg-white text-white dark:text-black' : 'bg-[#F9FAFB] dark:bg-mono-50 border border-mono-900 dark:border-mono-200 text-[#6B7280] dark:text-mono-700'
           }`}
         >
@@ -1057,7 +1058,7 @@ function OrderTimeline({ orders }: { orders: MarketplaceOrder[] }) {
           <button
             key={name}
             onClick={() => setSelectedSupplier(selectedSupplier === name ? null : name)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
               selectedSupplier === name ? 'bg-mono-100 dark:bg-white text-white dark:text-black' : 'bg-[#F9FAFB] dark:bg-mono-50 border border-mono-900 dark:border-mono-200 text-[#6B7280] dark:text-mono-700'
             }`}
           >
@@ -1068,9 +1069,9 @@ function OrderTimeline({ orders }: { orders: MarketplaceOrder[] }) {
 
       {/* Supplier stats cards */}
       {selectedSupplier && supplierStats[selectedSupplier] && (
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="bg-[#F9FAFB] dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl p-4">
-            <span className="text-[10px] font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">Total depense</span>
+            <span className="text-[10px] font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">Total dépensé</span>
             <p className="text-xl font-black text-mono-100 dark:text-white mt-1 tabular-nums">{formatCurrency(supplierStats[selectedSupplier].totalSpent)}</p>
           </div>
           <div className="bg-[#F9FAFB] dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl p-4">
@@ -1078,7 +1079,7 @@ function OrderTimeline({ orders }: { orders: MarketplaceOrder[] }) {
             <p className="text-xl font-black text-mono-100 dark:text-white mt-1">{supplierStats[selectedSupplier].orderCount}</p>
           </div>
           <div className="bg-[#F9FAFB] dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl p-4">
-            <span className="text-[10px] font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">Derniere commande</span>
+            <span className="text-[10px] font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">Dernière commande</span>
             <p className="text-sm font-bold text-mono-100 dark:text-white mt-1">{new Date(supplierStats[selectedSupplier].lastOrder).toLocaleDateString('fr-FR')}</p>
           </div>
         </div>
@@ -1102,9 +1103,9 @@ function OrderTimeline({ orders }: { orders: MarketplaceOrder[] }) {
                 }`} />
 
                 <div className="bg-white dark:bg-black border border-mono-900 dark:border-mono-200 rounded-2xl p-4 hover:border-[#D1D5DB] dark:hover:border-[#333] transition-colors">
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-3">
-                      <span className="font-bold text-sm text-mono-100 dark:text-white">{order.supplierName}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-2">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="font-bold text-sm text-mono-100 dark:text-white truncate">{order.supplierName}</span>
                       <span className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border ${statusColors[order.status] || statusColors.draft}`}>
                         {statusLabels[order.status] || 'Brouillon'}
                       </span>
@@ -1179,19 +1180,19 @@ function PriceAlertSetup() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           <div className="p-2 rounded-xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900/40">
             <BellRing className="w-5 h-5 text-violet-600 dark:text-violet-400" />
           </div>
           <div>
             <h2 className="font-bold text-mono-100 dark:text-white text-lg">Alertes de prix</h2>
-            <p className="text-xs text-[#9CA3AF] dark:text-mono-500">Soyez notifie quand un ingredient passe sous votre seuil</p>
+            <p className="text-xs text-[#9CA3AF] dark:text-mono-500">Soyez notifié quand un ingrédient passe sous votre seuil</p>
           </div>
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-mono-100 dark:bg-white text-white dark:text-black hover:bg-[#333] dark:hover:bg-[#E5E5E5] rounded-xl text-sm font-semibold transition-all"
+          className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2.5 bg-mono-100 dark:bg-white text-white dark:text-black hover:bg-[#333] dark:hover:bg-[#E5E5E5] rounded-xl text-sm font-semibold transition-all"
         >
           <Plus className="w-4 h-4" />
           Nouvelle alerte
@@ -1269,17 +1270,17 @@ function PriceAlertSetup() {
       {/* Alerts list */}
       <div className="space-y-2">
         {alerts.map(alert => (
-          <div key={alert.id} className={`bg-white dark:bg-black border rounded-2xl px-5 py-4 flex items-center gap-4 transition-all ${
+          <div key={alert.id} className={`bg-white dark:bg-black border rounded-2xl px-3 sm:px-5 py-4 flex items-center gap-3 sm:gap-4 transition-all ${
             alert.active
               ? 'border-violet-200 dark:border-violet-900/30 bg-violet-50/30 dark:bg-violet-950/10'
               : 'border-mono-900 dark:border-mono-200 opacity-60'
           }`}>
-            <div className={`p-2 rounded-xl ${alert.active ? 'bg-violet-100 dark:bg-violet-900/30' : 'bg-mono-950 dark:bg-[#171717]'}`}>
+            <div className={`hidden sm:block p-2 rounded-xl ${alert.active ? 'bg-violet-100 dark:bg-violet-900/30' : 'bg-mono-950 dark:bg-[#171717]'}`}>
               <Bell className={`w-5 h-5 ${alert.active ? 'text-violet-600 dark:text-violet-400' : 'text-[#9CA3AF] dark:text-mono-500'}`} />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-sm text-mono-100 dark:text-white">{alert.ingredientName}</span>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="font-semibold text-sm text-mono-100 dark:text-white break-words">{alert.ingredientName}</span>
                 {alert.active && (
                   <span className="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-400">Active</span>
                 )}
@@ -1287,12 +1288,13 @@ function PriceAlertSetup() {
               <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-0.5">
                 Alerter quand le prix passe sous <span className="font-bold text-mono-100 dark:text-white">{formatCurrency(alert.threshold)}/{alert.unit}</span>
               </p>
-              <span className="text-[10px] text-[#D1D5DB] dark:text-mono-400">Creee le {alert.createdAt}</span>
+              <span className="text-[10px] text-[#D1D5DB] dark:text-mono-400">Créée le {alert.createdAt}</span>
             </div>
             <div className="flex items-center gap-2 flex-shrink-0">
               <button
                 onClick={() => toggleAlert(alert.id)}
-                className={`relative inline-flex h-6 w-10 rounded-full transition-colors ${
+                aria-label={alert.active ? 'Désactiver l\'alerte' : 'Activer l\'alerte'}
+                className={`relative inline-flex h-6 w-10 my-2 rounded-full transition-colors ${
                   alert.active ? 'bg-violet-500' : 'bg-[#D1D5DB] dark:bg-mono-350'
                 }`}
               >
@@ -1302,7 +1304,8 @@ function PriceAlertSetup() {
               </button>
               <button
                 onClick={() => removeAlert(alert.id)}
-                className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-[#D1D5DB] dark:text-mono-400 hover:text-red-500 transition-colors"
+                aria-label="Supprimer l'alerte"
+                className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-[#D1D5DB] dark:text-mono-400 hover:text-red-500 transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -1314,7 +1317,7 @@ function PriceAlertSetup() {
       {alerts.length === 0 && !showForm && (
         <div className="text-center py-12 bg-[#F9FAFB] dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
           <BellRing className="w-10 h-10 text-[#D1D5DB] dark:text-mono-350 mx-auto mb-3" />
-          <p className="text-sm text-[#9CA3AF] dark:text-mono-500 font-medium">Aucune alerte de prix configuree</p>
+          <p className="text-sm text-[#9CA3AF] dark:text-mono-500 font-medium">Aucune alerte de prix configurée</p>
           <p className="text-xs text-[#D1D5DB] dark:text-mono-400 mt-1">Cliquez sur "Nouvelle alerte" pour commencer</p>
         </div>
       )}
@@ -1335,13 +1338,13 @@ function SeasonalPriceCalendar() {
         </div>
         <div>
           <h2 className="font-bold text-mono-100 dark:text-white text-lg">Calendrier saisonnier des prix</h2>
-          <p className="text-xs text-[#9CA3AF] dark:text-mono-500">Identifiez les mois les moins chers pour chaque ingredient</p>
+          <p className="text-xs text-[#9CA3AF] dark:text-mono-500">Identifiez les mois les moins chers pour chaque ingrédient</p>
         </div>
       </div>
 
       {/* Legend */}
-      <div className="flex items-center gap-3 px-4 py-3 bg-[#F9FAFB] dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
-        <span className="text-[10px] font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">Legende :</span>
+      <div className="flex flex-wrap items-center gap-3 px-4 py-3 bg-[#F9FAFB] dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
+        <span className="text-[10px] font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">Légende :</span>
         <div className="flex items-center gap-2 flex-wrap">
           {[1, 2, 3, 4, 5].map(v => (
             <div key={v} className="flex items-center gap-1">
@@ -1355,13 +1358,13 @@ function SeasonalPriceCalendar() {
       {/* Heatmap grid */}
       <div className="bg-white dark:bg-black border border-mono-900 dark:border-mono-200 rounded-2xl overflow-hidden">
         {/* Header row */}
-        <div className="grid gap-px bg-mono-900 dark:bg-mono-200" style={{ gridTemplateColumns: '160px repeat(12, 1fr)' }}>
-          <div className="bg-[#F9FAFB] dark:bg-mono-50 px-4 py-3">
-            <span className="text-[10px] font-bold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">Ingredient</span>
+        <div className="grid gap-px bg-mono-900 dark:bg-mono-200 grid-cols-[84px_repeat(12,minmax(0,1fr))] sm:grid-cols-[160px_repeat(12,minmax(0,1fr))]">
+          <div className="bg-[#F9FAFB] dark:bg-mono-50 px-2 sm:px-4 py-3 min-w-0">
+            <span className="text-[10px] font-bold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">Ingrédient</span>
           </div>
           {MONTH_LABELS.map((month, idx) => (
-            <div key={month} className={`bg-[#F9FAFB] dark:bg-mono-50 px-1 py-3 text-center ${idx === currentMonth ? 'bg-mono-100 dark:bg-white' : ''}`}>
-              <span className={`text-[10px] font-bold uppercase tracking-wider ${idx === currentMonth ? 'text-white dark:text-black' : 'text-[#9CA3AF] dark:text-mono-500'}`}>
+            <div key={month} className={`bg-[#F9FAFB] dark:bg-mono-50 px-0 sm:px-1 py-3 text-center min-w-0 ${idx === currentMonth ? 'bg-mono-100 dark:bg-white' : ''}`}>
+              <span className={`text-[8px] sm:text-[10px] font-bold uppercase sm:tracking-wider ${idx === currentMonth ? 'text-white dark:text-black' : 'text-[#9CA3AF] dark:text-mono-500'}`}>
                 {month}
               </span>
             </div>
@@ -1373,9 +1376,9 @@ function SeasonalPriceCalendar() {
           {SEASONAL_DATA.map(item => {
             const cheapestMonth = item.months.indexOf(Math.min(...item.months));
             return (
-              <div key={item.ingredient} className="grid gap-px bg-mono-900 dark:bg-mono-200" style={{ gridTemplateColumns: '160px repeat(12, 1fr)' }}>
-                <div className="bg-white dark:bg-black px-4 py-3 flex items-center gap-2">
-                  <span className="text-xs font-semibold text-mono-100 dark:text-white truncate">{item.ingredient}</span>
+              <div key={item.ingredient} className="grid gap-px bg-mono-900 dark:bg-mono-200 grid-cols-[84px_repeat(12,minmax(0,1fr))] sm:grid-cols-[160px_repeat(12,minmax(0,1fr))]">
+                <div className="bg-white dark:bg-black px-2 sm:px-4 py-3 flex flex-wrap items-center gap-1 sm:gap-2 min-w-0">
+                  <span className="min-w-0 max-w-full text-xs font-semibold text-mono-100 dark:text-white truncate">{item.ingredient}</span>
                   {cheapestMonth === currentMonth && (
                     <span className="flex-shrink-0 px-1.5 py-0.5 rounded text-[8px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400">
                       Optimal !
@@ -1385,9 +1388,9 @@ function SeasonalPriceCalendar() {
                 {item.months.map((value, monthIdx) => (
                   <div
                     key={monthIdx}
-                    className={`bg-white dark:bg-black flex items-center justify-center py-3 ${monthIdx === currentMonth ? 'ring-2 ring-inset ring-mono-100 dark:ring-white' : ''}`}
+                    className={`bg-white dark:bg-black flex items-center justify-center py-3 min-w-0 ${monthIdx === currentMonth ? 'ring-2 ring-inset ring-mono-100 dark:ring-white' : ''}`}
                   >
-                    <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-[10px] font-bold ${getSeasonalColor(value)} transition-transform hover:scale-110`} title={`${item.ingredient} - ${MONTH_LABELS[monthIdx]}: ${getSeasonalLabel(value)}`}>
+                    <div className={`w-5 h-5 sm:w-7 sm:h-7 rounded-md sm:rounded-lg flex items-center justify-center text-[8px] sm:text-[10px] font-bold ${getSeasonalColor(value)} transition-transform hover:scale-110`} title={`${item.ingredient} - ${MONTH_LABELS[monthIdx]}: ${getSeasonalLabel(value)}`}>
                       {value === 1 ? '$$' : value}
                     </div>
                   </div>
@@ -1407,7 +1410,7 @@ function SeasonalPriceCalendar() {
           </span>
           <p className="text-xs text-emerald-600/80 dark:text-emerald-400/70 mt-0.5">
             Les meilleurs prix ce mois :{' '}
-            {SEASONAL_DATA.filter(d => d.months[currentMonth] <= 2).map(d => d.ingredient).join(', ') || 'Aucun ingredient en saison optimale'}
+            {SEASONAL_DATA.filter(d => d.months[currentMonth] <= 2).map(d => d.ingredient).join(', ') || 'Aucun ingrédient en saison optimale'}
           </p>
         </div>
       </div>
@@ -1714,25 +1717,25 @@ export default function Marketplace() {
         </div>
 
         {/* Feature tabs */}
-        <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-hide bg-mono-950 dark:bg-[#171717] rounded-2xl p-1">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-1 bg-mono-950 dark:bg-[#171717] rounded-2xl p-1">
           {[
             { id: 'products' as MarketplaceTab, label: 'Catalogue', icon: Package },
             { id: 'comparison' as MarketplaceTab, label: 'Comparateur', icon: BarChart3 },
-            { id: 'ratings' as MarketplaceTab, label: 'Evaluations', icon: Star },
+            { id: 'ratings' as MarketplaceTab, label: 'Évaluations', icon: Star },
             { id: 'alerts' as MarketplaceTab, label: 'Alertes prix', icon: BellRing },
             { id: 'seasonal' as MarketplaceTab, label: 'Saisonnier', icon: Calendar },
-          ].map(tab => (
+          ].map((tab, tabIdx) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
+              className={`flex items-center justify-center gap-2 min-h-[40px] min-w-0 px-2 sm:px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${tabIdx === 4 ? 'col-span-2 sm:col-span-1' : ''} ${
                 activeTab === tab.id
                   ? 'bg-white dark:bg-black text-mono-100 dark:text-white shadow-sm'
                   : 'text-[#6B7280] dark:text-mono-700 hover:text-mono-100 dark:hover:text-white'
               }`}
             >
-              <tab.icon className="w-4 h-4" />
-              {tab.label}
+              <tab.icon className="w-4 h-4 shrink-0" />
+              <span className="truncate">{tab.label}</span>
             </button>
           ))}
         </div>
@@ -1778,10 +1781,10 @@ export default function Marketplace() {
         </div>
 
         {/* Category filter tabs */}
-        <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+        <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setSelectedCategory(null)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`flex items-center gap-2 min-h-[40px] px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
               !selectedCategory
                 ? 'bg-mono-100 dark:bg-white text-white dark:text-black shadow-md'
                 : 'bg-[#F9FAFB] dark:bg-mono-50 border border-mono-900 dark:border-mono-200 text-[#6B7280] dark:text-mono-700 hover:border-[#D1D5DB] dark:hover:border-[#333] hover:text-mono-100 dark:hover:text-white'
@@ -1798,7 +1801,7 @@ export default function Marketplace() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(selectedCategory === cat ? null : cat)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
+                className={`flex items-center gap-2 min-h-[40px] px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
                   selectedCategory === cat
                     ? 'bg-mono-100 dark:bg-white text-white dark:text-black shadow-md'
                     : 'bg-[#F9FAFB] dark:bg-mono-50 border border-mono-900 dark:border-mono-200 text-[#6B7280] dark:text-mono-700 hover:border-[#D1D5DB] dark:hover:border-[#333] hover:text-mono-100 dark:hover:text-white'

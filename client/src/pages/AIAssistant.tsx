@@ -89,72 +89,72 @@ interface PromptCard {
 // ---- Constants ----
 
 const AI_MODES: { key: AIMode; label: string; icon: typeof ChefHat; description: string }[] = [
-  { key: 'gestionnaire', label: 'Gestionnaire', icon: TrendingUp, description: 'Couts, marges, efficacite' },
+  { key: 'gestionnaire', label: 'Gestionnaire', icon: TrendingUp, description: 'Coûts, marges, efficacite' },
   { key: 'chef', label: 'Chef', icon: ChefHat, description: 'Recettes, techniques, creativite' },
-  { key: 'haccp', label: 'HACCP', icon: Shield, description: 'Securite alimentaire, conformite' },
+  { key: 'haccp', label: 'HACCP', icon: Shield, description: 'Sécurité alimentaire, conformite' },
 ];
 
 const MODE_PREFIXES: Record<AIMode, string> = {
-  gestionnaire: '[Mode Gestionnaire] Focus sur les couts, marges et optimisation financiere.',
+  gestionnaire: '[Mode Gestionnaire] Focus sur les coûts, marges et optimisation financiere.',
   chef: '[Mode Chef] Focus sur les recettes, techniques culinaires et creativite.',
-  haccp: '[Mode HACCP] Focus sur la securite alimentaire, temperatures, tracabilite et conformite HACCP.',
+  haccp: '[Mode HACCP] Focus sur la sécurité alimentaire, températures, tracabilite et conformite HACCP.',
 };
 
 const PROMPT_CARDS: PromptCard[] = [
   {
     icon: UtensilsCrossed,
     title: 'Optimise ma carte',
-    description: 'Analyse la rentabilite de chaque plat et suggere des ajustements',
-    prompt: 'Analyse ma carte et optimise-la : identifie les plats les moins rentables et propose des ajustements de prix ou de composition pour ameliorer mes marges',
+    description: 'Analyse la rentabilité de chaque plat et suggere des ajustements',
+    prompt: 'Analyse ma carte et optimise-la : identifie les plats les moins rentables et propose des ajustements de prix ou de composition pour améliorer mes marges',
     gradient: 'from-amber-500/10 to-orange-500/10',
   },
   {
     icon: TrendingUp,
     title: 'Analyse de marche',
     description: 'Tendances des prix et actualites du secteur restauration',
-    prompt: 'Fais une analyse de marche complete : quelles sont les tendances actuelles des prix des matieres premieres en restauration ? Quels ingredients risquent d\'augmenter ? Quelles opportunites d\'achat existent en ce moment ? Base-toi sur les donnees de la mercuriale et du marche.',
+    prompt: 'Fais une analyse de marche complete : quelles sont les tendances actuelles des prix des matieres premières en restauration ? Quels ingrédients risquent d\'augmenter ? Quelles opportunites d\'achat existent en ce moment ? Base-toi sur les données de la mercuriale et du marche.',
     gradient: 'from-blue-500/10 to-indigo-500/10',
   },
   {
     icon: Scale,
     title: 'Optimiser mes fournisseurs',
     description: 'Analyse des prix et recommandations de changement',
-    prompt: 'Analyse mes fournisseurs et leurs prix : identifie les ingredients pour lesquels je paie trop cher par rapport aux alternatives. Compare les prix entre fournisseurs pour chaque categorie et propose un plan d\'optimisation concret avec les economies estimees.',
+    prompt: 'Analyse mes fournisseurs et leurs prix : identifie les ingrédients pour lesquels je paie trop cher par rapport aux alternatives. Compare les prix entre fournisseurs pour chaque catégorie et propose un plan d\'optimisation concret avec les economies estimees.',
     gradient: 'from-emerald-500/10 to-teal-500/10',
   },
   {
     icon: ClipboardList,
-    title: 'Previsions de la semaine',
+    title: 'Prévisions de la semaine',
     description: 'Forecast hebdomadaire avec commandes et alertes',
-    prompt: 'Genere les previsions pour la semaine prochaine : estime les besoins en ingredients en fonction de mon historique, identifie les commandes a passer maintenant, signale les risques de rupture de stock, et propose un planning d\'approvisionnement optimal.',
+    prompt: 'Généré les prévisions pour la semaine prochaine : estime les besoins en ingrédients en fonction de mon historique, identifie les commandes a passer maintenant, signale les risques de rupture de stock, et propose un planning d\'approvisionnement optimal.',
     gradient: 'from-violet-500/10 to-purple-500/10',
   },
   {
     icon: Lightbulb,
     title: 'Suggestions recettes tendance',
     description: 'Recettes populaires adaptees a votre inventaire',
-    prompt: 'Suggere-moi des recettes tendance que je pourrais realiser avec mes ingredients actuels, en respectant une bonne marge',
+    prompt: 'Suggere-moi des recettes tendance que je pourrais realiser avec mes ingrédients actuels, en respectant une bonne marge',
     gradient: 'from-purple-500/10 to-pink-500/10',
   },
   {
     icon: Leaf,
     title: 'Reduis mon gaspillage',
     description: 'Strategies anti-gaspillage basees sur vos stocks',
-    prompt: 'Analyse mes stocks et mes recettes pour identifier les sources de gaspillage alimentaire. Propose des strategies concretes pour les reduire',
+    prompt: 'Analyse mes stocks et mes recettes pour identifier les sources de gaspillage alimentaire. Propose des strategies concretes pour les réduire',
     gradient: 'from-green-500/10 to-lime-500/10',
   },
   {
     icon: Scale,
     title: 'Compare mes fournisseurs',
-    description: 'Benchmark prix et qualite de vos fournisseurs',
-    prompt: 'Compare mes fournisseurs : identifie lesquels sont les plus chers par categorie et propose des alternatives pour reduire mes couts d\'achat',
+    description: 'Benchmark prix et qualité de vos fournisseurs',
+    prompt: 'Compare mes fournisseurs : identifie lesquels sont les plus chers par catégorie et propose des alternatives pour réduire mes coûts d\'achat',
     gradient: 'from-blue-500/10 to-cyan-500/10',
   },
   {
     icon: ClipboardList,
     title: 'Rapport hebdomadaire',
     description: 'Synthese de la semaine avec KPIs et alertes',
-    prompt: 'Genere un rapport hebdomadaire complet : KPIs, alertes stock, evolution des marges, actions recommandees pour la semaine prochaine',
+    prompt: 'Généré un rapport hebdomadaire complet : KPIs, alertes stock, évolution des marges, actions recommandees pour la semaine prochaine',
     gradient: 'from-rose-500/10 to-red-500/10',
   },
   {
@@ -202,9 +202,9 @@ function getActionRoute(action: ActionResult): string | null {
 
 function getActionLabel(type: string): string {
   switch (type) {
-    case 'create_recipe': return 'Fiche technique creee';
-    case 'add_ingredient': return 'Ingredient ajoute';
-    case 'create_order': return 'Commande creee';
+    case 'create_recipe': return 'Fiche technique créée';
+    case 'add_ingredient': return 'Ingrédient ajoute';
+    case 'create_order': return 'Commande créée';
     case 'send_order_email': return 'Email envoye au fournisseur';
     case 'suggest_menu': return 'Menu suggere';
     default: return 'Action executee';
@@ -326,8 +326,8 @@ async function getAIResponse(
       res.status === 429 ? 'Quota depasse'
       : res.status === 503 ? 'Service IA indisponible'
       : res.status === 401 ? 'Session expiree, reconnectez-vous'
-      : res.status === 504 || res.status === 502 ? "L'analyse a pris trop de temps. Reessayez, ou posez une question plus ciblee."
-      : parseFailed ? "Reponse illisible du serveur (mise a jour en cours ?). Reessayez dans un instant."
+      : res.status === 504 || res.status === 502 ? "L'analyse a pris trop de temps. Réessayez, ou posez une question plus ciblee."
+      : parseFailed ? "Reponse illisible du serveur (mise a jour en cours ?). Réessayez dans un instant."
       : `Erreur serveur (${res.status})`;
     throw new Error(errorDetail || statusText);
   }
@@ -770,7 +770,7 @@ export default function AIAssistant() {
       reader.onload = () => {
         const dataUrl = reader.result as string;
         setPendingImage(dataUrl);
-        setInput('Identifie cet ingredient et propose de l\'ajouter a mon inventaire');
+        setInput('Identifie cet ingrédient et propose de l\'ajouter a mon inventaire');
       };
       reader.readAsDataURL(file);
     };
@@ -862,11 +862,11 @@ export default function AIAssistant() {
         setQuotaReached(true);
         errMsg = '**Quota mensuel atteint.** Vous avez utilisé vos 500 requêtes IA de ce mois. Le quota se renouvelle le 1er du mois ; écrivez à contact@restaumargin.fr si vous avez besoin de plus.';
       } else if (rawMsg.includes('503') || rawMsg.includes('indisponible')) {
-        errMsg = '**Service IA temporairement indisponible.** Le serveur est en maintenance ou surcharge. Reessayez dans quelques minutes.';
+        errMsg = '**Service IA temporairement indisponible.** Le serveur est en maintenance ou surcharge. Réessayez dans quelques minutes.';
       } else if (rawMsg.includes('401') || rawMsg.includes('Session')) {
         errMsg = '**Session expiree.** Veuillez vous reconnecter pour continuer a utiliser l\'assistant IA.';
       } else if (rawMsg.includes('fetch') || rawMsg.includes('NetworkError') || rawMsg.includes('Failed')) {
-        errMsg = '**Erreur de connexion.** Verifiez votre connexion internet et reessayez.';
+        errMsg = '**Erreur de connexion.** Vérifiez votre connexion internet et reessayez.';
       } else if (rawMsg) {
         errMsg = `**Erreur :** ${rawMsg}`;
       } else {
@@ -1132,7 +1132,7 @@ export default function AIAssistant() {
           </div>
           <div className="flex items-center gap-1.5 px-2.5 py-1 bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-full">
             <Package className="w-3 h-3 text-blue-500" />
-            <span className="text-[11px] font-medium text-black dark:text-white">{restaurantContext.totalIngredients} ingredients</span>
+            <span className="text-[11px] font-medium text-black dark:text-white">{restaurantContext.totalIngredients} ingrédients</span>
           </div>
           <div className="flex items-center gap-1.5 px-2.5 py-1 bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-full">
             <ShoppingCart className="w-3 h-3 text-purple-500" />
@@ -1488,7 +1488,7 @@ export default function AIAssistant() {
           {pendingImage && (
             <div className="flex items-center gap-3 mb-2 py-2 px-3 bg-mono-1000 dark:bg-mono-100 border border-mono-900 dark:border-mono-200 rounded-xl">
               <img src={pendingImage} alt="Apercu" className="w-12 h-12 object-cover rounded-lg border border-mono-900 dark:border-mono-200" loading="lazy" />
-              <span className="text-sm text-[#6B7280] flex-1">Photo prete a envoyer</span>
+              <span className="text-sm text-[#6B7280] flex-1">Photo prête a envoyer</span>
               <button
                 onClick={() => setPendingImage(null)}
                 className="p-1 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
@@ -1572,7 +1572,7 @@ export default function AIAssistant() {
             <button
               onClick={handlePhotoCapture}
               disabled={quotaReached || isTyping || isStreaming}
-              title="Photo d'ingredient"
+              title="Photo d'ingrédient"
               className="flex-shrink-0 p-3 bg-mono-1000 dark:bg-mono-100 border border-mono-900 dark:border-mono-200 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black disabled:opacity-40 disabled:cursor-not-allowed text-[#6B7280] rounded-2xl transition-all"
             >
               <Camera className="w-5 h-5" />

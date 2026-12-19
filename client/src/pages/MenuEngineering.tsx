@@ -1722,18 +1722,25 @@ export default function MenuEngineering() {
                 </div>
               </div>
 
-              {/* Téléphone (19/12/2026) : une carte par plat au lieu d'un tableau de 12 colonnes
-                  qu'il fallait faire défiler de gauche à droite (1 247 px dans 333 px). */}
-              <ul className="sm:hidden divide-y divide-mono-900 dark:divide-mono-200/50">
+              {/* Téléphone et tablette (< xl) : une carte par plat, 2 colonnes dès sm.
+                  Le tableau (10 à 12 colonnes) ne tient qu'à partir de xl : à 1024 px il reste
+                  ~720 px de contenu, trop peu pour 10 colonnes chiffrées sans défilement horizontal. */}
+              <ul className="xl:hidden grid grid-cols-1 sm:grid-cols-2 sm:gap-3 sm:p-4 divide-y divide-mono-900 dark:divide-mono-200/50 sm:divide-y-0">
                 {sortedItems.length === 0 ? (
-                  <li className="px-4 py-10 text-center text-sm text-[#9CA3AF] dark:text-mono-500">{t('menuEngineering.noDishFound')}</li>
+                  <li className="sm:col-span-2 px-4 py-10 text-center text-sm text-[#9CA3AF] dark:text-mono-500">{t('menuEngineering.noDishFound')}</li>
                 ) : sortedItems.map(item => {
                   const cfg = QUADRANT_CONFIG[item.quadrant] || QUADRANT_CONFIG['star'];
                   const score = computeProfitabilityScore(item, maxSalesQty);
+                  const allergens = recipeAllergens[item.id] || [];
                   return (
-                    <li key={item.id} className="px-4 py-3">
+                    <li key={item.id} className="px-4 py-3 sm:rounded-2xl sm:border sm:border-mono-900 dark:sm:border-mono-200">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="font-semibold text-[15px] leading-snug text-mono-100 dark:text-white break-words min-w-0">{item.name}</p>
+                        <div className="min-w-0">
+                          <p className="font-semibold text-[15px] leading-snug text-mono-100 dark:text-white break-words">{item.name}</p>
+                          {item.category && (
+                            <p className="text-xs text-[#6B7280] dark:text-mono-700 mt-0.5">{item.category}</p>
+                          )}
+                        </div>
                         <span className={`flex-shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${cfg.badge}`}>
                           {cfg.emoji} {cfg.label}
                         </span>
@@ -1745,7 +1752,23 @@ export default function MenuEngineering() {
                         <div><dt className="text-[10px] uppercase tracking-wide text-[#9CA3AF]">Marge €</dt><dd className="font-medium text-mono-100 dark:text-white">{fmtEur(item.margin)}</dd></div>
                         <div><dt className="text-[10px] uppercase tracking-wide text-[#9CA3AF]">Ventes</dt><dd className="text-mono-100 dark:text-white">{item.salesQty}</dd></div>
                         <div><dt className="text-[10px] uppercase tracking-wide text-[#9CA3AF]">Score</dt><dd className={`font-bold ${scoreColor(score)}`}>{score}</dd></div>
+                        <div className="col-span-3"><dt className="text-[10px] uppercase tracking-wide text-[#9CA3AF]">CA</dt><dd className="font-medium text-mono-100 dark:text-white">{fmtEur(item.salesRevenue)}</dd></div>
                       </dl>
+                      {allergens.length > 0 && (
+                        <div className="mt-2">
+                          <p className="text-[10px] uppercase tracking-wide text-[#9CA3AF] mb-1">Allergènes</p>
+                          <div className="flex flex-wrap items-center gap-1">
+                            {allergens.length >= 3 && (
+                              <AlertTriangle className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />
+                            )}
+                            {allergens.map(a => (
+                              <span key={a} className={`inline-flex px-1.5 py-0.5 rounded text-[10px] font-medium leading-tight ${getAllergenColor(a)}`}>
+                                {a}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                       <button
                         onClick={() => { setWhatIfRecipeId(item.id); setWhatIfPriceAdjust(0); setShowWhatIf(true); }}
                         className="mt-2 inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-sm font-medium text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-900/20"
@@ -1757,13 +1780,15 @@ export default function MenuEngineering() {
                 })}
               </ul>
 
-              <div className="hidden sm:block overflow-x-auto">
-                <table className="w-full text-sm">
+              {/* Ordinateur (>= xl) : tableau. Catégorie et Allergènes ont leur colonne dès 2xl ;
+                  en dessous ils sont repliés sous le nom du plat. */}
+              <div className="hidden xl:block overflow-x-auto">
+                <table className="w-full text-sm tabular-nums">
                   <thead>
                     <tr className="bg-mono-1000 dark:bg-black/50">
                       {[
                         { field: 'name' as SortField, label: 'Nom' },
-                        { field: 'category' as SortField, label: 'Catégorie' },
+                        { field: 'category' as SortField, label: 'Catégorie', wide: true },
                         { field: 'sellingPrice' as SortField, label: 'Prix vente' },
                         { field: 'costPerPortion' as SortField, label: 'Coût' },
                         { field: 'margin' as SortField, label: 'Marge (€)' },
@@ -1775,7 +1800,7 @@ export default function MenuEngineering() {
                         <th
                           key={col.field}
                           onClick={() => handleSort(col.field)}
-                          className="px-4 py-3 text-left text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider cursor-pointer hover:text-mono-100 dark:hover:text-mono-100 dark:text-white transition-colors select-none"
+                          className={`px-3 py-3 text-left text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide cursor-pointer hover:text-mono-100 dark:hover:text-mono-100 dark:text-white transition-colors select-none ${'wide' in col ? 'hidden 2xl:table-cell' : ''}`}
                         >
                           <span className="inline-flex items-center gap-1">
                             {col.label}
@@ -1783,13 +1808,13 @@ export default function MenuEngineering() {
                           </span>
                         </th>
                       ))}
-                      <th className="px-4 py-3 text-center text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">
+                      <th className="px-3 py-3 text-center text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">
                         Score
                       </th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">
+                      <th className="hidden 2xl:table-cell px-3 py-3 text-left text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">
                         Allergènes
                       </th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">
+                      <th className="px-3 py-3 text-left text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">
                         Action
                       </th>
                     </tr>
@@ -1808,41 +1833,59 @@ export default function MenuEngineering() {
                         const allergens = recipeAllergens[item.id] || [];
                         return (
                           <tr key={item.id} className="hover:bg-mono-1000 dark:hover:bg-[#171717]/50 transition-colors">
-                            <td className="px-4 py-3 font-medium text-mono-100 dark:text-white whitespace-nowrap">
+                            <td className="px-3 py-3 font-medium text-mono-100 dark:text-white">
                               {item.name}
+                              {/* Sous 2xl : catégorie et allergènes repliés sous le nom */}
+                              <div className="2xl:hidden font-normal">
+                                {item.category && (
+                                  <div className="text-xs text-[#6B7280] dark:text-mono-700">{item.category}</div>
+                                )}
+                                {allergens.length > 0 && (
+                                  <div className="mt-1 flex flex-wrap items-center gap-1">
+                                    {allergens.length >= 3 && (
+                                      <AlertTriangle className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />
+                                    )}
+                                    {allergens.map(a => (
+                                      <span key={a} className={`inline-flex px-1.5 py-0.5 rounded text-[10px] font-medium leading-tight ${getAllergenColor(a)}`}>
+                                        {a}
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
                             </td>
-                            <td className="px-4 py-3 text-[#6B7280] dark:text-mono-700">
+                            <td className="hidden 2xl:table-cell px-3 py-3 text-[#6B7280] dark:text-mono-700">
                               {item.category}
                             </td>
-                            <td className="px-4 py-3 text-[#9CA3AF] dark:text-mono-500 dark:text-white font-mono text-right">
+                            <td className="px-3 py-3 text-[#9CA3AF] dark:text-mono-500 dark:text-white font-mono text-right">
                               {fmtEur(item.sellingPrice)}
                             </td>
-                            <td className="px-4 py-3 text-[#9CA3AF] dark:text-mono-500 dark:text-white font-mono text-right">
+                            <td className="px-3 py-3 text-[#9CA3AF] dark:text-mono-500 dark:text-white font-mono text-right">
                               {fmtEur(item.costPerPortion)}
                             </td>
-                            <td className="px-4 py-3 font-mono text-right font-medium text-mono-100 dark:text-white">
+                            <td className="px-3 py-3 font-mono text-right font-medium text-mono-100 dark:text-white">
                               {fmtEur(item.margin)}
                             </td>
-                            <td className="px-4 py-3 text-right">
+                            <td className="px-3 py-3 text-right">
                               <MarginBadge percent={item.marginPercent} />
                             </td>
-                            <td className="px-4 py-3 text-[#9CA3AF] dark:text-mono-500 dark:text-white font-mono text-right">
+                            <td className="px-3 py-3 text-[#9CA3AF] dark:text-mono-500 dark:text-white font-mono text-right">
                               {item.salesQty}
                             </td>
-                            <td className="px-4 py-3 font-mono text-right font-medium text-mono-100 dark:text-white">
+                            <td className="px-3 py-3 font-mono text-right font-medium text-mono-100 dark:text-white">
                               {fmtEur(item.salesRevenue)}
                             </td>
-                            <td className="px-4 py-3">
-                              <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${cfg.badge}`}>
+                            <td className="px-3 py-3">
+                              <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${cfg.badge}`}>
                                 {cfg.emoji} {cfg.label}
                               </span>
                             </td>
-                            <td className="px-4 py-3 text-center">
+                            <td className="px-3 py-3 text-center">
                               <span className={`inline-flex items-center justify-center w-10 h-10 rounded-full text-sm font-bold ${scoreBg(score)} ${scoreColor(score)}`}>
                                 {score}
                               </span>
                             </td>
-                            <td className="px-4 py-3">
+                            <td className="hidden 2xl:table-cell px-3 py-3">
                               <div className="flex flex-wrap gap-1 max-w-[180px]">
                                 {allergens.length > 0 ? (
                                   <>
@@ -1860,10 +1903,10 @@ export default function MenuEngineering() {
                                 )}
                               </div>
                             </td>
-                            <td className="px-4 py-3">
+                            <td className="px-3 py-3">
                               <button
                                 onClick={() => { setWhatIfRecipeId(item.id); setWhatIfPriceAdjust(0); setShowWhatIf(true); }}
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-violet-600 dark:text-violet-400 hover:bg-violet-50 dark:hover:bg-violet-900/30 transition-colors"
+                                className="inline-flex items-center gap-1 px-2 min-h-[36px] rounded-lg text-xs font-medium whitespace-nowrap text-violet-600 dark:text-violet-400 hover:bg-violet-50 dark:hover:bg-violet-900/30 transition-colors"
                                 title={t('menuEngineering.simulatePrice')}
                               >
                                 <SlidersHorizontal className="w-3.5 h-3.5" /> {t('menuEngineering.simulate')}

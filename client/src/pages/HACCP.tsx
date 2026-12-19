@@ -180,7 +180,7 @@ const ZONE_LABELS: Record<string, string> = {
   frigo: 'Frigo (+)',
   congelateur: 'Congelateur (-)',
   plat_chaud: 'Plats chauds',
-  reception: 'Reception marchandise',
+  reception: 'Réception marchandise',
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -215,19 +215,19 @@ const ACTION_TYPE_LABELS: Record<string, string> = {
 };
 
 const DAILY_CHECK_TEMPLATE: Omit<DailyCheckItem, 'checked' | 'temperature' | 'timestamp' | 'agent'>[] = [
-  { id: 'frigo-matin', category: 'Temperatures frigo', label: 'Frigo - Matin (ouverture)', icon: 'snowflake', zone: 'frigo', maxTemp: 4 },
-  { id: 'frigo-midi', category: 'Temperatures frigo', label: 'Frigo - Midi (service)', icon: 'snowflake', zone: 'frigo', maxTemp: 4 },
-  { id: 'frigo-soir', category: 'Temperatures frigo', label: 'Frigo - Soir (fermeture)', icon: 'snowflake', zone: 'frigo', maxTemp: 4 },
-  { id: 'congel-matin', category: 'Temperatures congelateur', label: 'Congelateur - Matin', icon: 'snowflake', zone: 'congelateur', maxTemp: -18 },
-  { id: 'congel-soir', category: 'Temperatures congelateur', label: 'Congelateur - Soir', icon: 'snowflake', zone: 'congelateur', maxTemp: -18 },
-  { id: 'plat-chaud-midi', category: 'Temperature plats chauds', label: 'Plats chauds - Service midi', icon: 'flame', zone: 'plat_chaud', minTemp: 63 },
-  { id: 'plat-chaud-soir', category: 'Temperature plats chauds', label: 'Plats chauds - Service soir', icon: 'flame', zone: 'plat_chaud', minTemp: 63 },
+  { id: 'frigo-matin', category: 'Températures frigo', label: 'Frigo - Matin (ouverture)', icon: 'snowflake', zone: 'frigo', maxTemp: 4 },
+  { id: 'frigo-midi', category: 'Températures frigo', label: 'Frigo - Midi (service)', icon: 'snowflake', zone: 'frigo', maxTemp: 4 },
+  { id: 'frigo-soir', category: 'Températures frigo', label: 'Frigo - Soir (fermeture)', icon: 'snowflake', zone: 'frigo', maxTemp: 4 },
+  { id: 'congel-matin', category: 'Températures congelateur', label: 'Congelateur - Matin', icon: 'snowflake', zone: 'congelateur', maxTemp: -18 },
+  { id: 'congel-soir', category: 'Températures congelateur', label: 'Congelateur - Soir', icon: 'snowflake', zone: 'congelateur', maxTemp: -18 },
+  { id: 'plat-chaud-midi', category: 'Température plats chauds', label: 'Plats chauds - Service midi', icon: 'flame', zone: 'plat_chaud', minTemp: 63 },
+  { id: 'plat-chaud-soir', category: 'Température plats chauds', label: 'Plats chauds - Service soir', icon: 'flame', zone: 'plat_chaud', minTemp: 63 },
   { id: 'nettoyage-plan', category: 'Nettoyage surfaces', label: 'Plans de travail et surfaces', icon: 'spray' },
   { id: 'nettoyage-sol', category: 'Nettoyage surfaces', label: 'Sols cuisine et reserve', icon: 'spray' },
   { id: 'nettoyage-equip', category: 'Nettoyage surfaces', label: 'Equipements (trancheur, mixeur...)', icon: 'spray' },
-  { id: 'hygiene-mains', category: 'Hygiene personnel', label: 'Lavage des mains verifie', icon: 'hand' },
-  { id: 'hygiene-tenue', category: 'Hygiene personnel', label: 'Tenues propres et conformes', icon: 'hand' },
-  { id: 'hygiene-blessures', category: 'Hygiene personnel', label: 'Verification blessures / maladies', icon: 'hand' },
+  { id: 'hygiene-mains', category: 'Hygiène personnel', label: 'Lavage des mains verifie', icon: 'hand' },
+  { id: 'hygiene-tenue', category: 'Hygiène personnel', label: 'Tenues propres et conformes', icon: 'hand' },
+  { id: 'hygiene-blessures', category: 'Hygiène personnel', label: 'Verification blessures / maladies', icon: 'hand' },
 ];
 
 // ─── Temperature Log Constants ──────────────────────────────────────────────
@@ -255,11 +255,11 @@ function getTempLogCorrective(equipId: string, temp: number): string {
   const equip = TEMP_LOG_EQUIPMENT.find(e => e.id === equipId);
   if (!equip) return '';
   if (equip.type === 'froid' && temp >= (equip.maxTemp ?? 4))
-    return `${equip.label} a ${temp}°C (max ${equip.maxTemp}°C). Verifier thermostat, fermeture porte. Deplacer produits sensibles.`;
+    return `${equip.label} a ${temp}°C (max ${equip.maxTemp}°C). Vérifier thermostat, fermeture porte. Deplacer produits sensibles.`;
   if (equip.type === 'congel' && temp > (equip.maxTemp ?? -18))
-    return `${equip.label} a ${temp}°C (max ${equip.maxTemp}°C). Verifier compresseur, ne pas ouvrir. Appeler technicien si > -15°C.`;
+    return `${equip.label} a ${temp}°C (max ${equip.maxTemp}°C). Vérifier compresseur, ne pas ouvrir. Appeler technicien si > -15°C.`;
   if (equip.type === 'chaud' && temp < (equip.minTemp ?? 63))
-    return `${equip.label} a ${temp}°C (min ${equip.minTemp}°C). Remonter temperature immediatement. Jeter si maintien > 2h entre 10-63°C.`;
+    return `${equip.label} a ${temp}°C (min ${equip.minTemp}°C). Remonter température immediatement. Jeter si maintien > 2h entre 10-63°C.`;
   return '';
 }
 
@@ -289,20 +289,20 @@ const CLEANING_SCHEDULE_TEMPLATE: Omit<CleaningTask, 'checked' | 'operator' | 't
 
 const AUDIT_CHECKLIST_TEMPLATE: Omit<AuditCheckItem, 'isPresent'>[] = [
   { id: 'audit-plan-haccp', category: 'Documents HACCP', label: 'Plan HACCP a jour', description: 'Document decrivant les 7 principes HACCP appliques', isCritical: true },
-  { id: 'audit-registre-temp', category: 'Documents HACCP', label: 'Registre temperatures (30 jours)', description: 'Releves temperatures frigo, congel, chaud des 30 derniers jours', isCritical: true },
+  { id: 'audit-registre-temp', category: 'Documents HACCP', label: 'Registre températures (30 jours)', description: 'Releves températures frigo, congel, chaud des 30 derniers jours', isCritical: true },
   { id: 'audit-plan-nettoyage', category: 'Documents HACCP', label: 'Plan de nettoyage et desinfection', description: 'Planning des taches de nettoyage avec frequences', isCritical: true },
-  { id: 'audit-fiches-produits', category: 'Documents HACCP', label: 'Fiches techniques produits', description: 'Fiches de securite des produits de nettoyage utilises', isCritical: false },
-  { id: 'audit-tracabilite', category: 'Tracabilite', label: 'Registre de tracabilite fournisseurs', description: 'Bons de livraison avec numeros de lots, DLC, temperatures', isCritical: true },
+  { id: 'audit-fiches-produits', category: 'Documents HACCP', label: 'Fiches techniques produits', description: 'Fiches de sécurité des produits de nettoyage utilises', isCritical: false },
+  { id: 'audit-tracabilite', category: 'Tracabilite', label: 'Registre de tracabilite fournisseurs', description: 'Bons de livraison avec numeros de lots, DLC, températures', isCritical: true },
   { id: 'audit-agrements', category: 'Tracabilite', label: 'Agrements sanitaires fournisseurs', description: 'Copies des agrements sanitaires de chaque fournisseur', isCritical: true },
   { id: 'audit-bon-livraison', category: 'Tracabilite', label: 'Bons de livraison classes', description: 'Archivage chronologique des bons de livraison', isCritical: false },
-  { id: 'audit-formation', category: 'Personnel', label: 'Attestations de formation hygiene', description: 'Formation HACCP de 14h pour au moins un responsable', isCritical: true },
+  { id: 'audit-formation', category: 'Personnel', label: 'Attestations de formation hygiène', description: 'Formation HACCP de 14h pour au moins un responsable', isCritical: true },
   { id: 'audit-visite-medicale', category: 'Personnel', label: 'Visites medicales a jour', description: 'Aptitude medicale de chaque employe manipulant des aliments', isCritical: true },
-  { id: 'audit-tenues', category: 'Personnel', label: 'Tenues de travail conformes', description: 'Vetements propres, charlotte, tablier, chaussures de securite', isCritical: false },
+  { id: 'audit-tenues', category: 'Personnel', label: 'Tenues de travail conformes', description: 'Vetements propres, charlotte, tablier, chaussures de sécurité', isCritical: false },
   { id: 'audit-eau', category: 'Infrastructures', label: 'Analyse eau potable', description: 'Dernier resultat d\'analyse de l\'eau (si puits ou reseau prive)', isCritical: false },
-  { id: 'audit-nuisibles', category: 'Infrastructures', label: 'Contrat desinsectisation / deratisation', description: 'Contrat en cours avec une societe specialisee + rapports de visite', isCritical: true },
+  { id: 'audit-nuisibles', category: 'Infrastructures', label: 'Contrat desinsectisation / deratisation', description: 'Contrat en cours avec une société specialisee + rapports de visite', isCritical: true },
   { id: 'audit-dechets', category: 'Infrastructures', label: 'Gestion des dechets', description: 'Procedures de tri et elimination des dechets alimentaires', isCritical: false },
   { id: 'audit-actions-correctives', category: 'Suivi', label: 'Registre des actions correctives', description: 'Historique des non-conformites et mesures prises', isCritical: true },
-  { id: 'audit-incidents', category: 'Suivi', label: 'Registre des incidents', description: 'Journal des incidents de securite alimentaire', isCritical: false },
+  { id: 'audit-incidents', category: 'Suivi', label: 'Registre des incidents', description: 'Journal des incidents de sécurité alimentaire', isCritical: false },
   { id: 'audit-rappel-produits', category: 'Suivi', label: 'Procedure de rappel produits', description: 'Procedure ecrite de retrait/rappel en cas d\'alerte sanitaire', isCritical: true },
 ];
 
@@ -425,21 +425,21 @@ function isTempOutOfRange(zone: string | undefined, temp: number): { outOfRange:
     return {
       outOfRange: true,
       message: `ALERTE: Frigo a ${temp}°C (max 4°C)`,
-      correction: 'Verifier la fermeture de la porte, controler le thermostat, deplacer les produits sensibles vers un frigo conforme.',
+      correction: 'Vérifier la fermeture de la porte, controler le thermostat, deplacer les produits sensibles vers un frigo conforme.',
     };
   }
   if (zone === 'congelateur' && temp > -18) {
     return {
       outOfRange: true,
       message: `ALERTE: Congelateur a ${temp}°C (max -18°C)`,
-      correction: 'Verifier le compresseur, ne pas ouvrir la porte, appeler le technicien si > -15°C. Verifier l\'etat des produits congeles.',
+      correction: 'Vérifier le compresseur, ne pas ouvrir la porte, appeler le technicien si > -15°C. Vérifier l\'état des produits congeles.',
     };
   }
   if (zone === 'plat_chaud' && temp < 63) {
     return {
       outOfRange: true,
       message: `ALERTE: Plat chaud a ${temp}°C (min 63°C)`,
-      correction: 'Remonter en temperature immediatement (>63°C en <1h). Si impossible, refroidir rapidement et stocker au froid. Jeter si maintien > 2h entre 10-63°C.',
+      correction: 'Remonter en température immediatement (>63°C en <1h). Si impossible, refroidir rapidement et stocker au froid. Jeter si maintien > 2h entre 10-63°C.',
     };
   }
   return { outOfRange: false, message: '', correction: '' };
@@ -490,7 +490,7 @@ function loadWeeklyData(): Record<string, DailyCheckItem[]> {
 function ComplianceScoreWidget({ score, size = 180 }: { score: number; size?: number }) {
   const color = score >= 80 ? '#10b981' : score >= 50 ? '#f59e0b' : '#ef4444';
   const bgColor = score >= 80 ? 'rgba(16,185,129,0.1)' : score >= 50 ? 'rgba(245,158,11,0.1)' : 'rgba(239,68,68,0.1)';
-  const label = score >= 80 ? 'Excellent' : score >= 50 ? 'A ameliorer' : 'Critique';
+  const label = score >= 80 ? 'Excellent' : score >= 50 ? 'A améliorer' : 'Critique';
   const angle = (score / 100) * 360;
 
   return (
@@ -624,7 +624,7 @@ export default function HACCP() {
   const loadTemperatures = useCallback(async () => {
     try {
       const res = await fetch('/api/haccp/temperatures', { headers: getAuthHeaders() });
-      if (!res.ok) throw new Error('Failed to load temperatures');
+      if (!res.ok) throw new Error('Failed to load températures');
       const data = await res.json();
       const mapped: TemperatureRecord[] = (Array.isArray(data) ? data : []).map((t: any) => ({
         id: t.id,
@@ -1065,7 +1065,7 @@ export default function HACCP() {
       window.print();
       return;
     }
-    const header = ['Date', 'Heure', 'Zone / Equipement', 'Temperature (C)', 'Conforme', 'Operateur', 'Notes'];
+    const header = ['Date', 'Heure', 'Zone / Équipement', 'Température (C)', 'Conforme', 'Operateur', 'Notes'];
     const rows: string[][] = [];
     // Legacy temperature records
     temperatures.forEach(t => {
@@ -1401,7 +1401,7 @@ export default function HACCP() {
                     </button>
                   </div>
                   <div className="mt-1.5 bg-red-900/30 rounded-xl px-3 py-2">
-                    <p className="text-xs text-red-200 font-medium">Action corrective recommandee :</p>
+                    <p className="text-xs text-red-200 font-medium">Action corrective recommandée :</p>
                     <p className="text-xs text-red-300/80 mt-0.5">{alert.correctiveAction}</p>
                   </div>
                   <div className="mt-1.5 text-[10px] text-red-400/60">
@@ -1499,7 +1499,7 @@ export default function HACCP() {
               {/* Last non-conformity */}
               <div className="bg-white dark:bg-black/50 border border-mono-900 dark:border-mono-200 rounded-2xl p-5">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[#9CA3AF] dark:text-mono-500 text-xs font-medium uppercase tracking-wider">Derniere non-conformite</span>
+                  <span className="text-[#9CA3AF] dark:text-mono-500 text-xs font-medium uppercase tracking-wider">Dernière non-conformite</span>
                 </div>
                 <div className="flex items-end gap-2">
                   {quickStats.lastNCDaysAgo >= 0 ? (
@@ -1514,7 +1514,7 @@ export default function HACCP() {
                   )}
                 </div>
                 <div className="mt-3 text-xs text-[#9CA3AF] dark:text-mono-500">
-                  {quickStats.lastNCDaysAgo < 0 ? 'Aucune non-conformite enregistree' :
+                  {quickStats.lastNCDaysAgo < 0 ? 'Aucune non-conformite enregistrée' :
                     quickStats.lastNCDaysAgo === 0 ? 'Aujourd\'hui' :
                     `Il y a ${quickStats.lastNCDaysAgo} jour${quickStats.lastNCDaysAgo !== 1 ? 's' : ''}`}
                 </div>
@@ -1605,7 +1605,7 @@ export default function HACCP() {
                 Vue hebdomadaire
               </h3>
               <div className="flex items-center gap-2">
-                <button onClick={() => setWeekOffset(o => o - 1)} aria-label="Semaine precedente" className="p-1.5 rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors">
+                <button onClick={() => setWeekOffset(o => o - 1)} aria-label="Semaine précédente" className="p-1.5 rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors">
                   <ChevronLeft className="w-4 h-4 text-[#9CA3AF] dark:text-mono-500" aria-hidden="true" />
                 </button>
                 <button onClick={() => setWeekOffset(0)} aria-label="Revenir a aujourd'hui" className="px-3 py-1 rounded-lg text-xs font-medium text-[#9CA3AF] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors">
@@ -1907,7 +1907,7 @@ export default function HACCP() {
                     <div>
                       <p className="text-sm font-semibold text-red-300">{check.message}</p>
                       <p className="text-xs text-red-400/80 mt-1">{check.correction}</p>
-                      <p className="text-[10px] text-red-400/50 mt-1">Une action corrective sera automatiquement creee a l'enregistrement</p>
+                      <p className="text-[10px] text-red-400/50 mt-1">Une action corrective sera automatiquement créée a l'enregistrement</p>
                     </div>
                   </div>
                 );
@@ -2008,7 +2008,7 @@ export default function HACCP() {
               </h3>
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-[#9CA3AF] dark:text-mono-500 text-sm">Releves temperature</span>
+                  <span className="text-[#9CA3AF] dark:text-mono-500 text-sm">Releves température</span>
                   <span className="text-mono-100 dark:text-white font-semibold">{complianceReport?.temperatures.weekCount || 0}</span>
                 </div>
                 <div className="flex justify-between items-center">
@@ -2059,7 +2059,7 @@ export default function HACCP() {
                     return (
                       <div key={day.date}
                         className={`w-full aspect-square rounded-md border flex items-center justify-center text-xs font-medium ${bg}`}
-                        title={`${day.date}: ${day.complete ? 'Complet' : day.hasTemp && day.hasCleaning ? 'Partiel' : day.hasTemp ? 'Temp. seulement' : day.hasCleaning ? 'Nettoyage seul' : 'Aucun controle'}`}>
+                        title={`${day.date}: ${day.complete ? 'Complet' : day.hasTemp && day.hasCleaning ? 'Partiel' : day.hasTemp ? 'Temp. seulement' : day.hasCleaning ? 'Nettoyage seul' : 'Aucun contrôle'}`}>
                         <span className="text-mono-100 dark:text-white">{dayNum}</span>
                       </div>
                     );
@@ -2109,7 +2109,7 @@ export default function HACCP() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead><tr className="text-[#9CA3AF] dark:text-mono-500 text-xs uppercase tracking-wider border-b border-mono-900 dark:border-mono-200">
-                    <th className="text-left py-2 px-3">Zone</th><th className="text-left py-2 px-3">Temperature</th><th className="text-left py-2 px-3">Date</th><th className="text-left py-2 px-3">Heure</th>
+                    <th className="text-left py-2 px-3">Zone</th><th className="text-left py-2 px-3">Température</th><th className="text-left py-2 px-3">Date</th><th className="text-left py-2 px-3">Heure</th>
                   </tr></thead>
                   <tbody>{complianceReport?.temperatures.nonConformitiesList.map(nc => (
                     <tr key={nc.id} className="border-b border-mono-900 dark:border-mono-200/50">
@@ -2136,7 +2136,7 @@ export default function HACCP() {
               </button>
             </div>
             {correctiveActions.length === 0 ? (
-              <div className="text-center py-8 text-[#9CA3AF] dark:text-mono-500 text-sm">Aucune action corrective enregistree</div>
+              <div className="text-center py-8 text-[#9CA3AF] dark:text-mono-500 text-sm">Aucune action corrective enregistrée</div>
             ) : (
               <div className="space-y-2">
                 {correctiveActions.slice(0, 5).map(a => (
@@ -2296,7 +2296,7 @@ export default function HACCP() {
             <div className="flex items-center gap-3">
               <h3 className="text-mono-100 dark:text-white font-semibold flex items-center gap-2">
                 <Thermometer className="w-5 h-5 text-teal-400" />
-                Releve de temperatures
+                Releve de températures
               </h3>
               <input
                 type="date"
@@ -2328,14 +2328,14 @@ export default function HACCP() {
               <h3 className="text-mono-100 dark:text-white font-semibold">Nouveau releve</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-xs text-mono-500 dark:text-mono-700 mb-1">Equipement</label>
+                  <label className="block text-xs text-mono-500 dark:text-mono-700 mb-1">Équipement</label>
                   <select value={tempLogForm.equipment} onChange={e => setTempLogForm(f => ({ ...f, equipment: e.target.value }))}
                     className="w-full bg-mono-975 dark:bg-mono-300 border border-mono-900 dark:border-mono-300 rounded-lg px-3 py-2 text-sm text-mono-100 dark:text-white">
                     {TEMP_LOG_EQUIPMENT.map(eq => <option key={eq.id} value={eq.id}>{eq.label}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-mono-500 dark:text-mono-700 mb-1">Heure du controle</label>
+                  <label className="block text-xs text-mono-500 dark:text-mono-700 mb-1">Heure du contrôle</label>
                   <select value={tempLogForm.checkTime} onChange={e => setTempLogForm(f => ({ ...f, checkTime: e.target.value as any }))}
                     className="w-full bg-mono-975 dark:bg-mono-300 border border-mono-900 dark:border-mono-300 rounded-lg px-3 py-2 text-sm text-mono-100 dark:text-white">
                     <option value="08:00">8h - Matin</option>
@@ -2344,7 +2344,7 @@ export default function HACCP() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-mono-500 dark:text-mono-700 mb-1">Temperature (°C)</label>
+                  <label className="block text-xs text-mono-500 dark:text-mono-700 mb-1">Température (°C)</label>
                   <input type="number" step="0.1" value={tempLogForm.temperature}
                     onChange={e => setTempLogForm(f => ({ ...f, temperature: e.target.value }))}
                     placeholder="Ex: 3.2"
@@ -2367,7 +2367,7 @@ export default function HACCP() {
                 if (conform) return (
                   <div className="bg-emerald-950/30 border border-emerald-500/40 rounded-xl p-3 flex items-center gap-3">
                     <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-                    <span className="text-sm text-emerald-300">Temperature conforme</span>
+                    <span className="text-sm text-emerald-300">Température conforme</span>
                   </div>
                 );
                 return (
@@ -2400,7 +2400,7 @@ export default function HACCP() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-mono-500 dark:text-mono-500 text-xs uppercase tracking-wider bg-mono-1000 dark:bg-mono-50/50">
-                    <th className="text-left py-3 px-4 font-semibold">Equipement</th>
+                    <th className="text-left py-3 px-4 font-semibold">Équipement</th>
                     <th className="text-left py-3 px-4 font-semibold">Limite</th>
                     {TEMP_LOG_TIMES.map(time => (
                       <th key={time} className="text-center py-3 px-4 font-semibold">{time === '08:00' ? '8h Matin' : time === '12:00' ? '12h Midi' : '18h Soir'}</th>
@@ -2666,7 +2666,7 @@ export default function HACCP() {
                     className="w-full bg-mono-975 dark:bg-mono-300 border border-mono-900 dark:border-mono-300 rounded-lg px-3 py-2 text-sm text-mono-100 dark:text-white placeholder:text-[#6B7280]" />
                 </div>
                 <div>
-                  <label className="block text-xs text-mono-500 mb-1">Temperature a reception (°C)</label>
+                  <label className="block text-xs text-mono-500 mb-1">Température a réception (°C)</label>
                   <input type="number" step="0.1" value={deliveryForm.temperatureReception}
                     onChange={e => setDeliveryForm(f => ({ ...f, temperatureReception: e.target.value }))}
                     placeholder="Ex: 2.5"
@@ -2687,7 +2687,7 @@ export default function HACCP() {
                     <label className="block text-xs text-mono-500 mb-1">Motif de refus</label>
                     <input type="text" value={deliveryForm.refusalReason}
                       onChange={e => setDeliveryForm(f => ({ ...f, refusalReason: e.target.value }))}
-                      placeholder="Temperature non conforme, emballage endommage..."
+                      placeholder="Température non conforme, emballage endommage..."
                       className="w-full bg-mono-975 dark:bg-mono-300 border border-mono-900 dark:border-mono-300 rounded-lg px-3 py-2 text-sm text-mono-100 dark:text-white placeholder:text-[#6B7280]" />
                   </div>
                 )}
@@ -2793,7 +2793,7 @@ export default function HACCP() {
             {deliveries.length === 0 && (
               <div className="text-center py-12 text-mono-500">
                 <Truck className="w-12 h-12 mx-auto mb-3 text-mono-500/40" />
-                <p className="font-medium text-mono-100 dark:text-white">Aucune livraison enregistree</p>
+                <p className="font-medium text-mono-100 dark:text-white">Aucune livraison enregistrée</p>
                 <p className="text-sm mt-1">Cliquez "Nouvelle livraison" pour commencer</p>
               </div>
             )}
@@ -2814,7 +2814,7 @@ export default function HACCP() {
             </h3>
             <button onClick={handlePrint}
               className="flex items-center gap-2 px-4 py-2.5 bg-mono-100 dark:bg-white hover:bg-[#333] dark:hover:bg-[#E5E5E5] text-white dark:text-black rounded-xl text-sm font-medium transition-colors">
-              <FileText className="w-4 h-4" />Generer rapport audit
+              <FileText className="w-4 h-4" />Générer rapport audit
             </button>
           </div>
 
@@ -2842,7 +2842,7 @@ export default function HACCP() {
                 <div className="text-center py-8">
                   <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto mb-3" />
                   <p className="text-emerald-400 font-semibold">Tous les documents sont presents !</p>
-                  <p className="text-sm text-mono-500 mt-1">Vous etes pret pour l'audit</p>
+                  <p className="text-sm text-mono-500 mt-1">Vous êtes prêt pour l'audit</p>
                 </div>
               ) : (
                 <div className="space-y-2 max-h-64 overflow-y-auto">
@@ -3009,7 +3009,7 @@ export default function HACCP() {
                     className="w-full bg-mono-975 dark:bg-mono-300 border border-mono-900 dark:border-mono-300 rounded-lg px-3 py-2 text-sm text-mono-100 dark:text-white placeholder:text-[#6B7280]" />
                 </div>
                 <div>
-                  <label className="block text-xs text-mono-500 mb-1">Suivi necessaire</label>
+                  <label className="block text-xs text-mono-500 mb-1">Suivi nécessaire</label>
                   <input type="text" value={incidentForm.followUp}
                     onChange={e => setIncidentForm(f => ({ ...f, followUp: e.target.value }))}
                     placeholder="Actions de suivi..."
@@ -3036,7 +3036,7 @@ export default function HACCP() {
                       <th className="text-left py-3 px-4">Actions</th>
                       <th className="text-left py-3 px-4">Suivi</th>
                       <th className="text-left py-3 px-4">Statut</th>
-                      <th className="text-left py-3 px-4">Gerer</th>
+                      <th className="text-left py-3 px-4">Gérer</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -3083,7 +3083,7 @@ export default function HACCP() {
               {incidents.length === 0 && (
                 <div className="text-center py-12 text-mono-500">
                   <CheckCircle2 className="w-12 h-12 mx-auto mb-3 text-emerald-400" />
-                  <p className="font-medium text-mono-100 dark:text-white">Aucun incident enregistre</p>
+                  <p className="font-medium text-mono-100 dark:text-white">Aucun incident enregistré</p>
                   <p className="text-sm mt-1">C'est une bonne nouvelle !</p>
                 </div>
               )}
@@ -3260,7 +3260,7 @@ export default function HACCP() {
             <div className="bg-white dark:bg-black/50 border border-mono-900 dark:border-mono-200 rounded-2xl p-12 text-center">
               <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto mb-3" />
               <p className="text-mono-100 dark:text-white font-semibold">Aucune alerte DLC</p>
-              <p className="text-sm text-[#9CA3AF] dark:text-mono-500 mt-1">Tous les produits sont dans les delais</p>
+              <p className="text-sm text-[#9CA3AF] dark:text-mono-500 mt-1">Tous les produits sont dans les délais</p>
             </div>
           )}
         </div>

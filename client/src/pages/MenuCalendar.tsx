@@ -586,16 +586,18 @@ export default function MenuCalendar() {
         key={entry.id}
         draggable
         onDragStart={() => handleDragStart(entry)}
-        className={`group/pill flex items-center gap-1 px-1.5 py-0.5 rounded-lg border cursor-grab active:cursor-grabbing text-[11px] leading-tight transition-all hover:shadow-sm ${
+        className={`group/pill flex items-center gap-1 min-w-0 max-w-full px-1 sm:px-1.5 py-0.5 rounded-lg border cursor-grab active:cursor-grabbing text-[11px] leading-tight transition-all hover:shadow-sm ${
           marginColor ? `${marginColor.bg} ${marginColor.border} ${marginColor.text}` : `${catStyle.bg} ${catStyle.border} ${catStyle.text}`
         }`}
       >
         {marginColor && (
           <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${marginColor.indicator}`} />
         )}
-        <GripVertical className="w-3 h-3 flex-shrink-0 opacity-30 group-hover/pill:opacity-70" />
-        <FoodIllustration recipeName={entry.recipe.name} category={entry.recipe.category} size="sm" animated={false} className="flex-shrink-0 scale-75" />
-        <span className="truncate flex-1">{entry.recipe.name}</span>
+        <GripVertical className="hidden lg:block w-3 h-3 flex-shrink-0 opacity-30 group-hover/pill:opacity-70" />
+        <span className="hidden lg:inline-flex flex-shrink-0">
+          <FoodIllustration recipeName={entry.recipe.name} category={entry.recipe.category} size="sm" animated={false} className="flex-shrink-0 scale-75" />
+        </span>
+        <span className="truncate flex-1 min-w-0">{entry.recipe.name}</span>
         {!compact && margin !== undefined && (
           <span className="text-[9px] font-mono opacity-70 flex-shrink-0">{margin.toFixed(0)}%</span>
         )}
@@ -604,7 +606,8 @@ export default function MenuCalendar() {
             e.stopPropagation();
             removeEntry(entry.id);
           }}
-          className="p-0.5 rounded hover:bg-black/10 dark:hover:bg-white/10 opacity-0 group-hover/pill:opacity-100 transition-opacity no-print"
+          aria-label={`Retirer ${entry.recipe.name}`}
+          className="relative flex-shrink-0 p-0.5 rounded hover:bg-black/10 dark:hover:bg-white/10 opacity-100 lg:opacity-0 lg:group-hover/pill:opacity-100 transition-opacity no-print after:absolute after:content-[''] after:-inset-3 lg:after:hidden"
         >
           <X className="w-3 h-3" />
         </button>
@@ -623,7 +626,7 @@ export default function MenuCalendar() {
     return (
       <div
         key={dateKey}
-        className={`${isWeekView ? 'min-h-[200px]' : 'min-h-[110px] sm:min-h-[120px]'} border-b border-r border-mono-950 dark:border-mono-200 p-1.5 transition-colors ${
+        className={`${isWeekView ? 'min-h-[200px]' : 'min-h-[110px] sm:min-h-[120px]'} min-w-0 border-b border-r border-mono-950 dark:border-mono-200 p-1 sm:p-1.5 transition-colors ${
           isWeekend ? 'bg-mono-1000 dark:bg-[#050505]' : 'bg-white dark:bg-black'
         } ${isDragOver ? 'bg-[#F0F0F0] dark:bg-[#171717] ring-2 ring-inset ring-mono-100 dark:ring-white' : ''} ${
           !isCurrentMonth ? 'opacity-40' : ''
@@ -633,10 +636,32 @@ export default function MenuCalendar() {
         onDrop={(e) => handleDrop(e, day)}
       >
         {/* Day header */}
-        <div className="flex items-center justify-between mb-1">
-          <div className="flex items-center gap-1">
+        <div className="flex items-center justify-between mb-1 min-w-0">
+          <div className="flex items-center gap-1 min-w-0">
+            {/* Téléphone : le numéro du jour est la cible tactile (40 px) qui ouvre l'ajout de recette */}
+            <button
+              type="button"
+              onClick={() => {
+                setModalDate(day);
+                setModalOpen(true);
+                setSearchQuery('');
+                setSelectedCategory('all');
+              }}
+              aria-label={`Ajouter une recette le ${day.getDate()} ${MONTH_NAMES[day.getMonth()]}`}
+              className="sm:hidden -m-1 w-10 h-10 flex-shrink-0 inline-flex items-center justify-center rounded-full no-print"
+            >
+              <span
+                className={`inline-flex items-center justify-center w-7 h-7 text-xs font-semibold rounded-full ${
+                  isToday
+                    ? 'bg-mono-100 dark:bg-white text-white dark:text-black'
+                    : 'text-[#374151] dark:text-[#D1D5DB]'
+                }`}
+              >
+                {day.getDate()}
+              </span>
+            </button>
             <span
-              className={`inline-flex items-center justify-center w-7 h-7 text-xs font-semibold rounded-full transition-colors ${
+              className={`hidden sm:inline-flex print:inline-flex items-center justify-center w-7 h-7 text-xs font-semibold rounded-full transition-colors ${
                 isToday
                   ? 'bg-mono-100 dark:bg-white text-white dark:text-black'
                   : 'text-[#374151] dark:text-[#D1D5DB]'
@@ -645,7 +670,7 @@ export default function MenuCalendar() {
               {day.getDate()}
             </span>
             {isWeekView && (
-              <span className="text-[10px] text-[#9CA3AF] dark:text-mono-500 font-medium">
+              <span className="hidden sm:inline text-[10px] text-[#9CA3AF] dark:text-mono-500 font-medium truncate">
                 {WEEKDAYS_FULL[(day.getDay() + 6) % 7]}
               </span>
             )}
@@ -657,7 +682,8 @@ export default function MenuCalendar() {
               setSearchQuery('');
               setSelectedCategory('all');
             }}
-            className="p-1 rounded-md hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors no-print"
+            aria-label={`Ajouter une recette le ${day.getDate()} ${MONTH_NAMES[day.getMonth()]}`}
+            className="hidden sm:inline-flex items-center justify-center flex-shrink-0 w-10 h-10 -m-2 lg:w-auto lg:h-auto lg:m-0 p-1 rounded-md hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors no-print"
           >
             <Plus className="w-3.5 h-3.5 text-[#9CA3AF] dark:text-mono-500" />
           </button>
@@ -690,7 +716,7 @@ export default function MenuCalendar() {
             </h3>
             <button
               onClick={() => setSidebarOpen(false)}
-              className="p-1 rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
+              className="p-1 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
             >
               <X className="w-4 h-4 text-[#6B7280]" />
             </button>
@@ -779,7 +805,7 @@ export default function MenuCalendar() {
       <div className="flex-1 space-y-4 min-w-0">
         {/* ── Header ── */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-2xl font-bold text-mono-100 dark:text-white font-satoshi">
               Menu Calendrier
             </h1>
@@ -794,7 +820,7 @@ export default function MenuCalendar() {
             {/* Sidebar toggle */}
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className={`hidden lg:flex items-center gap-1.5 px-3 py-2 rounded-xl border text-sm transition-colors no-print ${
+              className={`hidden lg:flex items-center gap-1.5 px-3 py-2 min-h-[40px] lg:min-h-0 rounded-xl border text-sm transition-colors no-print ${
                 sidebarOpen
                   ? 'bg-mono-100 dark:bg-white text-white dark:text-black border-mono-100 dark:border-white'
                   : 'border-mono-900 dark:border-[#333333] text-mono-100 dark:text-white hover:bg-mono-950 dark:hover:bg-[#171717]'
@@ -807,7 +833,7 @@ export default function MenuCalendar() {
             {/* Shopping list */}
             <button
               onClick={() => setShoppingListOpen(!shoppingListOpen)}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border text-sm transition-colors no-print ${
+              className={`flex items-center gap-1.5 px-3 py-2 min-h-[40px] lg:min-h-0 rounded-xl border text-sm transition-colors no-print ${
                 shoppingListOpen
                   ? 'bg-mono-100 dark:bg-white text-white dark:text-black border-mono-100 dark:border-white'
                   : 'border-mono-900 dark:border-[#333333] text-mono-100 dark:text-white hover:bg-mono-950 dark:hover:bg-[#171717]'
@@ -820,7 +846,7 @@ export default function MenuCalendar() {
             {/* Rotation tracker */}
             <button
               onClick={() => setRotationOpen(!rotationOpen)}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border text-sm transition-colors no-print ${
+              className={`flex items-center gap-1.5 px-3 py-2 min-h-[40px] lg:min-h-0 rounded-xl border text-sm transition-colors no-print ${
                 rotationOpen
                   ? 'bg-mono-100 dark:bg-white text-white dark:text-black border-mono-100 dark:border-white'
                   : 'border-mono-900 dark:border-[#333333] text-mono-100 dark:text-white hover:bg-mono-950 dark:hover:bg-[#171717]'
@@ -833,7 +859,7 @@ export default function MenuCalendar() {
             {/* Print */}
             <button
               onClick={handlePrint}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-mono-900 dark:border-[#333333] text-mono-100 dark:text-white hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors text-sm no-print"
+              className="flex items-center gap-1.5 px-3 py-2 min-h-[40px] lg:min-h-0 rounded-xl border border-mono-900 dark:border-[#333333] text-mono-100 dark:text-white hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors text-sm no-print"
             >
               <Printer className="w-4 h-4" />
               <span className="hidden sm:inline">Imprimer</span>
@@ -844,7 +870,7 @@ export default function MenuCalendar() {
         {/* ── Stats Row ── */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 no-print">
           <div className="bg-white dark:bg-black border border-mono-900 dark:border-mono-200 rounded-2xl p-3">
-            <div className="text-[10px] uppercase tracking-wider text-[#9CA3AF] dark:text-mono-500 font-medium">Jours planifies</div>
+            <div className="text-[10px] uppercase tracking-wider text-[#9CA3AF] dark:text-mono-500 font-medium">Jours planifiés</div>
             <div className="text-xl font-bold text-mono-100 dark:text-white mt-1 font-satoshi">
               {monthStats.daysWithMenu}<span className="text-sm font-normal text-[#9CA3AF]">/{monthStats.totalDays}</span>
             </div>
@@ -873,39 +899,41 @@ export default function MenuCalendar() {
         {/* ── Controls Row ── */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 no-print">
           {/* Left: navigation */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 max-w-full">
             <button
               onClick={viewMode === 'month' ? goToPrevMonth : goToPrevWeek}
-              className="p-2 rounded-xl border border-mono-900 dark:border-[#333333] hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
+              aria-label={viewMode === 'month' ? 'Mois précédent' : 'Semaine précédente'}
+              className="p-2 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center rounded-xl border border-mono-900 dark:border-[#333333] hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
             >
               <ChevronLeft className="w-4 h-4 text-mono-100 dark:text-white" />
             </button>
-            <div className="text-base font-semibold text-mono-100 dark:text-white font-satoshi min-w-[180px] text-center">
+            <div className="text-base font-semibold text-mono-100 dark:text-white font-satoshi min-w-[132px] sm:min-w-[180px] text-center">
               {viewMode === 'month'
                 ? `${MONTH_NAMES[currentMonth]} ${currentYear}`
                 : `Sem. du ${weekDays[0].getDate()} ${MONTH_NAMES[weekDays[0].getMonth()]}` }
             </div>
             <button
               onClick={viewMode === 'month' ? goToNextMonth : goToNextWeek}
-              className="p-2 rounded-xl border border-mono-900 dark:border-[#333333] hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
+              aria-label={viewMode === 'month' ? 'Mois suivant' : 'Semaine suivante'}
+              className="p-2 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center rounded-xl border border-mono-900 dark:border-[#333333] hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
             >
               <ChevronRight className="w-4 h-4 text-mono-100 dark:text-white" />
             </button>
             <button
               onClick={goToToday}
-              className="px-3 py-1.5 text-xs font-medium rounded-xl border border-mono-900 dark:border-[#333333] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
+              className="px-3 py-1.5 min-h-[40px] lg:min-h-0 text-xs font-medium rounded-xl border border-mono-900 dark:border-[#333333] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
             >
               Aujourd&apos;hui
             </button>
           </div>
 
           {/* Right: view toggle + meal toggle */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {/* View mode toggle */}
             <div className="flex items-center gap-1 bg-mono-950 dark:bg-[#171717] rounded-xl p-1">
               <button
                 onClick={() => setViewMode('month')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                className={`flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] lg:min-h-0 rounded-lg text-xs font-medium transition-colors ${
                   viewMode === 'month'
                     ? 'bg-white dark:bg-black text-mono-100 dark:text-white shadow-sm'
                     : 'text-[#6B7280] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'
@@ -916,7 +944,7 @@ export default function MenuCalendar() {
               </button>
               <button
                 onClick={() => setViewMode('week')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                className={`flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] lg:min-h-0 rounded-lg text-xs font-medium transition-colors ${
                   viewMode === 'week'
                     ? 'bg-white dark:bg-black text-mono-100 dark:text-white shadow-sm'
                     : 'text-[#6B7280] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'
@@ -931,25 +959,25 @@ export default function MenuCalendar() {
             <div className="flex items-center gap-1 bg-mono-950 dark:bg-[#171717] rounded-xl p-1">
               <button
                 onClick={() => setMealType('lunch')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                className={`flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] lg:min-h-0 rounded-lg text-xs font-medium transition-colors ${
                   mealType === 'lunch'
                     ? 'bg-white dark:bg-black text-mono-100 dark:text-white shadow-sm'
                     : 'text-[#6B7280] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'
                 }`}
               >
                 <Sun className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Dejeuner</span>
+                <span className="hidden sm:inline">Déjeuner</span>
               </button>
               <button
                 onClick={() => setMealType('dinner')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                className={`flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] lg:min-h-0 rounded-lg text-xs font-medium transition-colors ${
                   mealType === 'dinner'
                     ? 'bg-white dark:bg-black text-mono-100 dark:text-white shadow-sm'
                     : 'text-[#6B7280] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'
                 }`}
               >
                 <MoonIcon className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Diner</span>
+                <span className="hidden sm:inline">Dîner</span>
               </button>
             </div>
           </div>
@@ -958,14 +986,14 @@ export default function MenuCalendar() {
         {/* ── Shopping List Panel ── */}
         {shoppingListOpen && (
           <div className="bg-white dark:bg-black border border-mono-900 dark:border-mono-200 rounded-2xl overflow-hidden no-print">
-            <div className="flex items-center justify-between px-5 py-3 border-b border-mono-900 dark:border-mono-200">
-              <div className="flex items-center gap-2">
-                <ShoppingCart className="w-4 h-4 text-mono-100 dark:text-white" />
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-mono-900 dark:border-mono-200">
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <ShoppingCart className="w-4 h-4 text-mono-100 dark:text-white shrink-0" />
                 <h3 className="text-sm font-semibold text-mono-100 dark:text-white font-satoshi">
                   Liste de courses — {MONTH_NAMES[currentMonth]}
                 </h3>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-mono-950 dark:bg-[#171717] text-[#6B7280]">
-                  {shoppingList.length} ingredients
+                  {shoppingList.length} ingrédients
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -974,14 +1002,14 @@ export default function MenuCalendar() {
                 </span>
                 <button
                   onClick={exportShoppingList}
-                  className="p-1.5 rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
+                  className="p-1.5 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
                   title="Exporter"
                 >
                   <Download className="w-4 h-4 text-[#6B7280]" />
                 </button>
                 <button
                   onClick={() => setShoppingListOpen(false)}
-                  className="p-1.5 rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
+                  className="p-1.5 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
                 >
                   <X className="w-4 h-4 text-[#6B7280]" />
                 </button>
@@ -989,7 +1017,7 @@ export default function MenuCalendar() {
             </div>
             {shoppingList.length === 0 ? (
               <div className="px-5 py-8 text-center text-sm text-[#9CA3AF]">
-                Ajoutez des recettes au calendrier pour generer la liste
+                Ajoutez des recettes au calendrier pour générer la liste
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 max-h-[300px] overflow-y-auto">
@@ -1029,30 +1057,30 @@ export default function MenuCalendar() {
               </div>
               <button
                 onClick={() => setRotationOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
+                className="p-1.5 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
               >
                 <X className="w-4 h-4 text-[#6B7280]" />
               </button>
             </div>
             {rotationData.length === 0 ? (
               <div className="px-5 py-8 text-center text-sm text-[#9CA3AF]">
-                Aucune donnee de rotation pour ce mois
+                Aucune donnée de rotation pour ce mois
               </div>
             ) : (
               <div className="max-h-[300px] overflow-y-auto">
                 {rotationData.map((item, i) => (
                   <div
                     key={i}
-                    className="flex items-center justify-between px-5 py-2.5 border-b border-mono-950 dark:border-mono-200 hover:bg-mono-1000 dark:hover:bg-mono-50 transition-colors"
+                    className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 sm:px-5 py-2.5 border-b border-mono-950 dark:border-mono-200 hover:bg-mono-1000 dark:hover:bg-mono-50 transition-colors"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
                       <span className="text-xs font-mono text-[#9CA3AF] w-6 text-right flex-shrink-0">#{i + 1}</span>
                       <div className="min-w-0">
                         <div className="text-sm font-medium text-mono-100 dark:text-white truncate">{item.name}</div>
                         <div className="text-[10px] text-[#9CA3AF]">{item.category}</div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-4 flex-shrink-0">
+                    <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 flex-shrink-0 ml-auto">
                       <div className="flex items-center gap-1.5">
                         <div className="flex gap-0.5">
                           {Array.from({ length: Math.min(item.count, 7) }, (_, j) => (
@@ -1067,7 +1095,7 @@ export default function MenuCalendar() {
                       {item.count >= 5 && (
                         <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#FEF2F2] dark:bg-[#450A0A] text-[#991B1B] dark:text-[#FCA5A5]">
                           <AlertTriangle className="w-3 h-3" />
-                          Frequente
+                          Fréquente
                         </span>
                       )}
                       <div className="flex items-center gap-1 text-[10px] text-[#9CA3AF]">
@@ -1094,7 +1122,7 @@ export default function MenuCalendar() {
               </div>
               <button
                 onClick={() => setSeasonBannerOpen(false)}
-                className="p-1 rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
+                className="p-1 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors"
               >
                 <ChevronUp className="w-4 h-4 text-[#9CA3AF]" />
               </button>
@@ -1115,7 +1143,7 @@ export default function MenuCalendar() {
         {!seasonBannerOpen && (
           <button
             onClick={() => setSeasonBannerOpen(true)}
-            className="flex items-center gap-2 text-xs text-[#9CA3AF] hover:text-mono-100 dark:hover:text-white transition-colors no-print"
+            className="flex items-center gap-2 min-h-[40px] lg:min-h-0 text-xs text-[#9CA3AF] hover:text-mono-100 dark:hover:text-white transition-colors no-print"
           >
             <Leaf className="w-3.5 h-3.5" />
             Produits de saison
@@ -1175,7 +1203,7 @@ export default function MenuCalendar() {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-semibold text-mono-100 dark:text-white">Categorie :</span>
+            <span className="font-semibold text-mono-100 dark:text-white">Catégorie :</span>
             {Object.entries(CATEGORY_COLORS).filter(([key], index, arr) =>
               arr.findIndex(([k]) => k === key) === arr.indexOf(arr.find(([k]) => k === key)!)
             ).slice(0, 5).map(([cat, style]) => (
@@ -1210,7 +1238,7 @@ export default function MenuCalendar() {
                   Ajouter au {modalDate.getDate()} {MONTH_NAMES[modalDate.getMonth()]}
                 </h3>
                 <p className="text-xs text-[#6B7280] dark:text-mono-500 mt-0.5">
-                  {mealType === 'lunch' ? 'Dejeuner' : 'Diner'}
+                  {mealType === 'lunch' ? 'Déjeuner' : 'Dîner'}
                 </p>
               </div>
               <button
@@ -1237,7 +1265,7 @@ export default function MenuCalendar() {
               <div className="flex flex-wrap gap-1.5">
                 <button
                   onClick={() => setSelectedCategory('all')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
+                  className={`px-3 py-1.5 min-h-[40px] lg:min-h-0 rounded-xl text-xs font-medium transition-colors ${
                     selectedCategory === 'all'
                       ? 'bg-mono-100 dark:bg-white text-white dark:text-black'
                       : 'bg-mono-950 dark:bg-[#171717] text-[#6B7280] dark:text-[#9CA3AF] hover:text-mono-100 dark:hover:text-white'
@@ -1249,7 +1277,7 @@ export default function MenuCalendar() {
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
+                    className={`px-3 py-1.5 min-h-[40px] lg:min-h-0 rounded-xl text-xs font-medium transition-colors ${
                       selectedCategory === cat
                         ? 'bg-mono-100 dark:bg-white text-white dark:text-black'
                         : 'bg-mono-950 dark:bg-[#171717] text-[#6B7280] dark:text-[#9CA3AF] hover:text-mono-100 dark:hover:text-white'
@@ -1265,7 +1293,7 @@ export default function MenuCalendar() {
             <div className="flex-1 overflow-y-auto px-5 py-3">
               {filteredRecipes.length === 0 ? (
                 <div className="text-center py-8 text-sm text-[#9CA3AF]">
-                  Aucune recette trouvee
+                  Aucune recette trouvée
                 </div>
               ) : (
                 <div className="space-y-0.5">

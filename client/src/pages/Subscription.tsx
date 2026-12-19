@@ -452,7 +452,7 @@ export default function Subscription() {
               Votre consommation ce mois
             </h2>
             <p className="mt-2 text-sm text-[#6B7280] dark:text-mono-700">
-              Suivez votre utilisation en temps reel
+              Suivez votre utilisation en temps réel
             </p>
           </div>
 
@@ -531,7 +531,7 @@ export default function Subscription() {
               Combien RestauMargin vous fait economiser ?
             </h2>
             <p className="mt-2 text-sm text-[#6B7280] dark:text-mono-700">
-              Simulation illustrative : hypothese d'une reduction de 6% du food cost
+              Simulation illustrative : hypothese d'une réduction de 6% du food cost
             </p>
           </div>
 
@@ -616,7 +616,7 @@ export default function Subscription() {
             </div>
 
             <p className="mt-4 text-center text-xs text-[#9CA3AF] dark:text-mono-500">
-              Simulation basee sur une hypothese de reduction de 6% du food cost (32% moyen en restauration). Resultat non garanti.
+              Simulation basee sur une hypothese de réduction de 6% du food cost (32% moyen en restauration). Resultat non garanti.
             </p>
           </div>
         </div>

@@ -1424,7 +1424,7 @@ export default function Devis() {
           {!editingDoc && createType === 'devis' && wizardStep === 'template' && (
             <div>
               <h4 className="text-sm font-semibold text-mono-100 dark:text-white mb-1">Choisir un template de devis</h4>
-              <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mb-4">Selectionnez un modele pour pre-remplir les lignes, ou partez de zero.</p>
+              <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mb-4">Sélectionnez un modèle pour pre-remplir les lignes, ou partez de zero.</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {QUOTE_TEMPLATES.map(tmpl => {
                   const TmplIcon = tmpl.icon;

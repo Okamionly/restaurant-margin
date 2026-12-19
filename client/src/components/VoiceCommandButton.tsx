@@ -108,7 +108,7 @@ export default function VoiceCommandButton() {
             i.name.toLowerCase().includes(name) || name.includes(i.name.toLowerCase())
           );
           if (!ingredient) {
-            return { result: `Ingredient "${action.params.ingredientName}" non trouve dans la base.`, success: false, undoable: false };
+            return { result: `Ingrédient "${action.params.ingredientName}" non trouve dans la base.`, success: false, undoable: false };
           }
           const inventory = await fetchInventory();
           const invItem = inventory.find(inv => inv.ingredientId === ingredient.id);
@@ -130,7 +130,7 @@ export default function VoiceCommandButton() {
             i.name.toLowerCase().includes(name) || name.includes(i.name.toLowerCase())
           );
           if (!ingredient) {
-            return { result: `Ingredient "${action.params.ingredientName}" non trouve.`, success: false, undoable: false };
+            return { result: `Ingrédient "${action.params.ingredientName}" non trouve.`, success: false, undoable: false };
           }
           const inventory = await fetchInventory();
           const invItem = inventory.find(inv => inv.ingredientId === ingredient.id);
@@ -159,7 +159,7 @@ export default function VoiceCommandButton() {
           const foodCostPct = recipe.margin?.foodCost || 0;
           const marginPct = recipe.margin?.marginPercent || 0;
           return {
-            result: `${recipe.name}:\n- Cout matiere/portion: ${formatCurrency(costPerPortion)}\n- Prix de vente: ${formatCurrency(price)}\n- Food cost: ${foodCostPct.toFixed(1)}%\n- Marge: ${marginPct.toFixed(1)}%`,
+            result: `${recipe.name}:\n- Coût matiere/portion: ${formatCurrency(costPerPortion)}\n- Prix de vente: ${formatCurrency(price)}\n- Food cost: ${foodCostPct.toFixed(1)}%\n- Marge: ${marginPct.toFixed(1)}%`,
             success: true,
             undoable: false,
           };
@@ -177,7 +177,7 @@ export default function VoiceCommandButton() {
 
         case 'order_create': {
           const { ingredientName, quantity, unit, supplierName } = action.params;
-          navigate(`/auto-orders?draft=1&ingredient=${encodeURIComponent(ingredientName)}&qty=${quantity}&unit=${encodeURIComponent(unit)}${supplierName ? `&supplier=${encodeURIComponent(supplierName)}` : ''}`);
+          navigate(`/auto-orders?draft=1&ingrédient=${encodeURIComponent(ingredientName)}&qty=${quantity}&unit=${encodeURIComponent(unit)}${supplierName ? `&supplier=${encodeURIComponent(supplierName)}` : ''}`);
           return {
             result: `Brouillon de commande cree: ${quantity} ${unit} de ${ingredientName}${supplierName ? ` chez ${supplierName}` : ''}`,
             success: true,
@@ -227,7 +227,7 @@ export default function VoiceCommandButton() {
         }
 
         default:
-          return { result: 'Commande vocale non reconnue. Essayez: "Ajoute 5 kilos de tomates au stock" ou "Quel est le cout du burger?"', success: false, undoable: false };
+          return { result: 'Commande vocale non reconnue. Essayez: "Ajoute 5 kilos de tomates au stock" ou "Quel est le coût du burger?"', success: false, undoable: false };
       }
     } catch (err: any) {
       return { result: `Erreur: ${err.message || 'Une erreur est survenue'}`, success: false, undoable: false };

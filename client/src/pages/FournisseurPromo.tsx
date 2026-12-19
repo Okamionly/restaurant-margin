@@ -361,7 +361,7 @@ export default function FournisseurPromo() {
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         {[
           { label: 'Produits en promo', value: `${promoCount}`, icon: Tag, color: 'text-red-400', bg: 'bg-red-500/10' },
-          { label: 'Reduction moyenne', value: `-${avgDiscount}%`, icon: Percent, color: 'text-amber-400', bg: 'bg-amber-500/10' },
+          { label: 'Réduction moyenne', value: `-${avgDiscount}%`, icon: Percent, color: 'text-amber-400', bg: 'bg-amber-500/10' },
           { label: 'Economies potentielles', value: formatCurrency(totalPotentialSavings), icon: TrendingDown, color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
           { label: 'Produits au catalogue', value: `${supplier.products.length}`, icon: Package, color: 'text-teal-400', bg: 'bg-teal-500/10' },
           { label: 'Fin prochaine', value: `${urgentPromos.length}`, icon: Clock, color: urgentPromos.length > 0 ? 'text-red-400' : 'text-[#9CA3AF]', bg: urgentPromos.length > 0 ? 'bg-red-500/10' : 'bg-mono-950 dark:bg-[#171717]' },
@@ -444,7 +444,7 @@ export default function FournisseurPromo() {
               <p className="text-xl font-bold text-emerald-500 mt-1">-{formatCurrency(cartSavings)}</p>
             </div>
             <div className="bg-white dark:bg-mono-50 rounded-xl p-3 text-center border border-emerald-100 dark:border-emerald-900">
-              <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">Reduction moy.</p>
+              <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">Réduction moy.</p>
               <p className="text-xl font-bold text-emerald-500 mt-1">
                 -{cartTotal + cartSavings > 0 ? ((cartSavings / (cartTotal + cartSavings)) * 100).toFixed(0) : 0}%
               </p>

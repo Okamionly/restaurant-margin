@@ -65,7 +65,7 @@ export default function PublicRecipe() {
         <ChefHat className="w-16 h-16 text-[#D1D5DB] mb-4" />
         <h1 className="text-2xl font-bold text-mono-100 mb-2">Recette introuvable</h1>
         <p className="text-[#9CA3AF] text-center max-w-md">
-          Ce lien ne correspond a aucune recette ou a ete desactive.
+          Ce lien ne correspond a aucune recette ou a été desactive.
         </p>
       </div>
     );
@@ -180,7 +180,7 @@ export default function PublicRecipe() {
         <div className="mb-8">
           <h2 className="text-lg font-bold text-mono-100 mb-4 flex items-center gap-2">
             <span className="w-8 h-8 rounded-full bg-mono-100 text-white flex items-center justify-center text-sm font-bold">1</span>
-            Ingredients
+            Ingrédients
           </h2>
           <div className="space-y-0">
             {recipe.ingredients.map((ing, idx) => (

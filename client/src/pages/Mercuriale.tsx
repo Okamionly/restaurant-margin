@@ -419,11 +419,11 @@ export default function Mercuriale() {
   function generateTalkingPoints(p: MercurialePrice, avgPrice: number, marketEstimate: number): string[] {
     const points: string[] = [];
     const diff = avgPrice - marketEstimate;
-    points.push(`L'ecart de ${formatCurrency(diff)}/kg represente ${((diff / avgPrice) * 100).toFixed(0)}% au-dessus du marche`);
+    points.push(`L'écart de ${formatCurrency(diff)}/kg represente ${((diff / avgPrice) * 100).toFixed(0)}% au-dessus du marche`);
     if (p.trend === 'hausse') {
       points.push(`Ce produit est en hausse - demandez un prix fixe sur 3 mois`);
     }
-    points.push(`Volume annuel estime : negociez un tarif degressif`);
+    points.push(`Volume annuel estime : négociez un tarif degressif`);
     points.push(`Proposez un engagement de volume pour obtenir -${Math.round(diff / avgPrice * 100)}%`);
     return points;
   }
@@ -466,7 +466,7 @@ export default function Mercuriale() {
         <div className="flex flex-col items-center justify-center h-64 text-center bg-white dark:bg-black border border-gray-200 dark:border-gray-800 rounded-2xl">
           <CalendarDays className="w-12 h-12 text-gray-400 dark:text-gray-500 mb-4" />
           <p className="text-gray-500 dark:text-gray-400 font-medium mb-2">{error || 'Aucune mercuriale disponible'}</p>
-          <p className="text-gray-400 dark:text-gray-500 text-sm">Les prix du marche seront publies prochainement par l'equipe RestauMargin.</p>
+          <p className="text-gray-400 dark:text-gray-500 text-sm">Les prix du marche seront publies prochainement par l'équipe RestauMargin.</p>
         </div>
       </div>
     );
@@ -556,7 +556,7 @@ export default function Mercuriale() {
           </div>
           <div>
             <p className="text-2xl font-bold text-red-500">{smartAlerts.hausse10}</p>
-            <p className="text-sm text-gray-600 dark:text-gray-400">ingredients en hausse &gt;10%</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">ingrédients en hausse &gt;10%</p>
           </div>
         </div>
         <div className="bg-white dark:bg-black border border-emerald-200 dark:border-emerald-900/50 rounded-2xl p-4 flex items-start gap-3">
@@ -574,7 +574,7 @@ export default function Mercuriale() {
           </div>
           <div>
             <p className="text-2xl font-bold text-amber-500">{smartAlerts.noRecentPrice}</p>
-            <p className="text-sm text-gray-600 dark:text-gray-400">ingredients sans prix recent</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">ingrédients sans prix recent</p>
           </div>
         </div>
       </div>
@@ -615,7 +615,7 @@ export default function Mercuriale() {
           { key: 'overview' as const, label: 'Vue d\'ensemble', icon: LayoutGrid },
           { key: 'compare' as const, label: 'Comparaison prix', icon: Columns },
           { key: 'suppliers' as const, label: 'Classement fournisseurs', icon: Trophy },
-          { key: 'negotiate' as const, label: 'Aide negociation', icon: MessageSquare },
+          { key: 'negotiate' as const, label: 'Aide négociation', icon: MessageSquare },
         ]).map(tab => (
           <button
             key={tab.key}
@@ -829,7 +829,7 @@ export default function Mercuriale() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="text-left border-b border-gray-200 dark:border-gray-800/50 bg-white/50 dark:bg-black/40">
-                      <th className="px-3 sm:px-5 py-2.5 font-semibold text-gray-500 dark:text-gray-400">Produit couteux</th>
+                      <th className="px-3 sm:px-5 py-2.5 font-semibold text-gray-500 dark:text-gray-400">Produit coûteux</th>
                       <th className="px-3 sm:px-5 py-2.5 font-semibold text-gray-500 dark:text-gray-400 text-center">
                         <ArrowRight className="w-4 h-4 inline" />
                       </th>
@@ -1123,16 +1123,16 @@ export default function Mercuriale() {
           <div className="bg-white dark:bg-black border border-gray-200 dark:border-gray-800 rounded-2xl p-5">
             <h2 className="text-lg font-bold text-black dark:text-white flex items-center gap-2 mb-2">
               <MessageSquare className="w-5 h-5" />
-              Aide a la negociation
+              Aide a la négociation
             </h2>
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
-              Pour chaque ingredient en hausse, voici les ecarts de prix et des arguments pour negocier avec vos fournisseurs.
+              Pour chaque ingrédient en hausse, voici les écarts de prix et des arguments pour négocier avec vos fournisseurs.
             </p>
 
             {negotiationCandidates.length === 0 ? (
               <div className="text-center py-12 text-gray-400">
                 <Check className="w-12 h-12 mx-auto mb-3 text-emerald-400" />
-                <p className="font-medium text-black dark:text-white">Aucun ingredient surpaye detecte</p>
+                <p className="font-medium text-black dark:text-white">Aucun ingrédient surpaye detecte</p>
                 <p className="text-sm text-gray-500">Tous vos prix sont proches du marche.</p>
               </div>
             ) : (
@@ -1202,7 +1202,7 @@ export default function Mercuriale() {
                         {/* Talking points */}
                         <h4 className="text-sm font-semibold text-black dark:text-white mb-2 flex items-center gap-2">
                           <Lightbulb className="w-4 h-4 text-amber-500" />
-                          Arguments de negociation
+                          Arguments de négociation
                         </h4>
                         <ul className="space-y-2">
                           {item.talkingPoints.map((point, idx) => (
@@ -1230,7 +1230,7 @@ export default function Mercuriale() {
                 <div>
                   <h2 className="text-lg font-bold text-black dark:text-white">Demander les prix via WhatsApp</h2>
                   <p className="text-xs text-gray-500 dark:text-gray-400">
-                    Selectionnez des ingredients et envoyez une demande de prix a vos fournisseurs
+                    Sélectionnez des ingrédients et envoyez une demande de prix a vos fournisseurs
                   </p>
                 </div>
               </div>
@@ -1402,7 +1402,7 @@ export default function Mercuriale() {
                 </div>
                 <div>
                   <h3 className="font-bold text-black dark:text-white">Importer une mercuriale</h3>
-                  <p className="text-xs text-gray-500">Format CSV avec colonnes: produit, fournisseur, prix, unite, categorie</p>
+                  <p className="text-xs text-gray-500">Format CSV avec colonnes: produit, fournisseur, prix, unite, catégorie</p>
                 </div>
               </div>
               <button
@@ -1439,9 +1439,9 @@ export default function Mercuriale() {
               {/* Template download */}
               <div className="flex items-center gap-2 text-xs text-gray-500">
                 <Download className="w-3.5 h-3.5" />
-                <span>Besoin d'un modele ?</span>
+                <span>Besoin d'un modèle ?</span>
                 <button className="text-black dark:text-white font-medium hover:underline">
-                  Telecharger le template CSV
+                  Télécharger le template CSV
                 </button>
               </div>
 
@@ -1461,7 +1461,7 @@ export default function Mercuriale() {
                           <th className="px-3 py-2 text-right text-gray-500">Prix min</th>
                           <th className="px-3 py-2 text-right text-gray-500">Prix max</th>
                           <th className="px-3 py-2 text-left text-gray-500">Unite</th>
-                          <th className="px-3 py-2 text-left text-gray-500">Categorie</th>
+                          <th className="px-3 py-2 text-left text-gray-500">Catégorie</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -1511,7 +1511,7 @@ export default function Mercuriale() {
           FOOTER
       ════════════════════════════════════════════════════════════════════ */}
       <div className="text-center text-xs text-gray-400 dark:text-gray-500 pb-4">
-        Donnees publiees par l'equipe RestauMargin -- Prix HT indicatifs -- Sources : {pub.sources}
+        Donnees publiees par l'équipe RestauMargin -- Prix HT indicatifs -- Sources : {pub.sources}
       </div>
     </div>
   );

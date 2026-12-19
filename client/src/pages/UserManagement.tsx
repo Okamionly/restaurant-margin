@@ -213,9 +213,9 @@ export default function UserManagement() {
         <div className="w-20 h-20 rounded-full bg-mono-950 dark:bg-[#171717] flex items-center justify-center mb-6">
           <Shield className="w-10 h-10 text-[#9CA3AF] dark:text-mono-500" />
         </div>
-        <h3 className="text-xl font-bold text-mono-100 dark:text-white mb-2">Acces reserve</h3>
+        <h3 className="text-xl font-bold text-mono-100 dark:text-white mb-2">Accès reserve</h3>
         <p className="text-[#6B7280] dark:text-mono-700 text-center max-w-sm">
-          Seuls les administrateurs peuvent gerer les utilisateurs.
+          Seuls les administrateurs peuvent gérer les utilisateurs.
         </p>
       </div>
     );
@@ -239,7 +239,7 @@ export default function UserManagement() {
             Gestion des utilisateurs
           </h1>
           <p className="text-sm text-[#6B7280] dark:text-mono-700 mt-1">
-            Gerez votre equipe et les permissions d'acces
+            Gerez votre équipe et les permissions d'accès
           </p>
         </div>
         <button
@@ -646,7 +646,7 @@ export default function UserManagement() {
       <div className="bg-white dark:bg-black border border-mono-900 dark:border-mono-300 rounded-2xl">
         <div className="px-6 py-4 border-b border-mono-900 dark:border-mono-300 flex items-center gap-2">
           <Activity className="w-4 h-4 text-[#6B7280] dark:text-mono-700" />
-          <h2 className="text-sm font-semibold text-mono-100 dark:text-white font-satoshi">Activite recente</h2>
+          <h2 className="text-sm font-semibold text-mono-100 dark:text-white font-satoshi">Activité recente</h2>
         </div>
         <div className="divide-y divide-mono-900 dark:divide-mono-300">
           {users.slice(0, 5).map(u => (
@@ -657,7 +657,7 @@ export default function UserManagement() {
               <div className="flex-1 min-w-0">
                 <p className="text-sm text-mono-100 dark:text-white">
                   <span className="font-medium">{u.name}</span>{' '}
-                  <span className="text-[#6B7280] dark:text-mono-700">a rejoint l'equipe</span>
+                  <span className="text-[#6B7280] dark:text-mono-700">a rejoint l'équipe</span>
                 </p>
               </div>
               <div className="flex items-center gap-1 text-xs text-[#9CA3AF] dark:text-mono-500 flex-shrink-0">
@@ -687,12 +687,12 @@ export default function UserManagement() {
             <tbody className="divide-y divide-mono-900 dark:divide-mono-300">
               {[
                 { label: 'Voir le tableau de bord', admin: true, chef: true },
-                { label: 'Gerer les ingredients', admin: true, chef: true },
-                { label: 'Gerer les recettes', admin: true, chef: true },
+                { label: 'Gérer les ingrédients', admin: true, chef: true },
+                { label: 'Gérer les recettes', admin: true, chef: true },
                 { label: 'Voir les rapports financiers', admin: true, chef: false },
-                { label: 'Gerer les utilisateurs', admin: true, chef: false },
-                { label: 'Parametres du restaurant', admin: true, chef: false },
-                { label: 'Exporter les donnees', admin: true, chef: false },
+                { label: 'Gérer les utilisateurs', admin: true, chef: false },
+                { label: 'Paramètres du restaurant', admin: true, chef: false },
+                { label: 'Exporter les données', admin: true, chef: false },
                 { label: 'Facturation & abonnement', admin: true, chef: false },
               ].map((perm, i) => (
                 <tr key={i} className="hover:bg-[#F9FAFB] dark:hover:bg-mono-50 transition-colors">
@@ -791,7 +791,7 @@ export default function UserManagement() {
                 </div>
                 <div className="text-center">
                   <p className="text-sm font-semibold text-mono-100 dark:text-white">Chef de cuisine</p>
-                  <p className="text-xs text-[#6B7280] dark:text-mono-500 mt-0.5">Acces recettes et ingredients</p>
+                  <p className="text-xs text-[#6B7280] dark:text-mono-500 mt-0.5">Accès recettes et ingrédients</p>
                 </div>
               </button>
               <button
@@ -808,7 +808,7 @@ export default function UserManagement() {
                 </div>
                 <div className="text-center">
                   <p className="text-sm font-semibold text-mono-100 dark:text-white">Administrateur</p>
-                  <p className="text-xs text-[#6B7280] dark:text-mono-500 mt-0.5">Acces complet au systeme</p>
+                  <p className="text-xs text-[#6B7280] dark:text-mono-500 mt-0.5">Accès complet au système</p>
                 </div>
               </button>
             </div>
@@ -825,7 +825,7 @@ export default function UserManagement() {
               type="submit"
               className="px-5 py-2.5 rounded-xl text-sm font-medium bg-mono-100 dark:bg-white text-white dark:text-mono-100 hover:bg-[#333333] dark:hover:bg-mono-900 transition-colors"
             >
-              Creer le compte
+              Créer le compte
             </button>
           </div>
         </form>

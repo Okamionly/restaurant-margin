@@ -67,15 +67,15 @@ const INTEGRATIONS: Integration[] = [
     id: 'stripe',
     name: 'Stripe',
     description: 'Paiements en ligne, abonnements et facturation automatique',
-    features: ['Paiements par carte', 'Abonnements recurrents', 'Factures automatiques', 'Tableau de bord financier'],
+    features: ['Paiements par carte', 'Abonnements récurrents', 'Factures automatiques', 'Tableau de bord financier'],
     icon: CreditCard,
     iconColor: 'text-violet-600 dark:text-violet-400',
     iconBg: 'bg-violet-100 dark:bg-violet-900/30',
     status: 'available',
     category: 'payments',
     setupSteps: [
-      'Creez un compte Stripe sur stripe.com',
-      'Recuperez votre cle API depuis le Dashboard',
+      'Créez un compte Stripe sur stripe.com',
+      'Récupérez votre clé API depuis le Dashboard',
       'Collez la cle dans le champ ci-dessous',
       'Testez la connexion avec un paiement test',
     ],
@@ -83,8 +83,8 @@ const INTEGRATIONS: Integration[] = [
   {
     id: 'bluetooth',
     name: 'Balance Bluetooth',
-    description: 'Connectez votre balance pour peser les ingredients en temps reel',
-    features: ['Pesee en direct', 'Calibration automatique', 'Historique des pesees', 'Alerte de deviation'],
+    description: 'Connectez votre balance pour peser les ingrédients en temps réel',
+    features: ['Pesée en direct', 'Calibration automatique', 'Historique des pesées', 'Alerte de déviation'],
     icon: Bluetooth,
     iconColor: 'text-blue-600 dark:text-blue-400',
     iconBg: 'bg-blue-100 dark:bg-blue-900/30',
@@ -93,25 +93,25 @@ const INTEGRATIONS: Integration[] = [
     setupSteps: [
       'Activez le Bluetooth sur votre tablette',
       'Allumez la balance et mettez-la en mode appairage',
-      'Selectionnez la balance dans la liste des appareils',
-      'Verifiez la connexion avec un test de pesee',
+      'Sélectionnez la balance dans la liste des appareils',
+      'Vérifiez la connexion avec un test de pesée',
     ],
   },
   {
     id: 'ga4',
     name: 'Google Analytics 4',
     description: 'Suivez le comportement utilisateur et les conversions',
-    features: ['Trafic en temps reel', 'Entonnoir de conversion', 'Segments d\'audience', 'Rapports personnalises'],
+    features: ['Trafic en temps réel', 'Entonnoir de conversion', 'Segments d\'audience', 'Rapports personnalisés'],
     icon: BarChart3,
     iconColor: 'text-orange-600 dark:text-orange-400',
     iconBg: 'bg-orange-100 dark:bg-orange-900/30',
     status: 'available',
     category: 'analytics',
     setupSteps: [
-      'Connectez-vous a Google Analytics',
-      'Creez une propriete GA4 pour RestauMargin',
+      'Connectez-vous à Google Analytics',
+      'Créez une propriété GA4 pour RestauMargin',
       'Copiez l\'ID de mesure (G-XXXXXXXXXX)',
-      'Collez-le dans les parametres ci-dessous',
+      'Collez-le dans les paramètres ci-dessous',
     ],
   },
   // Carte "Crisp" retiree le 2026-09-24 avec le widget. Elle etait annoncee en
@@ -131,24 +131,24 @@ const INTEGRATIONS: Integration[] = [
     category: 'communication',
     setupSteps: [
       'Inscrivez-vous sur resend.com',
-      'Verifiez votre domaine d\'envoi',
-      'Generez une cle API',
-      'Ajoutez la cle dans RestauMargin',
+      'Vérifiez votre domaine d\'envoi',
+      'Générez une clé API',
+      'Ajoutez la clé dans RestauMargin',
     ],
   },
   {
     id: 'whatsapp',
     name: 'WhatsApp Business',
-    description: 'Notifications clients et alertes equipe via WhatsApp',
-    features: ['Notifications de commande', 'Alertes stock bas', 'Messages automatiques', 'Groupes d\'equipe'],
+    description: 'Notifications clients et alertes équipe via WhatsApp',
+    features: ['Notifications de commande', 'Alertes stock bas', 'Messages automatiques', 'Groupes d\'équipe'],
     icon: MessageSquare,
     iconColor: 'text-green-600 dark:text-green-400',
     iconBg: 'bg-green-100 dark:bg-green-900/30',
     status: 'coming_soon',
     category: 'communication',
     setupSteps: [
-      'Creez un compte WhatsApp Business API',
-      'Configurez un numero de telephone dedie',
+      'Créez un compte WhatsApp Business API',
+      'Configurez un numéro de téléphone dédié',
       'Obtenez le token d\'acces permanent',
       'Ajoutez le token dans RestauMargin',
     ],
@@ -156,18 +156,18 @@ const INTEGRATIONS: Integration[] = [
   {
     id: 'excel',
     name: 'Export Excel',
-    description: 'Exportez vos donnees en Excel / CSV pour votre comptable',
-    features: ['Export en un clic', 'Templates personnalises', 'Planification automatique', 'Compatible Google Sheets'],
+    description: 'Exportez vos données en Excel / CSV pour votre comptable',
+    features: ['Export en un clic', 'Templates personnalisés', 'Planification automatique', 'Compatible Google Sheets'],
     icon: FileSpreadsheet,
     iconColor: 'text-emerald-600 dark:text-emerald-400',
     iconBg: 'bg-emerald-100 dark:bg-emerald-900/30',
     status: 'available',
     category: 'tools',
     setupSteps: [
-      'Selectionnez les donnees a exporter',
+      'Sélectionnez les données à exporter',
       'Choisissez le format (Excel ou CSV)',
       'Configurez un planning d\'export automatique',
-      'Definissez les destinataires par email',
+      'Définissez les destinataires par email',
     ],
   },
 ];
@@ -195,7 +195,7 @@ function saveApiKeys(keys: ApiKeyEntry[]) {
 
 const STATUS_CONFIG: Record<IntegrationStatus, { label: string; badge: string; dot: string }> = {
   connected: {
-    label: 'Connecte',
+    label: 'Connectée',
     badge: 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400',
     dot: 'bg-emerald-500',
   },
@@ -205,7 +205,7 @@ const STATUS_CONFIG: Record<IntegrationStatus, { label: string; badge: string; d
     dot: 'bg-blue-500',
   },
   coming_soon: {
-    label: 'Bientot',
+    label: 'Bientôt',
     badge: 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400',
     dot: 'bg-amber-500',
   },
@@ -235,7 +235,7 @@ export default function Integrations() {
         return {
           ...integ,
           status: saved,
-          lastSync: saved === 'connected' ? 'Connecte manuellement' : undefined,
+          lastSync: saved === 'connected' ? 'Connectée manuellement' : undefined,
           uptime: saved === 'connected' ? 99.9 : undefined,
           requestsToday: saved === 'connected' ? 0 : undefined,
         };
@@ -271,7 +271,7 @@ export default function Integrations() {
 
   const copyApiKey = (key: string) => {
     navigator.clipboard.writeText(key);
-    showToast('Cle API copiee dans le presse-papiers', 'success');
+    showToast('Clé API copiée dans le presse-papiers', 'success');
   };
 
   const regenerateApiKey = (keyId: string) => {
@@ -284,13 +284,13 @@ export default function Integrations() {
     const updated = apiKeys.map(k => k.id === keyId ? { ...k, key: newKey, created: new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) } : k);
     setApiKeys(updated);
     saveApiKeys(updated);
-    showToast('Nouvelle cle API generee avec succes', 'success');
+    showToast('Nouvelle clé API générée avec succès', 'success');
   };
 
   const createApiKey = () => {
     const newKey: ApiKeyEntry = {
       id: `key_${Date.now()}`,
-      name: `Cle API ${apiKeys.length + 1}`,
+      name: `Clé API ${apiKeys.length + 1}`,
       key: `rm_live_sk_${Array.from({ length: 40 }, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('')}`,
       created: new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }),
       lastUsed: '-',
@@ -299,14 +299,14 @@ export default function Integrations() {
     const updated = [...apiKeys, newKey];
     setApiKeys(updated);
     saveApiKeys(updated);
-    showToast('Nouvelle cle API creee', 'success');
+    showToast('Nouvelle clé API créée', 'success');
   };
 
   const deleteApiKey = (keyId: string) => {
     const updated = apiKeys.filter(k => k.id !== keyId);
     setApiKeys(updated);
     saveApiKeys(updated);
-    showToast('Cle API supprimee', 'info');
+    showToast('Clé API supprimée', 'info');
   };
 
   // ── Webhook Handlers ──────────────────────────────────────────────────────
@@ -328,18 +328,18 @@ export default function Integrations() {
       showToast('Veuillez saisir une URL avant de tester', 'error');
       return;
     }
-    showToast(`Test envoye a ${wh.url}`, 'info');
+    showToast(`Test envoyé à ${wh.url}`, 'info');
   };
 
   const addWebhook = () => {
     const id = `wh${Date.now()}`;
     setWebhooks(prev => [...prev, { id, name: 'Nouveau webhook', url: '', active: false, lastTriggered: null, events: [] }]);
-    showToast('Webhook ajoute', 'success');
+    showToast('Webhook ajouté', 'success');
   };
 
   const deleteWebhook = (id: string) => {
     setWebhooks(prev => prev.filter(wh => wh.id !== id));
-    showToast('Webhook supprime', 'info');
+    showToast('Webhook supprimé', 'info');
   };
 
   // ── Integration Handlers ──────────────────────────────────────────────────
@@ -356,7 +356,7 @@ export default function Integrations() {
           ? {
               ...i,
               status: newStatus,
-              lastSync: newStatus === 'connected' ? 'A l\'instant' : undefined,
+              lastSync: newStatus === 'connected' ? 'À l\'instant' : undefined,
               uptime: newStatus === 'connected' ? 99.9 : undefined,
               requestsToday: newStatus === 'connected' ? 0 : undefined,
             }
@@ -369,7 +369,7 @@ export default function Integrations() {
       return updated;
     });
     showToast(
-      integ.status === 'connected' ? `${integ.name} deconnecte` : `${integ.name} connecte avec succes`,
+      integ.status === 'connected' ? `${integ.name} déconnecté` : `${integ.name} connecté avec succès`,
       integ.status === 'connected' ? 'info' : 'success'
     );
   };
@@ -395,16 +395,16 @@ export default function Integrations() {
             <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-xl">
               <Plug className="w-6 h-6 text-blue-600 dark:text-blue-400" />
             </div>
-            API & Integrations
+            API & intégrations
           </h1>
           <p className="text-gray-500 dark:text-gray-400 mt-1 text-sm">
-            Connectez RestauMargin a vos outils preferes
+            Connectez RestauMargin à vos outils préférés
           </p>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-xl text-sm">
             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-medium text-emerald-700 dark:text-emerald-400">{connectedCount} connectees</span>
+            <span className="font-medium text-emerald-700 dark:text-emerald-400">{connectedCount} connectée{connectedCount > 1 ? 's' : ''}</span>
           </div>
         </div>
       </div>
@@ -412,16 +412,16 @@ export default function Integrations() {
       {/* ── Integration Health Dashboard ───────────────────────────────────── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: 'Integrations actives', value: `${connectedCount}/${integrations.length}`, icon: Wifi, color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
-          { label: 'Disponibilite moyenne', value: `${avgUptime.toFixed(2)}%`, icon: Activity, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-900/20' },
-          { label: 'Requetes aujourd\'hui', value: integrations.reduce((s, i) => s + (i.requestsToday || 0), 0).toLocaleString(), icon: TrendingUp, color: 'text-violet-600 dark:text-violet-400', bg: 'bg-violet-50 dark:bg-violet-900/20' },
+          { label: 'Intégrations actives', value: `${connectedCount}/${integrations.length}`, icon: Wifi, color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
+          { label: 'Disponibilité moyenne', value: `${avgUptime.toFixed(2)}%`, icon: Activity, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-900/20' },
+          { label: 'Requêtes aujourd\'hui', value: integrations.reduce((s, i) => s + (i.requestsToday || 0), 0).toLocaleString(), icon: TrendingUp, color: 'text-violet-600 dark:text-violet-400', bg: 'bg-violet-50 dark:bg-violet-900/20' },
           { label: 'Webhooks actifs', value: `${webhooks.filter(w => w.active).length}/${webhooks.length}`, icon: Webhook, color: 'text-purple-600 dark:text-purple-400', bg: 'bg-purple-50 dark:bg-purple-900/20' },
         ].map((stat, idx) => (
-          <div key={idx} className="bg-white dark:bg-black border border-gray-200 dark:border-gray-800 rounded-2xl p-4 flex items-center gap-4">
-            <div className={`p-2.5 rounded-xl ${stat.bg}`}>
+          <div key={idx} className="min-w-0 bg-white dark:bg-black border border-gray-200 dark:border-gray-800 rounded-2xl p-4 flex items-center gap-4">
+            <div className={`p-2.5 rounded-xl shrink-0 ${stat.bg}`}>
               <stat.icon className={`w-5 h-5 ${stat.color}`} />
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-xs text-gray-500 dark:text-gray-400">{stat.label}</p>
               <p className="text-lg font-bold text-black dark:text-white">{stat.value}</p>
             </div>
@@ -436,7 +436,7 @@ export default function Integrations() {
             <button
               key={tab.key}
               onClick={() => setActiveCategory(tab.key)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 min-h-[40px] lg:min-h-0 rounded-xl text-sm font-medium transition-all ${
                 activeCategory === tab.key
                   ? 'bg-black dark:bg-white text-white dark:text-black shadow-md'
                   : 'bg-white dark:bg-black border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-600'
@@ -454,7 +454,7 @@ export default function Integrations() {
             placeholder="Rechercher..."
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            className="pl-9 pr-4 py-2 w-full sm:w-56 text-sm border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-black text-black dark:text-white placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+            className="pl-9 pr-4 py-2 min-h-[40px] lg:min-h-0 w-full sm:w-56 text-sm border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-black text-black dark:text-white placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
           />
         </div>
       </div>
@@ -469,21 +469,21 @@ export default function Integrations() {
           return (
             <div
               key={integ.id}
-              className={`bg-white dark:bg-black border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden transition-all hover:shadow-lg hover:border-gray-300 dark:hover:border-gray-700 ${integ.status === 'coming_soon' ? 'opacity-70' : ''}`}
+              className={`min-w-0 bg-white dark:bg-black border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden transition-all hover:shadow-lg hover:border-gray-300 dark:hover:border-gray-700 ${integ.status === 'coming_soon' ? 'opacity-70' : ''}`}
             >
               {/* Card Header */}
               <div className="p-5">
-                <div className="flex items-start justify-between mb-3">
-                  <div className="flex items-center gap-3">
-                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${integ.iconBg}`}>
+                <div className="flex items-start justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center ${integ.iconBg}`}>
                       <Icon className={`w-5 h-5 ${integ.iconColor}`} />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h4 className="font-semibold text-black dark:text-white text-sm">{integ.name}</h4>
                       <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">{integ.description}</p>
                     </div>
                   </div>
-                  <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold rounded-full whitespace-nowrap ${statusConf.badge}`}>
+                  <span className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold rounded-full whitespace-nowrap ${statusConf.badge}`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${statusConf.dot}`} />
                     {statusConf.label}
                   </span>
@@ -500,17 +500,17 @@ export default function Integrations() {
                   {integ.features.length > 2 && (
                     <button
                       onClick={() => setExpandedCard(isExpanded ? null : integ.id)}
-                      className="flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:underline mt-1"
+                      className="flex items-center gap-1 min-h-[40px] lg:min-h-0 text-xs text-blue-600 dark:text-blue-400 hover:underline mt-1"
                     >
                       {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-                      {isExpanded ? 'Moins' : `+${integ.features.length - 2} fonctionnalites`}
+                      {isExpanded ? 'Moins' : `+${integ.features.length - 2} fonctionnalités`}
                     </button>
                   )}
                 </div>
 
                 {/* Health indicators for connected integrations */}
                 {integ.status === 'connected' && (
-                  <div className="flex items-center gap-3 mb-4 p-2.5 bg-gray-50 dark:bg-gray-900/50 rounded-xl">
+                  <div className="flex flex-wrap items-center gap-3 mb-4 p-2.5 bg-gray-50 dark:bg-gray-900/50 rounded-xl">
                     {integ.uptime && (
                       <div className="flex items-center gap-1.5 text-[11px]">
                         <Heart className="w-3 h-3 text-emerald-500" />
@@ -536,7 +536,7 @@ export default function Integrations() {
                 <div className="flex gap-2">
                   {integ.status === 'coming_soon' ? (
                     <button disabled className="flex-1 px-4 py-2.5 text-sm font-medium rounded-xl bg-gray-100 dark:bg-gray-900 text-gray-400 dark:text-gray-600 cursor-not-allowed">
-                      Bientot disponible
+                      Bientôt disponible
                     </button>
                   ) : integ.status === 'connected' ? (
                     <>
@@ -544,12 +544,13 @@ export default function Integrations() {
                         onClick={() => toggleConnection(integ.id)}
                         className="flex-1 px-4 py-2.5 text-sm font-medium rounded-xl border border-red-200 dark:border-red-800/50 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                       >
-                        Deconnecter
+                        Déconnecter
                       </button>
                       <button
                         onClick={() => openSetupWizard(integ.id)}
-                        className="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors"
+                        className="px-3 py-2.5 min-w-[40px] rounded-xl border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors"
                         title="Configurer"
+                        aria-label={`Configurer ${integ.name}`}
                       >
                         <Settings className="w-4 h-4" />
                       </button>
@@ -564,8 +565,9 @@ export default function Integrations() {
                       </button>
                       <button
                         onClick={() => openSetupWizard(integ.id)}
-                        className="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors"
+                        className="px-3 py-2.5 min-w-[40px] rounded-xl border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors"
                         title="Guide d'installation"
+                        aria-label={`Guide d'installation ${integ.name}`}
                       >
                         <ArrowRight className="w-4 h-4" />
                       </button>
@@ -595,12 +597,13 @@ export default function Integrations() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-black dark:text-white">Configurer {integ.name}</h3>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">Etape {wizardStep + 1} sur {integ.setupSteps.length}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Étape {wizardStep + 1} sur {integ.setupSteps.length}</p>
                   </div>
                 </div>
                 <button
                   onClick={closeSetupWizard}
-                  className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-900 text-gray-500 transition-colors"
+                  aria-label="Fermer"
+                  className="p-2 min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-900 text-gray-500 transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -656,14 +659,14 @@ export default function Integrations() {
                 <button
                   onClick={() => setWizardStep(Math.max(0, wizardStep - 1))}
                   disabled={wizardStep === 0}
-                  className="px-4 py-2 text-sm font-medium rounded-xl text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                  className="px-4 py-2 min-h-[40px] text-sm font-medium rounded-xl text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                 >
-                  Precedent
+                  Précédent
                 </button>
                 {wizardStep < integ.setupSteps.length - 1 ? (
                   <button
                     onClick={() => setWizardStep(wizardStep + 1)}
-                    className="px-5 py-2 text-sm font-medium rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+                    className="px-5 py-2 min-h-[40px] text-sm font-medium rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition-colors"
                   >
                     Suivant
                   </button>
@@ -673,7 +676,7 @@ export default function Integrations() {
                       toggleConnection(integ.id);
                       closeSetupWizard();
                     }}
-                    className="px-5 py-2 text-sm font-medium rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-colors flex items-center gap-2"
+                    className="px-5 py-2 min-h-[40px] text-sm font-medium rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-colors flex items-center gap-2"
                   >
                     <Check className="w-4 h-4" /> Terminer
                   </button>
@@ -686,27 +689,27 @@ export default function Integrations() {
 
       {/* ── API Keys Section ───────────────────────────────────────────────── */}
       <section className="bg-white dark:bg-black border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden">
-        <div className="p-5 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-amber-100 dark:bg-amber-900/30 rounded-xl">
+        <div className="p-5 border-b border-gray-200 dark:border-gray-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="p-2 bg-amber-100 dark:bg-amber-900/30 rounded-xl shrink-0">
               <Key className="w-5 h-5 text-amber-600 dark:text-amber-400" />
             </div>
-            <div>
-              <h2 className="font-semibold text-black dark:text-white">Cles API</h2>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Gerez vos cles d'acces a l'API RestauMargin</p>
+            <div className="min-w-0">
+              <h2 className="font-semibold text-black dark:text-white">Clés API</h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Gérez vos clés d'accès à l'API RestauMargin</p>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={createApiKey}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl bg-teal-600 hover:bg-teal-500 text-white transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] lg:min-h-0 text-xs font-medium rounded-xl bg-teal-600 hover:bg-teal-500 text-white transition-colors"
             >
-              <Plus className="w-3.5 h-3.5" /> Creer une cle
+              <Plus className="w-3.5 h-3.5" /> Créer une clé
             </button>
             <a
               href="#"
               onClick={(e) => { e.preventDefault(); showToast('Documentation API ouverte', 'info'); }}
-              className="flex items-center gap-1.5 text-xs text-blue-600 dark:text-blue-400 hover:underline font-medium"
+              className="flex items-center gap-1.5 min-h-[40px] lg:min-h-0 text-xs text-blue-600 dark:text-blue-400 hover:underline font-medium"
             >
               <ExternalLink className="w-3.5 h-3.5" /> Documentation
             </a>
@@ -716,28 +719,28 @@ export default function Integrations() {
         {apiKeys.length === 0 ? (
           <div className="p-10 text-center">
             <Key className="w-10 h-10 text-gray-300 dark:text-gray-600 mx-auto mb-3" />
-            <h3 className="text-sm font-semibold text-black dark:text-white mb-1">Aucune cle API</h3>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">Creez une cle API pour integrer RestauMargin avec vos outils externes.</p>
+            <h3 className="text-sm font-semibold text-black dark:text-white mb-1">Aucune clé API</h3>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">Créez une clé API pour intégrer RestauMargin à vos outils externes.</p>
             <button
               onClick={createApiKey}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-xl bg-teal-600 hover:bg-teal-500 text-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] lg:min-h-0 text-xs font-medium rounded-xl bg-teal-600 hover:bg-teal-500 text-white transition-colors"
             >
-              <Plus className="w-3.5 h-3.5" /> Creer ma premiere cle
+              <Plus className="w-3.5 h-3.5" /> Créer ma première clé
             </button>
           </div>
         ) : (
         <div className="divide-y divide-gray-100 dark:divide-gray-800/50">
           {apiKeys.map(apiKey => (
             <div key={apiKey.id} className="p-5 space-y-3">
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="min-w-0">
                   <h4 className="text-sm font-semibold text-black dark:text-white">{apiKey.name}</h4>
-                  <div className="flex items-center gap-3 mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                    <span>Creee le {apiKey.created}</span>
-                    <span>Derniere utilisation : {apiKey.lastUsed}</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+                    <span>Créée le {apiKey.created}</span>
+                    <span>Dernière utilisation : {apiKey.lastUsed}</span>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {apiKey.scopes.map(scope => (
                     <span key={scope} className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-gray-100 dark:bg-gray-900 text-gray-600 dark:text-gray-400">
                       {scope}
@@ -747,39 +750,40 @@ export default function Integrations() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-2">
-                <div className="flex-1 flex items-center gap-2 px-3 py-2.5 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl font-mono text-xs">
-                  <span className="flex-1 truncate text-gray-600 dark:text-gray-400">
+                <div className="flex-1 min-w-0 flex items-center gap-2 px-3 py-1 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl font-mono text-xs">
+                  <span className="flex-1 min-w-0 truncate text-gray-600 dark:text-gray-400">
                     {visibleKeys[apiKey.id] ? apiKey.key : `${apiKey.key.slice(0, 12)}${'*'.repeat(32)}`}
                   </span>
                   <button
                     onClick={() => toggleKeyVisibility(apiKey.id)}
-                    className="p-1 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 transition-colors"
+                    aria-label={visibleKeys[apiKey.id] ? 'Masquer la clé' : 'Afficher la clé'}
+                    className="shrink-0 w-10 h-10 -mr-2 inline-flex items-center justify-center rounded-lg hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 transition-colors"
                     title={visibleKeys[apiKey.id] ? 'Masquer' : 'Afficher'}
                   >
                     {visibleKeys[apiKey.id] ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <button
                     onClick={() => copyApiKey(apiKey.key)}
-                    className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-2 min-h-[40px] text-xs font-medium rounded-xl border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors"
                   >
                     <Copy className="w-3.5 h-3.5" /> Copier
                   </button>
                   <button
                     onClick={() => regenerateApiKey(apiKey.id)}
-                    className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl transition-colors ${
+                    className={`flex items-center gap-1.5 px-3 py-2 min-h-[40px] text-xs font-medium rounded-xl transition-colors ${
                       confirmRegenerate === apiKey.id
                         ? 'bg-red-600 hover:bg-red-700 text-white'
                         : 'border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900'
                     }`}
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
-                    {confirmRegenerate === apiKey.id ? 'Confirmer ?' : 'Regenerer'}
+                    {confirmRegenerate === apiKey.id ? 'Confirmer ?' : 'Régénérer'}
                   </button>
                   <button
                     onClick={() => deleteApiKey(apiKey.id)}
-                    className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl border border-red-200 dark:border-red-800/40 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-2 min-h-[40px] text-xs font-medium rounded-xl border border-red-200 dark:border-red-800/40 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                   >
                     <X className="w-3.5 h-3.5" /> Supprimer
                   </button>
@@ -794,33 +798,33 @@ export default function Integrations() {
         {apiKeys.length > 0 && (
         <div className="p-5 border-t border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900/20">
 
-          <div className="flex items-center justify-between text-sm mb-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 text-sm mb-2">
             <span className="text-gray-600 dark:text-gray-400">Utilisation ce mois</span>
-            <span className="font-semibold text-black dark:text-white">0 / 10 000 requetes</span>
+            <span className="font-semibold text-black dark:text-white">0 / 10 000 requêtes</span>
           </div>
           <div className="w-full h-2.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
             <div className="h-full bg-blue-600 rounded-full transition-all" style={{ width: '0%' }} />
           </div>
-          <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-1.5">Compteur renouvele chaque mois</p>
+          <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-1.5">Compteur renouvelé chaque mois</p>
         </div>
         )}
       </section>
 
       {/* ── Webhooks Section ────────────────────────────────────────────────── */}
       <section className="bg-white dark:bg-black border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden">
-        <div className="p-5 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-xl">
+        <div className="p-5 border-b border-gray-200 dark:border-gray-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-xl shrink-0">
               <Webhook className="w-5 h-5 text-purple-600 dark:text-purple-400" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h2 className="font-semibold text-black dark:text-white">Webhooks</h2>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Recevez des notifications en temps reel</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Recevez des notifications en temps réel</p>
             </div>
           </div>
           <button
             onClick={addWebhook}
-            className="flex items-center gap-2 px-3.5 py-2 text-sm font-medium rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+            className="flex items-center gap-2 px-3.5 py-2 min-h-[40px] lg:min-h-0 text-sm font-medium rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition-colors"
           >
             <Plus className="w-4 h-4" /> Ajouter
           </button>
@@ -829,8 +833,8 @@ export default function Integrations() {
         <div className="divide-y divide-gray-100 dark:divide-gray-800/50">
           {webhooks.map(wh => (
             <div key={wh.id} className="p-4 sm:p-5">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                <div className="sm:w-44 flex-shrink-0">
+              <div className="flex flex-col md:flex-row md:items-center gap-3 min-w-0">
+                <div className="md:w-44 flex-shrink-0 min-w-0">
                   <div className="flex items-center gap-2">
                     <div className={`w-2 h-2 rounded-full ${wh.active ? 'bg-emerald-500' : 'bg-gray-300 dark:bg-gray-700'}`} />
                     <span className="text-sm font-medium text-black dark:text-white">{wh.name}</span>
@@ -846,24 +850,30 @@ export default function Integrations() {
                   placeholder="https://votre-endpoint.com/webhook"
                   value={wh.url}
                   onChange={e => updateWebhookUrl(wh.id, e.target.value)}
-                  className="flex-1 px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-black text-black dark:text-white placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                  aria-label={`URL du webhook ${wh.name}`}
+                  className="flex-1 min-w-0 w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-black text-black dark:text-white placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
                 />
-                <div className="flex items-center gap-2">
-                  {/* Toggle */}
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  {/* Toggle — zone tactile de 40 px autour de l'interrupteur visuel */}
                   <button
                     onClick={() => toggleWebhook(wh.id)}
-                    className={`relative w-10 h-6 rounded-full transition-colors flex-shrink-0 ${
-                      wh.active ? 'bg-emerald-500' : 'bg-gray-200 dark:bg-gray-800'
-                    }`}
+                    role="switch"
+                    aria-checked={wh.active}
+                    aria-label={`${wh.active ? 'Désactiver' : 'Activer'} le webhook ${wh.name}`}
+                    className="flex-shrink-0 h-10 px-0.5 inline-flex items-center"
                   >
-                    <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-md transition-transform ${
-                      wh.active ? 'translate-x-[18px]' : 'translate-x-0.5'
-                    }`} />
+                    <span className={`relative block w-10 h-6 rounded-full transition-colors ${
+                      wh.active ? 'bg-emerald-500' : 'bg-gray-200 dark:bg-gray-800'
+                    }`}>
+                      <span className={`absolute top-0.5 left-0 w-5 h-5 rounded-full bg-white shadow-md transition-transform ${
+                        wh.active ? 'translate-x-[18px]' : 'translate-x-0.5'
+                      }`} />
+                    </span>
                   </button>
                   {/* Test */}
                   <button
                     onClick={() => testWebhook(wh)}
-                    className="flex items-center gap-1 px-3 py-2 text-xs font-medium rounded-xl border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors"
+                    className="flex items-center gap-1 px-3 py-2 min-h-[40px] text-xs font-medium rounded-xl border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors"
                     title="Tester"
                   >
                     <Send className="w-3.5 h-3.5" /> Test
@@ -871,7 +881,8 @@ export default function Integrations() {
                   {/* Delete */}
                   <button
                     onClick={() => deleteWebhook(wh.id)}
-                    className="p-2 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                    aria-label={`Supprimer le webhook ${wh.name}`}
+                    className="p-2 min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                     title="Supprimer"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -885,10 +896,10 @@ export default function Integrations() {
         {webhooks.length === 0 && (
           <div className="p-8 text-center">
             <Webhook className="w-10 h-10 text-gray-300 dark:text-gray-700 mx-auto mb-3" />
-            <p className="text-sm text-gray-500 dark:text-gray-400">Aucun webhook configure</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Aucun webhook configuré</p>
             <button
               onClick={addWebhook}
-              className="mt-3 text-sm text-blue-600 dark:text-blue-400 hover:underline font-medium"
+              className="mt-3 min-h-[40px] text-sm text-blue-600 dark:text-blue-400 hover:underline font-medium"
             >
               Ajouter votre premier webhook
             </button>
@@ -903,23 +914,23 @@ export default function Integrations() {
             <Shield className="w-4 h-4 text-blue-600 dark:text-blue-400" />
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-black dark:text-white mb-1">Securite des integrations</h4>
+            <h4 className="text-sm font-semibold text-black dark:text-white mb-1">Sécurité des intégrations</h4>
             <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-              Toutes les connexions utilisent le chiffrement TLS 1.3. Les cles API sont hashees et ne sont jamais stockees en clair.
-              Les webhooks sont signes avec HMAC-SHA256 pour verifier leur authenticite.
+              Toutes les connexions utilisent le chiffrement TLS 1.3. Les clés API sont hachées et ne sont jamais stockées en clair.
+              Les webhooks sont signés avec HMAC-SHA256 pour vérifier leur authenticité.
             </p>
             <div className="flex flex-wrap gap-4 mt-3">
               <span className="flex items-center gap-1.5 text-[11px] text-gray-500 dark:text-gray-400">
                 <CheckCircle className="w-3 h-3 text-emerald-500" /> Chiffrement TLS 1.3
               </span>
               <span className="flex items-center gap-1.5 text-[11px] text-gray-500 dark:text-gray-400">
-                <CheckCircle className="w-3 h-3 text-emerald-500" /> Cles hashees (SHA-256)
+                <CheckCircle className="w-3 h-3 text-emerald-500" /> Clés hachées (SHA-256)
               </span>
               <span className="flex items-center gap-1.5 text-[11px] text-gray-500 dark:text-gray-400">
-                <CheckCircle className="w-3 h-3 text-emerald-500" /> Webhooks signes HMAC
+                <CheckCircle className="w-3 h-3 text-emerald-500" /> Webhooks signés HMAC
               </span>
               <span className="flex items-center gap-1.5 text-[11px] text-gray-500 dark:text-gray-400">
-                <CheckCircle className="w-3 h-3 text-emerald-500" /> Conformite RGPD
+                <CheckCircle className="w-3 h-3 text-emerald-500" /> Conformité RGPD
               </span>
             </div>
           </div>

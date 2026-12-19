@@ -8,7 +8,7 @@ import PublicHeader from '../components/public/PublicHeader';
 import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
-   Blog SEO — "Comment reduire le gaspillage alimentaire en restaurant"
+   Blog SEO — "Comment réduire le gaspillage alimentaire en restaurant"
    Mot-cle principal : gaspillage alimentaire restaurant
    ~1 800 mots — mode clair, fond blanc, typo lisible
    ═══════════════════════════════════════════════════════════════ */

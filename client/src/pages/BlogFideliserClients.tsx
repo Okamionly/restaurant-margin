@@ -446,7 +446,7 @@ export default function BlogFideliserClients() {
 
             <h3 className="text-xl font-bold text-mono-100 mb-3 mt-8">L'abonnement mensuel : la révolution 2026</h3>
             <p>
-              Inspiré des modèles Costa Club ou Pret a Manger Coffee Subscription au Royaume-Uni,
+              Inspiré des modèles Costa Club ou Prêt a Manger Coffee Subscription au Royaume-Uni,
               l'abonnement gagne du terrain en France. Le client paye un forfait mensuel (15-25 EUR)
               et bénéficie d'avantages illimités : un café chaque jour, -15 % sur l'addition, un
               accord mets-vins offert par mois, une priorité de réservation.

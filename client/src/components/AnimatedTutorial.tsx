@@ -11,7 +11,7 @@ type TutorialStep = {
 
 const TUTORIALS: Record<string, { title: string; steps: TutorialStep[] }> = {
   'fiche-technique': {
-    title: 'Creer une fiche technique',
+    title: 'Créer une fiche technique',
     steps: [
       {
         label: 'Cliquez sur "Nouvelle recette"',
@@ -38,7 +38,7 @@ const TUTORIALS: Record<string, { title: string; steps: TutorialStep[] }> = {
         ],
       },
       {
-        label: 'Ajoutez les ingredients',
+        label: 'Ajoutez les ingrédients',
         elements: [
           { type: 'modal', x: 40, y: 10, w: 220, h: 180, color: '#fff' },
           { type: 'text', x: 55, y: 22, w: 100, h: 8, text: 'Ingredients', color: '#111' },
@@ -46,7 +46,7 @@ const TUTORIALS: Record<string, { title: string; steps: TutorialStep[] }> = {
           { type: 'card', x: 55, y: 58, w: 190, h: 16, color: '#F9FAFB', text: 'Cepes frais — 0.150 kg — 4.50 EUR', animate: 'slideRight', delay: 400 },
           { type: 'card', x: 55, y: 78, w: 190, h: 16, color: '#F9FAFB', text: 'Parmesan — 0.050 kg — 0.90 EUR', animate: 'slideRight', delay: 800 },
           { type: 'card', x: 55, y: 98, w: 190, h: 16, color: '#F9FAFB', text: 'Beurre — 0.030 kg — 0.25 EUR', animate: 'slideRight', delay: 1200 },
-          { type: 'button', x: 55, y: 122, w: 80, h: 14, color: '#0d9488', text: '+ Ingredient', animate: 'pulse' },
+          { type: 'button', x: 55, y: 122, w: 80, h: 14, color: '#0d9488', text: '+ Ingrédient', animate: 'pulse' },
         ],
       },
       {
@@ -57,13 +57,13 @@ const TUTORIALS: Record<string, { title: string; steps: TutorialStep[] }> = {
           { type: 'card', x: 55, y: 40, w: 90, h: 40, color: '#F0FDF4', text: 'Cout: 6.85 EUR' },
           { type: 'card', x: 155, y: 40, w: 90, h: 40, color: '#F0FDF4', text: 'Marge: 63%', animate: 'grow', delay: 500 },
           { type: 'chart-bar', x: 55, y: 90, w: 190, h: 50, animate: 'grow', delay: 800 },
-          { type: 'badge', x: 100, y: 150, w: 100, h: 20, color: '#059669', text: 'Fiche technique creee !', animate: 'slideUp', delay: 1500 },
+          { type: 'badge', x: 100, y: 150, w: 100, h: 20, color: '#059669', text: 'Fiche technique créée !', animate: 'slideUp', delay: 1500 },
         ],
       },
     ],
   },
   'pesee': {
-    title: 'Peser un ingredient',
+    title: 'Peser un ingrédient',
     steps: [
       {
         label: 'Ouvrez la Station Balance',
@@ -74,7 +74,7 @@ const TUTORIALS: Record<string, { title: string; steps: TutorialStep[] }> = {
         ],
       },
       {
-        label: 'Selectionnez un ingredient',
+        label: 'Sélectionnez un ingrédient',
         elements: [
           { type: 'card', x: 10, y: 10, w: 80, h: 180, color: '#0A0A0A' },
           { type: 'input', x: 18, y: 18, w: 64, h: 14, text: 'Rechercher...', color: '#171717' },
@@ -115,7 +115,7 @@ const TUTORIALS: Record<string, { title: string; steps: TutorialStep[] }> = {
         label: 'L\'IA suggere quoi commander',
         elements: [
           { type: 'card', x: 20, y: 10, w: 260, h: 40, color: '#FEF3C7' },
-          { type: 'text', x: 30, y: 18, w: 200, h: 8, text: '3 ingredients a commander', color: '#92400E' },
+          { type: 'text', x: 30, y: 18, w: 200, h: 8, text: '3 ingrédients a commander', color: '#92400E' },
           { type: 'card', x: 20, y: 60, w: 260, h: 24, color: '#FFF', text: 'Tomates — 5 kg — Metro — Urgent' },
           { type: 'card', x: 20, y: 90, w: 260, h: 24, color: '#FFF', text: 'Poulet — 10 kg — Brake — Normal', animate: 'slideRight', delay: 400 },
           { type: 'card', x: 20, y: 120, w: 260, h: 24, color: '#FFF', text: 'Creme — 3 L — Transgourmet', animate: 'slideRight', delay: 800 },
@@ -319,7 +319,7 @@ export default function AnimatedTutorial({ tutorialId, onClose }: Props) {
             disabled={stepIdx === 0}
             className="text-xs font-medium text-[#9CA3AF] hover:text-mono-100 dark:hover:text-white disabled:opacity-30 transition-colors"
           >
-            Precedent
+            Précédent
           </button>
           <div className="flex gap-1.5">
             {tutorial.steps.map((_, i) => (

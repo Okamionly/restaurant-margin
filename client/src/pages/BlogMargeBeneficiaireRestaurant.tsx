@@ -25,7 +25,7 @@ import PublicHeader from '../components/public/PublicHeader';
 import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
-   Blog SEO — "Marge benefice restaurant : quel est l'ideal 2026 ?"
+   Blog SEO — "Marge bénéfice restaurant : quel est l'ideal 2026 ?"
    Ciblage PAA (People Also Ask) : 4 questions Google exactes
    ~3 200 mots — W&B teal-600
    ═══════════════════════════════════════════════════════════════ */

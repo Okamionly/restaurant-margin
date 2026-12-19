@@ -1283,35 +1283,35 @@ export default function Suppliers() {
         <div className="flex gap-1 bg-mono-950 dark:bg-mono-50 rounded-lg p-1 w-full sm:w-fit overflow-x-auto">
           <button
             onClick={() => setActiveTab('mes-fournisseurs')}
-            className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+            className={`min-h-[44px] flex-1 sm:flex-none shrink-0 inline-flex items-center justify-center whitespace-nowrap px-3 sm:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
               activeTab === 'mes-fournisseurs'
                 ? 'bg-white dark:bg-[#171717] text-mono-100 dark:text-white shadow-sm'
                 : 'text-[#9CA3AF] dark:text-mono-500 hover:text-[#374151] dark:hover:text-mono-700'
             }`}
           >
-            <Truck className="w-4 h-4 inline-block mr-1.5 -mt-0.5" />
+            <Truck aria-hidden="true" className="w-4 h-4 hidden sm:inline-block mr-1.5 -mt-0.5" />
             {t('suppliers.mySuppliers')}
           </button>
           <button
             onClick={() => setActiveTab('annuaire')}
-            className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+            className={`min-h-[44px] flex-1 sm:flex-none shrink-0 inline-flex items-center justify-center whitespace-nowrap px-3 sm:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
               activeTab === 'annuaire'
                 ? 'bg-white dark:bg-[#171717] text-mono-100 dark:text-white shadow-sm'
                 : 'text-[#9CA3AF] dark:text-mono-500 hover:text-[#374151] dark:hover:text-mono-700'
             }`}
           >
-            <Globe className="w-4 h-4 inline-block mr-1.5 -mt-0.5" />
+            <Globe aria-hidden="true" className="w-4 h-4 hidden sm:inline-block mr-1.5 -mt-0.5" />
             {t('suppliers.directory')}
           </button>
           <button
             onClick={() => setActiveTab('comparateur')}
-            className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+            className={`min-h-[44px] flex-1 sm:flex-none shrink-0 inline-flex items-center justify-center whitespace-nowrap px-3 sm:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
               activeTab === 'comparateur'
                 ? 'bg-white dark:bg-[#171717] text-mono-100 dark:text-white shadow-sm'
                 : 'text-[#9CA3AF] dark:text-mono-500 hover:text-[#374151] dark:hover:text-mono-700'
             }`}
           >
-            <Scale className="w-4 h-4 inline-block mr-1.5 -mt-0.5" />
+            <Scale aria-hidden="true" className="w-4 h-4 hidden sm:inline-block mr-1.5 -mt-0.5" />
             Comparateur
             {comparatorData.length > 0 && (
               <span className="ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
@@ -1329,8 +1329,8 @@ export default function Suppliers() {
         <>
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
-            <h2 className="text-xl sm:text-2xl font-bold font-satoshi text-mono-100 dark:text-white">{t('suppliers.title')}</h2>
-            <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-bold font-satoshi text-mono-100 dark:text-white shrink-0">{t('suppliers.title')}</h2>
+            <div className="flex flex-wrap items-center gap-2 min-w-0 sm:justify-end">
               {/* Export CSV button */}
               {suppliers.length > 0 && (
                 <button
@@ -1362,7 +1362,7 @@ export default function Suppliers() {
                 {showQuickAdd && (
                   <>
                   <div className="fixed inset-0 z-40" onClick={() => setShowQuickAdd(false)} />
-                  <div className="absolute right-0 mt-1 w-64 bg-white dark:bg-mono-50 rounded-lg shadow-lg border dark:border-mono-200 z-50 py-1">
+                  <div className="absolute left-0 sm:left-auto sm:right-0 mt-1 w-64 max-w-[calc(100vw-2rem)] bg-white dark:bg-mono-50 rounded-lg shadow-lg border dark:border-mono-200 z-50 py-1">
                     <div className="px-3 py-2 text-xs font-medium text-[#9CA3AF] dark:text-mono-700 uppercase tracking-wider">{t('suppliers.commonSuppliers')}</div>
                     {QUICK_ADD_TEMPLATES.map((tpl) => (
                       <button
@@ -1425,10 +1425,10 @@ export default function Suppliers() {
           {/* ── Smart Reorder Suggestions ─────────────────────────────── */}
           {reorderSuggestions.length > 0 && (
             <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-4 sm:p-5 mb-4 sm:mb-6">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-bold text-mono-100 dark:text-white flex items-center gap-2">
-                  <RefreshCw className="w-4 h-4 text-amber-500" />
-                  Ingredients a commander
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <h3 className="text-sm font-bold text-mono-100 dark:text-white flex items-center gap-2 min-w-0">
+                  <RefreshCw className="w-4 h-4 text-amber-500 shrink-0" />
+                  Ingrédients à commander
                 </h3>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 font-bold">
                   {reorderSuggestions.length} article{reorderSuggestions.length > 1 ? 's' : ''}
@@ -1441,7 +1441,7 @@ export default function Suppliers() {
                     medium: 'border-l-4 border-l-amber-500 bg-amber-50 dark:bg-amber-950/20',
                     low: 'border-l-4 border-l-blue-500 bg-blue-50 dark:bg-blue-950/20',
                   };
-                  const urgencyLabel = { high: 'Urgent', medium: 'Bientot', low: 'Prevoir' };
+                  const urgencyLabel = { high: 'Urgent', medium: 'Bientôt', low: 'Prévoir' };
                   const urgencyColor = { high: 'text-red-600 dark:text-red-400', medium: 'text-amber-600 dark:text-amber-400', low: 'text-blue-600 dark:text-blue-400' };
                   return (
                     <div key={i} className={`rounded-xl p-3 ${urgencyStyles[item.urgency]}`}>
@@ -1461,8 +1461,9 @@ export default function Suppliers() {
                             const msg = encodeURIComponent(`Bonjour, je souhaite commander ${item.ingredient.name}. Merci.`);
                             if (cleanPhone) window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank');
                           }}
-                          className="p-1 rounded-md hover:bg-white/60 dark:hover:bg-white/10 transition"
+                          className="p-1 -m-2 lg:m-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center rounded-md hover:bg-white/60 dark:hover:bg-white/10 transition"
                           title="Commander via WhatsApp"
+                          aria-label={`Commander ${item.ingredient.name} via WhatsApp`}
                         >
                           <MessageCircle className="w-3 h-3 text-[#25D366]" />
                         </button>
@@ -1477,10 +1478,10 @@ export default function Suppliers() {
           {/* ── Monthly Spend Chart ───────────────────────────────────── */}
           {monthlySpendData.items.length > 0 && (
             <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-4 sm:p-5 mb-4 sm:mb-6">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-bold text-mono-100 dark:text-white flex items-center gap-2">
-                  <BarChart3 className="w-4 h-4 text-purple-500" />
-                  Depenses mensuelles par fournisseur
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
+                <h3 className="text-sm font-bold text-mono-100 dark:text-white flex items-center gap-2 min-w-0">
+                  <BarChart3 className="w-4 h-4 text-purple-500 shrink-0" />
+                  Dépenses mensuelles par fournisseur
                 </h3>
                 <span className="text-xs font-bold text-mono-100 dark:text-white">
                   Total: {formatCurrency(monthlySpendData.total)}
@@ -1492,22 +1493,22 @@ export default function Suppliers() {
 
           {/* Comparer les prix bar */}
           {compareSupplierIds.size > 0 && (
-            <div className="bg-mono-1000 dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-lg p-3 mb-4 flex items-center justify-between">
+            <div className="bg-mono-1000 dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-lg p-3 mb-4 flex flex-wrap items-center justify-between gap-2">
               <span className="text-sm text-mono-100 dark:text-white">
                 <ArrowRightLeft className="w-4 h-4 inline mr-1.5 -mt-0.5" />
                 {compareSupplierIds.size} {t('suppliers.suppliersSelected')}
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => setCompareSupplierIds(new Set())}
-                  className="text-xs px-3 py-1.5 rounded border border-[#D1D5DB] dark:border-[#333] text-mono-100 dark:text-white hover:bg-mono-1000 dark:hover:bg-[#171717]"
+                  className="text-xs px-3 py-1.5 min-h-[40px] lg:min-h-0 rounded border border-[#D1D5DB] dark:border-[#333] text-mono-100 dark:text-white hover:bg-mono-1000 dark:hover:bg-[#171717]"
                 >
                   {t('suppliers.deselectAll')}
                 </button>
                 <button
                   onClick={() => setShowSupplierCompare(true)}
                   disabled={compareSupplierIds.size < 2}
-                  className="flex items-center gap-1.5 text-xs px-4 py-1.5 rounded-lg bg-mono-100 dark:bg-white hover:bg-[#333] dark:hover:bg-[#E5E5E5] text-white dark:text-black font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center gap-1.5 text-xs px-4 py-1.5 min-h-[40px] lg:min-h-0 rounded-lg bg-mono-100 dark:bg-white hover:bg-[#333] dark:hover:bg-[#E5E5E5] text-white dark:text-black font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <BarChart3 className="w-3.5 h-3.5" />
                   {t('suppliers.comparePrices')}
@@ -1631,14 +1632,16 @@ export default function Suppliers() {
             <div className="flex items-center gap-1 bg-mono-950 dark:bg-mono-50 rounded-lg p-0.5">
               <button
                 onClick={() => setViewMode('list')}
-                className={`p-1.5 rounded-md transition-colors ${viewMode === 'list' ? 'bg-white dark:bg-[#171717] shadow-sm text-mono-100 dark:text-white' : 'text-[#9CA3AF] dark:text-mono-500 hover:text-[#374151] dark:hover:text-mono-700'}`}
+                aria-label="Vue liste"
+                className={`p-1.5 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center rounded-md transition-colors ${viewMode === 'list' ? 'bg-white dark:bg-[#171717] shadow-sm text-mono-100 dark:text-white' : 'text-[#9CA3AF] dark:text-mono-500 hover:text-[#374151] dark:hover:text-mono-700'}`}
                 title="Vue liste"
               >
                 <List className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setViewMode('grid')}
-                className={`p-1.5 rounded-md transition-colors ${viewMode === 'grid' ? 'bg-white dark:bg-[#171717] shadow-sm text-mono-100 dark:text-white' : 'text-[#9CA3AF] dark:text-mono-500 hover:text-[#374151] dark:hover:text-mono-700'}`}
+                aria-label="Vue grille"
+                className={`p-1.5 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center rounded-md transition-colors ${viewMode === 'grid' ? 'bg-white dark:bg-[#171717] shadow-sm text-mono-100 dark:text-white' : 'text-[#9CA3AF] dark:text-mono-500 hover:text-[#374151] dark:hover:text-mono-700'}`}
                 title="Vue grille"
               >
                 <LayoutGrid className="w-4 h-4" />
@@ -1686,9 +1689,9 @@ export default function Suppliers() {
                           <span className="text-xs font-bold text-mono-100 dark:text-white">{starData.overall.toFixed(1)}</span>
                         </div>
                         <div className="flex flex-wrap gap-1">
-                          <ScoreBadge score={starData.reliability} label="Fiabilite" />
+                          <ScoreBadge score={starData.reliability} label="Fiabilité" />
                           <ScoreBadge score={starData.price} label="Prix" />
-                          <ScoreBadge score={starData.quality} label="Qualite" />
+                          <ScoreBadge score={starData.quality} label="Qualité" />
                         </div>
                       </div>
                     )}
@@ -2599,7 +2602,7 @@ export default function Suppliers() {
                   <option value="national">{t('suppliers.typeNational')}</option>
                 </select>
               </div>
-              <label className="flex items-center gap-2 px-3 py-2 rounded-lg bg-mono-1000 dark:bg-mono-200 cursor-pointer select-none">
+              <label className="flex items-center gap-2 px-3 py-2 min-h-[40px] min-w-0 rounded-lg bg-mono-1000 dark:bg-mono-200 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={deliveryOnly}
@@ -2625,10 +2628,10 @@ export default function Suppliers() {
                 return (
                   <div
                     key={supplier.name}
-                    className="bg-white dark:bg-mono-50 rounded-lg shadow hover:shadow-md transition-shadow p-5 flex flex-col"
+                    className="min-w-0 bg-white dark:bg-mono-50 rounded-lg shadow hover:shadow-md transition-shadow p-5 flex flex-col"
                   >
                     <div className="flex items-start justify-between gap-2 mb-2">
-                      <h3 className="font-semibold text-mono-100 dark:text-white leading-tight">
+                      <h3 className="min-w-0 break-words font-semibold text-mono-100 dark:text-white leading-tight">
                         {supplier.name}
                       </h3>
                       <span className={`px-2 py-0.5 rounded text-xs font-medium whitespace-nowrap ${tc.bg} ${tc.text}`}>

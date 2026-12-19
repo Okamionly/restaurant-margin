@@ -407,7 +407,7 @@ export default function AdminDashboard() {
           </div>
           <div>
             <h1 className="text-2xl font-bold text-mono-100 dark:text-white font-satoshi">Administration</h1>
-            <p className="text-sm text-[#6B7280] dark:text-mono-500">Panneau de controle RestauMargin</p>
+            <p className="text-sm text-[#6B7280] dark:text-mono-500">Panneau de contrôle RestauMargin</p>
           </div>
         </div>
         <button
@@ -852,7 +852,7 @@ export default function AdminDashboard() {
                   className="px-3 py-2.5 bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-lg text-sm text-mono-100 dark:text-white"
                 >
                   <option value="">Tous les types</option>
-                  <option value="ingredient">Ingredients</option>
+                  <option value="ingredient">Ingrédients</option>
                   <option value="recipe">Recettes</option>
                   <option value="supplier">Fournisseurs</option>
                   <option value="inventory">Inventaire</option>
@@ -893,7 +893,7 @@ export default function AdminDashboard() {
                         </tr>
                       ))}
                       {activity.length === 0 && (
-                        <tr><td colSpan={6} className="px-4 py-8 text-center text-[#9CA3AF] dark:text-mono-400">Aucune activite enregistree</td></tr>
+                        <tr><td colSpan={6} className="px-4 py-8 text-center text-[#9CA3AF] dark:text-mono-400">Aucune activité enregistrée</td></tr>
                       )}
                     </tbody>
                   </table>

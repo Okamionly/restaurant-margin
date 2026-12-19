@@ -700,7 +700,7 @@ function KanbanColumn({ status, rfqs, onDelete, onStatusChange, onAward }: {
   const Icon = cfg.icon;
 
   return (
-    <div className="flex-1 min-w-[280px]">
+    <div className="min-w-0">
       {/* Column header */}
       <div className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border mb-3 ${cfg.bgColor}`}>
         <Icon className={`w-4 h-4 ${cfg.color}`} />
@@ -728,10 +728,11 @@ function KanbanColumn({ status, rfqs, onDelete, onStatusChange, onAward }: {
                 className="bg-white dark:bg-black border border-mono-900 dark:border-mono-200 rounded-xl p-3.5 hover:border-[#D1D5DB] dark:hover:border-[#333] transition-all cursor-pointer group"
               >
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <p className="font-semibold text-mono-100 dark:text-white text-sm truncate">{rfq.title}</p>
+                  <p className="font-semibold text-mono-100 dark:text-white text-sm truncate min-w-0">{rfq.title}</p>
                   <button
                     onClick={() => onDelete(rfq.id)}
-                    className="p-1 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-red-50 dark:hover:bg-red-950/20 text-[#D1D5DB] dark:text-mono-400 hover:text-red-500 transition-all"
+                    aria-label="Supprimer l'appel d'offres"
+                    className="-m-2 w-10 h-10 shrink-0 flex items-center justify-center rounded-lg lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100 hover:bg-red-50 dark:hover:bg-red-950/20 text-[#D1D5DB] dark:text-mono-400 hover:text-red-500 transition-all"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -991,7 +992,7 @@ export default function RFQPage() {
                   <button
                     key={f}
                     onClick={() => setFilterStatus(f)}
-                    className={`px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all ${
+                    className={`min-h-[40px] px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all ${
                       filterStatus === f
                         ? 'bg-mono-100 dark:bg-white text-white dark:text-black shadow-sm'
                         : 'bg-[#F9FAFB] dark:bg-mono-50 border border-mono-900 dark:border-mono-200 text-[#6B7280] dark:text-mono-700 hover:border-[#D1D5DB] dark:hover:border-[#333]'
@@ -1009,7 +1010,7 @@ export default function RFQPage() {
           <div className="flex items-center gap-1 bg-mono-950 dark:bg-[#171717] rounded-xl p-0.5 ml-auto">
             <button
               onClick={() => setViewMode('kanban')}
-              className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all ${
+              className={`min-h-[40px] px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all ${
                 viewMode === 'kanban' ? 'bg-white dark:bg-mono-300 shadow-sm text-mono-100 dark:text-white' : 'text-[#9CA3AF] dark:text-mono-500'
               }`}
             >
@@ -1017,7 +1018,7 @@ export default function RFQPage() {
             </button>
             <button
               onClick={() => setViewMode('list')}
-              className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all ${
+              className={`min-h-[40px] px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all ${
                 viewMode === 'list' ? 'bg-white dark:bg-mono-300 shadow-sm text-mono-100 dark:text-white' : 'text-[#9CA3AF] dark:text-mono-500'
               }`}
             >
@@ -1029,7 +1030,7 @@ export default function RFQPage() {
         {/* Content */}
         {viewMode === 'kanban' ? (
           /* ── Kanban Board ──────────────────────────────────────────────── */
-          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 pb-4">
             {STATUS_ORDER.map(status => (
               <KanbanColumn
                 key={status}

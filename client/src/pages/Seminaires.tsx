@@ -472,12 +472,12 @@ export default function Seminaires() {
             Gérez vos événements, devis et réservations de groupe
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full sm:w-auto">
           {/* View toggle */}
-          <div className="flex bg-mono-950 dark:bg-[#171717] rounded-lg p-0.5">
+          <div className="grid grid-cols-3 sm:flex bg-mono-950 dark:bg-[#171717] rounded-lg p-0.5">
             <button
               onClick={() => setViewMode('kanban')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+              className={`flex items-center justify-center gap-1.5 min-h-[40px] px-2 sm:px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
                 viewMode === 'kanban' ? 'bg-white dark:bg-mono-50 text-mono-100 dark:text-white shadow-sm' : 'text-[#9CA3AF] dark:text-mono-500'
               }`}
             >
@@ -485,7 +485,7 @@ export default function Seminaires() {
             </button>
             <button
               onClick={() => setViewMode('calendar')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+              className={`flex items-center justify-center gap-1.5 min-h-[40px] px-2 sm:px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
                 viewMode === 'calendar' ? 'bg-white dark:bg-mono-50 text-mono-100 dark:text-white shadow-sm' : 'text-[#9CA3AF] dark:text-mono-500'
               }`}
             >
@@ -493,7 +493,7 @@ export default function Seminaires() {
             </button>
             <button
               onClick={() => setViewMode('analytics')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+              className={`flex items-center justify-center gap-1.5 min-h-[40px] px-2 sm:px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
                 viewMode === 'analytics' ? 'bg-white dark:bg-mono-50 text-mono-100 dark:text-white shadow-sm' : 'text-[#9CA3AF] dark:text-mono-500'
               }`}
             >
@@ -502,7 +502,7 @@ export default function Seminaires() {
           </div>
           <button
             onClick={() => { setForm(emptyForm); setShowNewModal(true); }}
-            className="flex items-center gap-2 px-4 py-2 bg-mono-100 dark:bg-white hover:bg-[#333] dark:hover:bg-[#E5E5E5] text-white rounded-lg text-sm font-semibold transition-colors shadow-sm"
+            className="flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 bg-mono-100 dark:bg-white hover:bg-[#333] dark:hover:bg-[#E5E5E5] text-white dark:text-black rounded-lg text-sm font-semibold transition-colors shadow-sm"
           >
             <Plus className="w-4 h-4" /> Nouvel événement
           </button>
@@ -577,12 +577,12 @@ export default function Seminaires() {
 
       {/* ═══════════ KANBAN VIEW ═══════════ */}
       {viewMode === 'kanban' && (
-        <div className="flex gap-4 overflow-x-auto pb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 pb-4">
           {STATUS_COLUMNS.map(status => {
             const col = STATUS_COLORS[status] || STATUS_COLORS['Demande'];
             const columnEvents = filtered.filter(e => e.status === status);
             return (
-              <div key={status} className="flex-shrink-0 w-72">
+              <div key={status} className="min-w-0">
                 {/* Column header */}
                 <div className={`flex items-center gap-2 px-3 py-2 rounded-t-xl border ${col.border} ${col.bg}`}>
                   <div className={`w-2.5 h-2.5 rounded-full ${col.dot}`} />
@@ -626,12 +626,13 @@ export default function Seminaires() {
                       <div className="flex items-center justify-between mt-2">
                         <span className="text-sm font-bold text-mono-100 dark:text-white dark:text-white">{formatEuro(ev.totalEstime)}</span>
                         {/* Move arrows */}
-                        <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div className="flex gap-1 lg:opacity-0 lg:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
                           {STATUS_COLUMNS.indexOf(ev.status) > 0 && (
                             <button
                               onClick={e2 => { e2.stopPropagation(); moveEvent(ev.id, 'prev'); }}
-                              className="p-1 rounded hover:bg-mono-950 dark:hover:bg-[#171717] dark:hover:bg-[#171717]"
+                              className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717]"
                               title="Reculer"
+                              aria-label="Reculer à l'étape précédente"
                             >
                               <ChevronLeft className="w-3.5 h-3.5" />
                             </button>
@@ -639,8 +640,9 @@ export default function Seminaires() {
                           {STATUS_COLUMNS.indexOf(ev.status) < STATUS_COLUMNS.length - 1 && (
                             <button
                               onClick={e2 => { e2.stopPropagation(); moveEvent(ev.id, 'next'); }}
-                              className="p-1 rounded hover:bg-mono-950 dark:hover:bg-[#171717] dark:hover:bg-[#171717]"
+                              className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717]"
                               title="Avancer"
+                              aria-label="Avancer à l'étape suivante"
                             >
                               <ArrowRight className="w-3.5 h-3.5" />
                             </button>
@@ -660,12 +662,12 @@ export default function Seminaires() {
       {viewMode === 'calendar' && (
         <div className="bg-white dark:bg-mono-50 rounded-xl border border-mono-900 dark:border-mono-200 overflow-hidden">
           {/* Month nav */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-mono-900 dark:border-mono-200">
-            <button onClick={prevMonth} className="p-2 rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] dark:hover:bg-[#171717] transition-colors">
+          <div className="flex items-center justify-between px-3 sm:px-6 py-3 sm:py-4 border-b border-mono-900 dark:border-mono-200">
+            <button onClick={prevMonth} aria-label="Mois précédent" className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] dark:hover:bg-[#171717] transition-colors">
               <ChevronLeft className="w-5 h-5 text-[#6B7280] dark:text-mono-700" />
             </button>
             <h2 className="text-lg font-bold text-mono-100 dark:text-white dark:text-white capitalize">{monthLabel}</h2>
-            <button onClick={nextMonth} className="p-2 rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] dark:hover:bg-[#171717] transition-colors">
+            <button onClick={nextMonth} aria-label="Mois suivant" className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] dark:hover:bg-[#171717] transition-colors">
               <ChevronRight className="w-5 h-5 text-[#6B7280] dark:text-mono-700" />
             </button>
           </div>
@@ -679,7 +681,7 @@ export default function Seminaires() {
           <div className="grid grid-cols-7">
             {/* Empty cells before first day */}
             {Array.from({ length: firstDay }).map((_, i) => (
-              <div key={`e${i}`} className="min-h-[100px] border-b border-r border-mono-900 dark:border-mono-200/50" />
+              <div key={`e${i}`} className="min-w-0 min-h-[72px] sm:min-h-[100px] border-b border-r border-mono-900 dark:border-mono-200/50" />
             ))}
             {/* Day cells */}
             {Array.from({ length: daysInMonth }).map((_, i) => {
@@ -690,7 +692,7 @@ export default function Seminaires() {
               return (
                 <div
                   key={day}
-                  className={`min-h-[100px] border-b border-r border-mono-900 dark:border-mono-200/50 p-1.5 ${
+                  className={`min-w-0 min-h-[72px] sm:min-h-[100px] border-b border-r border-mono-900 dark:border-mono-200/50 p-1 sm:p-1.5 ${
                     isToday ? 'bg-teal-50/50 dark:bg-teal-900/10' : ''
                   }`}
                 >
@@ -722,7 +724,7 @@ export default function Seminaires() {
       {viewMode === 'analytics' && (
         <div className="space-y-6">
           {/* Analytics summary cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-5">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
@@ -740,7 +742,7 @@ export default function Seminaires() {
                   <Target className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                 </div>
                 <div>
-                  <p className="text-xs text-[#9CA3AF] dark:text-mono-500 font-medium">Panier Moyen</p>
+                  <p className="text-xs text-[#9CA3AF] dark:text-mono-500 font-medium">Panier moyen</p>
                   <p className="text-xl font-bold text-mono-100 dark:text-white">{formatEuro(analytics.avgPerEvent)}</p>
                 </div>
               </div>
@@ -751,7 +753,7 @@ export default function Seminaires() {
                   <Users className="w-5 h-5 text-amber-600 dark:text-amber-400" />
                 </div>
                 <div>
-                  <p className="text-xs text-[#9CA3AF] dark:text-mono-500 font-medium">Convives Moyens</p>
+                  <p className="text-xs text-[#9CA3AF] dark:text-mono-500 font-medium">Convives moyens</p>
                   <p className="text-xl font-bold text-mono-100 dark:text-white">{analytics.avgGuests} pers.</p>
                 </div>
               </div>
@@ -762,7 +764,7 @@ export default function Seminaires() {
                   <CalendarCheck className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                 </div>
                 <div>
-                  <p className="text-xs text-[#9CA3AF] dark:text-mono-500 font-medium">Evenements Soldes</p>
+                  <p className="text-xs text-[#9CA3AF] dark:text-mono-500 font-medium">Événements soldés</p>
                   <p className="text-xl font-bold text-mono-100 dark:text-white">{analytics.completedEvents}</p>
                 </div>
               </div>
@@ -773,7 +775,7 @@ export default function Seminaires() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-6">
               <h3 className="text-sm font-bold text-mono-100 dark:text-white mb-4 flex items-center gap-2">
-                <PieChart className="w-4 h-4 text-[#9CA3AF]" /> Repartition par type
+                <PieChart className="w-4 h-4 text-[#9CA3AF]" /> Répartition par type
               </h3>
               <div className="space-y-3">
                 {Object.entries(analytics.byType).sort((a, b) => b[1] - a[1]).map(([type, count]) => {
@@ -795,7 +797,7 @@ export default function Seminaires() {
                   );
                 })}
                 {Object.keys(analytics.byType).length === 0 && (
-                  <p className="text-sm text-[#9CA3AF] dark:text-mono-500 text-center py-4">Aucune donnee</p>
+                  <p className="text-sm text-[#9CA3AF] dark:text-mono-500 text-center py-4">Aucune donnée</p>
                 )}
               </div>
             </div>
@@ -803,7 +805,7 @@ export default function Seminaires() {
             {/* Distribution by status */}
             <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-6">
               <h3 className="text-sm font-bold text-mono-100 dark:text-white mb-4 flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-[#9CA3AF]" /> Repartition par statut
+                <BarChart3 className="w-4 h-4 text-[#9CA3AF]" /> Répartition par statut
               </h3>
               <div className="space-y-3">
                 {STATUS_COLUMNS.map(status => {
@@ -841,8 +843,8 @@ export default function Seminaires() {
                 <thead>
                   <tr className="border-b border-mono-900 dark:border-mono-200">
                     <th className="text-left py-2 text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">Mois</th>
-                    <th className="text-center py-2 text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">Evenements</th>
-                    <th className="text-right py-2 text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">CA Confirme</th>
+                    <th className="text-center py-2 text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">Événements</th>
+                    <th className="text-right py-2 text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">CA confirmé</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-mono-950 dark:divide-mono-200/50">
@@ -863,7 +865,7 @@ export default function Seminaires() {
                           </td>
                           <td className="py-2.5">
                             <div className="flex items-center justify-end gap-2">
-                              <div className="w-24 h-2 bg-mono-950 dark:bg-[#171717] rounded-full overflow-hidden">
+                              <div className="w-12 sm:w-24 h-2 bg-mono-950 dark:bg-[#171717] rounded-full overflow-hidden">
                                 <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${barWidth}%` }} />
                               </div>
                               <span className="font-bold text-mono-100 dark:text-white text-right w-20">{formatEuro(data.revenue)}</span>
@@ -896,7 +898,7 @@ export default function Seminaires() {
                     <div
                       key={ev.id}
                       onClick={() => { setSelectedEvent(ev); setShowDetailModal(true); }}
-                      className="flex items-center gap-4 p-3 rounded-xl hover:bg-[#F9FAFB] dark:hover:bg-[#171717]/30 cursor-pointer transition-colors border border-transparent hover:border-mono-900 dark:hover:border-mono-200"
+                      className="flex items-center gap-3 sm:gap-4 p-3 rounded-xl hover:bg-[#F9FAFB] dark:hover:bg-[#171717]/30 cursor-pointer transition-colors border border-transparent hover:border-mono-900 dark:hover:border-mono-200"
                     >
                       <div className="text-center flex-shrink-0 w-12">
                         <div className="text-lg font-bold text-mono-100 dark:text-white leading-none">{new Date(ev.date + 'T00:00:00').getDate()}</div>
@@ -904,12 +906,16 @@ export default function Seminaires() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <h4 className="text-sm font-semibold text-mono-100 dark:text-white truncate">{ev.clientNom}</h4>
-                        <div className="flex items-center gap-2 mt-0.5">
+                        <div className="flex items-center flex-wrap gap-x-2 gap-y-1 mt-0.5">
                           <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${TYPE_COLORS[ev.type]}`}>{ev.type}</span>
                           <span className="text-xs text-[#9CA3AF] dark:text-mono-500">{ev.nbConvivesMax} convives</span>
+                          <span className={`sm:hidden inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${col.bg} ${col.text}`}>
+                            <span className={`w-1.5 h-1.5 rounded-full ${col.dot}`} />
+                            {ev.status}
+                          </span>
                         </div>
                       </div>
-                      <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full flex-shrink-0 ${col.bg} ${col.text}`}>
+                      <span className={`hidden sm:inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full flex-shrink-0 ${col.bg} ${col.text}`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${col.dot}`} />
                         {ev.status}
                       </span>
@@ -918,7 +924,7 @@ export default function Seminaires() {
                   );
                 })}
               {events.length === 0 && (
-                <p className="text-sm text-[#9CA3AF] dark:text-mono-500 text-center py-8">Aucun evenement</p>
+                <p className="text-sm text-[#9CA3AF] dark:text-mono-500 text-center py-8">Aucun événement</p>
               )}
             </div>
           </div>

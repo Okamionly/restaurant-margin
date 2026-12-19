@@ -1721,14 +1721,14 @@ export default function AutoOrders() {
           </h1>
           <p className="text-[#9CA3AF] dark:text-mono-500 mt-1">{t('autoOrders.subtitle')}</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {lowStockItems.length > 0 && (
             <button
               onClick={generateAutoOrders}
               className="flex items-center gap-2 px-4 py-2.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 rounded-xl font-medium transition text-sm"
             >
               <Zap className="w-4 h-4" />
-              Auto-reappro ({lowStockItems.length})
+              Auto-réappro ({lowStockItems.length})
             </button>
           )}
           <button
@@ -1742,24 +1742,24 @@ export default function AutoOrders() {
       </div>
 
       {/* ── Tab switcher ────────────────────────────────────────────────────── */}
-      <div className="flex gap-1 bg-mono-1000 dark:bg-mono-50/60 border border-mono-900 dark:border-mono-300 rounded-xl p-1 w-fit max-w-full overflow-x-auto scrollbar-hide">
+      <div className="grid grid-cols-2 sm:flex gap-1 bg-mono-1000 dark:bg-mono-50/60 border border-mono-900 dark:border-mono-300 rounded-xl p-1 sm:w-fit max-w-full">
         {[
           { key: 'dashboard' as const, icon: Target, label: 'Dashboard', count: null },
           { key: 'commandes' as const, icon: Package, label: t('autoOrders.ordersTab'), count: orders.length },
           { key: 'historique' as const, icon: History, label: t('autoOrders.historyTab'), count: historyOrders.length },
-          { key: 'depenses' as const, icon: BarChart3, label: 'Depenses', count: null },
+          { key: 'depenses' as const, icon: BarChart3, label: 'Dépenses', count: null },
         ].map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap ${
+            className={`flex items-center justify-center gap-2 min-h-[40px] min-w-0 px-2 sm:px-4 py-2 rounded-lg text-sm font-medium transition ${
               activeTab === tab.key
                 ? 'bg-mono-950 dark:bg-[#171717] text-mono-100 dark:text-white shadow-sm'
                 : 'text-[#9CA3AF] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'
             }`}
           >
-            <tab.icon className="w-4 h-4" />
-            {tab.label}
+            <tab.icon className="w-4 h-4 shrink-0" />
+            <span className="truncate">{tab.label}</span>
             {tab.count !== null && (
               <span className="px-1.5 py-0.5 bg-mono-900 dark:bg-mono-300 text-[#6B7280] dark:text-mono-700 rounded text-xs">{tab.count}</span>
             )}
@@ -2086,21 +2086,21 @@ export default function AutoOrders() {
       {/* ── History tab ──────────────────────────────────────────────────────── */}
       {activeTab === 'historique' && (
         <section className="bg-white dark:bg-black/50 border border-mono-900 dark:border-mono-300 rounded-2xl overflow-hidden">
-          <div className="px-6 py-4 border-b border-mono-900 dark:border-mono-300 flex items-center gap-3">
+          <div className="px-4 sm:px-6 py-4 border-b border-mono-900 dark:border-mono-300 flex flex-wrap items-center gap-x-3 gap-y-1">
             <History className="w-5 h-5 text-[#6B7280] dark:text-mono-700" />
             <h2 className="text-lg font-semibold text-mono-100 dark:text-white">{t('autoOrders.orderHistory')}</h2>
-            <span className="text-sm text-[#6B7280] dark:text-mono-700">{historyOrders.length} resultat(s)</span>
+            <span className="text-sm text-[#6B7280] dark:text-mono-700">{historyOrders.length} résultat(s)</span>
           </div>
 
           {/* History filters */}
-          <div className="px-6 py-3 border-b border-mono-900 dark:border-mono-300 flex flex-wrap items-center gap-3 bg-mono-1000 dark:bg-mono-50/40">
+          <div className="px-4 sm:px-6 py-3 border-b border-mono-900 dark:border-mono-300 flex flex-wrap items-center gap-3 bg-mono-1000 dark:bg-mono-50/40">
             <div className="flex items-center gap-2">
               <label className="text-xs text-[#6B7280] dark:text-mono-700">Du</label>
               <input
                 type="date"
                 value={historyDateFrom}
                 onChange={(e) => setHistoryDateFrom(e.target.value)}
-                className="px-2 py-1 border border-mono-900 dark:border-mono-300 rounded-lg text-xs bg-white dark:bg-mono-50 text-mono-100 dark:text-white"
+                className="min-h-[40px] px-2 py-1 border border-mono-900 dark:border-mono-300 rounded-lg text-xs bg-white dark:bg-mono-50 text-mono-100 dark:text-white"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -2109,13 +2109,13 @@ export default function AutoOrders() {
                 type="date"
                 value={historyDateTo}
                 onChange={(e) => setHistoryDateTo(e.target.value)}
-                className="px-2 py-1 border border-mono-900 dark:border-mono-300 rounded-lg text-xs bg-white dark:bg-mono-50 text-mono-100 dark:text-white"
+                className="min-h-[40px] px-2 py-1 border border-mono-900 dark:border-mono-300 rounded-lg text-xs bg-white dark:bg-mono-50 text-mono-100 dark:text-white"
               />
             </div>
             <select
               value={historySupplier}
               onChange={(e) => setHistorySupplier(e.target.value)}
-              className="px-2 py-1 border border-mono-900 dark:border-mono-300 rounded-lg text-xs bg-white dark:bg-mono-50 text-mono-100 dark:text-white"
+              className="min-h-[40px] max-w-full px-2 py-1 border border-mono-900 dark:border-mono-300 rounded-lg text-xs bg-white dark:bg-mono-50 text-mono-100 dark:text-white"
             >
               <option value="">Tous les fournisseurs</option>
               {uniqueSupplierNames.map((n) => (
@@ -2125,7 +2125,7 @@ export default function AutoOrders() {
             <select
               value={historyStatus}
               onChange={(e) => setHistoryStatus(e.target.value as any)}
-              className="px-2 py-1 border border-mono-900 dark:border-mono-300 rounded-lg text-xs bg-white dark:bg-mono-50 text-mono-100 dark:text-white"
+              className="min-h-[40px] max-w-full px-2 py-1 border border-mono-900 dark:border-mono-300 rounded-lg text-xs bg-white dark:bg-mono-50 text-mono-100 dark:text-white"
             >
               <option value="tous">Tous les statuts</option>
               {(['envoyé', 'confirmé', 'livré', 'annulé', 'réclamation'] as const).map((s) => (
@@ -2135,9 +2135,9 @@ export default function AutoOrders() {
             {(historyDateFrom || historyDateTo || historySupplier || historyStatus !== 'tous') && (
               <button
                 onClick={() => { setHistoryDateFrom(''); setHistoryDateTo(''); setHistorySupplier(''); setHistoryStatus('tous'); }}
-                className="text-xs text-[#9CA3AF] hover:text-mono-100 dark:hover:text-white transition"
+                className="min-h-[40px] px-2 text-xs text-[#9CA3AF] hover:text-mono-100 dark:hover:text-white transition"
               >
-                Effacer filtres
+                Effacer les filtres
               </button>
             )}
           </div>
@@ -2148,7 +2148,65 @@ export default function AutoOrders() {
               {t('autoOrders.noHistory')}
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <>
+            {/* Téléphone et tablette : une carte par commande */}
+            <div className="lg:hidden divide-y divide-mono-900 dark:divide-mono-300">
+              {historyOrders.map((order) => {
+                const cfg = STATUS_CONFIG[order.status] || STATUS_CONFIG['brouillon'];
+                const StatusIcon = cfg.icon;
+                return (
+                  <div key={order.id} className="p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <Truck className="w-4 h-4 text-[#6B7280] dark:text-mono-700 shrink-0" />
+                          <span className="font-medium text-mono-100 dark:text-white break-words">{order.supplierName}</span>
+                        </div>
+                        <div className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-0.5">{fmtDate(order.date)}</div>
+                      </div>
+                      <span className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium ${cfg.badge}`}>
+                        <StatusIcon className="w-3 h-3" />
+                        {cfg.label}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 text-sm">
+                      <div>
+                        <div className="text-[10px] uppercase text-[#9CA3AF] dark:text-mono-500">{t('autoOrders.items')}</div>
+                        <div className="text-mono-100 dark:text-white">{order.lines.length}</div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] uppercase text-[#9CA3AF] dark:text-mono-500">{t('autoOrders.totalHT')}</div>
+                        <div className="font-medium text-mono-100 dark:text-white">{fmtEuro(order.totalHT)}</div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] uppercase text-[#9CA3AF] dark:text-mono-500">{t('autoOrders.totalTTC')}</div>
+                        <div className="text-[#6B7280] dark:text-mono-700">{fmtEuro(order.totalTTC)}</div>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        onClick={() => handleReorder(order)}
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold text-mono-100 dark:text-white bg-mono-950 dark:bg-[#171717] hover:bg-mono-900 dark:hover:bg-mono-300 rounded-lg transition border border-mono-900 dark:border-mono-300"
+                        title="Recommander les mêmes articles"
+                      >
+                        <RefreshCw className="w-3.5 h-3.5" />
+                        Recommander
+                      </button>
+                      <button
+                        onClick={() => handleWhatsAppReorder(order)}
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold text-[#25D366] bg-[#25D366]/10 hover:bg-[#25D366]/20 rounded-lg transition border border-[#25D366]/30"
+                        title="Renouveler via WhatsApp"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        WhatsApp
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            {/* Ordinateur : tableau */}
+            <div className="hidden lg:block overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-mono-1000 dark:bg-mono-50/60">
@@ -2189,7 +2247,7 @@ export default function AutoOrders() {
                             <button
                               onClick={() => handleReorder(order)}
                               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-mono-100 dark:text-white bg-mono-950 dark:bg-[#171717] hover:bg-mono-900 dark:hover:bg-mono-300 rounded-lg transition border border-mono-900 dark:border-mono-300"
-                              title="Recommander les memes articles"
+                              title="Recommander les mêmes articles"
                             >
                               <RefreshCw className="w-3.5 h-3.5" />
                               Recommander
@@ -2211,6 +2269,7 @@ export default function AutoOrders() {
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </section>
       )}
@@ -2575,28 +2634,30 @@ export default function AutoOrders() {
                 </div>
                 <span className="text-sm font-medium text-[#6B7280] dark:text-mono-700">{fmtEuro(order.totalHT)} HT</span>
               </div>
-              <table className="w-full text-sm">
+              <div className="overflow-x-auto">
+              <table className="w-full text-xs sm:text-sm">
                 <thead>
                   <tr className="text-xs text-[#6B7280] dark:text-mono-700 border-b border-mono-900 dark:border-mono-300">
-                    <th className="text-left py-2 px-4">Article</th>
-                    <th className="text-center py-2 px-3">Qte</th>
-                    <th className="text-center py-2 px-3">Unite</th>
-                    <th className="text-right py-2 px-4">Prix unit.</th>
-                    <th className="text-right py-2 px-4">Total</th>
+                    <th className="text-left py-2 px-2 sm:px-4">Article</th>
+                    <th className="text-center py-2 px-1 sm:px-3">Qté</th>
+                    <th className="text-center py-2 px-1 sm:px-3">Unité</th>
+                    <th className="text-right py-2 px-2 sm:px-4">Prix unit.</th>
+                    <th className="text-right py-2 px-2 sm:px-4">Total</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-mono-900 dark:divide-mono-300">
                   {order.lines.map((line) => (
                     <tr key={line.id}>
-                      <td className="py-2 px-4 text-mono-100 dark:text-white">{line.name}</td>
-                      <td className="py-2 px-3 text-center text-[#9CA3AF] dark:text-mono-500">{line.quantity}</td>
-                      <td className="py-2 px-3 text-center text-[#9CA3AF] dark:text-mono-500">{line.unit}</td>
-                      <td className="py-2 px-4 text-right text-[#9CA3AF] dark:text-mono-500">{fmtEuro(line.pricePerUnit)}</td>
-                      <td className="py-2 px-4 text-right font-medium text-mono-100 dark:text-white">{fmtEuro(line.total)}</td>
+                      <td className="py-2 px-2 sm:px-4 text-mono-100 dark:text-white">{line.name}</td>
+                      <td className="py-2 px-1 sm:px-3 text-center text-[#9CA3AF] dark:text-mono-500">{line.quantity}</td>
+                      <td className="py-2 px-1 sm:px-3 text-center text-[#9CA3AF] dark:text-mono-500">{line.unit}</td>
+                      <td className="py-2 px-2 sm:px-4 text-right text-[#9CA3AF] dark:text-mono-500">{fmtEuro(line.pricePerUnit)}</td>
+                      <td className="py-2 px-2 sm:px-4 text-right font-medium text-mono-100 dark:text-white">{fmtEuro(line.total)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
           ))}
 
@@ -2796,7 +2857,7 @@ function OrderRow({
   return (
     <div className="hover:bg-mono-950 dark:hover:bg-[#171717]/30 transition">
       {/* Main row */}
-      <div className="flex flex-wrap items-center gap-3 px-6 py-4 cursor-pointer" onClick={onToggle}>
+      <div className="flex flex-wrap items-center gap-3 px-4 sm:px-6 py-4 cursor-pointer" onClick={onToggle}>
         <div className="text-[#6B7280] dark:text-mono-700">
           {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </div>
@@ -2804,7 +2865,7 @@ function OrderRow({
         {/* Status dot */}
         <div className={`w-2 h-2 rounded-full ${cfg.dot} flex-shrink-0`} />
 
-        <div className="flex items-center gap-2 min-w-[140px]">
+        <div className="flex items-center gap-2 min-w-0 sm:min-w-[140px]">
           <Truck className="w-4 h-4 text-[#6B7280] dark:text-mono-700 shrink-0" />
           <span className="font-medium text-mono-100 dark:text-white">{order.supplierName}</span>
         </div>
@@ -2830,38 +2891,38 @@ function OrderRow({
 
       {/* Expanded details */}
       {expanded && (
-        <div className="px-6 pb-5">
-          <div className="bg-mono-1000 dark:bg-mono-50/40 border border-mono-900 dark:border-mono-300/50 rounded-xl p-4">
+        <div className="px-3 sm:px-6 pb-5">
+          <div className="bg-mono-1000 dark:bg-mono-50/40 border border-mono-900 dark:border-mono-300/50 rounded-xl p-3 sm:p-4">
             {/* Timeline */}
             <OrderTimeline status={order.status} date={order.date} expectedDelivery={order.expectedDelivery} receivedAt={order.receivedAt} />
 
             {/* Line items table */}
-            <div className="mt-5">
-              <table className="w-full text-sm">
+            <div className="mt-5 overflow-x-auto">
+              <table className="w-full text-xs sm:text-sm">
                 <thead>
                   <tr className="text-left text-[#6B7280] dark:text-mono-700 text-xs border-b border-mono-900 dark:border-mono-300">
-                    <th className="pb-2 pr-4">Produit</th>
-                    <th className="pb-2 pr-4">Commande</th>
-                    {order.status === 'livré' || order.status === 'réclamation' ? <th className="pb-2 pr-4">Recu</th> : null}
-                    <th className="pb-2 pr-4">Unite</th>
-                    <th className="pb-2 pr-4">Prix unitaire</th>
+                    <th className="pb-2 pr-2 sm:pr-4">Produit</th>
+                    <th className="pb-2 pr-2 sm:pr-4"><span className="sm:hidden">Qté</span><span className="hidden sm:inline">Commandé</span></th>
+                    {order.status === 'livré' || order.status === 'réclamation' ? <th className="pb-2 pr-2 sm:pr-4">Reçu</th> : null}
+                    <th className="pb-2 pr-2 sm:pr-4">Unité</th>
+                    <th className="pb-2 pr-2 sm:pr-4"><span className="sm:hidden">Prix unit.</span><span className="hidden sm:inline">Prix unitaire</span></th>
                     <th className="pb-2 text-right">Total</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-mono-900 dark:divide-mono-300">
                   {order.lines.map((line) => (
                     <tr key={line.id}>
-                      <td className="py-2 pr-4 text-mono-100 dark:text-white">{line.name}</td>
-                      <td className="py-2 pr-4 text-[#9CA3AF] dark:text-mono-500">{line.quantity}</td>
+                      <td className="py-2 pr-2 sm:pr-4 text-mono-100 dark:text-white">{line.name}</td>
+                      <td className="py-2 pr-2 sm:pr-4 text-[#9CA3AF] dark:text-mono-500">{line.quantity}</td>
                       {(order.status === 'livré' || order.status === 'réclamation') && (
-                        <td className="py-2 pr-4">
+                        <td className="py-2 pr-2 sm:pr-4">
                           <span className={`font-medium ${line.receivedQuantity != null && line.receivedQuantity !== line.quantity ? 'text-amber-400' : 'text-emerald-400'}`}>
                             {line.receivedQuantity ?? line.quantity}
                           </span>
                         </td>
                       )}
-                      <td className="py-2 pr-4 text-[#9CA3AF] dark:text-mono-500">{line.unit}</td>
-                      <td className="py-2 pr-4 text-[#9CA3AF] dark:text-mono-500">{fmtEuro(line.pricePerUnit)}</td>
+                      <td className="py-2 pr-2 sm:pr-4 text-[#9CA3AF] dark:text-mono-500">{line.unit}</td>
+                      <td className="py-2 pr-2 sm:pr-4 text-[#9CA3AF] dark:text-mono-500">{fmtEuro(line.pricePerUnit)}</td>
                       <td className="py-2 text-right font-medium text-mono-100 dark:text-white">{fmtEuro(line.total)}</td>
                     </tr>
                   ))}

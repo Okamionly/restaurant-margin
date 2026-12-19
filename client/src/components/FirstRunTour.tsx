@@ -25,7 +25,7 @@ interface TourStep {
 const TOUR_STEPS: TourStep[] = [
   {
     id: 'dashboard-kpis',
-    title: 'Vos marges en temps reel',
+    title: 'Vos marges en temps réel',
     description: 'Ici, suivez votre food cost, votre marge brute et votre coefficient multiplicateur. Ces indicateurs sont calcules automatiquement depuis vos recettes.',
     targetId: 'tour-kpis',
     position: 'bottom',
@@ -33,7 +33,7 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: 'quick-actions',
     title: 'Actions rapides',
-    description: 'Ajoutez un ingredient, creez une recette ou scannez une facture en un clic. Ce sont les actions les plus utilisees chaque jour.',
+    description: 'Ajoutez un ingrédient, creez une recette ou scannez une facture en un clic. Ce sont les actions les plus utilisees chaque jour.',
     targetId: 'tour-quick-actions',
     position: 'top',
   },
@@ -47,7 +47,7 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: 'onboarding-checklist',
     title: 'Checklist de demarrage',
-    description: 'Completez ces 6 etapes pour configurer votre restaurant. Chaque etape debloque des insights supplementaires sur vos marges.',
+    description: 'Completez ces 6 étapes pour configurer votre restaurant. Chaque étape debloque des insights supplementaires sur vos marges.',
     targetId: 'tour-checklist',
     position: 'top',
   },
@@ -187,7 +187,7 @@ export default function FirstRunTour({ onClose }: FirstRunTourProps) {
       className="fixed inset-0 z-[300]"
       role="dialog"
       aria-modal="true"
-      aria-label={`Visite guidee — etape ${step + 1} sur ${TOUR_STEPS.length}: ${currentStep.title}`}
+      aria-label={`Visite guidee — étape ${step + 1} sur ${TOUR_STEPS.length}: ${currentStep.title}`}
     >
       {/* Dark overlay with spotlight cutout */}
       <svg
@@ -294,11 +294,11 @@ export default function FirstRunTour({ onClose }: FirstRunTourProps) {
           {!isFirst ? (
             <button
               onClick={handlePrev}
-              aria-label="Etape precedente"
+              aria-label="Étape précédente"
               className="flex items-center gap-1 text-sm font-medium text-[#9CA3AF] hover:text-[#6B7280] dark:hover:text-mono-700 transition-colors focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-1 rounded px-1"
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-              Precedent
+              Précédent
             </button>
           ) : (
             <button
@@ -310,7 +310,7 @@ export default function FirstRunTour({ onClose }: FirstRunTourProps) {
           )}
           <button
             onClick={handleNext}
-            aria-label={isLast ? 'Terminer la visite guidee' : 'Etape suivante'}
+            aria-label={isLast ? 'Terminer la visite guidee' : 'Étape suivante'}
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
           >
             {isLast ? "C'est parti !" : 'Suivant'}

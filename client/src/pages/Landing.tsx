@@ -836,7 +836,7 @@ function MaquetteCommandes() {
 function MaquetteAssistant() {
   const messages = [
     { de: 'vous', texte: 'Crée une fiche pour un bowl saumon, 4 portions' },
-    { de: 'ia', texte: `Fiche «${NBSP}Bowl saumon${NBSP}» créée${NBSP}: food cost 27,3${NBSP}%, marge 72,7${NBSP}%, 4 allergènes (poisson, gluten, lait, sésame). Je l’enregistre${NBSP}?` },
+    { de: 'ia', texte: `Fiche «${NBSP}Bowl saumon${NBSP}» créée${NBSP}: food cost 27,3${NBSP}%, marge 72,7${NBSP}%, 4 allergènes (poisson, gluten, lait, sésame). Je l’enregistré${NBSP}?` },
     { de: 'vous', texte: 'Oui, et propose deux variantes végétariennes' },
     { de: 'ia', texte: `Fiche enregistrée. Deux variantes${NBSP}: «${NBSP}Bowl tofu mariné${NBSP}» (food cost 22,1${NBSP}%) et «${NBSP}Bowl falafels${NBSP}» (food cost 19,8${NBSP}%). Je crée les fiches${NBSP}?` },
   ];

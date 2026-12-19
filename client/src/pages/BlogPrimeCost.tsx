@@ -27,7 +27,7 @@ import PublicHeader from '../components/public/PublicHeader';
 import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
-   Blog SEO — "Prime cost restaurant : l'indicateur n 1 de rentabilite"
+   Blog SEO — "Prime cost restaurant : l'indicateur n 1 de rentabilité"
    Mot-cle principal : prime cost restaurant
    ~4 000 mots — terrain SEO quasi-vierge en francais
    ═══════════════════════════════════════════════════════════════ */

@@ -163,8 +163,31 @@ export default function RendementMatiere() {
             <div className="p-5 border-b border-[#E5E7EB] dark:border-[#1A1A1A]">
               <h2 className="font-semibold text-sm font-satoshi text-[#111111] dark:text-white">Résultats</h2>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+            {/* Téléphone : une carte par ingrédient */}
+            <ul className="sm:hidden divide-y divide-[#E5E7EB] dark:divide-[#1A1A1A]">
+              {results.filter(r => r.calc.valid).map(({ ing, calc }) => (
+                <li key={ing.id} className="p-4">
+                  <div className="flex items-center justify-between gap-3 mb-2">
+                    <p className="font-medium text-[#111111] dark:text-white truncate">{ing.nom || '—'}</p>
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-lg bg-[#F5F5F5] dark:bg-[#262626] text-[#111111] dark:text-white font-bold text-xs tabular-nums shrink-0">
+                      ×{fmt(calc.coefficient, 2)}
+                    </span>
+                  </div>
+                  <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
+                    <dt className="text-[#737373] dark:text-[#A3A3A3]">Coût net/kg</dt>
+                    <dd className="text-right tabular-nums text-teal-600 dark:text-teal-400 font-semibold">{fmt(calc.coutNetKg)} €/kg</dd>
+                    <dt className="text-[#737373] dark:text-[#A3A3A3]">Coût portion</dt>
+                    <dd className="text-right tabular-nums text-[#111111] dark:text-white font-semibold">{fmt(calc.coutPortion)} €</dd>
+                    <dt className="text-[#737373] dark:text-[#A3A3A3]">PV indicatif (food cost 30 %)</dt>
+                    <dd className="text-right tabular-nums text-emerald-600 dark:text-emerald-400 font-bold">{fmt(calc.prixVenteSuggere)} €</dd>
+                    <dt className="text-[#737373] dark:text-[#A3A3A3]">Coeff. conseillé</dt>
+                    <dd className="text-right tabular-nums text-[#111111] dark:text-white font-bold">×{fmt(calc.coefficient, 2)}</dd>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden sm:block overflow-x-auto">
+              <table className="w-full text-sm tabular-nums">
                 <thead className="bg-[#F5F5F5] dark:bg-[#1A1A1A]">
                   <tr>
                     {(['Ingrédient', 'Coût net/kg', 'Coût portion', 'PV indicatif (food cost 30 %)', 'Coeff. conseillé'] as const).map((h: string) => (

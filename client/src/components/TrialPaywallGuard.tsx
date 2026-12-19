@@ -13,8 +13,8 @@ interface TrialPaywallGuardProps {
 
 const FEATURE_ICONS: Record<string, React.ComponentType<any>> = {
   'Assistant IA': Sparkles,
-  'Intelligence financiere': TrendingUp,
-  'Negociation IA': Handshake,
+  'Intelligence financière': TrendingUp,
+  'Négociation IA': Handshake,
   'Multi-restaurant': Building2,
 };
 

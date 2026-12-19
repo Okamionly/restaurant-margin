@@ -274,7 +274,7 @@ function RestaurantCardsDashboard({
                 </div>
                 <div className="flex items-center gap-1.5 text-xs text-[#6B7280] dark:text-mono-500">
                   <Package className="w-3.5 h-3.5" />
-                  <span className="font-semibold text-mono-100 dark:text-white">{kpis.ingredientCount}</span> ingredients
+                  <span className="font-semibold text-mono-100 dark:text-white">{kpis.ingredientCount}</span> ingrédients
                 </div>
                 <div className="flex items-center gap-1.5 text-xs text-[#6B7280] dark:text-mono-500">
                   <Truck className="w-3.5 h-3.5" />
@@ -354,7 +354,7 @@ function ComparisonMode({
     { key: 'marginPercent', label: 'Marge %', format: formatPercent, higher: true },
     { key: 'foodCostPercent', label: 'Food Cost %', format: formatPercent, higher: false },
     { key: 'recipeCount', label: 'Nb Recettes', format: (n: number) => String(n), higher: true },
-    { key: 'ingredientCount', label: 'Nb Ingredients', format: (n: number) => String(n), higher: true },
+    { key: 'ingredientCount', label: 'Nb Ingrédients', format: (n: number) => String(n), higher: true },
     { key: 'activeStaff', label: 'Staff Actif', format: (n: number) => String(n), higher: true },
   ];
 
@@ -364,7 +364,7 @@ function ComparisonMode({
         <GitCompare className="w-12 h-12 text-mono-800 dark:text-mono-350 mx-auto mb-4" />
         <h3 className="text-lg font-bold text-mono-100 dark:text-white mb-2">Mode Comparaison</h3>
         <p className="text-sm text-[#6B7280] dark:text-mono-500 max-w-md mx-auto">
-          Selectionnez 2 a 4 restaurants dans l'onglet Dashboard en cliquant sur "Comparer" pour les analyser cote a cote.
+          Sélectionnez 2 a 4 restaurants dans l'onglet Dashboard en cliquant sur "Comparer" pour les analyser cote a cote.
         </p>
       </div>
     );
@@ -429,7 +429,7 @@ function ComparisonMode({
                           )}
                           {isWorst && (
                             <span className="ml-2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#DC2626]/10 text-[#DC2626]">
-                              <AlertTriangle className="w-2.5 h-2.5" /> A ameliorer
+                              <AlertTriangle className="w-2.5 h-2.5" /> A améliorer
                             </span>
                           )}
                         </td>
@@ -533,7 +533,7 @@ function GroupAnalytics({
   // Simulated consolidated P&L
   const pnlData = [
     { label: 'Chiffre d\'affaires total', value: totals.totalRevenue, type: 'revenue' as const },
-    { label: 'Cout matieres premieres', value: totals.totalFoodCost, type: 'cost' as const },
+    { label: 'Coût matieres premières', value: totals.totalFoodCost, type: 'cost' as const },
     { label: 'Marge brute', value: totals.totalMarginAmount, type: 'profit' as const },
     { label: 'Charges personnel (est.)', value: Math.round(totals.totalRevenue * 0.30), type: 'cost' as const },
     { label: 'Charges fixes (est.)', value: Math.round(totals.totalRevenue * 0.15), type: 'cost' as const },
@@ -572,7 +572,7 @@ function GroupAnalytics({
         <div className="bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl p-5">
           <div className="flex items-center gap-2 mb-3">
             <Package className="w-5 h-5 text-mono-100 dark:text-white" />
-            <span className="text-xs font-bold uppercase tracking-wider text-[#6B7280] dark:text-mono-500">Ingredients Total</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#6B7280] dark:text-mono-500">Ingrédients Total</span>
           </div>
           <p className="text-2xl font-bold text-mono-100 dark:text-white font-satoshi">{totals.totalIngredients}</p>
         </div>
@@ -619,7 +619,7 @@ function GroupAnalytics({
                 <ShieldAlert className="w-5 h-5 text-[#DC2626]" />
               </div>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#DC2626]">A ameliorer</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#DC2626]">A améliorer</p>
                 <p className="text-sm text-[#6B7280] dark:text-mono-500">Necessite attention</p>
               </div>
             </div>
@@ -785,11 +785,11 @@ function TemplateSharing({ restaurants }: { restaurants: Restaurant[] }) {
 
   function handleShare() {
     if (targetIds.size === 0) {
-      showToast('Selectionnez au moins un restaurant cible', 'error');
+      showToast('Sélectionnez au moins un restaurant cible', 'error');
       return;
     }
     if (selectedRecipes.size === 0) {
-      showToast('Selectionnez au moins une recette a partager', 'error');
+      showToast('Sélectionnez au moins une recette a partager', 'error');
       return;
     }
     const count = selectedRecipes.size;
@@ -864,7 +864,7 @@ function TemplateSharing({ restaurants }: { restaurants: Restaurant[] }) {
               shareMode === 'bulk' ? 'bg-mono-100 dark:bg-white text-white dark:text-mono-100' : 'bg-mono-950 dark:bg-[#171717] text-[#6B7280] dark:text-mono-500'
             }`}
           >
-            Par categorie
+            Par catégorie
           </button>
         </div>
       </div>
@@ -1016,13 +1016,13 @@ function CentralizedOrdering({ restaurants }: { restaurants: Restaurant[] }) {
       <div className="bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl overflow-hidden">
         <div className="px-5 py-4 border-b border-mono-900 dark:border-mono-200 flex items-center gap-2">
           <Package className="w-4 h-4 text-mono-100 dark:text-white" />
-          <h4 className="text-sm font-bold text-mono-100 dark:text-white font-satoshi">Besoins agreges en ingredients</h4>
+          <h4 className="text-sm font-bold text-mono-100 dark:text-white font-satoshi">Besoins agreges en ingrédients</h4>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-mono-900 dark:border-mono-200">
-                <th className="text-left px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#6B7280] dark:text-mono-500">Ingredient</th>
+                <th className="text-left px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#6B7280] dark:text-mono-500">Ingrédient</th>
                 {restaurants.map((r) => (
                   <th key={r.id} className="text-center px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#6B7280] dark:text-mono-500">
                     {r.name.length > 10 ? r.name.slice(0, 10) + '...' : r.name}
@@ -1116,7 +1116,7 @@ function StaffAllocation({ restaurants }: { restaurants: Restaurant[] }) {
       <div className="bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl p-12 text-center">
         <Users className="w-12 h-12 text-mono-800 dark:text-mono-350 mx-auto mb-4" />
         <h3 className="text-lg font-bold text-mono-100 dark:text-white mb-2">Gestion du personnel</h3>
-        <p className="text-sm text-[#6B7280] dark:text-mono-500">Ajoutez au moins 2 restaurants pour gerer le personnel entre sites.</p>
+        <p className="text-sm text-[#6B7280] dark:text-mono-500">Ajoutez au moins 2 restaurants pour gérer le personnel entre sites.</p>
       </div>
     );
   }
@@ -1383,8 +1383,8 @@ export default function Restaurants() {
           </div>
           <p className="text-sm text-[#6B7280] dark:text-mono-500 mt-1">
             {hasMultiple
-              ? `${restaurants.length} etablissements — Gerez, comparez et optimisez votre portefeuille`
-              : 'Gerez vos etablissements et basculez entre eux'}
+              ? `${restaurants.length} établissements — Gerez, comparez et optimisez votre portefeuille`
+              : 'Gerez vos établissements et basculez entre eux'}
           </p>
         </div>
         <button
@@ -1540,7 +1540,7 @@ export default function Restaurants() {
                       <div className="text-lg font-bold text-mono-100 dark:text-white font-satoshi">{r._count?.recipes ?? 0}</div>
                     </div>
                     <div className="bg-mono-1000 dark:bg-mono-100 rounded-xl p-3">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF] dark:text-mono-500 mb-1">Ingredients</div>
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF] dark:text-mono-500 mb-1">Ingrédients</div>
                       <div className="text-lg font-bold text-mono-100 dark:text-white font-satoshi">{r._count?.ingredients ?? 0}</div>
                     </div>
                     <div className="bg-mono-1000 dark:bg-mono-100 rounded-xl p-3">
@@ -1605,7 +1605,7 @@ export default function Restaurants() {
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#6B7280] dark:text-mono-500 mb-1.5">Telephone</label>
+              <label className="block text-sm font-medium text-[#6B7280] dark:text-mono-500 mb-1.5">Téléphone</label>
               <div className="relative">
                 <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF] dark:text-mono-500" />
                 <input

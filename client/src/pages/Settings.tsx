@@ -297,13 +297,13 @@ interface TabDef {
 }
 
 const TABS: TabDef[] = [
-  { id: 'general', label: 'General', icon: <LayoutGrid className="w-4 h-4" /> },
+  { id: 'general', label: 'Général', icon: <LayoutGrid className="w-4 h-4" /> },
   { id: 'restaurant', label: 'Restaurant', icon: <Building2 className="w-4 h-4" /> },
-  { id: 'equipe', label: 'Equipe', icon: <Users className="w-4 h-4" /> },
+  { id: 'equipe', label: 'Équipe', icon: <Users className="w-4 h-4" /> },
   { id: 'notifications', label: 'Notifications', icon: <Bell className="w-4 h-4" /> },
-  { id: 'securite', label: 'Securite', icon: <Shield className="w-4 h-4" /> },
+  { id: 'securite', label: 'Sécurité', icon: <Shield className="w-4 h-4" /> },
   { id: 'facturation', label: 'Facturation', icon: <CreditCard className="w-4 h-4" /> },
-  { id: 'integrations', label: 'Integrations', icon: <Zap className="w-4 h-4" /> },
+  { id: 'integrations', label: 'Intégrations', icon: <Zap className="w-4 h-4" /> },
 ];
 
 // ---------------------------------------------------------------------------
@@ -1581,15 +1581,15 @@ export default function Settings() {
         <div className="border-t border-mono-900 dark:border-mono-200 pt-6">
           <h3 className="text-base font-semibold text-mono-100 dark:text-white mb-4 flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-emerald-500" />
-            Authentification a deux facteurs (2FA)
+            Authentification à deux facteurs (2FA)
           </h3>
-          <div className="flex items-center justify-between py-4 px-4 bg-mono-1000 dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
-            <div>
+          <div className="flex items-center justify-between gap-3 py-4 px-4 bg-mono-1000 dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
+            <div className="min-w-0">
               <p className="text-sm font-medium text-mono-100 dark:text-white">
-                {twoFAEnabled ? 'Authentification 2FA activee' : 'Activer l\'authentification 2FA'}
+                {twoFAEnabled ? 'Authentification 2FA activée' : 'Activer l\'authentification 2FA'}
               </p>
               <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-0.5">
-                Ajoutez une couche de securite supplementaire avec un code a usage unique
+                Ajoutez une couche de sécurité supplémentaire avec un code à usage unique
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -1605,7 +1605,7 @@ export default function Settings() {
 
         {/* Active sessions */}
         <div className="border-t border-mono-900 dark:border-mono-200 pt-6">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h3 className="text-base font-semibold text-mono-100 dark:text-white flex items-center gap-2">
               <Smartphone className="w-5 h-5 text-blue-500" />
               Sessions actives
@@ -1613,7 +1613,7 @@ export default function Settings() {
             {activeSessions.filter(s => !s.current).length > 0 && (
               <button
                 onClick={handleDisconnectAll}
-                className="flex items-center gap-2 px-3 py-1.5 border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 text-sm font-medium rounded-xl transition-colors"
+                className="flex items-center gap-2 min-h-[40px] px-3 py-1.5 border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 text-sm font-medium rounded-xl transition-colors"
               >
                 <LogOut className="w-4 h-4" />
                 Déconnecter tous les appareils
@@ -1924,20 +1924,20 @@ export default function Settings() {
         <div className="border-t border-mono-900 dark:border-mono-200 pt-6">
           <h3 className="text-base font-semibold text-mono-100 dark:text-white mb-4 flex items-center gap-2">
             <Printer className="w-5 h-5 text-[#9CA3AF]" />
-            Peripheriques
+            Périphériques
           </h3>
-          <div className="flex items-center justify-between py-4 px-5 bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
-            <div className="flex items-center gap-3">
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${printerConnected ? 'bg-emerald-100 dark:bg-emerald-900/30' : 'bg-mono-950 dark:bg-[#171717]'}`}>
+          <div className="flex flex-wrap items-center justify-between gap-3 py-4 px-4 sm:px-5 bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center ${printerConnected ? 'bg-emerald-100 dark:bg-emerald-900/30' : 'bg-mono-950 dark:bg-[#171717]'}`}>
                 <Printer className={`w-5 h-5 ${printerConnected ? 'text-emerald-600 dark:text-emerald-400' : 'text-[#9CA3AF]'}`} />
               </div>
               <div>
                 <p className="text-sm font-medium text-mono-100 dark:text-white">Imprimante thermique</p>
                 <p className="text-xs text-[#9CA3AF] dark:text-mono-500 flex items-center gap-1">
                   {printerConnected ? (
-                    <><Wifi className="w-3 h-3 text-emerald-500" /> Configuree</>
+                    <><Wifi className="w-3 h-3 text-emerald-500" /> Configurée</>
                   ) : (
-                    <><WifiOff className="w-3 h-3" /> Non configuree</>
+                    <><WifiOff className="w-3 h-3" /> Non configurée</>
                   )}
                 </p>
               </div>
@@ -2023,53 +2023,32 @@ export default function Settings() {
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-bold text-mono-100 dark:text-white flex items-center gap-2">
           <SettingsIcon className="w-7 h-7" />
-          Parametres
+          Paramètres
         </h2>
       </div>
 
-      {/* Tab navigation */}
-      <div className="mb-6 -mx-1">
-        {/* Desktop tabs */}
-        <div className="hidden md:flex items-center gap-1 p-1 bg-mono-950 dark:bg-mono-50 rounded-2xl">
-          {TABS.map((tab) => (
+      {/* Tab navigation : 7 onglets toujours visibles (grille, sans défilement) */}
+      <div className="mb-6">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-mono-950 dark:bg-mono-50 rounded-2xl">
+          {TABS.map((tab, tabIdx) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap ${
+              className={`flex items-center justify-center gap-2 min-h-[44px] min-w-0 px-2 sm:px-3 py-2 rounded-xl text-sm font-medium transition-all ${tabIdx === TABS.length - 1 ? 'col-span-2 sm:col-span-1' : ''} ${
                 activeTab === tab.id
                   ? 'bg-white dark:bg-[#171717] text-mono-100 dark:text-white shadow-sm'
                   : 'text-[#6B7280] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'
               }`}
             >
-              {tab.icon}
-              {tab.label}
+              <span className="shrink-0">{tab.icon}</span>
+              <span className="truncate">{tab.label}</span>
             </button>
           ))}
-        </div>
-
-        {/* Mobile tabs - horizontal scroll */}
-        <div className="md:hidden overflow-x-auto scrollbar-hide">
-          <div className="flex items-center gap-1 p-1 bg-mono-950 dark:bg-mono-50 rounded-2xl min-w-max">
-            {TABS.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium transition-all whitespace-nowrap ${
-                  activeTab === tab.id
-                    ? 'bg-white dark:bg-[#171717] text-mono-100 dark:text-white shadow-sm'
-                    : 'text-[#6B7280] dark:text-mono-500'
-                }`}
-              >
-                {tab.icon}
-                {tab.label}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 
       {/* Tab content */}
-      <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-6 sm:p-8">
+      <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-4 sm:p-8">
         {renderTabContent()}
       </div>
 

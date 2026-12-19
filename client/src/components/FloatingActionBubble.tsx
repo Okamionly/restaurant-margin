@@ -107,12 +107,12 @@ export default function FloatingActionBubble() {
           <div className="p-3 space-y-2 max-h-[50vh] overflow-y-auto">
             {/* Animated CSS tutorial cards */}
             {[
-              { title: 'Creer une fiche technique', desc: 'Ajoutez ingredients + prix = marge auto', emoji: '📋', tutorialId: 'fiche-technique', route: '/recipes?action=new' },
-              { title: 'Peser un ingredient', desc: 'Bluetooth ou simulation', emoji: '⚖️', tutorialId: 'pesee', route: '/station' },
+              { title: 'Créer une fiche technique', desc: 'Ajoutez ingrédients + prix = marge auto', emoji: '📋', tutorialId: 'fiche-technique', route: '/recipes?action=new' },
+              { title: 'Peser un ingrédient', desc: 'Bluetooth ou simulation', emoji: '⚖️', tutorialId: 'pesee', route: '/station' },
               { title: 'Commander un fournisseur', desc: 'En 1 clic ou via WhatsApp', emoji: '🛒', tutorialId: 'commande', route: '/commandes' },
               { title: 'Analyser vos marges', desc: 'Dashboard + IA predictive', emoji: '📊', route: '/dashboard' },
               { title: 'Scanner une facture', desc: 'L\'IA extrait tout', emoji: '🧾', route: '/scanner-factures' },
-              { title: 'Gerer le stock', desc: 'Alertes et restock rapide', emoji: '📦', route: '/inventaire' },
+              { title: 'Gérer le stock', desc: 'Alertes et restock rapide', emoji: '📦', route: '/inventaire' },
             ].map((tuto) => (
               <div key={tuto.title} className="flex items-center gap-2">
                 <button

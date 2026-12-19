@@ -100,7 +100,7 @@ export default function AdminMetrics() {
             Metriques RestauMargin
           </h1>
           <p className="text-mono-500 dark:text-mono-700 mt-1">
-            Vue temps reel de l'activite, conversions et revenus.
+            Vue temps réel de l'activité, conversions et revenus.
           </p>
         </div>
         <button
@@ -139,7 +139,7 @@ export default function AdminMetrics() {
           icon={AlertTriangle}
           label="Trials expirant"
           value={trialsExpiringSoon.toString()}
-          subtitle="A relancer en priorite"
+          subtitle="A relancer en priorité"
           color="amber"
         />
       </div>

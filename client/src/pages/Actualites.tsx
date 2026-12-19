@@ -767,7 +767,7 @@ export default function Actualites() {
                   <div className="flex items-center gap-2 mb-2">
                     <ChefHat className="w-4 h-4 text-teal-600 dark:text-teal-400" />
                     <span className="text-[11px] font-bold uppercase tracking-wide text-teal-600 dark:text-teal-400">
-                      Recette etoilee du jour
+                      Recette étoilée du jour
                     </span>
                   </div>
                   <h3 className="text-lg font-bold text-black dark:text-white mb-1">{digest.recipe.title}</h3>
@@ -794,11 +794,11 @@ export default function Actualites() {
                   <div className="grid grid-cols-3 gap-2 mb-4">
                     <div className="rounded-xl bg-[#F5F5F5] dark:bg-[#1A1A1A] p-3 text-center">
                       <div className="text-base font-bold text-black dark:text-white">{formatCurrency(digest.recipe.cost_per_portion)}</div>
-                      <div className="text-[10px] text-[#737373] dark:text-[#A3A3A3] mt-0.5">Cout / portion</div>
+                      <div className="text-[10px] text-[#737373] dark:text-[#A3A3A3] mt-0.5">Coût / portion</div>
                     </div>
                     <div className="rounded-xl bg-[#F5F5F5] dark:bg-[#1A1A1A] p-3 text-center">
                       <div className="text-base font-bold text-black dark:text-white">{formatCurrency(digest.recipe.suggested_price)}</div>
-                      <div className="text-[10px] text-[#737373] dark:text-[#A3A3A3] mt-0.5">Prix conseille</div>
+                      <div className="text-[10px] text-[#737373] dark:text-[#A3A3A3] mt-0.5">Prix conseillé</div>
                     </div>
                     <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/30 p-3 text-center">
                       <div className="text-base font-bold text-emerald-600 dark:text-emerald-400">{digest.recipe.margin_percent}%</div>
@@ -811,13 +811,13 @@ export default function Actualites() {
                     {(digest.recipe.ingredients?.length ?? 0) > 0 && (
                       <div>
                         <h4 className="text-xs font-bold text-black dark:text-white mb-2 flex items-center gap-1.5">
-                          <Utensils className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" /> Ingredients
+                          <Utensils className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" /> Ingrédients
                         </h4>
                         <ul className="space-y-1.5">
                           {digest.recipe.ingredients.map((ing, i) => (
-                            <li key={`${ing.name}-${i}`} className="flex items-baseline justify-between gap-2 text-sm">
-                              <span className="text-black dark:text-white">{ing.name}</span>
-                              <span className="text-xs text-[#737373] dark:text-[#A3A3A3] whitespace-nowrap">
+                            <li key={`${ing.name}-${i}`} className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm">
+                              <span className="text-black dark:text-white min-w-0 break-words">{ing.name}</span>
+                              <span className="text-xs text-[#737373] dark:text-[#A3A3A3] whitespace-nowrap ml-auto">
                                 {ing.quantity} {ing.unit} · {formatCurrency(ing.pricePerUnit)}
                               </span>
                             </li>
@@ -827,7 +827,7 @@ export default function Actualites() {
                     )}
                     {(digest.recipe.steps?.length ?? 0) > 0 && (
                       <div>
-                        <h4 className="text-xs font-bold text-black dark:text-white mb-2">Preparation</h4>
+                        <h4 className="text-xs font-bold text-black dark:text-white mb-2">Préparation</h4>
                         <ol className="space-y-1.5 list-decimal list-inside">
                           {digest.recipe.steps.map((s, i) => (
                             <li key={i} className="text-sm text-[#374151] dark:text-[#D4D4D4] leading-relaxed">{s}</li>
@@ -1003,7 +1003,7 @@ export default function Actualites() {
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-bold text-black dark:text-white flex items-center gap-2">
             <Bell className="w-5 h-5 text-teal-600 dark:text-teal-400" />
-            Veille marche
+            Veille marché
           </h2>
         </div>
 
@@ -1011,14 +1011,14 @@ export default function Actualites() {
           {[
             { key: 'all', label: 'Tout', count: news.length },
             { key: 'price_alert', label: 'Alertes prix', count: news.filter(n => n.type === 'price_alert').length },
-            { key: 'opportunity', label: 'Opportunites', count: news.filter(n => n.type === 'opportunity').length },
+            { key: 'opportunity', label: 'Opportunités', count: news.filter(n => n.type === 'opportunity').length },
             { key: 'trend', label: 'Tendances', count: news.filter(n => n.type === 'trend').length },
             { key: 'tip', label: 'Conseils', count: news.filter(n => n.type === 'tip').length },
           ].map(f => (
             <button
               key={f.key}
               onClick={() => setActiveNewsFilter(f.key)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] lg:min-h-0 rounded-xl text-xs font-medium transition-all ${
                 activeNewsFilter === f.key
                   ? 'bg-black dark:bg-white text-white dark:text-black'
                   : 'bg-white dark:bg-black border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-600'
@@ -1039,18 +1039,18 @@ export default function Actualites() {
         {/* Mercuriale Summary Widget */}
         {mercurialeSummary && (
           <div className="bg-white dark:bg-black border border-teal-200 dark:border-teal-800/50 rounded-2xl p-5 mb-5">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 bg-teal-100 dark:bg-teal-900/30 rounded-lg">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="p-1.5 bg-teal-100 dark:bg-teal-900/30 rounded-lg shrink-0">
                   <CalendarDays className="w-4 h-4 text-teal-600 dark:text-teal-400" />
                 </div>
                 <h3 className="text-black dark:text-white font-bold text-sm">Mercuriale de la semaine</h3>
               </div>
               <button
                 onClick={() => navigate('/mercuriale')}
-                className="flex items-center gap-1 text-xs text-teal-600 dark:text-teal-400 hover:underline font-medium"
+                className="flex items-center gap-1 min-h-[40px] lg:min-h-0 text-xs text-teal-600 dark:text-teal-400 hover:underline font-medium"
               >
-                Voir la mercuriale complete
+                Voir la mercuriale complète
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -1061,9 +1061,9 @@ export default function Actualites() {
                     <TrendingUp className="w-3.5 h-3.5" /> Top hausses
                   </div>
                   {mercurialeSummary.topHausses.map((h, i) => (
-                    <div key={i} className="flex items-center justify-between bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20 rounded-xl px-3 py-2">
-                      <span className="text-sm text-black dark:text-white">{h.ingredient_name}</span>
-                      <span className="text-xs font-semibold text-red-600 dark:text-red-400">{h.trend_detail || 'Hausse'}</span>
+                    <div key={i} className="flex items-center justify-between gap-2 bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20 rounded-xl px-3 py-2">
+                      <span className="text-sm text-black dark:text-white min-w-0 break-words">{h.ingredient_name}</span>
+                      <span className="shrink-0 text-xs font-semibold text-red-600 dark:text-red-400">{h.trend_detail || 'Hausse'}</span>
                     </div>
                   ))}
                 </div>
@@ -1074,9 +1074,9 @@ export default function Actualites() {
                     <TrendingDown className="w-3.5 h-3.5" /> Top baisses
                   </div>
                   {mercurialeSummary.topBaisses.map((b, i) => (
-                    <div key={i} className="flex items-center justify-between bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-100 dark:border-emerald-900/20 rounded-xl px-3 py-2">
-                      <span className="text-sm text-black dark:text-white">{b.ingredient_name}</span>
-                      <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">{b.trend_detail || 'Baisse'}</span>
+                    <div key={i} className="flex items-center justify-between gap-2 bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-100 dark:border-emerald-900/20 rounded-xl px-3 py-2">
+                      <span className="text-sm text-black dark:text-white min-w-0 break-words">{b.ingredient_name}</span>
+                      <span className="shrink-0 text-xs font-semibold text-emerald-600 dark:text-emerald-400">{b.trend_detail || 'Baisse'}</span>
                     </div>
                   ))}
                 </div>
@@ -1167,22 +1167,22 @@ export default function Actualites() {
 
       {/* ── Market Intelligence (Tavily AI) ────────────────────────────────── */}
       <section>
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold text-black dark:text-white flex items-center gap-2">
-            <Globe className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-            Actualites du marche
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 className="text-lg font-bold text-black dark:text-white flex items-center gap-2 min-w-0">
+            <Globe className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+            Actualités du marché
           </h2>
           <button
             onClick={fetchMarketIntel}
             disabled={marketIntelLoading}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white rounded-xl text-sm font-medium transition-colors"
+            className="flex items-center gap-2 px-4 py-2 min-h-[40px] bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white rounded-xl text-sm font-medium transition-colors"
           >
             {marketIntelLoading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
               <RefreshCw className="w-4 h-4" />
             )}
-            Rafraichir les actualites
+            Rafraîchir les actualités
           </button>
         </div>
 
@@ -1193,13 +1193,13 @@ export default function Actualites() {
               <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 border border-blue-200 dark:border-blue-800/50 rounded-2xl p-5">
                 <div className="flex items-center gap-2 mb-3">
                   <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                  <h3 className="text-sm font-bold text-black dark:text-white">Resume IA du marche</h3>
+                  <h3 className="text-sm font-bold text-black dark:text-white">Résumé IA du marché</h3>
                 </div>
                 <p className="text-sm text-[#374151] dark:text-mono-800 leading-relaxed">
                   {marketIntel.answer}
                 </p>
                 <p className="text-[10px] text-[#9CA3AF] mt-3">
-                  Genere le {new Date(marketIntel.timestamp).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                  Généré le {new Date(marketIntel.timestamp).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                 </p>
               </div>
             )}
@@ -1310,7 +1310,7 @@ export default function Actualites() {
             </div>
             <div className="text-left">
               <h2 className="font-semibold text-black dark:text-white text-sm">Changelog</h2>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Historique complet des mises a jour</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Historique complet des mises à jour</p>
             </div>
           </div>
           {changelogExpanded ? (
@@ -1330,7 +1330,7 @@ export default function Actualites() {
                     onClick={() => setExpandedChangelog(isExpanded ? null : entry.version)}
                     className="w-full px-5 py-3.5 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-900/30 transition-colors"
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0 text-left">
                       <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-gray-100 dark:bg-gray-800 text-black dark:text-white font-mono">
                         v{entry.version}
                       </span>
@@ -1384,13 +1384,14 @@ export default function Actualites() {
               <span className="text-sm font-medium text-emerald-700 dark:text-emerald-400">Inscrit</span>
             </div>
           ) : (
-            <div className="flex gap-2">
+            <div className="flex gap-2 min-w-0">
               <input
                 type="email"
                 placeholder="votre@email.com"
                 value={newsletterEmail}
                 onChange={e => setNewsletterEmail(e.target.value)}
-                className="px-4 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-black text-black dark:text-white placeholder:text-gray-400 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none w-full sm:w-64"
+                aria-label="Adresse email pour la newsletter"
+                className="min-w-0 flex-1 sm:flex-none px-4 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-black text-black dark:text-white placeholder:text-gray-400 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none w-full sm:w-64"
               />
               <button
                 onClick={handleNewsletterSubscribe}

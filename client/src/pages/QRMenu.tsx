@@ -152,7 +152,7 @@ interface AllergenConfig {
 
 // ── Constants ─────────────────────────────────────────────────────────────
 const CATEGORIES: CategoryConfig[] = [
-  { key: 'entrees', label: 'Entrees', icon: <Salad className="w-4 h-4" />, color: 'emerald' },
+  { key: 'entrees', label: 'Entrées', icon: <Salad className="w-4 h-4" />, color: 'emerald' },
   { key: 'plats', label: 'Plats', icon: <UtensilsCrossed className="w-4 h-4" />, color: 'amber' },
   { key: 'desserts', label: 'Desserts', icon: <CakeSlice className="w-4 h-4" />, color: 'pink' },
   { key: 'boissons', label: 'Boissons', icon: <Wine className="w-4 h-4" />, color: 'blue' },
@@ -491,7 +491,7 @@ export default function QRMenu() {
             Menu Digital & QR Code
           </h1>
           <p className="text-sm text-black/50 dark:text-white/50 mt-1">
-            Generez un QR code et previsualiser votre menu tel que vos clients le verront
+            Générez un QR code et prévisualisez votre menu tel que vos clients le verront
           </p>
         </div>
         <a
@@ -512,7 +512,7 @@ export default function QRMenu() {
         <div className="lg:col-span-1">
           <div
             ref={printRef}
-            className="bg-white dark:bg-white rounded-2xl border border-black/10 p-8 flex flex-col items-center"
+            className="bg-white dark:bg-white rounded-2xl border border-black/10 p-5 sm:p-8 flex flex-col items-center"
           >
             {/* Restaurant branding */}
             <div className="w-12 h-12 bg-black rounded-xl flex items-center justify-center mb-3">
@@ -521,7 +521,7 @@ export default function QRMenu() {
             <h3 className="text-lg font-extrabold text-black mb-0.5 font-satoshi">
               {restaurantName}
             </h3>
-            <p className="text-sm text-black/40 mb-6">Scannez pour decouvrir notre carte</p>
+            <p className="text-sm text-black/40 mb-6">Scannez pour découvrir notre carte</p>
             <QRCodeSVG text={menuUrl} size={220} />
             <p className="text-[10px] text-black/30 mt-4 max-w-[220px] text-center break-all font-mono">{menuUrl}</p>
           </div>
@@ -677,7 +677,7 @@ export default function QRMenu() {
         <div className="lg:col-span-1 flex flex-col items-center">
           <div className="flex items-center gap-2 mb-3 text-xs text-black/40 dark:text-white/40 font-semibold uppercase tracking-wider">
             <Smartphone className="w-3.5 h-3.5" />
-            Apercu mobile
+            Aperçu mobile
           </div>
           <div className="w-[260px] h-[520px] bg-black rounded-[2.5rem] p-3 shadow-2xl">
             <div className="w-full h-full bg-white rounded-[2rem] overflow-hidden relative">
@@ -696,7 +696,7 @@ export default function QRMenu() {
       {isUsingDemoMenu && (
         <div className="mb-4 flex items-center gap-2 px-4 py-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl text-sm text-amber-700 dark:text-amber-400">
           <AlertTriangle className="w-4 h-4 flex-shrink-0" />
-          <span>Apercu avec des plats de demonstration. Ajoutez vos recettes pour voir votre vrai menu ici.</span>
+          <span>Aperçu avec des plats de démonstration. Ajoutez vos recettes pour voir votre vrai menu ici.</span>
         </div>
       )}
       <div className="border-t border-black/5 dark:border-white/5 pt-8">
@@ -788,17 +788,17 @@ export default function QRMenu() {
         )}
 
         {/* Category Tabs */}
-        <div className="flex gap-2 overflow-x-auto pb-2 mb-6 scrollbar-hide">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-6">
           <button
             onClick={() => setActiveCategory('all')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ${
+            className={`col-span-2 sm:col-span-1 flex items-center justify-center gap-2 min-h-[40px] min-w-0 px-2 sm:px-3 py-2.5 rounded-xl text-sm font-semibold transition-all ${
               activeCategory === 'all'
                 ? 'bg-black dark:bg-white text-white dark:text-black'
                 : 'bg-white dark:bg-black text-black/50 dark:text-white/50 border border-black/10 dark:border-white/10 hover:border-black/30 dark:hover:border-white/30'
             }`}
           >
-            <UtensilsCrossed className="w-4 h-4" />
-            Tout ({filteredItems.length})
+            <UtensilsCrossed className="w-4 h-4 shrink-0" />
+            <span className="truncate">Tout ({filteredItems.length})</span>
           </button>
           {CATEGORIES.map(cat => {
             const count = groupedItems[cat.key].length;
@@ -806,14 +806,14 @@ export default function QRMenu() {
               <button
                 key={cat.key}
                 onClick={() => setActiveCategory(cat.key)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ${
+                className={`flex items-center justify-center gap-2 min-h-[40px] min-w-0 px-2 sm:px-3 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                   activeCategory === cat.key
                     ? 'bg-black dark:bg-white text-white dark:text-black'
                     : 'bg-white dark:bg-black text-black/50 dark:text-white/50 border border-black/10 dark:border-white/10 hover:border-black/30 dark:hover:border-white/30'
                 }`}
               >
-                {cat.icon}
-                {cat.label} ({count})
+                <span className="shrink-0">{cat.icon}</span>
+                <span className="truncate">{cat.label} ({count})</span>
               </button>
             );
           })}
@@ -823,7 +823,7 @@ export default function QRMenu() {
         {filteredItems.length === 0 ? (
           <div className="text-center py-16">
             <Search className="w-12 h-12 text-black/10 dark:text-white/10 mx-auto mb-4" />
-            <p className="text-black/40 dark:text-white/40 font-medium">Aucun plat ne correspond a vos filtres</p>
+            <p className="text-black/40 dark:text-white/40 font-medium">Aucun plat ne correspond à vos filtres</p>
             <button
               onClick={() => { setActiveAllergenFilters([]); setSearchQuery(''); setActiveCategory('all'); }}
               className="mt-3 text-sm text-black/60 dark:text-white/60 underline hover:text-black dark:hover:text-white transition"
@@ -876,8 +876,8 @@ export default function QRMenu() {
 
         {/* Floating Cart Summary (when order mode is on) */}
         {orderModeEnabled && totalCartItems > 0 && (
-          <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-black dark:bg-white text-white dark:text-black px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 min-w-[320px]">
-            <div className="w-10 h-10 bg-white/20 dark:bg-black/20 rounded-xl flex items-center justify-center">
+          <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-black dark:bg-white text-white dark:text-black px-4 sm:px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 sm:gap-4 w-[calc(100%-2rem)] max-w-md sm:w-auto sm:min-w-[320px]">
+            <div className="w-10 h-10 shrink-0 bg-white/20 dark:bg-black/20 rounded-xl flex items-center justify-center">
               <ShoppingCart className="w-5 h-5" />
             </div>
             <div className="flex-1">
@@ -886,10 +886,10 @@ export default function QRMenu() {
             </div>
             <button
               onClick={() => {
-                showToast(`Commande envoyee ! ${totalCartItems} article${totalCartItems > 1 ? 's' : ''} (${formatCurrency(totalCartPrice)}) envoye${totalCartItems > 1 ? 's' : ''} a la cuisine.`, 'success');
+                showToast(`Commande envoyée ! ${totalCartItems} article${totalCartItems > 1 ? 's' : ''} (${formatCurrency(totalCartPrice)}) envoyé${totalCartItems > 1 ? 's' : ''} à la cuisine.`, 'success');
                 setOrderCart({});
               }}
-              className="px-5 py-2.5 bg-white dark:bg-black text-black dark:text-white rounded-xl text-sm font-bold hover:opacity-80 transition"
+              className="shrink-0 min-h-[40px] px-4 sm:px-5 py-2.5 bg-white dark:bg-black text-black dark:text-white rounded-xl text-sm font-bold hover:opacity-80 transition"
             >
               Commander
             </button>

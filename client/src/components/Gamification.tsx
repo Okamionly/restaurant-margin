@@ -197,8 +197,8 @@ function computeAchievements(data: GamificationData): Achievement[] {
   return [
     {
       id: 'first-recipe',
-      name: 'Premiere recette',
-      description: 'Creez votre premiere fiche technique',
+      name: 'Première recette',
+      description: 'Creez votre première fiche technique',
       icon: ChefHat,
       unlocked: data.totalRecipes >= 1,
       progress: Math.min(data.totalRecipes, 1),
@@ -228,7 +228,7 @@ function computeAchievements(data: GamificationData): Achievement[] {
     {
       id: 'zero-waste',
       name: 'Zero Gaspillage',
-      description: '7 jours sans gaspillage enregistre',
+      description: '7 jours sans gaspillage enregistré',
       icon: Trash2,
       unlocked: data.wasteDays >= 7,
       progress: Math.min(data.wasteDays, 7),
@@ -302,7 +302,7 @@ function getWeeklyChallenges(data: GamificationData): WeeklyChallenge[] {
     {
       id: 'zero-waste-5',
       title: '0 gaspillage pendant 5 jours',
-      description: 'Aucun gaspillage enregistre sur 5 jours consecutifs',
+      description: 'Aucun gaspillage enregistré sur 5 jours consecutifs',
       progress: Math.min(data.wasteDays, 5),
       target: 5,
       reward: 40,
@@ -311,7 +311,7 @@ function getWeeklyChallenges(data: GamificationData): WeeklyChallenge[] {
     {
       id: 'complete-ingredients',
       title: 'Completez toutes vos fiches',
-      description: 'Chaque recette doit avoir ses ingredients renseignes',
+      description: 'Chaque recette doit avoir ses ingrédients renseignes',
       progress: data.recipesWithIngredients,
       target: Math.max(data.totalRecipes, 1),
       reward: 35,
@@ -535,7 +535,7 @@ export default function GamificationPage() {
         <div className="lg:col-span-2 bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl p-6">
           <h2 className="text-lg font-bold text-mono-100 dark:text-white font-satoshi mb-4 flex items-center gap-2">
             <BarChart className="w-5 h-5" />
-            Detail du score
+            Détail du score
           </h2>
           <div className="space-y-4">
             {scoreResult.breakdown.map((item, i) => (

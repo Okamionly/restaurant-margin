@@ -797,7 +797,7 @@ export default function ServiceTracker() {
       `--- RESUME ---`,
       `Couverts: ${svc.totalCouverts}`,
       `CA: ${formatCurrency(svc.totalCA)}`,
-      `Cout matieres: ${formatCurrency(svc.totalCout)}`,
+      `Coût matieres: ${formatCurrency(svc.totalCout)}`,
       `Marge brute: ${formatCurrency(svc.margeBrute)} (${svc.margePercent.toFixed(1)}%)`,
       ``,
       `--- TOP PLATS ---`,
@@ -807,7 +807,7 @@ export default function ServiceTracker() {
       ...svc.orders.map(o => `  ${formatTime(o.timestamp)} | ${o.recipeName} x${o.quantity}${o.tableNumber ? ` (T${o.tableNumber})` : ''} -- ${formatCurrency(o.quantity * o.unitSellingPrice)}`),
       ``,
       `========================================`,
-      `  Genere par RestauMargin`,
+      `  Généré par RestauMargin`,
       `========================================`,
     ];
     const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
@@ -848,7 +848,7 @@ export default function ServiceTracker() {
             Suivi de Service
           </h1>
           <p className="text-sm text-mono-500 dark:text-mono-700 mt-0.5 ml-0 sm:ml-12 flex flex-wrap items-center gap-2">
-            Gestion POS en temps reel
+            Gestion POS en temps réel
             {/* Kitchen connection badge */}
             {phase === 'active' && (
               <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-mono-975 dark:bg-mono-200 border border-mono-900 dark:border-mono-300 text-[11px] font-semibold">
@@ -879,7 +879,7 @@ export default function ServiceTracker() {
           <button
             onClick={toggleFullscreen}
             className="p-2.5 bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-xl hover:border-mono-800 dark:hover:border-mono-350 transition-all"
-            title={isFullscreen ? 'Quitter le plein ecran' : 'Plein ecran'}
+            title={isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
           >
             {isFullscreen
               ? <Minimize2 className="w-4 h-4 text-teal-500" />
@@ -1136,7 +1136,7 @@ export default function ServiceTracker() {
                       className="flex items-center gap-1.5 px-3 py-1.5 bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800/40 text-teal-700 dark:text-teal-400 rounded-lg text-xs font-semibold hover:bg-teal-100 dark:hover:bg-teal-900/30 transition-all active:scale-95"
                     >
                       <RotateCcw className="w-3 h-3" />
-                      Derniere commande
+                      Dernière commande
                     </button>
                   )}
                 </div>
@@ -1352,7 +1352,7 @@ export default function ServiceTracker() {
                   {[
                     { label: 'Couverts', value: String(summaryData.totalCouverts), icon: Users, accent: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-900/20' },
                     { label: 'CA Total', value: formatCurrency(summaryData.totalCA), icon: DollarSign, accent: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
-                    { label: 'Cout matieres', value: formatCurrency(summaryData.totalCout), icon: ShoppingBag, accent: 'text-red-500', bg: 'bg-red-50 dark:bg-red-900/20' },
+                    { label: 'Coût matieres', value: formatCurrency(summaryData.totalCout), icon: ShoppingBag, accent: 'text-red-500', bg: 'bg-red-50 dark:bg-red-900/20' },
                     { label: 'Marge brute', value: formatCurrency(summaryData.margeBrute), icon: BarChart3, accent: 'text-teal-500', bg: 'bg-teal-50 dark:bg-teal-900/20' },
                     { label: 'Marge %', value: `${summaryData.margePercent.toFixed(1)}%`, icon: Target, accent: summaryData.margePercent >= 70 ? 'text-emerald-500' : 'text-amber-500', bg: summaryData.margePercent >= 70 ? 'bg-emerald-50 dark:bg-emerald-900/20' : 'bg-amber-50 dark:bg-amber-900/20' },
                   ].map(s => (
@@ -1395,7 +1395,7 @@ export default function ServiceTracker() {
                 {/* Last week comparison */}
                 {lastWeekComparison && (
                   <div className="bg-mono-975 dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-xl p-4">
-                    <h3 className="text-sm font-bold text-mono-100 dark:text-white mb-3">vs. meme jour semaine derniere</h3>
+                    <h3 className="text-sm font-bold text-mono-100 dark:text-white mb-3">vs. meme jour semaine dernière</h3>
                     <div className="grid grid-cols-3 gap-3 text-center">
                       <div>
                         <div className={`text-xl font-black ${lastWeekComparison.caDiff >= 0 ? 'text-emerald-500' : 'text-red-500'}`}>
@@ -1570,7 +1570,7 @@ export default function ServiceTracker() {
               <div className="bg-white dark:bg-black border border-mono-900 dark:border-mono-200 rounded-2xl p-4">
                 <h3 className="text-xs font-bold text-mono-100 dark:text-white uppercase tracking-wider mb-3 flex items-center gap-1.5">
                   <BarChart3 className="w-3.5 h-3.5 text-teal-500" />
-                  Resume du mois
+                  Résumé du mois
                 </h3>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
@@ -1614,7 +1614,7 @@ export default function ServiceTracker() {
                 {servicesForDate.length === 0 ? (
                   <div className="bg-white dark:bg-black border border-mono-900 dark:border-mono-200 rounded-2xl p-10 text-center">
                     <CalendarDays className="w-10 h-10 mx-auto text-mono-400 dark:text-mono-500 mb-3" />
-                    <p className="text-mono-500 dark:text-mono-700 text-sm">Aucun service enregistre pour cette date</p>
+                    <p className="text-mono-500 dark:text-mono-700 text-sm">Aucun service enregistré pour cette date</p>
                   </div>
                 ) : (
                   servicesForDate.map(svc => (
@@ -1672,7 +1672,7 @@ export default function ServiceTracker() {
                 {history.length === 0 ? (
                   <div className="bg-white dark:bg-black border border-mono-900 dark:border-mono-200 rounded-2xl p-10 text-center">
                     <Timer className="w-10 h-10 mx-auto text-mono-400 dark:text-mono-500 mb-3" />
-                    <p className="text-mono-500 dark:text-mono-700 text-sm">Aucun service enregistre</p>
+                    <p className="text-mono-500 dark:text-mono-700 text-sm">Aucun service enregistré</p>
                     <p className="text-mono-400 dark:text-mono-500 text-xs mt-1">Demarrez un service pour commencer le suivi</p>
                   </div>
                 ) : (

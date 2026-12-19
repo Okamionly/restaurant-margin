@@ -27,7 +27,7 @@ const faqItems = [
   },
   {
     question: "Combien de jours de formation par an et par salarié en restauration ?",
-    answer: "Aucune obligation chiffrée dans la loi, mais la convention HCR recommande 3 à 5 jours par an et par salarié, soit 21 à 35 heures. Les benchmarks branche montrent que les restaurants performants investissent en moyenne 28 heures/an/salarié (vs 14h pour la moyenne nationale tous secteurs). L'entretien professionnel obligatoire tous les 2 ans (article L6315-1) est l'occasion de formaliser un parcours individualisé. À 6 ans, si aucune formation non obligatoire n'a été suivie : abondement automatique CPF de 3 000 EUR à la charge employeur (article L6323-13)."
+    answer: "Aucune obligation chiffrée dans la loi, mais la convention HCR recommandé 3 à 5 jours par an et par salarié, soit 21 à 35 heures. Les benchmarks branche montrent que les restaurants performants investissent en moyenne 28 heures/an/salarié (vs 14h pour la moyenne nationale tous secteurs). L'entretien professionnel obligatoire tous les 2 ans (article L6315-1) est l'occasion de formaliser un parcours individualisé. À 6 ans, si aucune formation non obligatoire n'a été suivie : abondement automatique CPF de 3 000 EUR à la charge employeur (article L6323-13)."
   },
   {
     question: "Quel est le ROI d'une formation HACCP recyclage ?",

@@ -338,7 +338,7 @@ export function BatchWeighingPanel({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Scale className="w-5 h-5 text-mono-100 dark:text-white" />
-          <span className="text-sm font-bold text-mono-100 dark:text-white">Pesee de tous les ingredients</span>
+          <span className="text-sm font-bold text-mono-100 dark:text-white">Pesee de tous les ingrédients</span>
         </div>
         <div className="flex items-center gap-3">
           <span className="text-xs font-mono text-[#6B7280] dark:text-mono-700">
@@ -359,7 +359,7 @@ export function BatchWeighingPanel({
       {celebration && allDone && (
         <div className="flex items-center justify-center gap-2 py-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg animate-pulse">
           <PartyPopper className="w-5 h-5 text-green-500" />
-          <span className="text-sm font-bold text-green-600 dark:text-green-400">Tous les ingredients sont peses !</span>
+          <span className="text-sm font-bold text-green-600 dark:text-green-400">Tous les ingrédients sont peses !</span>
           <PartyPopper className="w-5 h-5 text-green-500" />
         </div>
       )}
@@ -590,7 +590,7 @@ export function QuickWeighAdd({
               </button>
             ))}
             {filtered.length === 0 && (
-              <p className="text-center text-xs text-[#9CA3AF] dark:text-mono-500 py-2">Aucun ingredient trouve</p>
+              <p className="text-center text-xs text-[#9CA3AF] dark:text-mono-500 py-2">Aucun ingrédient trouve</p>
             )}
           </div>
         </div>

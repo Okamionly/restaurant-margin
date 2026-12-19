@@ -8,7 +8,7 @@ import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
    Page niche SEO -- "Logiciel de marge pour salad bar / healthy bowl"
-   Mots-cles cibles : marge salad bar / rentabilite bowl healthy / food cost poke bowl
+   Mots-cles cibles : marge salad bar / rentabilité bowl healthy / food cost poke bowl
    ~2 600 mots -- mode clair, fond blanc, theme W&B avec accent emeraude (healthy)
    ═══════════════════════════════════════════════════════════════ */
 

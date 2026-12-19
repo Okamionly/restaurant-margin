@@ -355,8 +355,8 @@ export default function Analytics() {
       const top = topExpensiveIngredients[0];
       insights.push({
         icon: 'flame',
-        title: `Ingredient le plus couteux: ${top.name}`,
-        description: `A ${formatCurrency(top.pricePerUnit)}/${top.unit}, cet ingredient represente un poste de depense majeur. Envisagez de negocier avec votre fournisseur ou de chercher des alternatives.`,
+        title: `Ingrédient le plus couteux: ${top.name}`,
+        description: `A ${formatCurrency(top.pricePerUnit)}/${top.unit}, cet ingrédient represente un poste de dépense majeur. Envisagez de négocier avec votre fournisseur ou de chercher des alternatives.`,
         color: '#111111',
       });
     }
@@ -381,7 +381,7 @@ export default function Analytics() {
         title: `Suggestion: ajuster le prix de ${worst.name}`,
         description: priceDelta > 0
           ? `Augmenter le prix de ${formatCurrency(priceDelta)} porterait la marge de ${worst.marginPercent.toFixed(0)}% a environ 65%. Impact estime: +${formatCurrency(priceDelta * 30)}/mois.`
-          : `Revoir la composition pour reduire le food cost de ${formatCurrency(Math.abs(priceDelta))} par portion.`,
+          : `Revoir la composition pour réduire le food cost de ${formatCurrency(Math.abs(priceDelta))} par portion.`,
         color: '#111111',
       });
     }
@@ -400,7 +400,7 @@ export default function Analytics() {
         insights.push({
           icon: 'alert',
           title: `Gaspillage: ${formatCurrency(report.wasteImpact.totalCost)} ce mois`,
-          description: `${report.wasteImpact.entryCount} incidents enregistres. Les perimes representent souvent 40% du gaspillage — ameliorez la rotation FIFO.`,
+          description: `${report.wasteImpact.entryCount} incidents enregistres. Les perimes représentent souvent 40% du gaspillage — ameliorez la rotation FIFO.`,
           color: '#6B7280',
         });
       }
@@ -526,7 +526,7 @@ export default function Analytics() {
       '',
       '── KPI PRINCIPAUX ──',
       `  Chiffre d'affaires potentiel: ${formatCurrency(s.totalRevenuePotential)}`,
-      `  Cout matieres total:          ${formatCurrency(s.totalCostPotential)}`,
+      `  Coût matieres total:          ${formatCurrency(s.totalCostPotential)}`,
       `  Marge brute:                   ${localMargeBrute.toFixed(1)}%`,
       `  Food cost moyen:               ${formatCurrency(s.avgFoodCost)}/portion`,
       `  Food cost %:                   ${avgFoodCostPct.toFixed(1)}%`,
@@ -571,7 +571,7 @@ export default function Analytics() {
     }
     lines.push('');
     lines.push('═══════════════════════════════════════════════');
-    lines.push('  Genere par RestauMargin');
+    lines.push('  Généré par RestauMargin');
     lines.push('═══════════════════════════════════════════════');
 
     const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
@@ -687,7 +687,7 @@ export default function Analytics() {
             className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl bg-mono-100 dark:bg-white text-white dark:text-mono-100 hover:opacity-90 transition-all print:hidden"
           >
             <Download className="w-4 h-4" />
-            Telecharger le rapport
+            Télécharger le rapport
           </button>
         </div>
       </div>
@@ -702,15 +702,15 @@ export default function Analytics() {
           value={`${summary.totalRevenuePotential.toFixed(0)}`}
           unit="EUR"
           trend={summary.newRecipesThisPeriod > summary.newRecipesPrevPeriod ? 5.2 : -2.1}
-          trendLabel="vs periode prec."
+          trendLabel="vs période prec."
         />
         <KPICard
           icon={<ShoppingCart className="w-5 h-5" />}
-          label="Cout matieres"
+          label="Coût matieres"
           value={`${summary.totalCostPotential.toFixed(0)}`}
           unit="EUR"
           trend={-3.4}
-          trendLabel="vs periode prec."
+          trendLabel="vs période prec."
           invertTrend
         />
         <KPICard
@@ -728,11 +728,11 @@ export default function Analytics() {
           value={String(summary.totalRecipes)}
           unit=""
           trend={trendNewRecipes}
-          trendLabel={`+${summary.newRecipesThisPeriod} cette periode`}
+          trendLabel={`+${summary.newRecipesThisPeriod} cette période`}
         />
         <KPICard
           icon={<Package className="w-5 h-5" />}
-          label="Nb ingredients"
+          label="Nb ingrédients"
           value={String(summary.totalIngredients)}
           unit=""
           trend={0}
@@ -757,7 +757,7 @@ export default function Analytics() {
           <p className="text-xs font-medium text-[#6B7280] dark:text-mono-700 uppercase tracking-wider mb-4">Score de performance</p>
           <ScoreRing score={performanceScore} />
           <p className="text-xs text-[#6B7280] dark:text-mono-700 mt-3">
-            {performanceScore >= 75 ? 'Excellent' : performanceScore >= 50 ? 'Bon' : performanceScore >= 25 ? 'A ameliorer' : 'Critique'}
+            {performanceScore >= 75 ? 'Excellent' : performanceScore >= 50 ? 'Bon' : performanceScore >= 25 ? 'A améliorer' : 'Critique'}
           </p>
         </div>
 
@@ -925,7 +925,7 @@ export default function Analytics() {
          ══════════════════════════════════════════════ */}
       {marginTimeline.length > 1 && (
         <div className="bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl p-6">
-          <h2 className="text-sm font-semibold text-mono-100 dark:text-white mb-4">Evolution des marges</h2>
+          <h2 className="text-sm font-semibold text-mono-100 dark:text-white mb-4">Évolution des marges</h2>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={marginTimeline}>
@@ -943,7 +943,7 @@ export default function Analytics() {
                   labelStyle={{ color: chartText }}
                   formatter={(value: any, name: any) => [
                     name === 'avgMargin' ? `${value}%` : formatCurrency(Number(value)),
-                    name === 'avgMargin' ? 'Marge' : 'Cout moyen'
+                    name === 'avgMargin' ? 'Marge' : 'Coût moyen'
                   ]}
                 />
                 <Area type="monotone" dataKey="avgMargin" stroke={chartStroke} fill="url(#marginGrad)" strokeWidth={2} />
@@ -989,7 +989,7 @@ export default function Analytics() {
             {/* Daily cost estimate */}
             <div>
               <p className="text-xs font-medium text-[#6B7280] dark:text-mono-700 mb-3 flex items-center gap-1.5">
-                <DollarSign className="w-3.5 h-3.5" /> Cout estime / jour
+                <DollarSign className="w-3.5 h-3.5" /> Coût estime / jour
               </p>
               <div className="flex items-end gap-1.5 h-24">
                 {weeklyTrend.map((d, i) => {
@@ -1041,7 +1041,7 @@ export default function Analytics() {
         <div className="bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl p-6">
           <div className="flex items-center gap-2 mb-5">
             <Layers className="w-4 h-4 text-mono-100 dark:text-white" />
-            <h2 className="text-sm font-semibold text-mono-100 dark:text-white">Repartition des depenses par categorie</h2>
+            <h2 className="text-sm font-semibold text-mono-100 dark:text-white">Repartition des dépenses par catégorie</h2>
           </div>
           <div className="space-y-3">
             {categorySpend.map((cat, i) => {
@@ -1145,7 +1145,7 @@ export default function Analytics() {
         <div className="bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl p-6">
           <div className="flex items-center gap-2 mb-5">
             <Flame className="w-4 h-4 text-mono-100 dark:text-white" />
-            <h2 className="text-sm font-semibold text-mono-100 dark:text-white">Top 10 — Ingredients les plus couteux</h2>
+            <h2 className="text-sm font-semibold text-mono-100 dark:text-white">Top 10 — Ingrédients les plus coûteux</h2>
           </div>
           <div className="space-y-2">
             {topExpensiveIngredients.map((ing, i) => {
@@ -1189,11 +1189,11 @@ export default function Analytics() {
          ══════════════════════════════════════════════ */}
       {categoryPerformance.length > 0 && (
         <div className="bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl p-6">
-          <h2 className="text-sm font-semibold text-mono-100 dark:text-white mb-4">Performance par categorie</h2>
+          <h2 className="text-sm font-semibold text-mono-100 dark:text-white mb-4">Performance par catégorie</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* CSS Bar chart — margin by category */}
             <div>
-              <h3 className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500 mb-3 font-general-sans">Marge moyenne par categorie</h3>
+              <h3 className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500 mb-3 font-general-sans">Marge moyenne par catégorie</h3>
               <CSSBarChart
                 data={categoryPerformance.map((cat, i) => ({
                   label: cat.category,
@@ -1227,11 +1227,11 @@ export default function Analytics() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="text-left text-xs text-[#6B7280] dark:text-mono-700 border-b border-mono-900 dark:border-mono-300">
-                  <th className="pb-2 font-medium">Categorie</th>
+                  <th className="pb-2 font-medium">Catégorie</th>
                   <th className="pb-2 font-medium text-right">Recettes</th>
                   <th className="pb-2 font-medium text-right">Marge moy.</th>
                   <th className="pb-2 font-medium text-right">CA total</th>
-                  <th className="pb-2 font-medium text-right">Cout total</th>
+                  <th className="pb-2 font-medium text-right">Coût total</th>
                 </tr>
               </thead>
               <tbody>
@@ -1266,7 +1266,7 @@ export default function Analytics() {
                     <span className="font-medium text-mono-100 dark:text-white">{formatCurrency(cat.totalRevenue)}</span>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs text-[#6B7280] dark:text-mono-700">Cout total</span>
+                    <span className="text-xs text-[#6B7280] dark:text-mono-700">Coût total</span>
                     <span className="font-medium text-mono-100 dark:text-white">{formatCurrency(cat.totalCost)}</span>
                   </div>
                 </div>
@@ -1281,7 +1281,7 @@ export default function Analytics() {
          ══════════════════════════════════════════════ */}
       {ingredientTrends.length > 0 && (
         <div className="bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl p-6">
-          <h2 className="text-sm font-semibold text-mono-100 dark:text-white mb-4">Tendances prix ingredients</h2>
+          <h2 className="text-sm font-semibold text-mono-100 dark:text-white mb-4">Tendances prix ingrédients</h2>
           <div className="space-y-2">
             {ingredientTrends.map(tr => (
               <div key={tr.ingredientId} className="flex items-center gap-3 p-3 rounded-lg bg-[#F9FAFB] dark:bg-mono-100 border border-mono-950 dark:border-mono-200">
@@ -1319,7 +1319,7 @@ export default function Analytics() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-mono-100 dark:text-white">{formatCurrency(laborAnalysis.totalCost)}</p>
-                <p className="text-xs text-[#6B7280] dark:text-mono-700">Cout total</p>
+                <p className="text-xs text-[#6B7280] dark:text-mono-700">Coût total</p>
               </div>
               <div>
                 <p className="text-2xl font-bold text-mono-100 dark:text-white">{formatCurrency(laborAnalysis.avgCostPerHour)}</p>
@@ -1382,7 +1382,7 @@ export default function Analytics() {
           ) : (
             <div className="flex flex-col items-center justify-center py-8 text-center">
               <Trash2 className="w-8 h-8 text-mono-800 dark:text-mono-350 mb-2" />
-              <p className="text-sm text-[#6B7280] dark:text-mono-700">Aucun gaspillage enregistre</p>
+              <p className="text-sm text-[#6B7280] dark:text-mono-700">Aucun gaspillage enregistré</p>
               <p className="text-xs text-[#9CA3AF] dark:text-mono-400 mt-1">Utilisez le suivi gaspillage</p>
             </div>
           )}
@@ -1391,7 +1391,7 @@ export default function Analytics() {
 
       {/* ── Print Footer ── */}
       <div className="hidden print:block text-center text-xs text-[#9CA3AF] mt-8 pt-4 border-t border-mono-900">
-        <p>RestauMargin — Rapport analytique genere le {new Date().toLocaleDateString('fr-FR')}</p>
+        <p>RestauMargin — Rapport analytique généré le {new Date().toLocaleDateString('fr-FR')}</p>
         <p>{selectedRestaurant?.name} — Periode: {report.periodDays} jours</p>
       </div>
     </div>

@@ -16,7 +16,7 @@ import PublicHeader from '../components/public/PublicHeader';
 import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
-   Blog SEO — "Avis Google negatifs au restaurant : la methode qui limite les degats"
+   Blog SEO — "Avis Google negatifs au restaurant : la méthode qui limite les degats"
    Mot-clé principal : avis google negatifs restaurant
    ~2 500 mots — light/dark mode, W&B, Tailwind
    ═══════════════════════════════════════════════════════════════ */

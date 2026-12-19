@@ -7,8 +7,8 @@ import PublicHeader from '../components/public/PublicHeader';
 import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
-   Blog SEO — "Methode FIFO en restauration : guide pratique"
-   Mot-cle principal : methode FIFO restaurant
+   Blog SEO — "Méthode FIFO en restauration : guide pratique"
+   Mot-cle principal : méthode FIFO restaurant
    ~3 200 mots — modele BlogCalcMarge
    ═══════════════════════════════════════════════════════════════ */
 

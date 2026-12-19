@@ -8,7 +8,7 @@ import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
    Blog SEO — "Ouvrir un food truck en France : guide complet 2026"
-   Mots-cles principaux : ouvrir food truck France + rentabilite food truck
+   Mots-cles principaux : ouvrir food truck France + rentabilité food truck
    ~3 200 mots — theme W&B teal-600
    ═══════════════════════════════════════════════════════════════ */
 

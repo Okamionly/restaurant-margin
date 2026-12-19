@@ -8,7 +8,7 @@ import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
    Page niche SEO — "Logiciel de marge pour traiteur"
-   Mots-cles cibles : marge traiteur / food cost traiteur / rentabilite traiteur / devis traiteur
+   Mots-cles cibles : marge traiteur / food cost traiteur / rentabilité traiteur / devis traiteur
    ~2 900 mots — mode clair, fond blanc, theme W&B
    ═══════════════════════════════════════════════════════════════ */
 

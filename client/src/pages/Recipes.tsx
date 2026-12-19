@@ -476,10 +476,10 @@ function MarginHealthBar({ recipes }: { recipes: Recipe[] }) {
 
   return (
     <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-4 mb-4 sm:mb-6">
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <Scale aria-hidden="true" className="w-4 h-4 text-mono-100 dark:text-white" />
-          <span className="text-sm font-semibold text-mono-100 dark:text-white">Sante du portefeuille</span>
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <Scale aria-hidden="true" className="w-4 h-4 shrink-0 text-mono-100 dark:text-white" />
+          <span className="text-sm font-semibold text-mono-100 dark:text-white">Santé du portefeuille</span>
         </div>
         <span className="text-xs text-[#737373] dark:text-mono-500">{total} recettes</span>
       </div>
@@ -541,7 +541,7 @@ function PriceSimulator({ recipe }: { recipe: Recipe }) {
     return (
       <button
         onClick={(e) => { e.stopPropagation(); setOpen(true); }}
-        className="flex items-center gap-1 text-[10px] text-[#737373] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white transition-colors"
+        className="flex items-center gap-1 min-h-[40px] lg:min-h-0 text-[10px] text-[#737373] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white transition-colors"
         title="Simuler un nouveau prix"
       >
         <SlidersHorizontal aria-hidden="true" className="w-3 h-3" /> Simuler prix
@@ -2736,7 +2736,7 @@ export default function Recipes() {
     <div>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
         <h2 className="text-xl sm:text-2xl font-bold font-satoshi text-mono-100 dark:text-white">{t("recipes.title")}</h2>
-        <div className="flex items-center gap-2 w-full sm:w-auto">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:justify-end">
           {recipes.length > 0 && (
             <>
             <button
@@ -2755,7 +2755,7 @@ export default function Recipes() {
             </button>
             </>
           )}
-          <button onClick={openNew} className="btn-primary flex items-center gap-2 flex-1 sm:flex-none justify-center">
+          <button onClick={openNew} className="btn-primary flex items-center gap-2 w-full sm:w-auto min-h-[44px] justify-center">
             <Plus aria-hidden="true" className="w-4 h-4" /> {t("recipes.newRecipe")}
           </button>
         </div>
@@ -2795,24 +2795,24 @@ export default function Recipes() {
       <div className="flex items-center gap-1 mb-4 border-b border-mono-900 dark:border-mono-200 overflow-x-auto scrollbar-hide" style={{ WebkitOverflowScrolling: 'touch' }}>
         <button
           onClick={() => setActiveTab('recipes')}
-          className={`flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-medium border-b-2 transition-colors -mb-px whitespace-nowrap shrink-0 ${activeTab === 'recipes' ? 'border-mono-100 dark:border-white text-mono-100 dark:text-white' : 'border-transparent text-[#737373] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'}`}
+          className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2.5 min-h-[44px] text-sm font-medium border-b-2 transition-colors -mb-px whitespace-nowrap shrink-0 ${activeTab === 'recipes' ? 'border-mono-100 dark:border-white text-mono-100 dark:text-white' : 'border-transparent text-[#737373] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'}`}
         >
           <UtensilsCrossed aria-hidden="true" className="w-4 h-4 shrink-0" />
           Mes recettes
         </button>
         <button
           onClick={() => setActiveTab('templates')}
-          className={`flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-medium border-b-2 transition-colors -mb-px whitespace-nowrap shrink-0 ${activeTab === 'templates' ? 'border-mono-100 dark:border-white text-mono-100 dark:text-white' : 'border-transparent text-[#737373] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'}`}
+          className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2.5 min-h-[44px] text-sm font-medium border-b-2 transition-colors -mb-px whitespace-nowrap shrink-0 ${activeTab === 'templates' ? 'border-mono-100 dark:border-white text-mono-100 dark:text-white' : 'border-transparent text-[#737373] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'}`}
         >
           <BookOpen aria-hidden="true" className="w-4 h-4 shrink-0" />
           Templates
         </button>
         <button
           onClick={() => setActiveTab('modeles')}
-          className={`flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-medium border-b-2 transition-colors -mb-px whitespace-nowrap shrink-0 ${activeTab === 'modeles' ? 'border-mono-100 dark:border-white text-mono-100 dark:text-white' : 'border-transparent text-[#737373] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'}`}
+          className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2.5 min-h-[44px] text-sm font-medium border-b-2 transition-colors -mb-px whitespace-nowrap shrink-0 ${activeTab === 'modeles' ? 'border-mono-100 dark:border-white text-mono-100 dark:text-white' : 'border-transparent text-[#737373] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'}`}
         >
           <Package aria-hidden="true" className="w-4 h-4 shrink-0" />
-          Modeles
+          Modèles
         </button>
       </div>
 
@@ -2820,31 +2820,31 @@ export default function Recipes() {
       <>
       {/* ── Search bar + Sort + View toggle ─────────────────────────────── */}
       <div className="space-y-2 mb-4">
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
         <SearchBar
           value={search}
           onChange={setSearch}
           placeholder={t("recipes.searchPlaceholder")}
           pageKey="recipes"
           suggestions={recipeSearchSuggestions}
-          className="flex-1 sm:max-w-md"
+          className="flex-1 min-w-0 sm:min-w-[240px] sm:max-w-md"
         />
 
         {/* Sort dropdown for grid view */}
         {viewMode === 'grid' && (
-          <div className="flex items-center gap-1.5">
-            <ArrowUpDown aria-hidden="true" className="w-3.5 h-3.5 text-[#737373] dark:text-mono-500" />
+          <div className="flex items-center gap-1.5 min-w-0">
+            <ArrowUpDown aria-hidden="true" className="w-3.5 h-3.5 shrink-0 text-[#737373] dark:text-mono-500" />
             <select
               value={gridSort}
               onChange={(e) => setGridSort(e.target.value as typeof gridSort)}
               aria-label="Trier les recettes"
-              className="input text-xs py-1.5 min-h-[44px] pr-8"
+              className="input text-xs py-1.5 min-h-[44px] pr-8 min-w-0 flex-1 sm:flex-none"
             >
               <option value="margin-asc">Marge (pire d'abord)</option>
               <option value="margin-desc">Marge (meilleure d'abord)</option>
-              <option value="cost-desc">Cout (plus cher d'abord)</option>
-              <option value="cost-asc">Cout (moins cher d'abord)</option>
-              <option value="price-desc">Prix vente (decroissant)</option>
+              <option value="cost-desc">Coût (plus cher d'abord)</option>
+              <option value="cost-asc">Coût (moins cher d'abord)</option>
+              <option value="price-desc">Prix vente (décroissant)</option>
               <option value="price-asc">Prix vente (croissant)</option>
               <option value="name-asc">Nom (A-Z)</option>
               <option value="name-desc">Nom (Z-A)</option>
@@ -2875,10 +2875,10 @@ export default function Recipes() {
           </button>
         )}
 
-        <div className="flex items-center gap-1 bg-mono-950 dark:bg-[#171717] rounded-lg p-1">
+        <div className="flex items-center gap-1 self-start sm:self-auto bg-mono-950 dark:bg-[#171717] rounded-lg p-1">
           <button
             onClick={() => setViewMode('grid')}
-            className={`p-2 rounded-md transition-colors ${viewMode === 'grid' ? 'bg-white dark:bg-[#171717] shadow-sm text-mono-100 dark:text-white' : 'text-[#737373] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'}`}
+            className={`p-2 min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-md transition-colors ${viewMode === 'grid' ? 'bg-white dark:bg-[#171717] shadow-sm text-mono-100 dark:text-white' : 'text-[#737373] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'}`}
             title={t("recipes.gridView")}
             aria-label="Vue grille"
           >
@@ -2886,7 +2886,7 @@ export default function Recipes() {
           </button>
           <button
             onClick={() => setViewMode('table')}
-            className={`p-2 rounded-md transition-colors ${viewMode === 'table' ? 'bg-white dark:bg-[#171717] shadow-sm text-mono-100 dark:text-white' : 'text-[#737373] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'}`}
+            className={`p-2 min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-md transition-colors ${viewMode === 'table' ? 'bg-white dark:bg-[#171717] shadow-sm text-mono-100 dark:text-white' : 'text-[#737373] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'}`}
             title={t("recipes.tableView")}
             aria-label="Vue tableau"
           >
@@ -3112,11 +3112,11 @@ export default function Recipes() {
                   <div className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500">{t("recipes.colCost")}</div>
                   <div className="font-mono text-mono-100 dark:text-white">{recipe.margin.costPerPortion.toFixed(2)}{getCurrencySymbol()}</div>
                 </div>
-                <div>
-                  <div className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500">{t("recipes.colCoefficient")}</div>
+                <div className="min-w-0">
+                  <div className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500 truncate">{t("recipes.colCoefficient")}</div>
                   <div className="font-mono text-mono-100 dark:text-white">
                     x{recipe.margin.coefficient.toFixed(2)}
-                    <span className="text-[10px] ml-1 text-[#737373] dark:text-mono-700">(obj. x{getCoefficient(recipe.category, coefficients).toFixed(1)})</span>
+                    <span className="block text-[10px] text-[#737373] dark:text-mono-700">(obj. x{getCoefficient(recipe.category, coefficients).toFixed(1)})</span>
                   </div>
                 </div>
               </div>
@@ -3187,22 +3187,24 @@ export default function Recipes() {
             return (
             <div key={recipe.id} className={`bg-white dark:bg-mono-50 rounded-2xl shadow hover:shadow-lg sm:hover:-translate-y-1 transition-all duration-200 overflow-hidden group relative ${selectedRecipeIds.has(recipe.id) ? 'ring-2 ring-mono-100 dark:ring-white' : ''} ${isComparing ? 'ring-2 ring-blue-500' : ''}`}>
               {/* Bulk select checkbox */}
-              <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5">
+              {/* Téléphone/tablette : zone tactile de 40 px, case visible sans survol */}
+              <label className="absolute top-0 left-0 w-10 h-10 lg:top-2 lg:left-2 lg:w-auto lg:h-auto z-10 flex items-center justify-center gap-1.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={selectedRecipeIds.has(recipe.id)}
                   onChange={() => toggleSelectRecipe(recipe.id)}
-                  className="w-4 h-4 rounded accent-mono-100 dark:accent-white cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity data-[checked]:opacity-100"
+                  className="w-4 h-4 rounded accent-mono-100 dark:accent-white cursor-pointer opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity data-[checked]:opacity-100"
                   style={selectedRecipeIds.has(recipe.id) ? { opacity: 1 } : undefined}
-                  aria-label={`Selectionner ${recipe.name}`}
+                  aria-label={`Sélectionner ${recipe.name}`}
                 />
-              </div>
+              </label>
 
               {/* Compare toggle button */}
               <button
                 onClick={() => toggleCompare(recipe.id)}
-                className={`absolute top-2 right-2 z-10 p-1.5 rounded-lg transition-all ${isComparing ? 'bg-blue-500 text-white shadow-lg' : 'bg-black/30 text-white opacity-0 group-hover:opacity-100 hover:bg-black/50'}`}
-                title={isComparing ? 'Retirer de la comparaison' : 'Ajouter a la comparaison'}
+                className={`absolute top-1 right-1 lg:top-2 lg:right-2 z-10 p-1.5 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center rounded-lg transition-all ${isComparing ? 'bg-blue-500 text-white shadow-lg' : 'bg-black/30 text-white opacity-100 lg:opacity-0 lg:group-hover:opacity-100 hover:bg-black/50'}`}
+                title={isComparing ? 'Retirer de la comparaison' : 'Ajouter à la comparaison'}
+                aria-label={isComparing ? 'Retirer de la comparaison' : 'Ajouter à la comparaison'}
               >
                 <GitCompareArrows aria-hidden="true" className="w-3.5 h-3.5" />
               </button>
@@ -3256,7 +3258,7 @@ export default function Recipes() {
                 </div>
 
                 {/* Coefficient info */}
-                <div className="text-[11px] text-[#737373] dark:text-mono-700 font-mono mb-2">
+                <div className="text-[11px] text-[#737373] dark:text-mono-700 font-mono mb-2 break-words">
                   Coeff. x{recipe.margin.coefficient.toFixed(2)} (obj. x{getCoefficient(recipe.category, coefficients).toFixed(1)} {recipe.category})
                 </div>
 
@@ -3284,7 +3286,7 @@ export default function Recipes() {
                     <div className="flex flex-wrap gap-1.5 mb-2">
                       {seasonalIngs.length > 0 && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300">
-                          <Leaf aria-hidden="true" className="w-3 h-3" /> {seasonalIngs.length} ingredient{seasonalIngs.length > 1 ? 's' : ''} de saison
+                          <Leaf aria-hidden="true" className="w-3 h-3" /> {seasonalIngs.length} ingrédient{seasonalIngs.length > 1 ? 's' : ''} de saison
                         </span>
                       )}
                       {priceAlertIngs.length > 0 && (
@@ -3308,23 +3310,23 @@ export default function Recipes() {
                 )}
 
                 {/* Actions */}
-                <div className="flex gap-1.5 pt-3 border-t border-mono-900 dark:border-mono-200 mt-2">
-                  <Link to={`/recipes/${recipe.id}`} className="btn-secondary text-sm flex items-center gap-1 flex-1 justify-center">
+                <div className="flex gap-1 sm:gap-1.5 pt-3 border-t border-mono-900 dark:border-mono-200 mt-2">
+                  <Link to={`/recipes/${recipe.id}`} className="btn-secondary text-sm flex items-center gap-1 flex-1 min-w-0 justify-center px-2 sm:px-4">
                     <Eye aria-hidden="true" className="w-4 h-4" /> {t("recipes.view")}
                   </Link>
-                  <button onClick={() => openEdit(recipe)} className="p-2.5 sm:p-2 rounded hover:bg-mono-950 dark:hover:bg-[#171717]" title={t("recipes.editTooltip")} aria-label="Modifier la recette">
+                  <button onClick={() => openEdit(recipe)} className="p-2.5 sm:p-2 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center roundedhover:bg-mono-950 dark:hover:bg-[#171717]" title={t("recipes.editTooltip")} aria-label="Modifier la recette">
                     <Pencil aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-700" />
                   </button>
-                  <button onClick={() => handleQuickDuplicate(recipe)} className="p-2.5 sm:p-2 rounded hover:bg-blue-50 dark:hover:bg-blue-900/20" title="Dupliquer avec ingredients" aria-label="Dupliquer la recette">
+                  <button onClick={() => handleQuickDuplicate(recipe)} className="p-2.5 sm:p-2 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center roundedhover:bg-blue-50 dark:hover:bg-blue-900/20" title="Dupliquer avec ingredients" aria-label="Dupliquer la recette">
                     <Copy aria-hidden="true" className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   </button>
-                  <button onClick={() => printFicheTechnique(recipe, selectedRestaurant?.name || '')} className="p-2.5 sm:p-2 rounded hover:bg-mono-950 dark:hover:bg-[#171717]" title="Imprimer fiche technique" aria-label="Imprimer fiche technique">
+                  <button onClick={() => printFicheTechnique(recipe, selectedRestaurant?.name || '')} className="p-2.5 sm:p-2 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center roundedhover:bg-mono-950 dark:hover:bg-[#171717]" title="Imprimer fiche technique" aria-label="Imprimer fiche technique">
                     <Printer aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-700" />
                   </button>
-                  <button onClick={() => setOptimizingRecipe(recipe)} className="p-2.5 sm:p-2 rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/30" title="Optimiser les couts" aria-label="Optimiser la recette">
+                  <button onClick={() => setOptimizingRecipe(recipe)} className="p-2.5 sm:p-2 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center roundedhover:bg-emerald-100 dark:hover:bg-emerald-900/30" title="Optimiser les couts" aria-label="Optimiser la recette">
                     <Sparkles aria-hidden="true" className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   </button>
-                  <button onClick={() => setDeleteTarget(recipe.id)} className="p-2.5 sm:p-2 rounded hover:bg-red-100 dark:hover:bg-red-900/30" title={t("recipes.deleteTooltip")} aria-label="Supprimer la recette">
+                  <button onClick={() => setDeleteTarget(recipe.id)} className="p-2.5 sm:p-2 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center roundedhover:bg-red-100 dark:hover:bg-red-900/30" title={t("recipes.deleteTooltip")} aria-label="Supprimer la recette">
                     <Trash2 aria-hidden="true" className="w-4 h-4 text-red-500" />
                   </button>
                 </div>
@@ -3341,14 +3343,14 @@ export default function Recipes() {
         <div className="fixed bottom-4 left-4 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-50 bg-mono-100 dark:bg-white text-white dark:text-black rounded-2xl shadow-2xl px-4 sm:px-6 py-3 flex flex-wrap items-center gap-2 sm:gap-4 justify-center">
           <span className="text-sm font-medium flex items-center gap-2">
             <CheckSquare aria-hidden="true" className="w-4 h-4" />
-            {selectedRecipeIds.size} selectionne{selectedRecipeIds.size > 1 ? 's' : ''}
+            {selectedRecipeIds.size} sélectionnée{selectedRecipeIds.size > 1 ? 's' : ''}
           </span>
           <div className="w-px h-6 bg-white/20 dark:bg-black/20" />
 
           {/* Batch margin fixer */}
           <button
             onClick={() => setShowBatchFixer(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-emerald-600 hover:bg-emerald-500 text-white transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] lg:min-h-0 rounded-lg text-sm font-medium bg-emerald-600 hover:bg-emerald-500 text-white transition-colors"
           >
             <Zap aria-hidden="true" className="w-4 h-4" />
             Optimiser les prix
@@ -3357,7 +3359,7 @@ export default function Recipes() {
           {/* Batch Cost Optimizer */}
           <button
             onClick={() => setShowBatchOptimizer(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-teal-600 hover:bg-teal-500 text-white transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] lg:min-h-0 rounded-lg text-sm font-medium bg-teal-600 hover:bg-teal-500 text-white transition-colors"
           >
             <Sparkles aria-hidden="true" className="w-4 h-4" />
             Optimiser la carte
@@ -3366,7 +3368,7 @@ export default function Recipes() {
           {/* Bulk delete */}
           <button
             onClick={bulkDeleteRecipes}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-red-600 hover:bg-red-500 text-white transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] lg:min-h-0 rounded-lg text-sm font-medium bg-red-600 hover:bg-red-500 text-white transition-colors"
           >
             <Trash2 aria-hidden="true" className="w-4 h-4" />
             Supprimer ({selectedRecipeIds.size})
@@ -3376,10 +3378,10 @@ export default function Recipes() {
           <div className="relative">
             <button
               onClick={() => setBulkRecipeCategoryOpen(!bulkRecipeCategoryOpen)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-white/10 dark:bg-black/10 hover:bg-white/20 dark:hover:bg-black/20 transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] lg:min-h-0 rounded-lg text-sm font-medium bg-white/10 dark:bg-black/10 hover:bg-white/20 dark:hover:bg-black/20 transition-colors"
             >
               <Tag aria-hidden="true" className="w-4 h-4" />
-              Changer categorie
+              Changer de catégorie
               <ChevronDown aria-hidden="true" className="w-3 h-3" />
             </button>
             {bulkRecipeCategoryOpen && (
@@ -3400,8 +3402,8 @@ export default function Recipes() {
           {/* Close selection */}
           <button
             onClick={() => { setSelectedRecipeIds(new Set()); setBulkRecipeCategoryOpen(false); }}
-            className="p-1.5 rounded-lg hover:bg-white/10 dark:hover:bg-black/10 transition-colors ml-1"
-            aria-label="Fermer la selection"
+            className="p-1.5 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center rounded-lg hover:bg-white/10 dark:hover:bg-black/10 transition-colors ml-1"
+            aria-label="Fermer la sélection"
           >
             <X aria-hidden="true" className="w-4 h-4" />
           </button>

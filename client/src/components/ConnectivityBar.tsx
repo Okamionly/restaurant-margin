@@ -37,7 +37,7 @@ export default function ConnectivityBar() {
     return (
       <div className="bg-amber-500 text-white px-4 py-2.5 flex items-center justify-center gap-2 text-sm font-medium animate-slideDown no-print">
         <WifiOff className="w-4 h-4 flex-shrink-0" />
-        <span>Vous etes hors ligne. Les donnees seront synchronisees a la reconnexion.</span>
+        <span>Vous êtes hors ligne. Les données seront synchronisees a la reconnexion.</span>
       </div>
     );
   }

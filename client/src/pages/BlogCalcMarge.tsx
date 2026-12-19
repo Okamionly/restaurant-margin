@@ -471,7 +471,7 @@ export default function BlogCalcMarge() {
               </div>
               <div className="bg-black/30 rounded-lg px-4 py-2.5 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
                 <span className="text-teal-300 font-bold sm:w-40 shrink-0">Coût d'une ligne</span>
-                <code className="text-mono-950">=Quantite*PrixUnitaire</code>
+                <code className="text-mono-950">=Quantité*PrixUnitaire</code>
               </div>
             </div>
             <p className="text-xs text-mono-700 mt-4">
@@ -493,7 +493,7 @@ export default function BlogCalcMarge() {
               </li>
               <li className="flex gap-3">
                 <span className="w-6 h-6 bg-teal-600 text-white rounded-full flex items-center justify-center shrink-0 font-bold text-xs">2</span>
-                <span>Dans la colonne Coût, saisissez la formule <code className="bg-white px-1.5 py-0.5 rounded text-mono-100">=Quantite*PrixUnitaire</code> sur chaque ligne, puis additionnez le tout avec <code className="bg-white px-1.5 py-0.5 rounded text-mono-100">=SOMME(...)</code> pour obtenir le coût matière total.</span>
+                <span>Dans la colonne Coût, saisissez la formule <code className="bg-white px-1.5 py-0.5 rounded text-mono-100">=Quantité*PrixUnitaire</code> sur chaque ligne, puis additionnez le tout avec <code className="bg-white px-1.5 py-0.5 rounded text-mono-100">=SOMME(...)</code> pour obtenir le coût matière total.</span>
               </li>
               <li className="flex gap-3">
                 <span className="w-6 h-6 bg-teal-600 text-white rounded-full flex items-center justify-center shrink-0 font-bold text-xs">3</span>

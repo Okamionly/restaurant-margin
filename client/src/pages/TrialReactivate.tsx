@@ -136,9 +136,9 @@ export default function TrialReactivate() {
         <div className="grid sm:grid-cols-2 gap-4">
           {[
             { icon: Calculator, text: 'Calcul automatique du food cost et des marges' },
-            { icon: BarChart3, text: 'Dashboard temps reel avec alertes anomalies' },
+            { icon: BarChart3, text: 'Dashboard temps réel avec alertes anomalies' },
             { icon: TrendingUp, text: 'Menu Engineering et optimisation IA' },
-            { icon: Scale, text: 'Pesee connectee pour fiches techniques precises' },
+            { icon: Scale, text: 'Pesee connectee pour fiches techniques précises' },
           ].map((item) => (
             <div key={item.text} className="flex items-start gap-3 bg-white p-4 rounded-xl border border-mono-900">
               <item.icon className="w-5 h-5 text-teal-600 flex-shrink-0 mt-0.5" />

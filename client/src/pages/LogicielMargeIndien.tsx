@@ -9,7 +9,7 @@ import PublicFooter from '../components/public/PublicFooter';
 /* ═══════════════════════════════════════════════════════════════
    Page niche SEO — "Logiciel de marge pour restaurant indien"
    Mots-cles cibles : marge restaurant indien / food cost curry /
-   rentabilite restaurant indien / cout plat indien / coefficient indien /
+   rentabilité restaurant indien / coût plat indien / coefficient indien /
    marge biryani naan dal / levier boissons indiennes
    ~3 200 mots — mode clair, fond blanc, theme W&B
    Structure staples ultra-rentables (riz, dal, epices, naan : fc 7-20 %)

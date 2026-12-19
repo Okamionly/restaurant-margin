@@ -24,9 +24,9 @@ import PublicHeader from '../components/public/PublicHeader';
 import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
-   Blog SEO — "Rentabilite livraison restaurant : commissions, marges, dark kitchen"
-   Mots-cles principaux : rentabilite livraison restaurant, commissions uber eats deliveroo,
-   marge plateforme livraison, click and collect rentabilite, delivery only restaurant
+   Blog SEO — "Rentabilité livraison restaurant : commissions, marges, dark kitchen"
+   Mots-cles principaux : rentabilité livraison restaurant, commissions uber eats deliveroo,
+   marge plateforme livraison, click and collect rentabilité, delivery only restaurant
    ~3 200 mots — mode clair, fond blanc, typo lisible
    ═══════════════════════════════════════════════════════════════ */
 

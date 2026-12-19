@@ -428,7 +428,7 @@ export default function PublicMenu() {
             <div className="flex items-center justify-between mb-3">
               <h3 className={`text-sm font-bold ${ts.text} flex items-center gap-2`}>
                 <AlertTriangle className="w-4 h-4 opacity-40" />
-                {lang === 'en' ? 'Select your allergies' : lang === 'es' ? 'Seleccione sus alergias' : lang === 'ar' ? 'حدد الحساسية' : 'Selectionnez vos allergies'}
+                {lang === 'en' ? 'Select your allergies' : lang === 'es' ? 'Seleccione sus alergias' : lang === 'ar' ? 'حدد الحساسية' : 'Sélectionnez vos allergies'}
               </h3>
               {customerAllergens.length > 0 && (
                 <button onClick={() => setCustomerAllergens([])} className={`text-xs ${ts.textSecondary} hover:opacity-70`}>

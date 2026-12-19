@@ -227,7 +227,7 @@ export default function NPSModal() {
           <div className="flex items-center gap-3 py-1">
             <CheckCircle className="w-8 h-8 text-teal-500 flex-shrink-0" />
             <p className="text-sm text-[#6B7280] dark:text-mono-700">
-              Votre avis nous aide a ameliorer RestauMargin chaque semaine.
+              Votre avis nous aide a améliorer RestauMargin chaque semaine.
             </p>
           </div>
         )}

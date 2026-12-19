@@ -26,8 +26,8 @@ import BlogAuthor from '../components/BlogAuthor';
 import PublicHeader from '../components/public/PublicHeader';
 
 /* ═══════════════════════════════════════════════════════════════
-   Blog SEO — "Prevision des ventes restaurant : forecast couverts 2026"
-   Mots-cles principaux : prevision ventes restaurant + forecast couverts
+   Blog SEO — "Prévision des ventes restaurant : forecast couverts 2026"
+   Mots-cles principaux : prévision ventes restaurant + forecast couverts
    ~3 200 mots — W&B, teal-600, alignement BlogCalcMarge.tsx
    ═══════════════════════════════════════════════════════════════ */
 

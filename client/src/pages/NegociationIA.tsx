@@ -332,7 +332,7 @@ function ConfidenceBadge({ level, dataPoints }: { level: number; dataPoints: num
   const label = level >= 70 ? 'Haute' : level >= 40 ? 'Moyenne' : 'Faible';
 
   return (
-    <div className="flex items-center gap-1.5" title={`${dataPoints} points de donnees`}>
+    <div className="flex items-center gap-1.5" title={`${dataPoints} points de données`}>
       <div className="flex gap-0.5">
         {[1, 2, 3].map(i => (
           <div

@@ -875,23 +875,23 @@ export default function Comptabilite() {
       : 'text-mono-100 dark:text-white';
 
     return (
-      <div className={`flex items-center justify-between py-3 px-4 ${isSubtotal ? 'bg-[#F9FAFB] dark:bg-[#171717]/30 font-semibold border-t border-b border-mono-900 dark:border-mono-200' : 'border-b border-mono-950 dark:border-mono-200/50'}`}>
-        <div className={`flex items-center gap-2 ${indent ? 'pl-6' : ''}`}>
+      <div className={`flex items-center justify-between gap-2 py-3 px-3 sm:px-4 ${isSubtotal ? 'bg-[#F9FAFB] dark:bg-[#171717]/30 font-semibold border-t border-b border-mono-900 dark:border-mono-200' : 'border-b border-mono-950 dark:border-mono-200/50'}`}>
+        <div className={`flex items-center gap-2 min-w-0 ${indent ? 'pl-3 sm:pl-6' : ''}`}>
           {isNegative && !isSubtotal && <Minus className="w-3 h-3 text-[#9CA3AF] dark:text-mono-500" />}
           {isSubtotal && <ChevronRight className="w-4 h-4 text-[#9CA3AF] dark:text-mono-500" />}
           <span className={isSubtotal ? colorClass : 'text-[#374151] dark:text-mono-800 text-sm'}>{label}</span>
         </div>
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-3 sm:gap-6 shrink-0">
           {/* Previous month */}
           <div className="text-right w-24 hidden md:block">
             <span className="text-xs text-[#9CA3AF] dark:text-mono-500">{fmt(prevAmount)}</span>
           </div>
           {/* Current */}
-          <div className="text-right w-28">
+          <div className="text-right w-24 sm:w-28">
             <span className={`text-sm font-medium ${colorClass}`}>{fmt(amount)}</span>
           </div>
           {/* % of CA */}
-          <div className="text-right w-16">
+          <div className="text-right w-12 sm:w-16">
             <span className={`text-xs ${isSubtotal ? colorClass : 'text-[#9CA3AF] dark:text-mono-500'}`}>{fmtPct(pct)}</span>
           </div>
           {/* Delta */}
@@ -963,10 +963,10 @@ export default function Comptabilite() {
   // ─── Render ────────────────────────────────────────────────────────────
 
   const tabs: { id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { id: 'pnl', label: 'Compte de resultat', icon: FileText },
+    { id: 'pnl', label: 'Compte de résultat', icon: FileText },
     { id: 'journal', label: 'Journal', icon: Receipt },
     { id: 'charges', label: 'Charges', icon: TrendingDown },
-    { id: 'cashflow', label: 'Tresorerie', icon: Activity },
+    { id: 'cashflow', label: 'Trésorerie', icon: Activity },
     { id: 'tva', label: 'TVA', icon: Euro },
     { id: 'budget', label: 'Budget', icon: BarChart2 },
     { id: 'bank', label: 'Rapprochement', icon: Landmark },
@@ -988,10 +988,10 @@ export default function Comptabilite() {
         <div>
           <h1 className="text-2xl font-bold font-satoshi text-mono-100 dark:text-white flex items-center gap-2">
             <Calculator className="w-7 h-7 text-mono-100 dark:text-mono-700" />
-            Comptabilite
+            Comptabilité
           </h1>
           <p className="text-sm text-[#9CA3AF] dark:text-mono-500 mt-1">
-            P&L, tresorerie, TVA, ratios et exports comptables
+            P&L, trésorerie, TVA, ratios et exports comptables
           </p>
         </div>
 
@@ -1000,7 +1000,7 @@ export default function Comptabilite() {
           <select
             value={selectedMonth}
             onChange={(e) => setSelectedMonth(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-[#D1D5DB] dark:border-mono-200 bg-white dark:bg-mono-50 text-sm text-mono-100 dark:text-white"
+            className="min-h-[40px] px-3 py-2 rounded-xl border border-[#D1D5DB] dark:border-mono-200 bg-white dark:bg-mono-50 text-sm text-mono-100 dark:text-white"
           >
             {monthlyData.map((m) => (
               <option key={m.mois} value={m.mois}>{m.moisLabel}</option>
@@ -1011,13 +1011,13 @@ export default function Comptabilite() {
               <button
                 key={p}
                 onClick={() => setPeriod(p)}
-                className={`px-3 py-2 text-sm font-medium transition-colors ${
+                className={`min-h-[40px] px-3 py-2 text-sm font-medium transition-colors ${
                   period === p
                     ? 'bg-mono-100 dark:bg-white text-white dark:text-black'
                     : 'bg-white dark:bg-mono-50 text-[#6B7280] dark:text-mono-700 hover:bg-[#F9FAFB] dark:hover:bg-[#171717]'
                 }`}
               >
-                {p === 'mois' ? 'Mois' : p === 'trimestre' ? 'Trim.' : 'Annee'}
+                {p === 'mois' ? 'Mois' : p === 'trimestre' ? 'Trim.' : 'Année'}
               </button>
             ))}
           </div>
@@ -1025,14 +1025,14 @@ export default function Comptabilite() {
       </div>
 
       {/* ─── Summary KPI Row ──────────────────────────────────────────── */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
         {/* CA */}
         <div className="bg-white dark:bg-mono-50 rounded-2xl p-4 border border-mono-900 dark:border-mono-200">
           <div className="flex items-center justify-between mb-1">
             <span className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">CA</span>
             <ArrowUpRight className="w-4 h-4 text-emerald-500" />
           </div>
-          <div className="text-xl font-bold font-satoshi tabular-nums text-mono-100 dark:text-white">{fmt(periodTotals.ca)}</div>
+          <div className="text-lg sm:text-xl font-bold font-satoshi tabular-nums text-mono-100 dark:text-white break-words">{fmt(periodTotals.ca)}</div>
           <DeltaArrow current={currentMonth.ca} previous={previousMonth.ca} />
         </div>
 
@@ -1042,17 +1042,17 @@ export default function Comptabilite() {
             <span className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">Charges</span>
             <ArrowDownRight className="w-4 h-4 text-red-500" />
           </div>
-          <div className="text-xl font-bold font-satoshi tabular-nums text-mono-100 dark:text-white">{fmt(periodTotals.charges)}</div>
+          <div className="text-lg sm:text-xl font-bold font-satoshi tabular-nums text-mono-100 dark:text-white break-words">{fmt(periodTotals.charges)}</div>
           <DeltaArrow current={currentMonth.charges} previous={previousMonth.charges} invert />
         </div>
 
         {/* Resultat net */}
         <div className="bg-white dark:bg-mono-50 rounded-2xl p-4 border border-mono-900 dark:border-mono-200">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">Resultat</span>
+            <span className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">Résultat</span>
             {periodTotals.resultat >= 0 ? <TrendingUp className="w-4 h-4 text-emerald-500" /> : <TrendingDown className="w-4 h-4 text-red-500" />}
           </div>
-          <div className={`text-xl font-bold ${periodTotals.resultat >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
+          <div className={`text-lg sm:text-xl font-bold break-words ${periodTotals.resultat >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
             {fmt(periodTotals.resultat)}
           </div>
           <span className="text-xs text-[#9CA3AF] dark:text-mono-500">
@@ -1063,7 +1063,7 @@ export default function Comptabilite() {
         {/* Ratio matiere */}
         <div className="bg-white dark:bg-mono-50 rounded-2xl p-4 border border-mono-900 dark:border-mono-200">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">Cout matiere</span>
+            <span className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">Coût matière</span>
             <PieChartIcon className="w-4 h-4 text-[#374151] dark:text-mono-800" />
           </div>
           <div className={`text-xl font-bold ${periodTotals.ratioMatiere <= 30 ? 'text-emerald-600 dark:text-emerald-400' : periodTotals.ratioMatiere <= 35 ? 'text-amber-600 dark:text-amber-400' : 'text-red-600 dark:text-red-400'}`}>
@@ -1125,20 +1125,20 @@ export default function Comptabilite() {
       </div>
 
       {/* ─── Tabs ──────────────────────────────────────────────────────── */}
-      <div className="border-b border-mono-900 dark:border-mono-200 overflow-x-auto">
-        <div className="flex gap-1 min-w-max">
+      <div className="border-b border-mono-900 dark:border-mono-200">
+        <div className="grid grid-cols-3 sm:grid-cols-5 lg:flex lg:flex-wrap gap-1">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
+              className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 min-h-[44px] min-w-0 px-2 sm:px-4 py-2 text-xs sm:text-sm font-medium leading-tight text-center border-b-2 transition-colors ${
                 activeTab === tab.id
                   ? 'border-mono-100 text-mono-100 dark:text-white dark:border-white'
                   : 'border-transparent text-[#9CA3AF] dark:text-mono-500 hover:text-[#374151] dark:hover:text-mono-700'
               }`}
             >
-              <tab.icon className="w-4 h-4" />
-              {tab.label}
+              <tab.icon className="w-4 h-4 shrink-0" />
+              <span className="min-w-0 break-words">{tab.label}</span>
             </button>
           ))}
         </div>
@@ -1236,7 +1236,7 @@ export default function Comptabilite() {
                 ))}
               </select>
             </div>
-            <div className="flex-1 min-w-[200px]">
+            <div className="flex-1 min-w-0 basis-full sm:basis-auto sm:min-w-[200px]">
               <label className="block text-xs font-medium text-[#9CA3AF] dark:text-mono-500 mb-1">Recherche</label>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF] dark:text-mono-500" />
@@ -1252,7 +1252,8 @@ export default function Comptabilite() {
             {(journalDateFrom || journalDateTo || journalPaiement || journalSearch) && (
               <button
                 onClick={() => { setJournalDateFrom(''); setJournalDateTo(''); setJournalPaiement(''); setJournalSearch(''); }}
-                className="px-3 py-1.5 text-sm text-[#9CA3AF] dark:text-mono-500 hover:text-red-500 transition-colors"
+                aria-label="Effacer les filtres"
+                className="w-10 h-10 flex items-center justify-center text-[#9CA3AF] dark:text-mono-500 hover:text-red-500 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1261,7 +1262,7 @@ export default function Comptabilite() {
 
           {/* Table — desktop / tablette (>= md) */}
           {/* Mobile (< md) : une carte par ecriture */}
-          <div className="md:hidden divide-y divide-mono-950 dark:divide-mono-200/50 max-h-[500px] overflow-y-auto">
+          <div className="lg:hidden divide-y divide-mono-950 dark:divide-mono-200/50 max-h-[500px] overflow-y-auto">
             {filteredSales.slice(0, 100).map((s) => (
               <div key={s.id} className="p-4">
                 <div className="flex items-center justify-between gap-2">
@@ -1298,7 +1299,7 @@ export default function Comptabilite() {
               </div>
             ))}
           </div>
-          <div className="hidden md:block overflow-x-auto max-h-[500px] overflow-y-auto">
+          <div className="hidden lg:block overflow-x-auto max-h-[500px] overflow-y-auto">
             <table className="w-full text-sm">
               <thead className="sticky top-0 bg-[#F9FAFB] dark:bg-[#171717]/50">
                 <tr>
@@ -1432,7 +1433,7 @@ export default function Comptabilite() {
           {/* Expenses table */}
           <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 overflow-hidden">
             {/* Mobile (< md) : une carte par depense */}
-            <div className="md:hidden divide-y divide-mono-950 dark:divide-mono-200/50 max-h-[400px] overflow-y-auto">
+            <div className="lg:hidden divide-y divide-mono-950 dark:divide-mono-200/50 max-h-[400px] overflow-y-auto">
               {expenses.slice(0, 80).map((e) => (
                 <div key={e.id} className="p-4">
                   <div className="flex items-center justify-between gap-2">
@@ -1469,7 +1470,7 @@ export default function Comptabilite() {
                 </div>
               ))}
             </div>
-            <div className="hidden md:block overflow-x-auto max-h-[400px] overflow-y-auto">
+            <div className="hidden lg:block overflow-x-auto max-h-[400px] overflow-y-auto">
               <table className="w-full text-sm">
                 <thead className="sticky top-0 bg-[#F9FAFB] dark:bg-[#171717]/50">
                   <tr>
@@ -1688,9 +1689,9 @@ export default function Comptabilite() {
               <Euro className="w-5 h-5 text-mono-100 dark:text-mono-700" />
               Ventilation TVA
             </h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {/* TVA table — mobile (< md) : une carte par taux */}
-              <div className="md:hidden space-y-2">
+            <div className="grid lg:grid-cols-3 gap-6">
+              {/* TVA table — mobile et tablette (< lg) : une carte par taux */}
+              <div className="lg:hidden space-y-2">
                 {tvaData.map((row, i) => (
                   <div key={i} className="rounded-xl border border-mono-950 dark:border-mono-200/50 p-3">
                     <div className="flex items-center justify-between gap-2">
@@ -1721,8 +1722,8 @@ export default function Comptabilite() {
                   <span className="text-mono-100 dark:text-white">{fmt(tvaData.reduce((s, r) => s + r.montantTVA, 0))}</span>
                 </div>
               </div>
-              {/* TVA table — desktop / tablette (>= md) */}
-              <div className="md:col-span-2 hidden md:block overflow-x-auto">
+              {/* TVA table — ordinateur (>= lg) */}
+              <div className="lg:col-span-2 hidden lg:block overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-mono-900 dark:border-mono-200">

@@ -204,9 +204,9 @@ export default function RecipeDetail() {
     if (!recipe) return [];
     const log = [];
     if (recipe.updatedAt && recipe.updatedAt !== recipe.createdAt) {
-      log.push({ date: recipe.updatedAt, action: 'Derniere modification', detail: 'Mise a jour des quantites et prix' });
+      log.push({ date: recipe.updatedAt, action: 'Dernière modification', detail: 'Mise a jour des quantités et prix' });
     }
-    log.push({ date: recipe.createdAt, action: 'Creation', detail: 'Recette creee dans le systeme' });
+    log.push({ date: recipe.createdAt, action: 'Creation', detail: 'Recette créée dans le système' });
     return log;
   }, [recipe]);
 
@@ -605,7 +605,7 @@ export default function RecipeDetail() {
           {([
             { key: 'fiche' as TabKey, label: 'Fiche Technique', icon: FileText },
             { key: 'ingredients' as TabKey, label: 'Ingredients', icon: Package },
-            { key: 'cout' as TabKey, label: 'Cout & Marge', icon: DollarSign },
+            { key: 'cout' as TabKey, label: 'Coût & Marge', icon: DollarSign },
             { key: 'historique' as TabKey, label: 'Historique', icon: History },
             { key: 'notes' as TabKey, label: 'Notes', icon: MessageSquare },
           ]).map(tab => (
@@ -994,7 +994,7 @@ export default function RecipeDetail() {
 
         {/* ─── FOOTER ─── */}
         <div className="fiche-footer px-5 py-1.5 border-t border-[#D1D5DB] dark:border-mono-200 bg-mono-975 dark:bg-mono-50 flex items-center justify-between text-[9px] text-[#737373] dark:text-mono-500">
-          <span>Genere par RestauMargin &mdash; {new Date().toLocaleDateString('fr-FR')}</span>
+          <span>Généré par RestauMargin &mdash; {new Date().toLocaleDateString('fr-FR')}</span>
           <span>{getRestaurantName()} &mdash; Fiche Technique N&deg;{String(recipe.id).padStart(3, '0')}</span>
           <span>Mise a jour le {formatDate(recipe.updatedAt)}</span>
         </div>
@@ -1289,7 +1289,7 @@ export default function RecipeDetail() {
             })}
           </div>
           <div className="px-5 py-3 bg-mono-1000 dark:bg-mono-50 border-t border-mono-900 dark:border-mono-200 flex items-center justify-between">
-            <span className="text-sm font-bold text-mono-100 dark:text-white">Cout matiere total</span>
+            <span className="text-sm font-bold text-mono-100 dark:text-white">Coût matiere total</span>
             <span className="text-lg font-black text-mono-100 dark:text-white">{formatCurrency(m.foodCost * portionMultiplier)}</span>
           </div>
         </div>
@@ -1322,7 +1322,7 @@ export default function RecipeDetail() {
                 className="w-full h-2 bg-mono-900 dark:bg-mono-200 rounded-lg appearance-none cursor-pointer accent-mono-100 dark:accent-white"
               />
               <div className="flex justify-between text-[11px] text-[#737373] dark:text-mono-500 mt-1">
-                <span>Cout : {formatCurrency(m.totalCostPerPortion)}</span>
+                <span>Coût : {formatCurrency(m.totalCostPerPortion)}</span>
                 <span>Actuel : {formatCurrency(recipe.sellingPrice)}</span>
               </div>
               {simData && (
@@ -1388,11 +1388,11 @@ export default function RecipeDetail() {
               </h3>
               <div className="space-y-0.5 rounded-xl border border-mono-900 dark:border-mono-200 overflow-hidden">
                 <MetricRow label="Prix de vente" value={`${formatCurrency(recipe.sellingPrice)}`} />
-                <MetricRow label="Cout matiere / portion" value={formatCurrency(m.costPerPortion)} sub={`(${foodCostPct.toFixed(1)}%)`} />
+                <MetricRow label="Coût matiere / portion" value={formatCurrency(m.costPerPortion)} sub={`(${foodCostPct.toFixed(1)}%)`} />
                 {m.laborCostPerPortion > 0 && (
-                  <MetricRow label="Cout M.O. / portion" value={formatCurrency(m.laborCostPerPortion)} />
+                  <MetricRow label="Coût M.O. / portion" value={formatCurrency(m.laborCostPerPortion)} />
                 )}
-                <MetricRow label="Cout total / portion" value={`${formatCurrency(m.totalCostPerPortion)}`} bold />
+                <MetricRow label="Coût total / portion" value={`${formatCurrency(m.totalCostPerPortion)}`} bold />
                 <MetricRow label="Marge brute" value={formatCurrency(m.marginAmount)} valueClass={marginColor} />
                 <MetricRow label="Marge %" value={`${m.marginPercent.toFixed(1)}%`} valueClass={marginColor} bold />
                 <MetricRow label="Coefficient" value={m.coefficient.toFixed(2)} last />
@@ -1433,7 +1433,7 @@ export default function RecipeDetail() {
             <div className="px-5 py-4 border-b border-mono-900 dark:border-mono-200">
               <h2 className="text-lg font-bold text-mono-100 dark:text-white flex items-center gap-2">
                 <History aria-hidden="true" className="w-5 h-5 text-teal-400" />
-                Evolution du cout matiere
+                Évolution du coût matiere
               </h2>
             </div>
             <div className="p-5">
@@ -1504,7 +1504,7 @@ export default function RecipeDetail() {
             <div className="px-5 py-4 border-b border-mono-900 dark:border-mono-200">
               <h2 className="text-lg font-bold text-mono-100 dark:text-white flex items-center gap-2">
                 <MessageSquare aria-hidden="true" className="w-5 h-5 text-teal-400" />
-                Notes de l'equipe
+                Notes de l'équipe
               </h2>
             </div>
             <div className="p-5">
@@ -1578,7 +1578,7 @@ export default function RecipeDetail() {
       )}
 
       {/* ═══════════════════════════════════════════════════════
-           AI ALLERGEN ANALYSIS CARD (visible on fiche & ingredients tabs)
+           AI ALLERGEN ANALYSIS CARD (visible on fiche & ingrédients tabs)
          ═══════════════════════════════════════════════════════ */}
       {(activeTab === 'fiche' || activeTab === 'ingredients') && (
       <>
@@ -1844,7 +1844,7 @@ export default function RecipeDetail() {
                     </div>
                   </div>
                   <span className="text-[10px] font-medium mt-1 text-[#737373] dark:text-mono-500">
-                    {nutritionResult.healthScore >= 70 ? 'Bon equilibre' : nutritionResult.healthScore >= 40 ? 'Acceptable' : 'A ameliorer'}
+                    {nutritionResult.healthScore >= 70 ? 'Bon equilibre' : nutritionResult.healthScore >= 40 ? 'Acceptable' : 'A améliorer'}
                   </span>
                 </div>
               </div>
@@ -1924,7 +1924,7 @@ export default function RecipeDetail() {
               <div className="flex items-center gap-3">
                 <Sparkles aria-hidden="true" className="w-6 h-6 text-white" />
                 <div>
-                  <h3 className="text-lg font-bold text-white">Optimisation IA des couts</h3>
+                  <h3 className="text-lg font-bold text-white">Optimisation IA des coûts</h3>
                   <p className="text-teal-100 text-xs">{optimizationResult.recipe.name}</p>
                 </div>
               </div>
@@ -1937,13 +1937,13 @@ export default function RecipeDetail() {
             <div className="px-6 py-4 bg-mono-1000/50 dark:bg-mono-50/50 border-b border-mono-900 dark:border-mono-200">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="bg-mono-1000 dark:bg-mono-50 rounded-xl p-4 border border-mono-900 dark:border-mono-200 text-center">
-                  <div className="text-xs text-[#737373] dark:text-mono-500 font-medium mb-1">Cout actuel</div>
+                  <div className="text-xs text-[#737373] dark:text-mono-500 font-medium mb-1">Coût actuel</div>
                   <div className="text-2xl font-bold text-red-400">{optimizationResult.optimization.currentTotalCost.toFixed(2)} {getCurrencySymbol()}</div>
                   <div className="text-xs text-[#737373] dark:text-mono-700 mt-0.5">{optimizationResult.costPerPortion.toFixed(2)} {getCurrencySymbol()}/portion</div>
                 </div>
                 <div className="bg-mono-1000 dark:bg-mono-50 rounded-xl p-4 border border-teal-600/50 text-center relative">
                   <div className="absolute -top-2 left-1/2 -translate-x-1/2 bg-teal-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">OPTIMISE</div>
-                  <div className="text-xs text-[#737373] dark:text-mono-500 font-medium mb-1">Cout optimise</div>
+                  <div className="text-xs text-[#737373] dark:text-mono-500 font-medium mb-1">Coût optimise</div>
                   <div className="text-2xl font-bold text-teal-400">{optimizationResult.optimization.optimizedTotalCost.toFixed(2)} {getCurrencySymbol()}</div>
                   <div className="text-xs text-[#737373] dark:text-mono-700 mt-0.5">{(optimizationResult.optimization.optimizedTotalCost / (optimizationResult.recipe.nbPortions || 1)).toFixed(2)} {getCurrencySymbol()}/portion</div>
                 </div>
@@ -2048,7 +2048,7 @@ export default function RecipeDetail() {
                 {optimizationResult.optimization.suggestions.length === 0 && (
                   <div className="text-center py-8 text-[#737373] dark:text-mono-700">
                     <Sparkles aria-hidden="true" className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                    <p className="text-sm">Cette recette est deja bien optimisee !</p>
+                    <p className="text-sm">Cette recette est déjà bien optimisee !</p>
                   </div>
                 )}
               </div>

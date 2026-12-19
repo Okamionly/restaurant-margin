@@ -12,8 +12,8 @@ interface OnboardingStep {
 }
 
 const STEPS: OnboardingStep[] = [
-  { key: 'ingredientAdded', label: 'Ingredient ajoute', icon: ShoppingBasket, route: '/ingredients' },
-  { key: 'recipeCreated', label: 'Recette creee', icon: ClipboardList, route: '/recipes' },
+  { key: 'ingredientAdded', label: 'Ingrédient ajoute', icon: ShoppingBasket, route: '/ingredients' },
+  { key: 'recipeCreated', label: 'Recette créée', icon: ClipboardList, route: '/recipes' },
   { key: 'stockConfigured', label: 'Stock configure', icon: Package, route: '/inventory' },
   { key: 'supplierAdded', label: 'Fournisseur ajoute', icon: Truck, route: '/suppliers' },
   { key: 'menuCreated', label: 'Carte construite', icon: BookOpen, route: '/menu' },
@@ -146,7 +146,7 @@ export default function OnboardingProgress() {
                   ? 'text-[#9CA3AF] dark:text-mono-500 line-through'
                   : 'text-mono-100 dark:text-white font-medium'
               }`}>
-                Introduction terminee
+                Introduction terminée
               </span>
             </div>
 

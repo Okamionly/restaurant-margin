@@ -1191,12 +1191,13 @@ export default function Ingredients() {
       </div>
 
       {/* Table */}
-      {/* Desktop / tablette (>= md) : tableau dense */}
-      <div className="hidden md:block bg-white dark:bg-mono-50 rounded-2xl shadow overflow-x-auto border border-mono-900 dark:border-mono-200">
-        <table className="w-full text-sm min-w-[740px]">
+      {/* Ordinateur (>= lg) : tableau dense. Catégorie, Tendance, Unité et Statut ont leur colonne dès xl ;
+          entre lg et xl ils sont repliés dans les cellules Nom et Prix (aucune information retirée). */}
+      <div className="hidden lg:block bg-white dark:bg-mono-50 rounded-2xl shadow overflow-x-auto border border-mono-900 dark:border-mono-200">
+        <table className="w-full text-sm tabular-nums">
           <thead className="bg-mono-1000 dark:bg-mono-50 text-[#737373] dark:text-mono-700 text-left">
             <tr>
-              <th scope="col" className="px-4 py-3 w-10">
+              <th scope="col" className="px-3 py-3 w-10">
                 <input
                   type="checkbox"
                   checked={filtered.length > 0 && selectedIds.size === filtered.length}
@@ -1205,14 +1206,14 @@ export default function Ingredients() {
                   aria-label="Tout selectionner"
                 />
               </th>
-              <th scope="col" className="px-4 py-3"><SortHeader label={t('ingredients.nameColumn')} field="name" /></th>
-              <th scope="col" className="px-4 py-3"><SortHeader label={t('ingredients.categoryColumn')} field="category" /></th>
-              <th scope="col" className="px-4 py-3"><SortHeader label={t('ingredients.unitPriceColumn')} field="pricePerUnit" /></th>
-              <th scope="col" className="px-3 py-3 font-medium text-xs">Tendance</th>
-              <th scope="col" className="px-4 py-3"><SortHeader label={t('ingredients.unitColumn')} field="unit" /></th>
-              <th scope="col" className="px-4 py-3"><SortHeader label={t('ingredients.supplierColumn')} field="supplier" /></th>
-              <th scope="col" className="px-3 py-3 font-medium text-xs">Statut</th>
-              <th scope="col" className="px-4 py-3 font-medium w-32">{t('ingredients.actionsColumn')}</th>
+              <th scope="col" className="px-3 py-3"><SortHeader label={t('ingredients.nameColumn')} field="name" /></th>
+              <th scope="col" className="px-3 py-3 hidden xl:table-cell"><SortHeader label={t('ingredients.categoryColumn')} field="category" /></th>
+              <th scope="col" className="px-3 py-3"><SortHeader label={t('ingredients.unitPriceColumn')} field="pricePerUnit" /></th>
+              <th scope="col" className="px-3 py-3 font-medium text-xs hidden xl:table-cell">Tendance</th>
+              <th scope="col" className="px-3 py-3 hidden xl:table-cell"><SortHeader label={t('ingredients.unitColumn')} field="unit" /></th>
+              <th scope="col" className="px-3 py-3"><SortHeader label={t('ingredients.supplierColumn')} field="supplier" /></th>
+              <th scope="col" className="px-3 py-3 font-medium text-xs hidden xl:table-cell">Statut</th>
+              <th scope="col" className="px-3 py-3 font-medium">{t('ingredients.actionsColumn')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-mono-900 dark:divide-mono-200">
@@ -1264,7 +1265,7 @@ export default function Ingredients() {
 
                 return (
                   <tr key={ing.id} className={`hover:bg-mono-1000 dark:hover:bg-mono-50 ${selectedIds.has(ing.id) ? 'bg-mono-950 dark:bg-[#171717]' : ''}`}>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3">
                       <input
                         type="checkbox"
                         checked={selectedIds.has(ing.id)}
@@ -1273,21 +1274,31 @@ export default function Ingredients() {
                         aria-label={`Selectionner ${ing.name}`}
                       />
                     </td>
-                    <td className="px-4 py-3 font-medium text-mono-100 dark:text-white">
+                    <td className="px-3 py-3 font-medium text-mono-100 dark:text-white">
                       <div className="flex items-center gap-2.5">
                         <IngredientAvatar name={ing.name} category={ing.category} size="sm" />
-                        <span>
+                        <span className="min-w-0">
                           {ing.name}
                           {isInSeason(ing.name) && (
                             <span className="ml-1 text-xs text-emerald-500" title="Produit de saison">&#127807;</span>
                           )}
+                          {/* Entre lg et xl : catégorie, unité et statut repliés sous le nom */}
+                          <span className="xl:hidden mt-1 flex flex-wrap items-center gap-1.5 font-normal">
+                            <span className="px-2 py-0.5 rounded-full text-[11px] bg-mono-950 dark:bg-[#171717] text-mono-100 dark:text-white">{ing.category}</span>
+                            <span className="text-[11px] text-[#737373] dark:text-mono-700">{ing.unit}</span>
+                            {isAlert ? (
+                              <span className="inline-flex text-red-500" title="Prix en hausse >10%"><Flame aria-hidden="true" className="w-3.5 h-3.5" /></span>
+                            ) : isStable ? (
+                              <span className="inline-flex text-emerald-500" title="Prix stable"><CheckCircle aria-hidden="true" className="w-3.5 h-3.5" /></span>
+                            ) : null}
+                          </span>
                         </span>
                       </div>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3 hidden xl:table-cell">
                       <span className="px-2 py-1 rounded-full text-xs bg-mono-950 dark:bg-[#171717] text-mono-100 dark:text-white">{ing.category}</span>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3">
                       <button
                         onClick={() => openPriceTracker(ing)}
                         className="inline-flex items-center gap-1.5 font-mono text-[#737373] dark:text-mono-700 hover:text-mono-100 dark:hover:text-white transition-colors group"
@@ -1317,18 +1328,24 @@ export default function Ingredients() {
                           <Bell aria-hidden="true" className={`w-3 h-3 ${ing.pricePerUnit > (getAlertForIngredient(ing.id) || 0) ? 'text-red-500' : 'text-[#737373] dark:text-mono-500'}`} />
                         )}
                       </button>
+                      {/* Entre lg et xl : la tendance passe sous le prix */}
+                      {sparklinePrices && sparklinePrices.length >= 2 && (
+                        <div className="xl:hidden mt-1">
+                          <PriceSparkline prices={sparklinePrices} />
+                        </div>
+                      )}
                     </td>
                     {/* Sparkline */}
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-3 hidden xl:table-cell">
                       {sparklinePrices && sparklinePrices.length >= 2 ? (
                         <PriceSparkline prices={sparklinePrices} />
                       ) : (
                         <span className="text-[10px] text-[#737373] dark:text-mono-500">--</span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-[#737373] dark:text-mono-700">{ing.unit}</td>
+                    <td className="px-3 py-3 text-[#737373] dark:text-mono-700 hidden xl:table-cell">{ing.unit}</td>
                     {/* Supplier Badge */}
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3">
                       {supplierName && badgeColor ? (
                         <button
                           onClick={() => navigate('/suppliers')}
@@ -1343,7 +1360,7 @@ export default function Ingredients() {
                       )}
                     </td>
                     {/* Cost Alert */}
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-3 hidden xl:table-cell">
                       {isAlert ? (
                         <span className="inline-flex items-center gap-1 text-red-500" title="Prix en hausse >10%">
                           <Flame aria-hidden="true" className="w-4 h-4" />
@@ -1358,8 +1375,9 @@ export default function Ingredients() {
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3">
-                      <div className="flex gap-1">
+                    <td className="px-3 py-3">
+                      {/* Entre lg et xl : 4 boutons en carré 2×2 pour tenir sans défilement */}
+                      <div className="grid grid-cols-2 xl:flex gap-0.5 w-max">
                         <button
                           onClick={() => togglePriceWatch(ing.id)}
                           className={`p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded transition-colors ${watchedIds.has(ing.id) ? 'bg-teal-100 dark:bg-teal-900/30' : 'hover:bg-teal-50 dark:hover:bg-teal-900/20'}`}
@@ -1387,10 +1405,10 @@ export default function Ingredients() {
         </table>
       </div>
 
-      {/* Mobile (< md) : cartes empilees */}
-      <div className="md:hidden space-y-2">
+      {/* Téléphone et tablette (< lg) : une carte par ingrédient, 2 colonnes dès sm */}
+      <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-2 tabular-nums">
         {filtered.length === 0 ? (
-          <div className="py-12 px-4 flex flex-col items-center text-center bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
+          <div className="sm:col-span-2 py-12 px-4 flex flex-col items-center text-center bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
             {ingredients.length === 0 ? (
               <>
                 <FoodIllustration recipeName="tomate" size="lg" />
@@ -1415,7 +1433,9 @@ export default function Ingredients() {
             return (
               <div key={ing.id} className={`p-3 rounded-2xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-mono-50 ${selectedIds.has(ing.id) ? 'ring-2 ring-mono-100 dark:ring-white' : ''}`}>
                 <div className="flex items-start gap-2.5">
-                  <input type="checkbox" checked={selectedIds.has(ing.id)} onChange={() => toggleSelectOne(ing.id)} className="mt-1 w-4 h-4 rounded accent-mono-100 dark:accent-white cursor-pointer shrink-0" aria-label={`Selectionner ${ing.name}`} />
+                  <label className="-m-2 inline-flex items-center justify-center min-w-[40px] min-h-[40px] shrink-0 cursor-pointer">
+                    <input type="checkbox" checked={selectedIds.has(ing.id)} onChange={() => toggleSelectOne(ing.id)} className="w-4 h-4 rounded accent-mono-100 dark:accent-white cursor-pointer" aria-label={`Sélectionner ${ing.name}`} />
+                  </label>
                   <IngredientAvatar name={ing.name} category={ing.category} size="sm" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
@@ -1430,7 +1450,7 @@ export default function Ingredients() {
                           {isAlert ? (<Flame aria-hidden="true" className="w-3.5 h-3.5 text-red-500" />) : isStable ? (<CheckCircle aria-hidden="true" className="w-3.5 h-3.5 text-emerald-500" />) : null}
                         </div>
                       </div>
-                      <button onClick={() => openPriceTracker(ing)} className="shrink-0 text-right font-mono text-sm text-mono-100 dark:text-white" title="Voir l'historique des prix">
+                      <button onClick={() => openPriceTracker(ing)} className="shrink-0 min-h-[40px] text-right font-mono text-sm text-mono-100 dark:text-white" title="Voir l'historique des prix">
                         <span className="flex items-center gap-1 justify-end">
                           {ing.pricePerUnit.toFixed(2)} {getCurrencySymbol()}
                           {getAlertForIngredient(ing.id) !== null && (<Bell aria-hidden="true" className={`w-3 h-3 ${ing.pricePerUnit > (getAlertForIngredient(ing.id) || 0) ? 'text-red-500' : 'text-[#737373] dark:text-mono-500'}`} />)}
@@ -1445,8 +1465,8 @@ export default function Ingredients() {
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-2">
                       {supplierName && badgeColor ? (
-                        <button onClick={() => navigate('/suppliers')} className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${badgeColor.bg} ${badgeColor.text} ${badgeColor.hover}`} title={`Voir le fournisseur : ${supplierName}`}>
-                          <Truck aria-hidden="true" className="w-3 h-3 flex-shrink-0" /> {supplierName}
+                        <button onClick={() => navigate('/suppliers')} className={`inline-flex items-center gap-1.5 px-3 min-h-[40px] rounded-full text-xs font-medium transition-colors min-w-0 ${badgeColor.bg} ${badgeColor.text} ${badgeColor.hover}`} title={`Voir le fournisseur : ${supplierName}`}>
+                          <Truck aria-hidden="true" className="w-3 h-3 flex-shrink-0" /> <span className="truncate">{supplierName}</span>
                         </button>
                       ) : (
                         <span className="text-[#737373] dark:text-mono-500 italic text-xs">{t('ingredients.notAssigned')}</span>

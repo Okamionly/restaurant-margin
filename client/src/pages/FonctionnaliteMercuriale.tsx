@@ -45,7 +45,7 @@ const faqItems = [
   {
     question: "Les prix sont-ils importés automatiquement ?",
     answer:
-      "Oui. Trois options coexistent : la saisie manuelle d'un prix au catalogue, l'import d'un fichier tarifaire fournisseur (Excel ou CSV de Metro, Transgourmet, Sysco...), et surtout le scan OCR de vos factures. Vous photographiez un bordereau, l'OCR lit chaque ligne, rapproche le produit de votre catalogue et enregistre le prix daté. La mercuriale se construit toute seule, facture après facture, sans ressaisie.",
+      "Oui. Trois options coexistent : la saisie manuelle d'un prix au catalogue, l'import d'un fichier tarifaire fournisseur (Excel ou CSV de Metro, Transgourmet, Sysco...), et surtout le scan OCR de vos factures. Vous photographiez un bordereau, l'OCR lit chaque ligne, rapproche le produit de votre catalogue et enregistré le prix daté. La mercuriale se construit toute seule, facture après facture, sans ressaisie.",
   },
   {
     question: "Puis-je suivre plusieurs fournisseurs pour le même produit ?",
@@ -250,7 +250,7 @@ export default function FonctionnaliteMercuriale() {
               <p className="text-base leading-relaxed mb-4" style={{ color: TEXT_MUTED }}>
                 En cuisine, ce n'est pas un simple tarif figé : c'est une <strong style={{ color: TEXT }}>courbe de prix
                 vivante</strong>. La tomate grappe à 2,10 €/kg en juin grimpe à 4,80 €/kg en décembre. Le filet de bœuf
-                varie selon les arrivages. Une mercuriale enregistre chacune de ces variations pour en faire une donnée
+                varie selon les arrivages. Une mercuriale enregistré chacune de ces variations pour en faire une donnée
                 exploitable, et non un souvenir flou.
               </p>
               <p className="text-base leading-relaxed" style={{ color: TEXT_MUTED }}>

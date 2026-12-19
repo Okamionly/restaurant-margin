@@ -8,7 +8,7 @@ import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
    Page niche SEO — "Logiciel de marge pour creperie"
-   Mots-cles cibles : marge creperie / food cost galettes / rentabilite creperie / creperie bretagne
+   Mots-cles cibles : marge creperie / food cost galettes / rentabilité creperie / creperie bretagne
    ~2 700 mots — mode clair, fond blanc, theme W&B
    ═══════════════════════════════════════════════════════════════ */
 

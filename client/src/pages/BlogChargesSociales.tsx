@@ -8,7 +8,7 @@ import PublicHeader from '../components/public/PublicHeader';
 /* ═══════════════════════════════════════════════════════════════
    Blog SEO — "Charges sociales en restauration : guide 2026"
    Mots-cles cibles : charges sociales restaurant calcul, taux URSSAF 2026 HCR,
-   reduction Fillon restauration, fiche de paie cuisinier HCR
+   réduction Fillon restauration, fiche de paie cuisinier HCR
    ~3 200 mots — EAT, FAQ x12, HowTo, Article, Breadcrumb
    ═══════════════════════════════════════════════════════════════ */
 

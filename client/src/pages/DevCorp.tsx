@@ -54,14 +54,14 @@ const AGENTS_INIT: Agent[] = [
     color: '#ec4899', skinColor: '#e8c4a0', gridCol: 0, gridRow: 0,
     status: 'coding', progress: 22, currentTask: 'Campagne email', taskIndex: 0, mood: 92, energy: 85,
     tasks: ['Campagne email', 'Recherche leads', 'Newsletter', 'SEO', 'Reseaux sociaux'],
-    history: ['Envoye 45 emails', 'Mis a jour la liste leads'], bubbleText: '', bubbleTimer: 0,
+    history: ['Envoyé 45 emails', 'Mis a jour la liste leads'], bubbleText: '', bubbleTimer: 0,
     keywords: ['marketing', 'restaurant', 'prospection', 'newsletter', 'seo', 'pub']
   },
   {
     id: 'omar', name: 'Omar', role: 'Securite', description: 'Audit code, vulnerabilites, scan XSS',
     color: '#ef4444', skinColor: '#b8865a', gridCol: 2, gridRow: 0,
     status: 'coding', progress: 10, currentTask: 'Audit npm', taskIndex: 0, mood: 88, energy: 92,
-    tasks: ['Audit npm', 'Scan XSS', 'Check tokens', 'CORS', 'Rapport securite'],
+    tasks: ['Audit npm', 'Scan XSS', 'Check tokens', 'CORS', 'Rapport sécurité'],
     history: ['2 failles npm corrigees', 'Scan XSS en cours'], bubbleText: '', bubbleTimer: 0,
     keywords: ['securite', 'hack', 'faille', 'vulnerability', 'xss', 'audit']
   },
@@ -86,15 +86,15 @@ const AGENTS_INIT: Agent[] = [
     color: '#8b5cf6', skinColor: '#e8c4a0', gridCol: 2, gridRow: 1,
     status: 'coding', progress: 8, currentTask: 'Metro prix', taskIndex: 0, mood: 97, energy: 82,
     tasks: ['Metro prix', 'Transgourmet', 'Pomona', 'Comparaison', 'Mercuriale update'],
-    history: ['Prix Metro mis a jour', '120 ingredients compares'], bubbleText: '', bubbleTimer: 0,
+    history: ['Prix Metro mis a jour', '120 ingrédients compares'], bubbleText: '', bubbleTimer: 0,
     keywords: ['prix', 'fournisseur', 'ingredient', 'mercuriale', 'metro', 'cout']
   },
   {
     id: 'alex', name: 'Alex', role: 'Data/Prisma', description: 'Enrichissement BDD, recettes, migrations',
     color: '#10b981', skinColor: '#d4a574', gridCol: 0, gridRow: 2,
     status: 'coding', progress: 20, currentTask: 'Schema Prisma', taskIndex: 0, mood: 91, energy: 86,
-    tasks: ['Schema Prisma', 'Seed ingredients', 'Fiches recettes', 'Relations', 'Migration'],
-    history: ['Schema v3 migre', '500 ingredients seeded'], bubbleText: '', bubbleTimer: 0,
+    tasks: ['Schema Prisma', 'Seed ingrédients', 'Fiches recettes', 'Relations', 'Migration'],
+    history: ['Schema v3 migre', '500 ingrédients seeded'], bubbleText: '', bubbleTimer: 0,
     keywords: ['recette', 'prisma', 'data', 'base', 'schema', 'migration', 'seed']
   },
   {
@@ -119,20 +119,20 @@ const BUBBLES: Record<string, string[]> = {
   coding: ['if (margin > 30)...', 'git push', 'SELECT * FROM...', 'npm run build', 'prisma migrate', 'fetch("/api/...")', 'deploy OK!', '.map(r => ...)', 'import { ... }', 'console.log()'],
   thinking: ['hmm...', 'interessant...', 'j\'ai une idee!', 'voyons voir...', 'ca devrait marcher', 'eureka!', 'laisse-moi reflechir'],
   coffee: ['pause cafe!', 'mmm...', '5 min...', 'je reviens!', 'bonne pause', 'un expresso'],
-  meeting: ['questions?', 'bonne idee!', 'on valide', 'next step...', 'OK equipe!', 'en resume...'],
-  done: ['termine!', 'pret!', 'merge!', 'deploye!', 'valide!']
+  meeting: ['questions?', 'bonne idee!', 'on valide', 'next step...', 'OK équipe!', 'en resume...'],
+  done: ['terminé!', 'prêt!', 'merge!', 'deploye!', 'valide!']
 };
 
 const AGENT_BUBBLES: Record<string, string[]> = {
-  youssef: ['Sprint a jour!', 'Review OK', 'Bonne equipe!', 'On avance bien', 'Prochaine prio?'],
-  sarah: ['Email envoye!', '12 leads trouves', 'Newsletter prete', 'SEO +15%', 'Post LinkedIn!'],
-  omar: ['0 failles XSS', 'npm audit clean', 'Tokens OK', 'CORS securise', 'Scan termine'],
+  youssef: ['Sprint a jour!', 'Review OK', 'Bonne équipe!', 'On avance bien', 'Prochaine prio?'],
+  sarah: ['Email envoye!', '12 leads trouves', 'Newsletter prête', 'SEO +15%', 'Post LinkedIn!'],
+  omar: ['0 failles XSS', 'npm audit clean', 'Tokens OK', 'CORS sécurisé', 'Scan terminé'],
   karim: ['0 bugs!', 'Test passe!', 'Page mobile OK', 'API 200 OK', 'Coverage 87%'],
-  hassan: ['Sprint planifie', 'KPIs en hausse', 'Roadmap Q2 OK', 'Retro terminee', 'Taches assignees'],
+  hassan: ['Sprint planifie', 'KPIs en hausse', 'Roadmap Q2 OK', 'Retro terminée', 'Taches assignees'],
   marie: ['Prix Metro OK', 'Pomona -12%', 'Mercuriale a jour', 'Transgourmet check', 'Comparaison faite'],
-  alex: ['Schema migre!', '500 seeds OK', 'Relation ajoutee', 'Fiche recette OK', 'Index cree'],
+  alex: ['Schema migre!', '500 seeds OK', 'Relation ajoutee', 'Fiche recette OK', 'Index créé'],
   luna: ['Client satisfait', 'Marge: 32%', 'Ticket resolu!', 'FAQ mise a jour', 'Conseil donne'],
-  nadia: ['Devis envoye!', 'RDV confirme', 'Relance faite', 'Template cree', 'Email lu'],
+  nadia: ['Devis envoye!', 'RDV confirme', 'Relance faite', 'Template créé', 'Email lu'],
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -145,19 +145,19 @@ const STATUS_ICONS: Record<string, string> = {
 // ── Responses to user chat ─────────────────────────────
 const AGENT_RESPONSES: Record<string, string[]> = {
   youssef: [
-    'Equipe au complet ! Voici le status global du sprint.',
+    'Équipe au complet ! Voici le status global du sprint.',
     'Je fais le point avec chaque agent et je te reviens.',
     'Rapport du jour : tout avance bien, quelques alertes chez Omar.',
   ],
   sarah: [
     'Campagne email en cours ! 45 restaurants contactes ce matin.',
-    'La newsletter de cette semaine est prete, j\'envoie a 14h.',
+    'La newsletter de cette semaine est prête, j\'envoie a 14h.',
     'SEO : on a gagne 12 positions sur "logiciel marge restaurant".',
   ],
   omar: [
     'Audit npm : 2 vulnerabilites corrigees, 0 critique restante.',
-    'Scan XSS termine, aucune injection detectee sur les formulaires.',
-    'Tokens JWT renouveles, duree de vie reduite a 1h. Plus securise.',
+    'Scan XSS terminé, aucune injection detectee sur les formulaires.',
+    'Tokens JWT renouveles, durée de vie reduite a 1h. Plus securise.',
   ],
   karim: [
     'Tests en cours : 87% de coverage, 3 bugs mineurs trouves.',
@@ -171,13 +171,13 @@ const AGENT_RESPONSES: Record<string, string[]> = {
   ],
   marie: [
     'Prix Metro : tomates -8%, poulet +3%, huile d\'olive stable.',
-    'Comparaison Transgourmet vs Pomona terminee, 23 produits moins chers.',
+    'Comparaison Transgourmet vs Pomona terminée, 23 produits moins chers.',
     'Mercuriale mise a jour avec 847 prix fournisseurs.',
   ],
   alex: [
     'Schema Prisma migre avec succes, 3 nouvelles relations ajoutees.',
-    'Seed termine : 500 ingredients avec prix et categories.',
-    'Fiches recettes enrichies avec les couts ingredients en temps reel.',
+    'Seed terminé : 500 ingrédients avec prix et categories.',
+    'Fiches recettes enrichies avec les coûts ingrédients en temps reel.',
   ],
   luna: [
     'J\'ai repondu a 12 tickets clients aujourd\'hui, tous resolus !',
@@ -195,7 +195,7 @@ export default function DevCorp() {
   const [agents, setAgents] = useState<Agent[]>(AGENTS_INIT);
   const [chat, setChat] = useState<ChatMessage[]>([
     { from: 'Systeme', text: 'Sprint du jour demarre ! 9 agents en ligne.', time: '09:00', color: '#3b82f6', isUser: false },
-    { from: 'CEO', text: 'Equipe au complet. On attaque les objectifs du jour !', time: '09:01', color: '#3b82f6', isUser: false },
+    { from: 'CEO', text: 'Équipe au complet. On attaque les objectifs du jour !', time: '09:01', color: '#3b82f6', isUser: false },
     { from: 'Hassan', text: 'Taches distribuees. Chacun sait quoi faire.', time: '09:02', color: '#6366f1', isUser: false },
   ]);
   const [chatInput, setChatInput] = useState('');
@@ -701,7 +701,7 @@ export default function DevCorp() {
           ) : (
             /* Status overview when no agent selected */
             <div className="border-b border-mono-900 dark:border-mono-200 p-3">
-              <div className="text-xs font-semibold mb-2">Centre de controle</div>
+              <div className="text-xs font-semibold mb-2">Centre de contrôle</div>
               <div className="grid grid-cols-3 gap-1.5">
                 {agents.map(a => (
                   <button key={a.id} onClick={() => setSelectedAgent(a.id)}
@@ -722,7 +722,7 @@ export default function DevCorp() {
 
           {/* Chat header */}
           <div className="px-3 py-2 border-b border-mono-900 dark:border-mono-200 flex items-center justify-between">
-            <span className="text-xs font-semibold">Chat d'equipe</span>
+            <span className="text-xs font-semibold">Chat d'équipe</span>
             <span className="text-[9px] text-mono-500 dark:text-mono-700">{chat.length} messages</span>
           </div>
 

@@ -282,7 +282,7 @@ export default function FeedbackPage() {
             Avis clients
           </h1>
           <p className="text-sm text-[#6B7280] dark:text-mono-700 mt-1">
-            Suivez la satisfaction de vos clients en temps reel
+            Suivez la satisfaction de vos clients en temps réel
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -327,7 +327,7 @@ export default function FeedbackPage() {
             onChange={e => setPeriod(e.target.value)}
             className="px-3 py-2 bg-mono-950 dark:bg-[#171717] border border-mono-900 dark:border-mono-300 rounded-xl text-sm text-mono-100 dark:text-white focus:outline-none focus:ring-2 focus:ring-mono-100 dark:focus:ring-white"
           >
-            <option value="">Toute la periode</option>
+            <option value="">Toute la période</option>
             <option value="7">7 derniers jours</option>
             <option value="30">30 derniers jours</option>
             <option value="90">3 mois</option>
@@ -680,7 +680,7 @@ export default function FeedbackPage() {
                 disabled={page <= 1}
                 className="px-2.5 py-1.5 rounded-lg text-xs font-medium hover:bg-mono-950 dark:hover:bg-[#171717] disabled:opacity-30 transition-colors text-[#6B7280] dark:text-mono-700"
               >
-                Debut
+                Début
               </button>
               <button
                 onClick={() => setPage(Math.max(1, page - 1))}

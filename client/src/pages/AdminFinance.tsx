@@ -122,7 +122,7 @@ export default function AdminFinance() {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) {
-        if (res.status === 403) throw new Error('Acces reserve aux administrateurs');
+        if (res.status === 403) throw new Error('Accès reserve aux administrateurs');
         throw new Error('Erreur chargement dashboard finance');
       }
       const json = await res.json();
@@ -172,7 +172,7 @@ export default function AdminFinance() {
             Finance Dashboard
           </h1>
           <p className="text-sm text-mono-500 dark:text-mono-700 mt-0.5">
-            Metriques SaaS en temps reel — lecture seule Supabase
+            Metriques SaaS en temps réel — lecture seule Supabase
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -195,7 +195,7 @@ export default function AdminFinance() {
       <div className="flex flex-wrap gap-2">
         <StatusBadge ok={data.stripeConnected} label={data.stripeConnected ? 'Stripe Live connecte' : 'STRIPE_SECRET_KEY manquante'} />
         <StatusBadge ok={data.stripeTaxEnabled} label={data.stripeTaxEnabled ? 'Stripe Tax FR actif' : 'Stripe Tax FR desactive — risque TVA 20%'} />
-        <StatusBadge ok={data.aiCostThisMonth !== null} label={data.aiCostThisMonth !== null ? 'Instrumentation IA active' : 'Cout IA non instrumente'} />
+        <StatusBadge ok={data.aiCostThisMonth !== null} label={data.aiCostThisMonth !== null ? 'Instrumentation IA active' : 'Coût IA non instrumente'} />
       </div>
 
       {/* BLOCKER banner if Stripe not connected */}
@@ -219,7 +219,7 @@ export default function AdminFinance() {
           <Info className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
           <p className="text-sm text-amber-700 dark:text-amber-400">
             MRR = 0 EUR. Aucun utilisateur payant detecte. Les metriques affichees sont des estimations basees sur les donnees Supabase.
-            Les MRR/ARR reels necessitent Stripe Live + webhook <code>invoice.paid</code>.
+            Les MRR/ARR réels necessitent Stripe Live + webhook <code>invoice.paid</code>.
           </p>
         </div>
       )}
@@ -292,7 +292,7 @@ export default function AdminFinance() {
           <MetricCard
             label="Marge brute estimee"
             value={data.grossMarginPct !== null ? fmtPct(data.grossMarginPct) : 'N/A'}
-            sub={data.mrr === 0 ? 'Activer Stripe pour calculer' : 'Hors cout IA variable'}
+            sub={data.mrr === 0 ? 'Activer Stripe pour calculer' : 'Hors coût IA variable'}
             icon={Activity}
             color={data.grossMarginPct !== null && data.grossMarginPct >= 70 ? 'emerald' : 'amber'}
           />
@@ -324,7 +324,7 @@ export default function AdminFinance() {
 
         {/* Stack costs */}
         <div className="bg-white dark:bg-mono-50/50 border border-mono-900 dark:border-mono-200 rounded-2xl p-5">
-          <h3 className="text-sm font-semibold text-mono-100 dark:text-white mb-4">Couts stack mensuel</h3>
+          <h3 className="text-sm font-semibold text-mono-100 dark:text-white mb-4">Coûts stack mensuel</h3>
           <div className="space-y-2.5">
             {[
               { label: 'Vercel', value: data.stackCostMonthly.vercel },
@@ -347,7 +347,7 @@ export default function AdminFinance() {
           </div>
           {data.aiCostThisMonth === null && (
             <p className="mt-3 text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg px-3 py-2">
-              Cout Anthropic non instrumente — voir ai_usage_log
+              Coût Anthropic non instrumente — voir ai_usage_log
             </p>
           )}
         </div>
@@ -386,12 +386,12 @@ export default function AdminFinance() {
       <div className="bg-white dark:bg-mono-50/50 border border-mono-900 dark:border-mono-200 rounded-2xl p-5">
         <div className="flex items-center gap-2 mb-4">
           <Zap className="w-4 h-4 text-violet-500" />
-          <h3 className="text-sm font-semibold text-mono-100 dark:text-white">Instrumentation cout IA (Anthropic)</h3>
+          <h3 className="text-sm font-semibold text-mono-100 dark:text-white">Instrumentation coût IA (Anthropic)</h3>
         </div>
         {data.aiCostThisMonth !== null ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             <div>
-              <p className="text-xs text-mono-500 dark:text-mono-700">Cout ce mois</p>
+              <p className="text-xs text-mono-500 dark:text-mono-700">Coût ce mois</p>
               <p className="text-xl font-bold text-mono-100 dark:text-white">{fmtEur(data.aiCostThisMonth)}</p>
             </div>
             <div>
@@ -412,10 +412,10 @@ export default function AdminFinance() {
             <AlertTriangle className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-medium text-amber-700 dark:text-amber-400">
-                Table ai_usage_log non creee
+                Table ai_usage_log non créée
               </p>
               <p className="text-xs text-amber-600 dark:text-amber-300 mt-0.5">
-                Appliquer la migration Prisma pour activer l'instrumentation des couts Anthropic.
+                Appliquer la migration Prisma pour activer l'instrumentation des coûts Anthropic.
                 Sans cette table, la marge brute est incalculable a grande echelle.
               </p>
             </div>

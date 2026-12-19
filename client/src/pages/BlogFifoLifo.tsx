@@ -8,7 +8,7 @@ import PublicFooter from '../components/public/PublicFooter';
 
 /* ═══════════════════════════════════════════════════════════════
    Blog SEO — "FIFO vs LIFO en restauration"
-   Mot-cle principal : methode FIFO restaurant
+   Mot-cle principal : méthode FIFO restaurant
    ~3 200 mots — modele BlogCalcMarge
    ═══════════════════════════════════════════════════════════════ */
 

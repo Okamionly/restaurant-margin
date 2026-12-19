@@ -720,7 +720,7 @@ export default function AppLayout() {
       </a>
       {/* Sidebar — always full width with labels (desktop + tablet) */}
       {!ecranKiosque && (
-      <aside className="hidden md:flex flex-col fixed top-0 left-0 w-64 sidebar-glass z-30 no-print" style={{ top: '2px', height: 'calc(100dvh - 2px)' }}>
+      <aside className="hidden lg:flex flex-col fixed top-0 left-0 w-64 sidebar-glass z-30 no-print" style={{ top: '2px', height: 'calc(100dvh - 2px)' }}>
         {sidebarContent(false)}
       </aside>
       )}
@@ -730,7 +730,7 @@ export default function AppLayout() {
         <>
           {/* Backdrop */}
           <div
-            className="md:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[85]"
+            className="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[85]"
             onClick={() => setMobileMenuOpen(false)}
           />
           {/* Sidebar panel */}
@@ -739,7 +739,7 @@ export default function AppLayout() {
               du panneau (statut, profil, deconnexion) tombait donc hors de l'ecran.
               100dvh suit la hauteur REELLEMENT visible et se reajuste quand la barre
               se retracte. */}
-          <aside className="md:hidden fixed top-0 left-0 w-72 sidebar-glass z-[90] no-print animate-slide-in" style={{ top: '2px', height: 'calc(100dvh - 2px)' }}>
+          <aside className="lg:hidden fixed top-0 left-0 w-72 sidebar-glass z-[90] no-print animate-slide-in" style={{ top: '2px', height: 'calc(100dvh - 2px)' }}>
             <button
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Fermer le menu"
@@ -753,7 +753,7 @@ export default function AppLayout() {
       )}
 
       {/* Main content area */}
-      <div className="flex-1 min-w-0 flex flex-col min-h-screen md:ml-64 ml-0" style={{ paddingTop: '2px' }}>
+      <div className="flex-1 min-w-0 flex flex-col min-h-screen lg:ml-64 ml-0" style={{ paddingTop: '2px' }}>
         {/* Mobile top bar */}
         {/* FIX 2026-09-24 : le header etait dans le flux normal, donc il defilait avec
             la page. Sur mobile, le bouton d'ouverture du menu disparaissait des qu'on
@@ -761,7 +761,7 @@ export default function AppLayout() {
             le garde accessible en permanence. z-30 le place sous le panneau (z-50) et
             son fond (z-40), pour qu'il ne passe pas par-dessus le menu ouvert. */}
         {!ecranKiosque && (
-        <header className="md:hidden sticky top-0 z-30 bg-white dark:bg-mono-50 border-b border-mono-900 dark:border-mono-200 px-4 py-3 flex items-center justify-between no-print">
+        <header className="lg:hidden sticky top-0 z-30 bg-white dark:bg-mono-50 border-b border-mono-900 dark:border-mono-200 px-4 py-3 flex items-center justify-between no-print">
           <button
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Ouvrir le menu"
@@ -924,7 +924,7 @@ export default function AppLayout() {
         })()}
 
         {/* Content */}
-        <main id="main-content" key={selectedRestaurant?.id ?? 'no-restaurant'} className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-20 md:pb-6 premium-content">
+        <main id="main-content" key={selectedRestaurant?.id ?? 'no-restaurant'} className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-20 lg:pb-6 premium-content">
           {!ecranKiosque && <Breadcrumbs />}
           <Suspense fallback={null}><WorkingIndicator /></Suspense>
           <div key={location.pathname} className="animate-premium-page-in">
@@ -1002,7 +1002,7 @@ export default function AppLayout() {
         </main>
 
         {/* Footer */}
-        <footer className="hidden md:block bg-white/80 dark:bg-mono-50/80 backdrop-blur-sm border-t border-mono-900 dark:border-mono-200 py-3 text-center text-xs text-[#9CA3AF] dark:text-mono-500 no-print">
+        <footer className="hidden lg:block bg-white/80 dark:bg-mono-50/80 backdrop-blur-sm border-t border-mono-900 dark:border-mono-200 py-3 text-center text-xs text-[#9CA3AF] dark:text-mono-500 no-print">
           RestauMargin &copy; {new Date().getFullYear()} &mdash; Gestion de marge pour la restauration
         </footer>
       </div>

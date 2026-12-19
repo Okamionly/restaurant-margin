@@ -60,7 +60,7 @@ export default function MobileBottomNav() {
       {/* Drawer backdrop */}
       {drawerOpen && (
         <div
-          className="md:hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-[99] transition-opacity"
+          className="lg:hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-[99] transition-opacity"
           onClick={() => setDrawerOpen(false)}
         />
       )}
@@ -73,7 +73,7 @@ export default function MobileBottomNav() {
           role="dialog"
           aria-modal="true"
           aria-label="Plus de pages"
-          className="md:hidden fixed bottom-[calc(56px+env(safe-area-inset-bottom,0px))] left-0 right-0 z-[101] bg-white dark:bg-mono-50 border-t border-mono-900 dark:border-mono-200 rounded-t-2xl shadow-2xl animate-slide-up max-h-[60vh] overflow-y-auto"
+          className="lg:hidden fixed bottom-[calc(56px+env(safe-area-inset-bottom,0px))] left-0 right-0 z-[101] bg-white dark:bg-mono-50 border-t border-mono-900 dark:border-mono-200 rounded-t-2xl shadow-2xl animate-slide-up max-h-[60vh] overflow-y-auto"
         >
           <div className="flex items-center justify-between px-4 py-3 border-b border-mono-900 dark:border-mono-200">
             <span className="text-sm font-semibold text-mono-100 dark:text-white">Plus de pages</span>
@@ -106,7 +106,7 @@ export default function MobileBottomNav() {
       )}
 
       {/* Bottom navigation bar */}
-      <nav aria-label="Navigation mobile" className="md:hidden fixed bottom-0 left-0 right-0 z-[100] bg-white/95 dark:bg-mono-50/95 backdrop-blur-lg border-t border-mono-900 dark:border-mono-200 no-print" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
+      <nav aria-label="Navigation mobile" className="lg:hidden fixed bottom-0 left-0 right-0 z-[100] bg-white/95 dark:bg-mono-50/95 backdrop-blur-lg border-t border-mono-900 dark:border-mono-200 no-print" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
         <div className="flex items-center justify-around h-14">
           {MAIN_TABS.map(tab => (
             <NavLink

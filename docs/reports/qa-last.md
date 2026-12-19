@@ -1,8 +1,8 @@
-# QA RestauMargin — 2026-12-18
+# QA quotidien — 2026-12-19
 
 - Pages OK : 15/15 (toutes en 200)
-- H1 manquants : aucun (h1=1 sur les 15 pages, dont les 13 prerendues)
-- API : login inexistant -> 401 ; sante deep : database ok, ai ok
-- CI (main) : dernier commit df6b9cb, CI success ; Taches automatiques success
+- H1 manquants : aucun (13 pages prérendues avec h1 >= 1)
+- API : login inexistant -> 401 ; santé profonde : database=ok, ai=ok
+- CI (main) : CI success sur 8a48615 (dernier commit). Note : « Taches automatiques RestauMargin » en failure sur 5141f1d (ancien commit, non bloquant).
 
-Aucune regression.
+Aucune régression.

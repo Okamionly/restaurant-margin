@@ -1049,10 +1049,10 @@ export default function WeighStation() {
           {!kioskMode && (
             <div className="max-h-[65vh] lg:max-h-none lg:w-80 xl:w-96 bg-white dark:bg-black/40 border-b lg:border-b-0 lg:border-r border-mono-900 dark:border-mono-200/60 flex flex-col overflow-hidden shrink-0">
               {/* Quick actions */}
-              <div className="p-3 border-b border-mono-900 dark:border-mono-200/60 flex overflow-x-auto sm:grid sm:grid-cols-5 gap-2 scrollbar-none shrink-0">
+              <div className="p-2 sm:p-3 border-b border-mono-900 dark:border-mono-200/60 grid grid-cols-5 gap-1.5 sm:gap-2 shrink-0">
                 <button
                   onClick={() => { setQuickMode(true); setSelected(null); setSearch(''); }}
-                  className={`flex flex-col items-center gap-1 px-3 py-3 min-h-[48px] min-w-[90px] shrink-0 sm:min-w-0 sm:shrink rounded-xl text-xs font-medium transition-all active:scale-95 ${
+                  className={`flex flex-col items-center gap-1 px-1 sm:px-3 py-3 min-h-[56px] min-w-0 rounded-xl text-[11px] sm:text-xs font-medium transition-all active:scale-95 ${
                     quickMode ? 'bg-amber-50 dark:bg-amber-600/30 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40' : 'bg-mono-1000 dark:bg-mono-50/60 text-[#525252] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]/60 border border-mono-900 dark:border-mono-200/40'
                   }`}
                 >
@@ -1061,21 +1061,21 @@ export default function WeighStation() {
                 </button>
                 <button
                   onClick={() => setShowNewIngredient(true)}
-                  className="flex flex-col items-center gap-1 px-3 py-3 min-h-[48px] min-w-[90px] shrink-0 sm:min-w-0 sm:shrink rounded-xl text-xs font-medium bg-emerald-50 dark:bg-emerald-800/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-700/40 border border-emerald-200 dark:border-emerald-600/30 transition-all active:scale-95"
+                  className="flex flex-col items-center gap-1 px-1 sm:px-3 py-3 min-h-[56px] min-w-0 rounded-xl text-[11px] sm:text-xs font-medium bg-emerald-50 dark:bg-emerald-800/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-700/40 border border-emerald-200 dark:border-emerald-600/30 transition-all active:scale-95"
                 >
                   <PlusCircle className="w-5 h-5" />
                   Nouveau
                 </button>
                 <button
                   onClick={() => setShowCameraPlaceholder(true)}
-                  className="flex flex-col items-center gap-1 px-3 py-3 min-h-[48px] min-w-[90px] shrink-0 sm:min-w-0 sm:shrink rounded-xl text-xs font-medium bg-mono-1000 dark:bg-mono-50/60 text-[#525252] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]/60 border border-mono-900 dark:border-mono-200/40 transition-all active:scale-95"
+                  className="flex flex-col items-center gap-1 px-1 sm:px-3 py-3 min-h-[56px] min-w-0 rounded-xl text-[11px] sm:text-xs font-medium bg-mono-1000 dark:bg-mono-50/60 text-[#525252] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]/60 border border-mono-900 dark:border-mono-200/40 transition-all active:scale-95"
                 >
                   <Camera className="w-5 h-5" />
                   Scanner
                 </button>
                 <button
                   onClick={() => setShowTareProfiles(s => !s)}
-                  className={`flex flex-col items-center gap-1 px-3 py-3 min-h-[48px] min-w-[90px] shrink-0 sm:min-w-0 sm:shrink rounded-xl text-xs font-medium transition-all active:scale-95 ${
+                  className={`flex flex-col items-center gap-1 px-1 sm:px-3 py-3 min-h-[56px] min-w-0 rounded-xl text-[11px] sm:text-xs font-medium transition-all active:scale-95 ${
                     showTareProfiles ? 'bg-purple-50 dark:bg-purple-600/30 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/40' : 'bg-mono-1000 dark:bg-mono-50/60 text-[#525252] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]/60 border border-mono-900 dark:border-mono-200/40'
                   }`}
                 >
@@ -1085,7 +1085,7 @@ export default function WeighStation() {
                 <button
                   onClick={() => navigate('/station-recettes')}
                   title="Ouvrir la Station Recettes"
-                  className="flex flex-col items-center gap-1 px-3 py-3 min-h-[48px] min-w-[90px] shrink-0 sm:min-w-0 sm:shrink rounded-xl text-xs font-medium bg-mono-1000 dark:bg-mono-50/60 text-[#525252] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]/60 border border-mono-900 dark:border-mono-200/40 transition-all active:scale-95"
+                  className="flex flex-col items-center gap-1 px-1 sm:px-3 py-3 min-h-[56px] min-w-0 rounded-xl text-[11px] sm:text-xs font-medium bg-mono-1000 dark:bg-mono-50/60 text-[#525252] dark:text-mono-500 hover:bg-mono-950 dark:hover:bg-[#171717]/60 border border-mono-900 dark:border-mono-200/40 transition-all active:scale-95"
                 >
                   <ChefHat className="w-5 h-5" />
                   Recettes

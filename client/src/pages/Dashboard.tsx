@@ -234,13 +234,13 @@ function AIDailyInsight({ recipes, ingredients }: { recipes: Recipe[]; ingredien
     // Best margin recipe
     if (recipes.length > 0) {
       const best = [...recipes].sort((a, b) => b.margin.marginPercent - a.margin.marginPercent)[0];
-      if (best) insights.push(`Votre plat le plus rentable est "${best.name}" (${best.margin.marginPercent.toFixed(0)}% marge)`);
+      if (best) insights.push(`Votre plat le plus rentable est "${best.name}" (${best.margin.marginPercent.toFixed(0).replace('.', ',')}% marge)`);
     }
 
     // Worst margin recipe
     if (recipes.length > 0) {
       const worst = [...recipes].sort((a, b) => a.margin.marginPercent - b.margin.marginPercent)[0];
-      if (worst && worst.margin.marginPercent < 50) insights.push(`"${worst.name}" a seulement ${worst.margin.marginPercent.toFixed(0)}% de marge — pensez a ajuster le prix`);
+      if (worst && worst.margin.marginPercent < 50) insights.push(`"${worst.name}" a seulement ${worst.margin.marginPercent.toFixed(0).replace('.', ',')}% de marge — pensez a ajuster le prix`);
     }
 
     // Low-margin count
@@ -257,8 +257,8 @@ function AIDailyInsight({ recipes, ingredients }: { recipes: Recipe[]; ingredien
       const avgSP = recipes.reduce((s, r) => s + r.sellingPrice, 0) / recipes.length;
       if (avgSP > 0) {
         const pct = (avgFC / avgSP) * 100;
-        if (pct <= 30) insights.push(`Votre food cost moyen est a ${pct.toFixed(0)}% — excellent, maintenez ce cap !`);
-        else insights.push(`Votre food cost moyen est a ${pct.toFixed(0)}% — l'objectif est < 30%`);
+        if (pct <= 30) insights.push(`Votre food cost moyen est a ${pct.toFixed(0).replace('.', ',')}% — excellent, maintenez ce cap !`);
+        else insights.push(`Votre food cost moyen est a ${pct.toFixed(0).replace('.', ',')}% — l'objectif est < 30%`);
       }
     }
 
@@ -314,7 +314,7 @@ function SmartAlerts({ recipes, ingredients, navigate }: {
         if (foodCostPct > 35) {
           result.push({
             type: 'critical',
-            message: `Food cost trop élevé (${foodCostPct.toFixed(0)}%)`,
+            message: `Food cost trop élevé (${foodCostPct.toFixed(0).replace('.', ',')}%)`,
             link: '/recipes',
           });
         }
@@ -435,7 +435,7 @@ function TodayFocus({ recipes, navigate }: { recipes: Recipe[]; navigate: (path:
       <div className="flex items-start gap-4 p-4 rounded-xl bg-mono-1000 dark:bg-mono-50 border border-mono-900 dark:border-mono-200">
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-mono-100 dark:text-white mb-1">
-            Améliorer la marge de "{focus.recipe.name}" ({focus.marginPct.toFixed(0)}%)
+            Améliorer la marge de "{focus.recipe.name}" ({focus.marginPct.toFixed(0).replace('.', ',')}%)
           </p>
           <p className="text-xs text-mono-500 dark:text-mono-700 leading-relaxed">
             {focus.suggestion}
@@ -1177,7 +1177,7 @@ export default function Dashboard() {
                               </td>
                               <td className="py-3 text-right">
                                 <span className={`inline-block px-2 py-0.5 rounded-md text-xs font-bold tabular-nums ${marginColor(recipe.margin.marginPercent)} ${marginBg(recipe.margin.marginPercent)}`}>
-                                  {recipe.margin.marginPercent.toFixed(1)}%
+                                  {recipe.margin.marginPercent.toFixed(1).replace('.', ',')}%
                                 </span>
                               </td>
                             </tr>
@@ -1197,7 +1197,7 @@ export default function Dashboard() {
                             <span className="text-xs font-bold text-[#737373] dark:text-mono-400 w-5 shrink-0">{i + 1}</span>
                             <span className="flex-1 min-w-0 truncate font-medium text-mono-100 dark:text-[#E5E5E5]">{recipe.name}</span>
                             <span className={`shrink-0 inline-block px-2 py-0.5 rounded-md text-xs font-bold tabular-nums ${marginColor(recipe.margin.marginPercent)} ${marginBg(recipe.margin.marginPercent)}`}>
-                              {recipe.margin.marginPercent.toFixed(1)}%
+                              {recipe.margin.marginPercent.toFixed(1).replace('.', ',')}%
                             </span>
                           </div>
                           <div className="grid grid-cols-2 gap-2 mt-2 text-sm">
@@ -1319,7 +1319,7 @@ export default function Dashboard() {
                           {recipe.name}
                         </span>
                         <span className="text-sm font-bold tabular-nums flex-shrink-0" style={{ color: barColor(recipe.margin.marginPercent) }}>
-                          {recipe.margin.marginPercent.toFixed(1)}%
+                          {recipe.margin.marginPercent.toFixed(1).replace('.', ',')}%
                         </span>
                       </div>
                       <div className="h-2 bg-mono-950 dark:bg-[#171717] rounded-full overflow-hidden">
@@ -1370,7 +1370,7 @@ export default function Dashboard() {
                         <td className="py-3 text-right font-medium text-mono-100 dark:text-white tabular-nums">{formatCurrency(totalCost)}</td>
                         <td className="py-3 text-right">
                           <span className={`text-xs font-bold tabular-nums ${foodCostColor(pctOfPrice)}`}>
-                            {pctOfPrice.toFixed(1)}%
+                            {pctOfPrice.toFixed(1).replace('.', ',')}%
                           </span>
                         </td>
                       </tr>
@@ -1392,7 +1392,7 @@ export default function Dashboard() {
                   >
                     <div className="flex items-center gap-2">
                       <span className="flex-1 min-w-0 truncate font-medium text-mono-100 dark:text-[#E5E5E5]">{recipe.name}</span>
-                      <span className={`shrink-0 text-xs font-bold tabular-nums ${foodCostColor(pctOfPrice)}`}>{pctOfPrice.toFixed(1)}%</span>
+                      <span className={`shrink-0 text-xs font-bold tabular-nums ${foodCostColor(pctOfPrice)}`}>{pctOfPrice.toFixed(1).replace('.', ',')}%</span>
                     </div>
                     <div className="grid grid-cols-2 gap-2 mt-2 text-sm">
                       <div>
@@ -1424,7 +1424,7 @@ export default function Dashboard() {
                       <div className="flex items-center justify-between mb-1">
                         <span className="text-sm font-medium text-mono-100 dark:text-white">{cat.name}</span>
                         <div className="flex items-center gap-3">
-                          <span className="text-xs text-[#737373]">{pct.toFixed(0)}%</span>
+                          <span className="text-xs text-[#737373]">{pct.toFixed(0).replace('.', ',')}%</span>
                           <span className="text-sm font-bold text-mono-100 dark:text-white tabular-nums">{formatCurrency(cat.value)}</span>
                         </div>
                       </div>
@@ -1457,7 +1457,7 @@ export default function Dashboard() {
                       <span className="text-sm font-medium text-mono-100 dark:text-white truncate group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">{r.name}</span>
                     </div>
                     <span className={`text-sm font-bold tabular-nums flex-shrink-0 ${marginColor(r.margin.marginPercent)}`}>
-                      {r.margin.marginPercent.toFixed(1)}%
+                      {r.margin.marginPercent.toFixed(1).replace('.', ',')}%
                     </span>
                   </Link>
                 ))}
@@ -1479,7 +1479,7 @@ export default function Dashboard() {
                     <div className="flex items-center gap-2 flex-shrink-0">
                       <span className="text-xs text-[#737373]">{formatCurrency(r.sellingPrice)}</span>
                       <span className={`text-sm font-bold tabular-nums ${marginColor(r.margin.marginPercent)}`}>
-                        {r.margin.marginPercent.toFixed(1)}%
+                        {r.margin.marginPercent.toFixed(1).replace('.', ',')}%
                       </span>
                     </div>
                   </Link>
@@ -1601,11 +1601,11 @@ export default function Dashboard() {
                 </div>
                 <div className="flex items-center justify-between py-3 border-b border-mono-900 dark:border-mono-200">
                   <span className="text-sm text-mono-100 dark:text-white">{t('dashboard.foodCostMoyen')}</span>
-                  <span className={`text-lg font-bold tabular-nums ${foodCostColor(stats.avgFoodCostPct)}`}>{stats.avgFoodCostPct.toFixed(1)}%</span>
+                  <span className={`text-lg font-bold tabular-nums ${foodCostColor(stats.avgFoodCostPct)}`}>{stats.avgFoodCostPct.toFixed(1).replace('.', ',')}%</span>
                 </div>
                 <div className={`flex items-center justify-between py-4 rounded-xl px-4 ${marginBg(stats.avgMargin)}`}>
                   <span className="text-sm font-bold text-mono-100 dark:text-white">{t('dashboard.avgMargin')}</span>
-                  <span className={`text-xl font-black tabular-nums ${marginColor(stats.avgMargin)}`}>{stats.avgMargin.toFixed(1)}%</span>
+                  <span className={`text-xl font-black tabular-nums ${marginColor(stats.avgMargin)}`}>{stats.avgMargin.toFixed(1).replace('.', ',')}%</span>
                 </div>
               </div>
             </div>

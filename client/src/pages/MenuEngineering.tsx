@@ -1063,7 +1063,7 @@ export default function MenuEngineering() {
 
         {/* ── Seasonal Performance Toggle ──────────────────────────────────── */}
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-sm font-medium text-[#6B7280] dark:text-mono-700">Periode :</span>
+          <span className="text-sm font-medium text-[#6B7280] dark:text-mono-700">Période :</span>
           <div className="flex items-center gap-1 bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-xl p-1 shadow-sm">
             {([
               { key: 'all' as const, label: 'Tout' },
@@ -1541,7 +1541,7 @@ export default function MenuEngineering() {
                   </div>
                   <div>
                     <h2 className="text-lg font-bold text-mono-100 dark:text-white">Menu Mix</h2>
-                    <p className="text-sm text-[#9CA3AF] dark:text-mono-500">Repartition du CA par categorie</p>
+                    <p className="text-sm text-[#9CA3AF] dark:text-mono-500">Répartition du CA par catégorie</p>
                   </div>
                 </div>
 
@@ -1557,7 +1557,7 @@ export default function MenuEngineering() {
                       <div className="absolute inset-0 flex items-center justify-center">
                         <div className="w-24 h-24 rounded-full bg-white dark:bg-mono-50 flex flex-col items-center justify-center shadow-sm">
                           <span className="text-lg font-bold text-mono-100 dark:text-white">{menuMixData.length}</span>
-                          <span className="text-[10px] text-[#9CA3AF] dark:text-mono-500">categories</span>
+                          <span className="text-[10px] text-[#9CA3AF] dark:text-mono-500">catégories</span>
                         </div>
                       </div>
                     </div>

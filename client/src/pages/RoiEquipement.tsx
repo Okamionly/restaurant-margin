@@ -56,7 +56,7 @@ function RoiCard({ eq, onRemove, canRemove }: { eq: Equipement; onRemove: () => 
         <div>
           <p className="text-xs uppercase tracking-wider text-[#737373] dark:text-[#A3A3A3] font-semibold mb-1">ROI total</p>
           <p className={`text-2xl font-bold font-satoshi ${positive ? 'text-teal-600' : 'text-red-500'}`}>
-            {r.roi > 0 ? '+' : ''}{r.roi.toFixed(0)}%
+            {r.roi > 0 ? '+' : ''}{r.roi.toFixed(0).replace('.', ',')}%
           </p>
           <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">sur {eq.dureeAmortissement} ans</p>
         </div>
@@ -91,11 +91,11 @@ function RoiCard({ eq, onRemove, canRemove }: { eq: Equipement; onRemove: () => 
           <div className="h-2 bg-[#F5F5F5] dark:bg-[#262626] rounded-full overflow-hidden">
             <div
               className={`h-2 rounded-full transition-all ${retourOk ? 'bg-gradient-to-r from-teal-600 to-emerald-500' : 'bg-amber-500'}`}
-              style={{ width: `${Math.min(100, (r.retourMois / (eq.dureeAmortissement * 12)) * 100).toFixed(1)}%` }}
+              style={{ width: `${Math.min(100, (r.retourMois / (eq.dureeAmortissement * 12)) * 100).toFixed(1).replace('.', ',')}%` }}
             />
           </div>
           <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mt-1.5">
-            Retour à {Math.min(100, (r.retourMois / (eq.dureeAmortissement * 12)) * 100).toFixed(0)}% de la durée d'amortissement
+            Retour à {Math.min(100, (r.retourMois / (eq.dureeAmortissement * 12)) * 100).toFixed(0).replace('.', ',')}% de la durée d'amortissement
           </p>
         </div>
       )}

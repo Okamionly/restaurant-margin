@@ -180,7 +180,7 @@ function getSeasonalLabel(value: number): string {
     case 2: return 'Bon';
     case 3: return 'Moyen';
     case 4: return 'Cher';
-    case 5: return 'Tres cher';
+    case 5: return 'Très cher';
     default: return '';
   }
 }
@@ -707,13 +707,13 @@ function PriceComparisonEngine({ products }: { products: Product[] }) {
 
       {/* Product selector */}
       <div className="bg-[#F9FAFB] dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl p-4">
-        <label className="text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider mb-2 block">Choisir un ingredient</label>
+        <label className="text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider mb-2 block">Choisir un ingrédient</label>
         <select
           value={selectedProduct || ''}
           onChange={e => setSelectedProduct(e.target.value || null)}
           className="w-full py-2.5 px-3 bg-white dark:bg-black border border-mono-900 dark:border-mono-200 rounded-xl text-sm text-mono-100 dark:text-white outline-none focus:ring-2 focus:ring-mono-100 dark:focus:ring-white"
         >
-          <option value="">-- Selectionnez un produit --</option>
+          <option value="">-- Sélectionnez un produit --</option>
           {products.filter(p => p.offers.length > 1).map(p => (
             <option key={p.id} value={p.id}>{p.name} ({p.offers.length} offres)</option>
           ))}
@@ -830,7 +830,7 @@ function PriceComparisonEngine({ products }: { products: Product[] }) {
       {!selectedProduct && (
         <div className="text-center py-12 bg-[#F9FAFB] dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
           <BarChart3 className="w-10 h-10 text-[#D1D5DB] dark:text-mono-350 mx-auto mb-3" />
-          <p className="text-sm text-[#9CA3AF] dark:text-mono-500 font-medium">Selectionnez un produit pour comparer les prix</p>
+          <p className="text-sm text-[#9CA3AF] dark:text-mono-500 font-medium">Sélectionnez un produit pour comparer les prix</p>
         </div>
       )}
     </div>
@@ -1204,14 +1204,14 @@ function PriceAlertSetup() {
         <div className="bg-white dark:bg-black border border-mono-900 dark:border-mono-200 rounded-2xl p-5 space-y-4">
           <div className="flex items-center gap-2 mb-1">
             <Bell className="w-4 h-4 text-violet-500" />
-            <span className="text-sm font-bold text-mono-100 dark:text-white">Creer une alerte</span>
+            <span className="text-sm font-bold text-mono-100 dark:text-white">Créer une alerte</span>
           </div>
           <div className="text-xs text-[#9CA3AF] dark:text-mono-500 italic mb-3 px-3 py-2 bg-[#F9FAFB] dark:bg-mono-50 rounded-xl border border-mono-900 dark:border-mono-200">
             Exemple : "Alertez-moi quand le saumon passe sous 15 EUR/kg"
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="text-[10px] font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider mb-1 block">Ingredient</label>
+              <label className="text-[10px] font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider mb-1 block">Ingrédient</label>
               <input
                 type="text"
                 value={newAlert.ingredientName}
@@ -2075,7 +2075,7 @@ export default function Marketplace() {
                             onClick={() => updateOrderStatus(order.id, 'received')}
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-emerald-500 hover:bg-emerald-600 text-white transition-colors"
                           >
-                            <CheckCircle className="w-3 h-3" /> Recu
+                            <CheckCircle className="w-3 h-3" /> Reçu
                           </button>
                         )}
                         {order.status === 'draft' && (

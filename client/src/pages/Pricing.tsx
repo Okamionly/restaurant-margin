@@ -322,7 +322,7 @@ export default function Pricing() {
           FIX 2026-09-24 : ce bloc annoncait "des restaurants actifs", "4.8/5" avec
           quatre etoiles pleines, et "-5pts de food cost moyen". Aucun de ces trois
           chiffres n'existe : la base compte une vingtaine de comptes, aucun abonne
-          payant, et aucune note client n'a jamais ete collectee. Un avis ou une
+          payant, et aucune note client n'a jamais été collectee. Un avis ou une
           statistique client fabriques relevent de la pratique commerciale trompeuse
           (Code de la consommation, art. L121-2 et suivants), et le premier prospect
           qui verifie perd confiance pour de bon.

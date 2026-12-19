@@ -223,7 +223,7 @@ const DIGEST_SEASON_FALLBACK: { label: string; text: string; bg: string } = {
 
 const DIGEST_SEASON_STATUS: Record<DigestSeasonalStatus, { label: string; text: string; bg: string }> = {
   peak:     { label: 'Pleine saison',  text: 'text-emerald-700 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-950/30' },
-  starting: { label: 'Debut de saison', text: 'text-teal-700 dark:text-teal-400',      bg: 'bg-teal-50 dark:bg-teal-950/30' },
+  starting: { label: 'Début de saison', text: 'text-teal-700 dark:text-teal-400',      bg: 'bg-teal-50 dark:bg-teal-950/30' },
   ending:   { label: 'Fin de saison',   text: 'text-amber-700 dark:text-amber-400',    bg: 'bg-amber-50 dark:bg-amber-950/30' },
 };
 
@@ -232,8 +232,8 @@ const DIGEST_SEASON_STATUS: Record<DigestSeasonalStatus, { label: string; text: 
 const PRODUCT_UPDATES: ProductUpdate[] = [
   {
     id: 'pu1',
-    title: 'Nouveau : IA de prevision des commandes',
-    description: 'Notre algorithme analyse vos historiques de vente, la meteo et les evenements locaux pour predire vos besoins en ingredients et vous aider a limiter le gaspillage.',
+    title: 'Nouveau : IA de prévision des commandes',
+    description: 'Notre algorithme analyse vos historiques de vente, la meteo et les evenements locaux pour predire vos besoins en ingrédients et vous aider a limiter le gaspillage.',
     date: '8 avr. 2026',
     category: 'feature',
     icon: Sparkles,
@@ -258,7 +258,7 @@ const PRODUCT_UPDATES: ProductUpdate[] = [
   {
     id: 'pu3',
     title: 'Astuce : Optimisez vos fiches techniques en 5 min',
-    description: 'Decouvrez comment utiliser l\'assistant IA pour verifier et corriger automatiquement les grammages de vos recettes.',
+    description: 'Decouvrez comment utiliser l\'assistant IA pour vérifier et corriger automatiquement les grammages de vos recettes.',
     date: '3 avr. 2026',
     category: 'tip',
     icon: Lightbulb,
@@ -278,7 +278,7 @@ const PRODUCT_UPDATES: ProductUpdate[] = [
   {
     id: 'pu5',
     title: 'La restauration face a l\'inflation : nos conseils',
-    description: 'Analyse du marche Q1 2026 : quels ingredients augmentent, lesquels baissent, et comment adapter vos menus pour proteger vos marges.',
+    description: 'Analyse du marche Q1 2026 : quels ingrédients augmentent, lesquels baissent, et comment adapter vos menus pour proteger vos marges.',
     date: '28 mars 2026',
     category: 'news',
     icon: Megaphone,
@@ -302,7 +302,7 @@ const CHANGELOG: ChangelogEntry[] = [
     version: '2.4.0',
     date: '8 avr. 2026',
     changes: [
-      { type: 'added', text: 'Prevision IA des commandes avec analyse meteo' },
+      { type: 'added', text: 'Prévision IA des commandes avec analyse meteo' },
       { type: 'added', text: 'Widget mercuriale sur le dashboard' },
       { type: 'improved', text: 'Performance des exports Excel (+40% plus rapide)' },
       { type: 'fixed', text: 'Correction du calcul de marge sur les menus composes' },
@@ -331,7 +331,7 @@ const CHANGELOG: ChangelogEntry[] = [
     version: '2.3.0',
     date: '15 mars 2026',
     changes: [
-      { type: 'added', text: 'Systeme de commande vocale avec IA' },
+      { type: 'added', text: 'Système de commande vocale avec IA' },
       { type: 'added', text: 'Page Actualites et veille marche' },
       { type: 'improved', text: 'Refonte de la navigation sidebar' },
     ],
@@ -513,13 +513,13 @@ export default function Actualites() {
       });
       const data = await res.json();
       if (data.error) {
-        addToast('Erreur lors du chargement des donnees marche', 'error');
+        addToast('Erreur lors du chargement des données marche', 'error');
       } else {
         setMarketIntel(data);
         addToast(`${data.articles || 0} articles de marche charges`, 'success');
       }
     } catch {
-      addToast('Impossible de charger les donnees marche', 'error');
+      addToast('Impossible de charger les données marche', 'error');
     } finally {
       setMarketIntelLoading(false);
     }
@@ -698,7 +698,7 @@ export default function Actualites() {
                           <span className="text-sm font-semibold text-black dark:text-white">{c.name}</span>
                           <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold ${conf.bg} ${conf.text}`}>
                             <TrendIcon className="w-3 h-3" />
-                            {c.changePct > 0 ? '+' : ''}{c.changePct.toFixed(1)}%
+                            {c.changePct > 0 ? '+' : ''}{c.changePct.toFixed(1).replace('.', ',')}%
                           </span>
                         </div>
                         <div className="text-base font-bold text-black dark:text-white">
@@ -1096,7 +1096,7 @@ export default function Actualites() {
             <Newspaper className="w-12 h-12 text-gray-300 dark:text-gray-700 mb-4" />
             <p className="text-gray-600 dark:text-gray-400 font-medium mb-2">Aucune actualite disponible</p>
             <p className="text-gray-500 dark:text-gray-500 text-sm mb-4">
-              Cliquez sur "Actualiser" pour charger les dernieres recommandations
+              Cliquez sur "Actualiser" pour charger les dernières recommandations
             </p>
             <button
               onClick={handleGenerate}
@@ -1235,7 +1235,7 @@ export default function Actualites() {
             <Globe className="w-10 h-10 text-[#D1D5DB] dark:text-[#333] mx-auto mb-3" />
             <p className="text-sm text-mono-500 dark:text-mono-700 mb-1">Aucune donnee marche disponible</p>
             <p className="text-xs text-[#9CA3AF] dark:text-mono-500">
-              Cliquez sur "Rafraichir les actualites" pour charger les dernieres tendances du marche
+              Cliquez sur "Rafraichir les actualites" pour charger les dernières tendances du marche
             </p>
           </div>
         )}
@@ -1246,18 +1246,18 @@ export default function Actualites() {
         <section>
           <h2 className="text-lg font-bold text-black dark:text-white flex items-center gap-2 mb-4">
             <BarChart3 className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-            Tendances de vos ingredients
+            Tendances de vos ingrédients
           </h2>
           <div className="bg-white dark:bg-black border border-mono-900 dark:border-mono-200 rounded-2xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-mono-900 dark:border-mono-200">
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-mono-500 dark:text-mono-700">Ingredient</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-mono-500 dark:text-mono-700">Categorie</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-mono-500 dark:text-mono-700">Ingrédient</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-mono-500 dark:text-mono-700">Catégorie</th>
                     <th className="text-right px-4 py-3 text-xs font-semibold text-mono-500 dark:text-mono-700">Prix actuel</th>
-                    <th className="text-right px-4 py-3 text-xs font-semibold text-mono-500 dark:text-mono-700">Prix precedent</th>
-                    <th className="text-right px-4 py-3 text-xs font-semibold text-mono-500 dark:text-mono-700">Evolution</th>
+                    <th className="text-right px-4 py-3 text-xs font-semibold text-mono-500 dark:text-mono-700">Prix précédent</th>
+                    <th className="text-right px-4 py-3 text-xs font-semibold text-mono-500 dark:text-mono-700">Évolution</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1286,7 +1286,7 @@ export default function Actualites() {
                           ) : (
                             <TrendingDown className="w-3 h-3" />
                           )}
-                          {trend.change > 0 ? '+' : ''}{trend.changePercent.toFixed(1)}%
+                          {trend.change > 0 ? '+' : ''}{trend.changePercent.toFixed(1).replace('.', ',')}%
                         </span>
                       </td>
                     </tr>
@@ -1415,7 +1415,7 @@ export default function Actualites() {
               <h4 className="text-black dark:text-white text-sm font-semibold mb-1">Comment fonctionne cette section ?</h4>
               <p className="text-gray-500 dark:text-gray-400 text-xs leading-relaxed">
                 Les actualites sont basees sur la <strong className="text-gray-700 dark:text-gray-300">mercuriale des prix fournisseurs</strong> (Metro, Transgourmet, Rungis)
-                croisee avec <strong className="text-gray-700 dark:text-gray-300">vos ingredients et fiches techniques</strong> pour vous proposer
+                croisee avec <strong className="text-gray-700 dark:text-gray-300">vos ingrédients et fiches techniques</strong> pour vous proposer
                 des recommandations personnalisees : alertes de hausse, opportunites d'economies, et conseils pour proteger vos marges.
               </p>
               <div className="flex flex-wrap gap-4 mt-3 text-[11px] text-gray-500 dark:text-gray-400">

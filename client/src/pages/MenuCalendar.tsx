@@ -599,7 +599,7 @@ export default function MenuCalendar() {
         </span>
         <span className="truncate flex-1 min-w-0">{entry.recipe.name}</span>
         {!compact && margin !== undefined && (
-          <span className="text-[9px] font-mono opacity-70 flex-shrink-0">{margin.toFixed(0)}%</span>
+          <span className="text-[9px] font-mono opacity-70 flex-shrink-0">{margin.toFixed(0).replace('.', ',')}%</span>
         )}
         <button
           onClick={(e) => {
@@ -789,7 +789,7 @@ export default function MenuCalendar() {
                       </div>
                       <div className="text-[10px] text-[#9CA3AF]">
                         {recipe.category}
-                        {margin !== undefined && ` · ${margin.toFixed(0)}%`}
+                        {margin !== undefined && ` · ${margin.toFixed(0).replace('.', ',')}%`}
                       </div>
                     </div>
                     <GripVertical className="w-3.5 h-3.5 text-[#D1D5DB] dark:text-[#4B5563] opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -887,7 +887,7 @@ export default function MenuCalendar() {
             <div className="text-[10px] uppercase tracking-wider text-[#9CA3AF] dark:text-mono-500 font-medium">Marge moyenne</div>
             <div className="flex items-center gap-1.5 mt-1">
               <span className="text-xl font-bold text-mono-100 dark:text-white font-satoshi">
-                {monthStats.avgMargin > 0 ? `${monthStats.avgMargin.toFixed(0)}%` : '--'}
+                {monthStats.avgMargin > 0 ? `${monthStats.avgMargin.toFixed(0).replace('.', ',')}%` : '--'}
               </span>
               {monthStats.avgMargin >= 60 && <TrendingUp className="w-4 h-4 text-[#22C55E]" />}
               {monthStats.avgMargin > 0 && monthStats.avgMargin < 40 && <TrendingDown className="w-4 h-4 text-[#EF4444]" />}
@@ -1323,7 +1323,7 @@ export default function MenuCalendar() {
                             {recipe.category}
                             {margin !== undefined && (
                               <span className={`ml-1 ${margin >= 60 ? 'text-[#22C55E]' : margin >= 40 ? 'text-[#6B7280]' : 'text-[#EF4444]'}`}>
-                                · {margin.toFixed(0)}% marge
+                                · {margin.toFixed(0).replace('.', ',')}% marge
                               </span>
                             )}
                             {' · '}{formatCurrency(recipe.sellingPrice)}

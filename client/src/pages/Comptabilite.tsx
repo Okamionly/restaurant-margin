@@ -83,7 +83,7 @@ type TabId = 'pnl' | 'journal' | 'charges' | 'cashflow' | 'tva' | 'ratios' | 'bu
 // ─── Auto-categorization keywords ───────────────────────────────────────────
 
 const CATEGORY_KEYWORDS: Record<string, string[]> = {
-  'Matieres premieres': ['metro', 'rungis', 'pomona', 'brake', 'sysco', 'transgourmet', 'davigel', 'viande', 'poisson', 'legume', 'fruit', 'lait', 'farine', 'huile', 'beurre', 'fromage', 'epicerie', 'boulangerie', 'patisserie', 'alimentaire', 'boisson'],
+  'Matieres premières': ['metro', 'rungis', 'pomona', 'brake', 'sysco', 'transgourmet', 'davigel', 'viande', 'poisson', 'legume', 'fruit', 'lait', 'farine', 'huile', 'beurre', 'fromage', 'epicerie', 'boulangerie', 'patisserie', 'alimentaire', 'boisson'],
   'Personnel': ['salaire', 'paie', 'urssaf', 'cotisation', 'mutuelle', 'prevoyance', 'interim', 'formation', 'medecine travail', 'ticket restaurant', 'prime'],
   'Loyer': ['loyer', 'bail', 'foncier', 'charges locatives', 'syndic', 'copropriete'],
   'Energie': ['edf', 'engie', 'gaz', 'electricite', 'eau', 'veolia', 'suez', 'chauffage', 'climatisation'],
@@ -172,7 +172,7 @@ interface MonthlyData {
 const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899', '#84cc16'];
 const TVA_COLORS = ['#10b981', '#3b82f6', '#f59e0b'];
 const EXPENSE_BAR_COLORS: Record<string, string> = {
-  'Matieres premieres': '#ef4444',
+  'Matieres premières': '#ef4444',
   'Personnel': '#8b5cf6',
   'Loyer': '#3b82f6',
   'Energie': '#f59e0b',
@@ -187,7 +187,7 @@ function fmt(n: number): string {
 }
 
 function fmtPct(n: number): string {
-  return `${n.toFixed(1)}%`;
+  return `${n.toFixed(1).replace('.', ',')}%`;
 }
 
 function fmtDate(d: string): string {
@@ -198,7 +198,7 @@ function fmtDate(d: string): string {
 // ─── Expense categories ──────────────────────────────────────────────────────
 
 const EXPENSE_CATEGORIES = [
-  'Matieres premieres', 'Personnel', 'Loyer', 'Energie',
+  'Matieres premières', 'Personnel', 'Loyer', 'Energie',
   'Entretien', 'Assurance', 'Marketing', 'Divers',
 ];
 
@@ -302,7 +302,7 @@ export default function Comptabilite() {
     const saved = localStorage.getItem('rm_budgets');
     if (saved) return JSON.parse(saved);
     return {
-      'Matieres premieres': 12000,
+      'Matieres premières': 12000,
       'Personnel': 15000,
       'Loyer': 3500,
       'Energie': 1200,
@@ -641,7 +641,7 @@ export default function Comptabilite() {
     return (
       <span className={`inline-flex items-center gap-0.5 text-xs font-medium ${isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
         {delta > 0 ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
-        {Math.abs(delta).toFixed(1)}%
+        {Math.abs(delta).toFixed(1).replace('.', ',')}%
       </span>
     );
   }
@@ -709,7 +709,7 @@ export default function Comptabilite() {
   }
 
   async function handleDeleteExpense(id: number) {
-    if (!window.confirm('Supprimer cette depense ?')) return;
+    if (!window.confirm('Supprimer cette dépense ?')) return;
     try {
       const res = await fetch(`${API_BASE}/${id}`, { method: 'DELETE', headers: apiHeaders() });
       if (!res.ok) throw new Error('API error');
@@ -743,7 +743,7 @@ export default function Comptabilite() {
 
   function handleExportCSV(target: string) {
     const rows: string[] = [];
-    rows.push('Date;Type;Categorie;Libelle;Montant HT;TVA;TTC;Paiement');
+    rows.push('Date;Type;Catégorie;Libelle;Montant HT;TVA;TTC;Paiement');
     for (const s of sales) {
       rows.push(`${s.date};Vente;Service;${s.description};${s.montantHT};${s.tva};${s.ttc};${s.paiement}`);
     }
@@ -770,7 +770,7 @@ export default function Comptabilite() {
   function handleSendToAccountant() {
     // Generate FEC CSV and trigger download + show toast
     handleExportFEC();
-    showToast('Export FEC genere et envoye au comptable', 'success');
+    showToast('Export FEC généré et envoye au comptable', 'success');
   }
 
   function handlePrint() {
@@ -913,7 +913,7 @@ export default function Comptabilite() {
       <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-6">
         <div className="flex items-center gap-2 mb-4">
           <Heart className="w-5 h-5 text-mono-100 dark:text-mono-700" />
-          <h3 className="text-lg font-semibold text-mono-100 dark:text-white">Sante financiere</h3>
+          <h3 className="text-lg font-semibold text-mono-100 dark:text-white">Sante financière</h3>
         </div>
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
           {/* Circular gauge */}
@@ -933,7 +933,7 @@ export default function Comptabilite() {
             <div>
               <span className="text-sm font-semibold" style={{ color: healthColor }}>{healthLabel}</span>
               <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-0.5">
-                Score base sur la marge brute, les ratios de charges et la tresorerie
+                Score base sur la marge brute, les ratios de charges et la trésorerie
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -1166,7 +1166,7 @@ export default function Comptabilite() {
 
             {/* P&L Lines */}
             <PnLLine label="Chiffre d'affaires" amount={pnlData.ca} pct={pnlData.pctCA} prevAmount={prevPnlData.ca} />
-            <PnLLine label="Cout matieres premieres" amount={pnlData.coutMatieres} pct={pnlData.pctMatieres} prevAmount={prevPnlData.coutMatieres} isNegative indent />
+            <PnLLine label="Coût matieres premières" amount={pnlData.coutMatieres} pct={pnlData.pctMatieres} prevAmount={prevPnlData.coutMatieres} isNegative indent />
             <PnLLine label="Marge brute" amount={pnlData.margeBrute} pct={pnlData.pctMargeBrute} prevAmount={prevPnlData.margeBrute} isSubtotal />
             <PnLLine label="Charges de personnel" amount={pnlData.chargesPersonnel} pct={pnlData.pctPersonnel} prevAmount={prevPnlData.chargesPersonnel} isNegative indent />
             <PnLLine label="Charges fixes (loyer, energie, assurance)" amount={pnlData.chargesFixes} pct={pnlData.pctFixes} prevAmount={prevPnlData.chargesFixes} isNegative indent />
@@ -1176,7 +1176,7 @@ export default function Comptabilite() {
 
           {/* P&L Monthly Evolution Chart */}
           <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-6">
-            <h3 className="text-sm font-medium text-[#9CA3AF] dark:text-mono-500 mb-4">Evolution CA vs Charges vs Resultat</h3>
+            <h3 className="text-sm font-medium text-[#9CA3AF] dark:text-mono-500 mb-4">Évolution CA vs Charges vs Resultat</h3>
             <ResponsiveContainer width="100%" height={300}>
               <ComposedChart data={monthlyData.map(m => ({
                 mois: m.moisLabel,
@@ -1359,27 +1359,27 @@ export default function Comptabilite() {
       )}
 
       {/* ═══════════════════════════════════════════════════════════════════
-          TAB: Charges & depenses
+          TAB: Charges & dépenses
           ═══════════════════════════════════════════════════════════════════ */}
       {activeTab === 'charges' && (
         <div className="space-y-6">
           {/* Header with add button */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold text-mono-100 dark:text-white">Charges & depenses</h2>
+            <h2 className="text-lg font-semibold text-mono-100 dark:text-white">Charges & dépenses</h2>
             <button
               onClick={() => setShowExpenseModal(true)}
               className="flex items-center gap-2 px-4 py-2 bg-mono-100 dark:bg-white hover:bg-[#333] dark:hover:bg-[#E5E5E5] text-white dark:text-black rounded-xl text-sm font-medium transition-colors"
             >
               <Plus className="w-4 h-4" />
-              Ajouter une depense
+              Ajouter une dépense
             </button>
           </div>
 
           {/* Expense Categories — Horizontal Bar Chart */}
           <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-6">
-            <h3 className="text-sm font-medium text-[#9CA3AF] dark:text-mono-500 mb-4">Repartition des charges par categorie</h3>
+            <h3 className="text-sm font-medium text-[#9CA3AF] dark:text-mono-500 mb-4">Répartition des charges par catégorie</h3>
             {chargesByCategory.length === 0 ? (
-              <p className="text-sm text-[#9CA3AF] dark:text-mono-500 text-center py-8">Aucune charge pour la periode selectionnee</p>
+              <p className="text-sm text-[#9CA3AF] dark:text-mono-500 text-center py-8">Aucune charge pour la période selectionnee</p>
             ) : (
               <div className="space-y-3">
                 {chargesByCategory.map((cat) => {
@@ -1476,7 +1476,7 @@ export default function Comptabilite() {
                   <tr>
                     <th className="text-left py-2.5 px-3 font-medium text-[#9CA3AF] dark:text-mono-500">Date</th>
                     <th className="text-left py-2.5 px-3 font-medium text-[#9CA3AF] dark:text-mono-500">Fournisseur</th>
-                    <th className="text-left py-2.5 px-3 font-medium text-[#9CA3AF] dark:text-mono-500">Categorie</th>
+                    <th className="text-left py-2.5 px-3 font-medium text-[#9CA3AF] dark:text-mono-500">Catégorie</th>
                     <th className="text-right py-2.5 px-3 font-medium text-[#9CA3AF] dark:text-mono-500">Montant HT</th>
                     <th className="text-right py-2.5 px-3 font-medium text-[#9CA3AF] dark:text-mono-500">TVA</th>
                     <th className="text-right py-2.5 px-3 font-medium text-[#9CA3AF] dark:text-mono-500">TTC</th>
@@ -1556,7 +1556,7 @@ export default function Comptabilite() {
 
           {/* Cash Flow Timeline Area Chart */}
           <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-6">
-            <h3 className="text-sm font-medium text-[#9CA3AF] dark:text-mono-500 mb-4">Flux de tresorerie sur la periode</h3>
+            <h3 className="text-sm font-medium text-[#9CA3AF] dark:text-mono-500 mb-4">Flux de trésorerie sur la période</h3>
             <ResponsiveContainer width="100%" height={350}>
               <AreaChart data={cashFlowData} margin={{ top: 10, right: 20, bottom: 5, left: 0 }}>
                 <defs>
@@ -1780,7 +1780,7 @@ export default function Comptabilite() {
           <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-6">
             <h3 className="text-sm font-medium text-[#9CA3AF] dark:text-mono-500 mb-4">Totaux trimestriels TVA</h3>
             {quarterlyTva.length === 0 ? (
-              <p className="text-sm text-[#9CA3AF] dark:text-mono-500 text-center py-4">Pas de donnees trimestrielles</p>
+              <p className="text-sm text-[#9CA3AF] dark:text-mono-500 text-center py-4">Pas de données trimestrielles</p>
             ) : (
               <>
               {/* Mobile (< md) : une carte par trimestre */}
@@ -1844,17 +1844,17 @@ export default function Comptabilite() {
             <div className="bg-white dark:bg-mono-50 rounded-2xl p-4 border border-mono-900 dark:border-mono-200">
               <span className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">Budget total</span>
               <div className="text-xl font-bold text-mono-100 dark:text-white mt-1">{fmt(totalBudget)}</div>
-              <span className="text-xs text-[#9CA3AF] dark:text-mono-500">{period === 'mois' ? 'Ce mois' : period === 'trimestre' ? 'Ce trimestre' : 'Cette annee'}</span>
+              <span className="text-xs text-[#9CA3AF] dark:text-mono-500">{period === 'mois' ? 'Ce mois' : period === 'trimestre' ? 'Ce trimestre' : 'Cette année'}</span>
             </div>
             <div className="bg-white dark:bg-mono-50 rounded-2xl p-4 border border-mono-900 dark:border-mono-200">
-              <span className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">Depenses reelles</span>
+              <span className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">Dépenses reelles</span>
               <div className="text-xl font-bold text-mono-100 dark:text-white mt-1">{fmt(totalActual)}</div>
               <span className={`text-xs font-medium ${totalActual <= totalBudget ? 'text-emerald-500' : 'text-red-500'}`}>
                 {totalActual <= totalBudget ? 'Dans le budget' : `Depassement ${fmt(totalActual - totalBudget)}`}
               </span>
             </div>
             <div className="bg-white dark:bg-mono-50 rounded-2xl p-4 border border-mono-900 dark:border-mono-200">
-              <span className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">Ecart</span>
+              <span className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">Écart</span>
               <div className={`text-xl font-bold mt-1 ${totalBudget - totalActual >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
                 {totalBudget - totalActual >= 0 ? '+' : ''}{fmt(totalBudget - totalActual)}
               </div>
@@ -1869,7 +1869,7 @@ export default function Comptabilite() {
             <div className="p-4 border-b border-mono-900 dark:border-mono-200 flex items-center justify-between">
               <h3 className="font-semibold text-mono-100 dark:text-white flex items-center gap-2">
                 <BarChart2 className="w-5 h-5 text-mono-100 dark:text-mono-700" />
-                Budget mensuel par categorie
+                Budget mensuel par catégorie
               </h3>
               <span className="text-xs text-[#9CA3AF] dark:text-mono-500">Cliquez sur un montant pour modifier</span>
             </div>
@@ -1924,7 +1924,7 @@ export default function Comptabilite() {
                         </div>
                         {/* Variance */}
                         <div className="text-right w-20">
-                          <span className="text-[10px] text-[#9CA3AF] dark:text-mono-500 uppercase">Ecart</span>
+                          <span className="text-[10px] text-[#9CA3AF] dark:text-mono-500 uppercase">Écart</span>
                           <div className={`font-semibold ${isOver ? 'text-red-600 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                             {variance >= 0 ? '+' : ''}{fmt(variance)}
                           </div>
@@ -2099,7 +2099,7 @@ export default function Comptabilite() {
         <div className="space-y-6">
           {/* Gauge cards */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            <RatioGauge label="Cout matiere" value={currentRatios.coutMatiere} target={30} thresholds={{ green: 30, orange: 35 }} />
+            <RatioGauge label="Coût matiere" value={currentRatios.coutMatiere} target={30} thresholds={{ green: 30, orange: 35 }} />
             <RatioGauge label="Masse salariale" value={currentRatios.masseSalariale} target={35} thresholds={{ green: 35, orange: 40 }} />
             <RatioGauge label="Prime cost" value={currentRatios.primeCost} target={65} thresholds={{ green: 65, orange: 70 }} />
             <RatioGauge label="Marge brute" value={currentRatios.margeBrute} target={70} thresholds={{ green: 65, orange: 60 }} />
@@ -2112,7 +2112,7 @@ export default function Comptabilite() {
             <h3 className="text-sm font-medium text-[#9CA3AF] dark:text-mono-500 mb-4">Comparaison vs objectifs</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
-                { label: 'Cout matiere', actual: currentRatios.coutMatiere, target: 30 },
+                { label: 'Coût matiere', actual: currentRatios.coutMatiere, target: 30 },
                 { label: 'Masse salariale', actual: currentRatios.masseSalariale, target: 35 },
                 { label: 'Prime cost', actual: currentRatios.primeCost, target: 65 },
               ].map((item) => {
@@ -2140,7 +2140,7 @@ export default function Comptabilite() {
 
           {/* Line chart: evolution over 12 months */}
           <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-6">
-            <h3 className="text-sm font-medium text-[#9CA3AF] dark:text-mono-500 mb-4">Evolution sur 12 mois</h3>
+            <h3 className="text-sm font-medium text-[#9CA3AF] dark:text-mono-500 mb-4">Évolution sur 12 mois</h3>
             <ResponsiveContainer width="100%" height={350}>
               <LineChart data={ratiosEvolution} margin={{ top: 5, right: 20, bottom: 5, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
@@ -2148,7 +2148,7 @@ export default function Comptabilite() {
                 <YAxis domain={[0, 100]} tickFormatter={(v) => `${v}%`} />
                 <Tooltip formatter={(v) => `${Number(v)}%`} />
                 <Legend />
-                <Line type="monotone" dataKey="coutMatiere" name="Cout matiere" stroke="#ef4444" strokeWidth={2} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="coutMatiere" name="Coût matiere" stroke="#ef4444" strokeWidth={2} dot={{ r: 3 }} />
                 <Line type="monotone" dataKey="masseSalariale" name="Masse salariale" stroke="#8b5cf6" strokeWidth={2} dot={{ r: 3 }} />
                 <Line type="monotone" dataKey="primeCost" name="Prime cost" stroke="#f59e0b" strokeWidth={2} dot={{ r: 3 }} />
                 <Line type="monotone" dataKey="margeBrute" name="Marge brute" stroke="#10b981" strokeWidth={2} dot={{ r: 3 }} />
@@ -2175,14 +2175,14 @@ export default function Comptabilite() {
               </div>
             </div>
             <p className="text-sm text-[#6B7280] dark:text-mono-700 mb-4">
-              Export au format reglementaire pour le controle fiscal. Contient toutes les ecritures de l'exercice.
+              Export au format reglementaire pour le contrôle fiscal. Contient toutes les ecritures de l'exercice.
             </p>
             <button
               onClick={handleExportFEC}
               className="flex items-center gap-2 px-4 py-2 bg-mono-100 dark:bg-white hover:bg-[#333] dark:hover:bg-[#E5E5E5] text-white dark:text-black rounded-xl text-sm font-medium transition-colors w-full justify-center"
             >
               <Download className="w-4 h-4" />
-              Telecharger le FEC
+              Télécharger le FEC
             </button>
           </div>
 
@@ -2198,7 +2198,7 @@ export default function Comptabilite() {
               </div>
             </div>
             <p className="text-sm text-[#6B7280] dark:text-mono-700 mb-4">
-              Exportez vos donnees dans un format compatible avec votre logiciel comptable.
+              Exportez vos données dans un format compatible avec votre logiciel comptable.
             </p>
             <div className="flex gap-2">
               <button onClick={() => handleExportCSV('Pennylane')} className="flex-1 flex items-center gap-1 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-medium transition-colors justify-center">
@@ -2235,7 +2235,7 @@ export default function Comptabilite() {
               className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-medium transition-colors w-full justify-center"
             >
               <Download className="w-4 h-4" />
-              Generer le rapport PDF
+              Générer le rapport PDF
             </button>
           </div>
 
@@ -2251,7 +2251,7 @@ export default function Comptabilite() {
               </div>
             </div>
             <p className="text-sm text-[#6B7280] dark:text-mono-700 mb-4">
-              Envoyez les donnees du mois directement a votre comptable par email.
+              Envoyez les données du mois directement a votre comptable par email.
             </p>
             <button
               onClick={handleSendToAccountant}
@@ -2335,7 +2335,7 @@ export default function Comptabilite() {
       </Modal>
 
       {/* ─── Add expense Modal ─────────────────────────────────────────── */}
-      <Modal isOpen={showExpenseModal} onClose={() => setShowExpenseModal(false)} title="Ajouter une depense">
+      <Modal isOpen={showExpenseModal} onClose={() => setShowExpenseModal(false)} title="Ajouter une dépense">
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -2348,7 +2348,7 @@ export default function Comptabilite() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#9CA3AF] dark:text-mono-500 mb-1">Categorie</label>
+              <label className="block text-sm font-medium text-[#9CA3AF] dark:text-mono-500 mb-1">Catégorie</label>
               <select
                 value={newExpense.categorie}
                 onChange={(e) => setNewExpense({ ...newExpense, categorie: e.target.value })}
@@ -2371,7 +2371,7 @@ export default function Comptabilite() {
                 const suggestedCat = autoCategorize(val, newExpense.description);
                 setNewExpense({ ...newExpense, fournisseur: val, categorie: suggestedCat });
               }}
-              placeholder="Nom du fournisseur — categorie auto-detectee"
+              placeholder="Nom du fournisseur — catégorie auto-detectee"
               className="w-full px-3 py-2 rounded-lg border border-[#D1D5DB] dark:border-mono-200 bg-white dark:bg-[#171717] text-sm text-mono-100 dark:text-white placeholder-[#9CA3AF] dark:placeholder-mono-500"
             />
             {newExpense.fournisseur && (
@@ -2415,7 +2415,7 @@ export default function Comptabilite() {
               type="text"
               value={newExpense.description}
               onChange={(e) => setNewExpense({ ...newExpense, description: e.target.value })}
-              placeholder="Description de la depense"
+              placeholder="Description de la dépense"
               className="w-full px-3 py-2 rounded-lg border border-[#D1D5DB] dark:border-mono-200 bg-white dark:bg-[#171717] text-sm text-mono-100 dark:text-white placeholder-[#9CA3AF] dark:placeholder-mono-500"
             />
           </div>

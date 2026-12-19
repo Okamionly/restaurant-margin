@@ -399,7 +399,7 @@ export default function Ingredients() {
         }
         setAllPriceHistories(histories);
       })
-      .catch((e) => console.warn('[Ingredients] historique des prix :', e?.message));
+      .catch((e) => console.warn('[Ingrédients] historique des prix :', e?.message));
   }, [ingredients]);
 
   async function loadIngredients() {
@@ -417,7 +417,7 @@ export default function Ingredients() {
           const ing = data.find((i: Ingredient) => i.id === alert.ingredientId);
           if (ing && ing.pricePerUnit > alert.threshold) {
             showToast(
-              `Alerte prix : ${ing.name} a ${ing.pricePerUnit.toFixed(2)} € (seuil: ${alert.threshold.toFixed(2)} €)`,
+              `Alerte prix : ${ing.name} a ${ing.pricePerUnit.toFixed(2).replace('.', ',')} € (seuil: ${alert.threshold.toFixed(2).replace('.', ',')} €)`,
               'error'
             );
           }
@@ -1021,8 +1021,8 @@ export default function Ingredients() {
               <p className={`text-xs font-semibold ${colors.text} dark:text-white/70 truncate`}>{cat}</p>
               <p className="text-lg font-bold font-satoshi tabular-nums text-mono-100 dark:text-white mt-0.5">{summary.count}</p>
               <div className="flex items-center justify-between mt-1">
-                <span className="text-[10px] text-[#737373] dark:text-mono-700">Moy. {summary.avgPrice.toFixed(2)}{getCurrencySymbol()}</span>
-                <span className="text-[10px] text-[#737373] dark:text-mono-500">Tot. {summary.totalSpend.toFixed(0)}{getCurrencySymbol()}</span>
+                <span className="text-[10px] text-[#737373] dark:text-mono-700">Moy. {summary.avgPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
+                <span className="text-[10px] text-[#737373] dark:text-mono-500">Tot. {summary.totalSpend.toFixed(0).replace('.', ',')}{getCurrencySymbol()}</span>
               </div>
             </button>
           );
@@ -1046,7 +1046,7 @@ export default function Ingredients() {
           </div>
           <div>
             <p className="text-xs font-general-sans text-mono-500 dark:text-mono-700">{t('ingredients.avgPrice')}</p>
-            <p className="text-xl font-bold font-satoshi tabular-nums text-mono-100 dark:text-white">{summaryStats.avgPrice.toFixed(2)} {getCurrencySymbol()}</p>
+            <p className="text-xl font-bold font-satoshi tabular-nums text-mono-100 dark:text-white">{summaryStats.avgPrice.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</p>
           </div>
         </div>
         <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-5 sm:p-6 flex items-center gap-2 sm:gap-3">
@@ -1102,10 +1102,10 @@ export default function Ingredients() {
                       <span className="text-xs font-semibold text-mono-100 dark:text-white truncate">{ing.name}</span>
                     </div>
                     <div className="flex items-center gap-1.5 mt-0.5">
-                      <span className="text-xs font-mono text-[#737373] dark:text-mono-700">{ing.pricePerUnit.toFixed(2)} {getCurrencySymbol()}/{ing.unit}</span>
+                      <span className="text-xs font-mono text-[#737373] dark:text-mono-700">{ing.pricePerUnit.toFixed(2).replace('.', ',')} {getCurrencySymbol()}/{ing.unit}</span>
                       {change && change.direction !== 'stable' && (
                         <span
-                          aria-label={`Prix en ${change.direction === 'up' ? 'hausse' : 'baisse'} de ${change.percent.toFixed(1)}%`}
+                          aria-label={`Prix en ${change.direction === 'up' ? 'hausse' : 'baisse'} de ${change.percent.toFixed(1).replace('.', ',')}%`}
                           className={`inline-flex items-center gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded-full ${
                             change.direction === 'up'
                               ? 'text-red-600 bg-red-50 dark:bg-red-950/40 dark:text-red-400'
@@ -1113,7 +1113,7 @@ export default function Ingredients() {
                           }`}
                         >
                           {change.direction === 'up' ? <TrendingUp className="w-2.5 h-2.5" aria-hidden="true" /> : <TrendingDown className="w-2.5 h-2.5" aria-hidden="true" />}
-                          <span aria-hidden="true">{change.percent.toFixed(1)}%</span>
+                          <span aria-hidden="true">{change.percent.toFixed(1).replace('.', ',')}%</span>
                         </span>
                       )}
                     </div>
@@ -1139,7 +1139,7 @@ export default function Ingredients() {
           <SearchBar
             value={search}
             onChange={setSearch}
-            placeholder={t('ingredients.searchPlaceholder') + ', categorie, fournisseur...'}
+            placeholder={t('ingredients.searchPlaceholder') + ', catégorie, fournisseur...'}
             pageKey="ingredients"
             suggestions={searchSuggestions}
             className="flex-1"
@@ -1203,7 +1203,7 @@ export default function Ingredients() {
                   checked={filtered.length > 0 && selectedIds.size === filtered.length}
                   onChange={toggleSelectAll}
                   className="w-4 h-4 rounded accent-mono-100 dark:accent-white cursor-pointer"
-                  aria-label="Tout selectionner"
+                  aria-label="Tout sélectionner"
                 />
               </th>
               <th scope="col" className="px-3 py-3"><SortHeader label={t('ingredients.nameColumn')} field="name" /></th>
@@ -1226,10 +1226,10 @@ export default function Ingredients() {
                         <FoodIllustration recipeName="tomate" size="lg" />
                       </div>
                       <h3 className="text-lg font-bold text-mono-100 dark:text-white font-satoshi mb-1">
-                        Ajoutez votre premier ingredient
+                        Ajoutez votre premier ingrédient
                       </h3>
                       <p className="text-sm text-[#737373] dark:text-mono-500 max-w-sm mb-2">
-                        Commencez par ajouter vos ingredients avec leurs prix fournisseur. L'IA peut suggerer les prix du marche.
+                        Commencez par ajouter vos ingrédients avec leurs prix fournisseur. L'IA peut suggerer les prix du marche.
                       </p>
                       <div className="flex flex-wrap gap-2 justify-center my-3">
                         <span className="text-xs px-3 py-1 rounded-full bg-mono-950 dark:bg-[#171717] border border-mono-900 dark:border-mono-200 text-[#737373] dark:text-mono-700">
@@ -1243,7 +1243,7 @@ export default function Ingredients() {
                         onClick={openNew}
                         className="mt-3 inline-flex items-center gap-2 px-5 py-2.5 bg-mono-100 dark:bg-white text-white dark:text-mono-100 text-sm font-medium rounded-xl hover:bg-[#333333] dark:hover:bg-mono-900 transition-colors"
                       >
-                        <Plus aria-hidden="true" className="w-4 h-4" /> Ajouter un ingredient
+                        <Plus aria-hidden="true" className="w-4 h-4" /> Ajouter un ingrédient
                       </button>
                     </div>
                   </td>
@@ -1271,7 +1271,7 @@ export default function Ingredients() {
                         checked={selectedIds.has(ing.id)}
                         onChange={() => toggleSelectOne(ing.id)}
                         className="w-4 h-4 rounded accent-mono-100 dark:accent-white cursor-pointer"
-                        aria-label={`Selectionner ${ing.name}`}
+                        aria-label={`Sélectionner ${ing.name}`}
                       />
                     </td>
                     <td className="px-3 py-3 font-medium text-mono-100 dark:text-white">
@@ -1304,14 +1304,14 @@ export default function Ingredients() {
                         className="inline-flex items-center gap-1.5 font-mono text-[#737373] dark:text-mono-700 hover:text-mono-100 dark:hover:text-white transition-colors group"
                         title="Voir l'historique des prix"
                       >
-                        {ing.pricePerUnit.toFixed(2)} {getCurrencySymbol()}
+                        {ing.pricePerUnit.toFixed(2).replace('.', ',')} {getCurrencySymbol()}
                         {/* Price change indicator */}
                         {(() => {
                           const change = computePriceChange(allPriceHistories[ing.id]);
                           if (!change || change.direction === 'stable') return null;
                           return (
                             <span
-                              aria-label={`Prix en ${change.direction === 'up' ? 'hausse' : 'baisse'} de ${change.percent.toFixed(1)}%`}
+                              aria-label={`Prix en ${change.direction === 'up' ? 'hausse' : 'baisse'} de ${change.percent.toFixed(1).replace('.', ',')}%`}
                               className={`inline-flex items-center gap-0.5 text-[10px] font-semibold ml-1 px-1.5 py-0.5 rounded-full ${
                                 change.direction === 'up'
                                   ? 'text-red-600 bg-red-50 dark:bg-red-950/40 dark:text-red-400'
@@ -1319,7 +1319,7 @@ export default function Ingredients() {
                               }`}
                             >
                               {change.direction === 'up' ? <TrendingUp className="w-3 h-3" aria-hidden="true" /> : <TrendingDown className="w-3 h-3" aria-hidden="true" />}
-                              <span aria-hidden="true">{change.percent.toFixed(1)}%</span>
+                              <span aria-hidden="true">{change.percent.toFixed(1).replace('.', ',')}%</span>
                             </span>
                           );
                         })()}
@@ -1386,13 +1386,13 @@ export default function Ingredients() {
                         >
                           <Bell aria-hidden="true" className={`w-4 h-4 ${watchedIds.has(ing.id) ? 'text-teal-600 dark:text-teal-400 fill-teal-600 dark:fill-teal-400' : 'text-[#737373] dark:text-mono-500'}`} />
                         </button>
-                        <button onClick={() => openWeigh(ing)} className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/30" title={t('ingredients.weighTooltip')} aria-label="Peser l'ingredient">
+                        <button onClick={() => openWeigh(ing)} className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/30" title={t('ingredients.weighTooltip')} aria-label="Peser l'ingrédient">
                           <Scale aria-hidden="true" className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                         </button>
-                        <button onClick={() => openEdit(ing)} className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-mono-950 dark:hover:bg-[#171717]" title={t('ingredients.editTooltip')} aria-label="Modifier l'ingredient">
+                        <button onClick={() => openEdit(ing)} className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-mono-950 dark:hover:bg-[#171717]" title={t('ingredients.editTooltip')} aria-label="Modifier l'ingrédient">
                           <Pencil aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-700" />
                         </button>
-                        <button onClick={() => setDeleteTarget(ing.id)} className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-red-100 dark:hover:bg-red-900/30" title={t('ingredients.deleteTooltip')} aria-label="Supprimer l'ingredient">
+                        <button onClick={() => setDeleteTarget(ing.id)} className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-red-100 dark:hover:bg-red-900/30" title={t('ingredients.deleteTooltip')} aria-label="Supprimer l'ingrédient">
                           <Trash2 aria-hidden="true" className="w-4 h-4 text-red-500" />
                         </button>
                       </div>
@@ -1412,10 +1412,10 @@ export default function Ingredients() {
             {ingredients.length === 0 ? (
               <>
                 <FoodIllustration recipeName="tomate" size="lg" />
-                <h3 className="text-lg font-bold text-mono-100 dark:text-white font-satoshi mb-1 mt-3">Ajoutez votre premier ingredient</h3>
-                <p className="text-sm text-[#737373] dark:text-mono-500 max-w-sm mb-3">Commencez par ajouter vos ingredients avec leurs prix fournisseur.</p>
+                <h3 className="text-lg font-bold text-mono-100 dark:text-white font-satoshi mb-1 mt-3">Ajoutez votre premier ingrédient</h3>
+                <p className="text-sm text-[#737373] dark:text-mono-500 max-w-sm mb-3">Commencez par ajouter vos ingrédients avec leurs prix fournisseur.</p>
                 <button onClick={openNew} className="inline-flex items-center gap-2 px-5 py-2.5 bg-mono-100 dark:bg-white text-white dark:text-mono-100 text-sm font-medium rounded-xl hover:bg-[#333333] dark:hover:bg-mono-900 transition-colors">
-                  <Plus aria-hidden="true" className="w-4 h-4" /> Ajouter un ingredient
+                  <Plus aria-hidden="true" className="w-4 h-4" /> Ajouter un ingrédient
                 </button>
               </>
             ) : (
@@ -1452,13 +1452,13 @@ export default function Ingredients() {
                       </div>
                       <button onClick={() => openPriceTracker(ing)} className="shrink-0 min-h-[40px] text-right font-mono text-sm text-mono-100 dark:text-white" title="Voir l'historique des prix">
                         <span className="flex items-center gap-1 justify-end">
-                          {ing.pricePerUnit.toFixed(2)} {getCurrencySymbol()}
+                          {ing.pricePerUnit.toFixed(2).replace('.', ',')} {getCurrencySymbol()}
                           {getAlertForIngredient(ing.id) !== null && (<Bell aria-hidden="true" className={`w-3 h-3 ${ing.pricePerUnit > (getAlertForIngredient(ing.id) || 0) ? 'text-red-500' : 'text-[#737373] dark:text-mono-500'}`} />)}
                         </span>
                         {change && change.direction !== 'stable' && (
                           <span className={`mt-0.5 inline-flex items-center gap-0.5 text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${change.direction === 'up' ? 'text-red-600 bg-red-50 dark:bg-red-950/40 dark:text-red-400' : 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400'}`}>
                             {change.direction === 'up' ? <TrendingUp aria-hidden="true" className="w-3 h-3" /> : <TrendingDown aria-hidden="true" className="w-3 h-3" />}
-                            {change.percent.toFixed(1)}%
+                            {change.percent.toFixed(1).replace('.', ',')}%
                           </span>
                         )}
                       </button>
@@ -1477,9 +1477,9 @@ export default function Ingredients() {
                       <button onClick={() => togglePriceWatch(ing.id)} className={`p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded transition-colors ${watchedIds.has(ing.id) ? 'bg-teal-100 dark:bg-teal-900/30' : 'hover:bg-teal-50 dark:hover:bg-teal-900/20'}`} aria-label={watchedIds.has(ing.id) ? 'Ne plus surveiller' : 'Surveiller le prix'}>
                         <Bell aria-hidden="true" className={`w-4 h-4 ${watchedIds.has(ing.id) ? 'text-teal-600 dark:text-teal-400 fill-teal-600 dark:fill-teal-400' : 'text-[#737373] dark:text-mono-500'}`} />
                       </button>
-                      <button onClick={() => openWeigh(ing)} className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/30" aria-label="Peser l'ingredient"><Scale aria-hidden="true" className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /></button>
-                      <button onClick={() => openEdit(ing)} className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-mono-950 dark:hover:bg-[#171717]" aria-label="Modifier l'ingredient"><Pencil aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-700" /></button>
-                      <button onClick={() => setDeleteTarget(ing.id)} className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-red-100 dark:hover:bg-red-900/30 ml-auto" aria-label="Supprimer l'ingredient"><Trash2 aria-hidden="true" className="w-4 h-4 text-red-500" /></button>
+                      <button onClick={() => openWeigh(ing)} className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/30" aria-label="Peser l'ingrédient"><Scale aria-hidden="true" className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /></button>
+                      <button onClick={() => openEdit(ing)} className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-mono-950 dark:hover:bg-[#171717]" aria-label="Modifier l'ingrédient"><Pencil aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-700" /></button>
+                      <button onClick={() => setDeleteTarget(ing.id)} className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-red-100 dark:hover:bg-red-900/30 ml-auto" aria-label="Supprimer l'ingrédient"><Trash2 aria-hidden="true" className="w-4 h-4 text-red-500" /></button>
                     </div>
                   </div>
                 </div>
@@ -1539,7 +1539,7 @@ export default function Ingredients() {
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-mono-100 dark:bg-white text-white dark:text-black rounded-2xl shadow-2xl px-4 sm:px-6 py-3 flex flex-wrap items-center gap-2 sm:gap-4 animate-in slide-in-from-bottom-4 max-w-[95vw]">
           <span className="text-sm font-medium flex items-center gap-2">
             <CheckSquare aria-hidden="true" className="w-4 h-4" />
-            {selectedIds.size} ingredient{selectedIds.size > 1 ? 's' : ''} selectionne{selectedIds.size > 1 ? 's' : ''}
+            {selectedIds.size} ingredient{selectedIds.size > 1 ? 's' : ''} sélectionné{selectedIds.size > 1 ? 's' : ''}
           </span>
           <div className="w-px h-6 bg-white/20 dark:bg-black/20 hidden sm:block" />
 
@@ -1580,7 +1580,7 @@ export default function Ingredients() {
               className="flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-sm font-medium bg-white/10 dark:bg-black/10 hover:bg-white/20 dark:hover:bg-black/20 transition-colors"
             >
               <Tag aria-hidden="true" className="w-4 h-4" />
-              <span className="hidden sm:inline">Changer categorie</span>
+              <span className="hidden sm:inline">Changer catégorie</span>
               <ChevronDown aria-hidden="true" className="w-3 h-3" />
             </button>
             {bulkCategoryOpen && (
@@ -1680,7 +1680,7 @@ export default function Ingredients() {
               <table className="w-full text-sm">
                 <thead className="bg-mono-950 dark:bg-[#171717]">
                   <tr>
-                    <th scope="col" className="px-3 py-2 text-left text-xs font-medium text-[#737373] dark:text-mono-700">Ingredient</th>
+                    <th scope="col" className="px-3 py-2 text-left text-xs font-medium text-[#737373] dark:text-mono-700">Ingrédient</th>
                     <th scope="col" className="px-3 py-2 text-right text-xs font-medium text-[#737373] dark:text-mono-700">Avant</th>
                     <th scope="col" className="px-3 py-2 text-center text-xs font-medium text-[#737373] dark:text-mono-700"></th>
                     <th scope="col" className="px-3 py-2 text-right text-xs font-medium text-[#737373] dark:text-mono-700">Apres</th>
@@ -1690,7 +1690,7 @@ export default function Ingredients() {
                   {bulkPricePreview.map((item) => (
                     <tr key={item.id}>
                       <td className="px-3 py-2 font-medium text-mono-100 dark:text-white">{item.name}</td>
-                      <td className="px-3 py-2 text-right font-mono text-[#737373] dark:text-mono-700">{item.oldPrice.toFixed(2)}{getCurrencySymbol()}/{item.unit}</td>
+                      <td className="px-3 py-2 text-right font-mono text-[#737373] dark:text-mono-700">{item.oldPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}/{item.unit}</td>
                       <td className="px-3 py-2 text-center">
                         {bulkPriceDirection === 'increase'
                           ? <TrendingUp aria-hidden="true" className="w-3.5 h-3.5 text-red-500 mx-auto" />
@@ -1698,7 +1698,7 @@ export default function Ingredients() {
                         }
                       </td>
                       <td className={`px-3 py-2 text-right font-mono font-semibold ${bulkPriceDirection === 'increase' ? 'text-red-500' : 'text-emerald-500'}`}>
-                        {item.newPrice.toFixed(2)}{getCurrencySymbol()}/{item.unit}
+                        {item.newPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}/{item.unit}
                       </td>
                     </tr>
                   ))}
@@ -1784,7 +1784,7 @@ export default function Ingredients() {
                         fontSize: '12px',
                         color: '#FFFFFF',
                       }}
-                      formatter={(value: unknown) => [`${Number(value).toFixed(2)} €`, 'Prix']}
+                      formatter={(value: unknown) => [`${Number(value).toFixed(2).replace('.', ',')} €`, 'Prix']}
                       labelFormatter={(label: unknown) => {
                         const d = new Date(String(label));
                         return d.toLocaleDateString('fr-FR');
@@ -1844,7 +1844,7 @@ export default function Ingredients() {
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-medium text-mono-100 dark:text-white">{ing.name}</span>
-                          <span className="text-xs text-[#737373] dark:text-mono-500">{ing.category} - {ing.pricePerUnit.toFixed(2)}{getCurrencySymbol()}/{ing.unit}</span>
+                          <span className="text-xs text-[#737373] dark:text-mono-500">{ing.category} - {ing.pricePerUnit.toFixed(2).replace('.', ',')}{getCurrencySymbol()}/{ing.unit}</span>
                         </div>
                         {ing.supplier && <div className="text-xs text-[#737373] dark:text-mono-500 mt-0.5">{t('ingredients.supplierPrefix')}{ing.supplier}</div>}
                       </button>
@@ -1865,14 +1865,14 @@ export default function Ingredients() {
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-medium text-mono-100 dark:text-white">{product.name}</span>
-                          <span className="text-xs font-semibold text-mono-100 dark:text-white">{product.prixMoy.toFixed(2)}{getCurrencySymbol()}/{product.unit}</span>
+                          <span className="text-xs font-semibold text-mono-100 dark:text-white">{product.prixMoy.toFixed(2).replace('.', ',')}{getCurrencySymbol()}/{product.unit}</span>
                         </div>
                         <div className="flex items-center gap-2 mt-0.5">
                           <span className="text-xs text-[#737373] dark:text-mono-500">{product.category}</span>
                           <span className="text-xs text-[#737373] dark:text-mono-500">|</span>
-                          <span className="text-xs text-green-600">{product.prixMin.toFixed(2)}{getCurrencySymbol()}</span>
+                          <span className="text-xs text-green-600">{product.prixMin.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
                           <span className="text-xs text-[#737373] dark:text-mono-500">&mdash;</span>
-                          <span className="text-xs text-red-500">{product.prixMax.toFixed(2)}{getCurrencySymbol()}</span>
+                          <span className="text-xs text-red-500">{product.prixMax.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
                           <span className="text-xs text-[#737373] dark:text-mono-500 ml-auto">{product.fournisseurs.join(', ')}</span>
                         </div>
                       </button>
@@ -1935,7 +1935,7 @@ export default function Ingredients() {
             </select>
             {!editingId && suggestCategory(form.name) && suggestCategory(form.name) === form.category && (
               <p className="text-xs text-teal-600 dark:text-teal-400 mt-1 flex items-center gap-1">
-                <Check aria-hidden="true" className="w-3 h-3" /> Categorie detectee automatiquement
+                <Check aria-hidden="true" className="w-3 h-3" /> Catégorie detectee automatiquement
               </p>
             )}
           </div>
@@ -2146,7 +2146,7 @@ export default function Ingredients() {
                         fontSize: '12px',
                         color: '#FFFFFF',
                       }}
-                      formatter={(value: unknown) => [`${Number(value).toFixed(2)} €`, 'Prix']}
+                      formatter={(value: unknown) => [`${Number(value).toFixed(2).replace('.', ',')} €`, 'Prix']}
                       labelFormatter={(label: unknown) => {
                         const d = new Date(String(label));
                         return d.toLocaleDateString('fr-FR');
@@ -2184,7 +2184,7 @@ export default function Ingredients() {
               <div className="text-center py-8 text-[#737373] dark:text-mono-500">
                 <BarChart3 aria-hidden="true" className="w-8 h-8 mx-auto mb-2 opacity-40" />
                 <p className="text-sm">Pas d'historique de prix disponible</p>
-                <p className="text-xs mt-1">L'historique s'enregistre a chaque modification de prix.</p>
+                <p className="text-xs mt-1">L'historique s'enregistré a chaque modification de prix.</p>
               </div>
             )}
 
@@ -2193,20 +2193,20 @@ export default function Ingredients() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="bg-mono-950 dark:bg-[#171717] rounded-xl p-3">
                   <p className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500 font-semibold">Min</p>
-                  <p className="text-lg font-bold text-mono-100 dark:text-white">{trackerData.minPrice.toFixed(2)} {getCurrencySymbol()}</p>
+                  <p className="text-lg font-bold text-mono-100 dark:text-white">{trackerData.minPrice.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</p>
                 </div>
                 <div className="bg-mono-950 dark:bg-[#171717] rounded-xl p-3">
                   <p className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500 font-semibold">Max</p>
-                  <p className="text-lg font-bold text-mono-100 dark:text-white">{trackerData.maxPrice.toFixed(2)} {getCurrencySymbol()}</p>
+                  <p className="text-lg font-bold text-mono-100 dark:text-white">{trackerData.maxPrice.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</p>
                 </div>
                 <div className="bg-mono-950 dark:bg-[#171717] rounded-xl p-3">
                   <p className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500 font-semibold">Moyenne</p>
-                  <p className="text-lg font-bold text-mono-100 dark:text-white">{trackerData.avgPrice.toFixed(2)} {getCurrencySymbol()}</p>
+                  <p className="text-lg font-bold text-mono-100 dark:text-white">{trackerData.avgPrice.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</p>
                 </div>
                 <div className="bg-mono-950 dark:bg-[#171717] rounded-xl p-3">
                   <p className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500 font-semibold">Actuel</p>
                   <div className="flex items-center gap-1.5">
-                    <p className="text-lg font-bold text-mono-100 dark:text-white">{trackerData.currentPrice.toFixed(2)} {getCurrencySymbol()}</p>
+                    <p className="text-lg font-bold text-mono-100 dark:text-white">{trackerData.currentPrice.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</p>
                     {trackerData.trend === 'up' && <TrendingUp aria-hidden="true" className="w-4 h-4 text-red-500" />}
                     {trackerData.trend === 'down' && <TrendingDown aria-hidden="true" className="w-4 h-4 text-emerald-500" />}
                     {trackerData.trend === 'stable' && <Minus aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-500" />}
@@ -2233,7 +2233,7 @@ export default function Ingredients() {
                       trackerData.volatility > 15 ? 'text-red-500' : trackerData.volatility > 5 ? 'text-yellow-500' : 'text-emerald-500'
                     }`}>
                       {trackerData.volatility > 15 ? 'Haute' : trackerData.volatility > 5 ? 'Moyenne' : 'Basse'}
-                      {' '}({trackerData.volatility.toFixed(1)}%)
+                      {' '}({trackerData.volatility.toFixed(1).replace('.', ',')}%)
                     </span>
                   </div>
                 </div>
@@ -2268,10 +2268,10 @@ export default function Ingredients() {
                           </div>
                           <div className="flex items-center gap-2">
                             <span className={`text-sm font-mono ${isCheapest ? 'font-bold text-mono-100 dark:text-white' : 'text-[#737373] dark:text-mono-700'}`}>
-                              {sp.price.toFixed(2)} {getCurrencySymbol()}
+                              {sp.price.toFixed(2).replace('.', ',')} {getCurrencySymbol()}
                             </span>
                             {!isCheapest && pctDiff > 0 && (
-                              <span className="text-[10px] text-red-500 font-semibold">+{pctDiff.toFixed(1)}%</span>
+                              <span className="text-[10px] text-red-500 font-semibold">+{pctDiff.toFixed(1).replace('.', ',')}%</span>
                             )}
                           </div>
                         </div>
@@ -2352,8 +2352,8 @@ export default function Ingredients() {
         isOpen={showBulkDeleteConfirm}
         onConfirm={bulkDelete}
         onCancel={() => setShowBulkDeleteConfirm(false)}
-        title={`Supprimer ${selectedIds.size} ingredient${selectedIds.size > 1 ? 's' : ''}`}
-        message={`Etes-vous sur de vouloir supprimer ${selectedIds.size} ingredient${selectedIds.size > 1 ? 's' : ''} ? Cette action est irreversible.`}
+        title={`Supprimer ${selectedIds.size} ingrédient${selectedIds.size > 1 ? 's' : ''}`}
+        message={`Etes-vous sur de vouloir supprimer ${selectedIds.size} ingrédient${selectedIds.size > 1 ? 's' : ''} ? Cette action est irreversible.`}
       />
     </div>
   );

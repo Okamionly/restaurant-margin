@@ -188,7 +188,7 @@ function buildWhatsAppMessage(supplierName: string, orderItems: { name: string; 
   orderItems.forEach((item, i) => {
     msg += `${i + 1}. ${item.name} : ${item.qty} ${item.unit}\n`;
   });
-  msg += `\nMerci de confirmer la disponibilite et le delai de livraison.\n\nCordialement`;
+  msg += `\nMerci de confirmer la disponibilite et le délai de livraison.\n\nCordialement`;
   return encodeURIComponent(msg);
 }
 
@@ -362,7 +362,7 @@ export default function Inventory() {
           item,
           suggestedQty: Math.round(suggestedQty * 100) / 100,
           estimatedCost: Math.round(estimatedCost * 100) / 100,
-          supplier: item.ingredient.supplier || 'Non assigne',
+          supplier: item.ingredient.supplier || 'Non assigné',
         };
       })
       .sort((a, b) => a.item.currentStock / a.item.minStock - b.item.currentStock / b.item.minStock);
@@ -437,7 +437,7 @@ export default function Inventory() {
     categoryValues.forEach((cat, i) => {
       const pct = (cat.value / total) * 100;
       const color = colors[i % colors.length];
-      stops.push(`${color} ${acc.toFixed(1)}% ${(acc + pct).toFixed(1)}%`);
+      stops.push(`${color} ${acc.toFixed(1).replace('.', ',')}% ${(acc + pct).toFixed(1).replace('.', ',')}%`);
       acc += pct;
     });
     return `conic-gradient(${stops.join(', ')})`;
@@ -478,7 +478,7 @@ export default function Inventory() {
       key: 'category',
       label: 'Categorie',
       type: 'select',
-      placeholder: 'Toutes les categories',
+      placeholder: 'Toutes les catégories',
       options: Object.keys(CATEGORY_EMOJIS).map((c) => ({ value: c, label: c })),
     },
     {
@@ -599,7 +599,7 @@ export default function Inventory() {
 
   function handleBulkExportCSV() {
     const selected = filteredItems.filter(i => selectedIds.has(i.id));
-    if (selected.length === 0) { showToast('Aucun article selectionne', 'error'); return; }
+    if (selected.length === 0) { showToast('Aucun article sélectionné', 'error'); return; }
     const header = '"Ingredient";"Categorie";"Stock actuel";"Unite";"Stock min";"Stock max";"Valeur";"Statut";"Emplacement";"Date expiration"\n';
     const rows = selected.map(item => {
       const val = ((item.currentStock / getUnitDivisor(item.ingredient.unit)) * item.ingredient.pricePerUnit).toFixed(2);
@@ -630,7 +630,7 @@ export default function Inventory() {
   // --- Quick Restock inline ---
   async function handleQuickRestock(itemId: number) {
     const qty = parseFloat(quickRestockQty);
-    if (!qty || qty <= 0) { showToast('Quantite invalide', 'error'); return; }
+    if (!qty || qty <= 0) { showToast('Quantité invalide', 'error'); return; }
     try {
       await restockInventoryItem(itemId, qty);
       showToast(`+${qty} ajoute au stock`, 'success');
@@ -645,7 +645,7 @@ export default function Inventory() {
 
   // --- Handlers ---
   async function handleAdd() {
-    if (!addForm.ingredientId) { showToast('Selectionnez un ingredient', 'error'); return; }
+    if (!addForm.ingredientId) { showToast('Sélectionnez un ingrédient', 'error'); return; }
     try {
       const meta: ItemMeta = {};
       if (addForm.expirationDate) meta.expirationDate = addForm.expirationDate;
@@ -659,7 +659,7 @@ export default function Inventory() {
         unit: addForm.unit || undefined,
         notes: notesStr || undefined,
       });
-      showToast('Ingredient ajoute a l\'inventaire', 'success');
+      showToast('Ingrédient ajoute a l\'inventaire', 'success');
       updateOnboardingStep('stockConfigured', true);
       setShowAddModal(false);
       setAddForm({ ingredientId: 0, currentStock: '', minStock: '', unit: '', expirationDate: '', location: '' });
@@ -672,7 +672,7 @@ export default function Inventory() {
 
   async function handleRestock() {
     const qty = parseFloat(restockForm.quantity);
-    if (!qty || qty <= 0) { showToast('Quantite invalide', 'error'); return; }
+    if (!qty || qty <= 0) { showToast('Quantité invalide', 'error'); return; }
     try {
       await restockInventoryItem(restockForm.id, qty);
       showToast('Stock mis a jour', 'success');
@@ -866,13 +866,13 @@ export default function Inventory() {
       })).filter(o => o.items.length > 0);
 
       if (orders.length === 0) {
-        showToast('Aucun article avec une quantite > 0', 'error');
+        showToast('Aucun article avec une quantité > 0', 'error');
         setReorderConfirming(false);
         return;
       }
 
       const result = await confirmAutoReorder(orders);
-      showToast(`${result.count} commande${result.count > 1 ? 's' : ''} creee${result.count > 1 ? 's' : ''}`, 'success');
+      showToast(`${result.count} commande${result.count > 1 ? 's' : ''} créée${result.count > 1 ? 's' : ''}`, 'success');
 
       if (supplierFilter) {
         // Remove ordered supplier from the list
@@ -1024,7 +1024,7 @@ export default function Inventory() {
   // Waste handler
   async function handleWasteSubmit() {
     const qty = parseFloat(wasteForm.quantity);
-    if (!qty || qty <= 0) { showToast('Quantite invalide', 'error'); return; }
+    if (!qty || qty <= 0) { showToast('Quantité invalide', 'error'); return; }
     try {
       await createWasteLog({
         ingredientId: wasteForm.ingredientId,
@@ -1170,12 +1170,12 @@ export default function Inventory() {
             Inventaire
           </h1>
           <p className="text-sm font-general-sans text-mono-500 dark:text-mono-700 mt-1">
-            Gestion des stocks d'ingredients
+            Gestion des stocks d'ingrédients
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button onClick={openReorderModal} className="relative flex items-center gap-1.5 px-3 py-2 min-h-[44px] bg-mono-100 dark:bg-white text-white dark:text-black text-sm rounded-xl hover:bg-[#333] dark:hover:bg-[#E5E5E5] transition-colors">
-            <ShoppingCart className="w-4 h-4" /> Reappro auto
+            <ShoppingCart className="w-4 h-4" /> Réappro auto
             {reorderBelowCount > 0 && (
               <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 flex items-center justify-center px-1 text-[11px] font-bold rounded-full bg-red-600 text-white">
                 {reorderBelowCount}
@@ -1224,7 +1224,7 @@ export default function Inventory() {
                   <span className="font-semibold text-black dark:text-white">{items.length}</span> articles
                 </div>
                 <div className="text-xs text-[#9CA3AF] dark:text-mono-500">
-                  <span className="font-semibold text-black dark:text-white">{categoriesWithCounts.length}</span> categories
+                  <span className="font-semibold text-black dark:text-white">{categoriesWithCounts.length}</span> catégories
                 </div>
                 {lastUpdate && (
                   <div className="text-xs text-[#9CA3AF] dark:text-mono-500">
@@ -1299,7 +1299,7 @@ export default function Inventory() {
             <div className="w-7 h-7 rounded-lg bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center">
               <Timer className="w-3.5 h-3.5 text-orange-600 dark:text-orange-400" />
             </div>
-            Expirent bientot
+            Expirent bientôt
           </div>
           <div className={`text-2xl font-bold font-satoshi tabular-nums ${expiringItems.length > 0 ? 'text-orange-600 dark:text-orange-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
             {expiringItems.length}
@@ -1342,7 +1342,7 @@ export default function Inventory() {
                   {reorderItems.length} ingredient{reorderItems.length > 1 ? 's' : ''} a commander
                 </h3>
                 <p className="text-xs text-[#9CA3AF] dark:text-mono-500">
-                  {reorderBySupplier.length} fournisseur{reorderBySupplier.length > 1 ? 's' : ''} — Cout estime : {formatCurrency(reorderItems.reduce((s, r) => s + r.estimatedCost, 0))}
+                  {reorderBySupplier.length} fournisseur{reorderBySupplier.length > 1 ? 's' : ''} — Coût estimé : {formatCurrency(reorderItems.reduce((s, r) => s + r.estimatedCost, 0))}
                 </p>
               </div>
             </div>
@@ -1441,7 +1441,7 @@ export default function Inventory() {
         <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-4">
           <h3 className="font-semibold flex items-center gap-2 mb-3">
             <CalendarClock className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-            Predictions de rupture
+            Prédictions de rupture
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
             {stockPredictions.slice(0, 6).map(({ item, daysLeft, depletionDate, urgency, dailyRate }) => (
@@ -1495,7 +1495,7 @@ export default function Inventory() {
             Alerte FIFO ({fifoAlerts.length})
           </h3>
           <p className="text-xs text-purple-600 dark:text-purple-400 mb-3">
-            Stock ancien bientot perime — utilisez en priorite le stock existant avant le nouveau.
+            Stock ancien bientôt perime — utilisez en priorité le stock existant avant le nouveau.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {fifoAlerts.map(({ item, daysLeft }) => (
@@ -1556,7 +1556,7 @@ export default function Inventory() {
         <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-4">
           <h3 className="font-semibold flex items-center gap-2 mb-3">
             <PieChart className="w-5 h-5 text-teal-600" />
-            Valeur par categorie
+            Valeur par catégorie
           </h3>
           <div className="flex flex-col sm:flex-row gap-4 items-start">
             {/* Pie Chart */}
@@ -1577,7 +1577,7 @@ export default function Inventory() {
                     <span className="text-sm">{CATEGORY_EMOJIS[cat.category] || '📦'}</span>
                     <div>
                       <div className="text-sm font-medium">{cat.category}</div>
-                      <div className="text-xs text-[#9CA3AF] dark:text-mono-500">{formatCurrency(cat.value)} ({pct.toFixed(1)}%)</div>
+                      <div className="text-xs text-[#9CA3AF] dark:text-mono-500">{formatCurrency(cat.value)} ({pct.toFixed(1).replace('.', ',')}%)</div>
                     </div>
                     <div className="w-16 h-2 bg-mono-900 dark:bg-mono-300 rounded-full overflow-hidden">
                       <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: pieColors[i % pieColors.length] }} />
@@ -1671,7 +1671,7 @@ export default function Inventory() {
       {selectedIds.size > 0 && (
         <div className="flex items-center gap-3 px-4 py-3 bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800 rounded-2xl">
           <CheckSquare className="w-5 h-5 text-teal-600 dark:text-teal-400" />
-          <span className="text-sm font-semibold text-teal-700 dark:text-teal-300">{selectedIds.size} selectionne{selectedIds.size > 1 ? 's' : ''}</span>
+          <span className="text-sm font-semibold text-teal-700 dark:text-teal-300">{selectedIds.size} sélectionné{selectedIds.size > 1 ? 's' : ''}</span>
           <div className="flex-1" />
           <button
             onClick={handleBulkReorder}
@@ -1710,7 +1710,7 @@ export default function Inventory() {
                   </button>
                 </th>
                 <th className="px-3 py-3 font-medium cursor-pointer select-none hover:bg-mono-950 dark:hover:bg-[#171717]" onClick={() => toggleSort('name')}>
-                  <span className="flex items-center gap-1">Ingredient <ArrowUpDown className="w-3 h-3" /></span>
+                  <span className="flex items-center gap-1">Ingrédient <ArrowUpDown className="w-3 h-3" /></span>
                 </th>
                 <th className="px-3 py-3 font-medium cursor-pointer select-none hover:bg-mono-950 dark:hover:bg-[#171717]" onClick={() => toggleSort('currentStock')}>
                   <span className="flex items-center gap-1">Stock <ArrowUpDown className="w-3 h-3" /></span>
@@ -1730,7 +1730,7 @@ export default function Inventory() {
               {filteredItems.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="px-4 py-8 text-center text-[#9CA3AF] dark:text-mono-500">
-                    {items.length === 0 ? 'Aucun article dans l\'inventaire. Ajoutez des ingredients pour commencer.' : 'Aucun resultat pour cette recherche.'}
+                    {items.length === 0 ? 'Aucun article dans l\'inventaire. Ajoutez des ingrédients pour commencer.' : 'Aucun resultat pour cette recherche.'}
                   </td>
                 </tr>
               ) : filteredItems.map(item => {
@@ -1989,7 +1989,7 @@ export default function Inventory() {
       <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-2 tabular-nums">
         {filteredItems.length === 0 ? (
           <div className="sm:col-span-2 py-8 px-4 text-center text-[#9CA3AF] dark:text-mono-500 bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
-            {items.length === 0 ? "Aucun article dans l'inventaire. Ajoutez des ingredients pour commencer." : 'Aucun resultat pour cette recherche.'}
+            {items.length === 0 ? "Aucun article dans l'inventaire. Ajoutez des ingrédients pour commencer." : 'Aucun resultat pour cette recherche.'}
           </div>
         ) : filteredItems.map(item => {
           const status = getStatus(item);
@@ -2079,7 +2079,7 @@ export default function Inventory() {
       <Modal isOpen={showAddModal} onClose={() => setShowAddModal(false)} title="Ajouter a l'inventaire">
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium mb-1">Ingredient</label>
+            <label className="block text-sm font-medium mb-1">Ingrédient</label>
             <select
               value={addForm.ingredientId}
               onChange={e => {
@@ -2089,13 +2089,13 @@ export default function Inventory() {
               }}
               className="w-full px-3 py-2 rounded-lg border border-mono-900 dark:border-mono-200 bg-white dark:bg-[#171717] text-sm focus:ring-2 focus:ring-teal-500 outline-none"
             >
-              <option value={0}>-- Selectionner --</option>
+              <option value={0}>-- Sélectionner --</option>
               {suggestions.map(ing => (
                 <option key={ing.id} value={ing.id}>{CATEGORY_EMOJIS[ing.category] || ''} {ing.name} ({ing.unit})</option>
               ))}
             </select>
             {suggestions.length === 0 && (
-              <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-1">Tous les ingredients sont deja dans l'inventaire.</p>
+              <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-1">Tous les ingrédients sont déjà dans l'inventaire.</p>
             )}
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -2161,7 +2161,7 @@ export default function Inventory() {
       <Modal isOpen={showRestockModal} onClose={() => setShowRestockModal(false)} title={`Reapprovisionner : ${restockForm.name}`}>
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium mb-1">Quantite a ajouter</label>
+            <label className="block text-sm font-medium mb-1">Quantité a ajouter</label>
             <input
               type="number"
               value={restockForm.quantity}
@@ -2279,7 +2279,7 @@ export default function Inventory() {
       <Modal isOpen={showWasteModal} onClose={() => setShowWasteModal(false)} title={`Declarer perte : ${wasteForm.ingredientName}`}>
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium mb-1">Quantite perdue ({wasteForm.unit})</label>
+            <label className="block text-sm font-medium mb-1">Quantité perdue ({wasteForm.unit})</label>
             <input
               type="number"
               value={wasteForm.quantity}
@@ -2309,7 +2309,7 @@ export default function Inventory() {
               onChange={e => setWasteForm(f => ({ ...f, notes: e.target.value }))}
               className="w-full px-3 py-2 rounded-lg border border-mono-900 dark:border-mono-200 bg-white dark:bg-[#171717] text-sm focus:ring-2 focus:ring-teal-500 outline-none"
               rows={2}
-              placeholder="Details supplementaires..."
+              placeholder="Détails supplementaires..."
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
@@ -2453,7 +2453,7 @@ export default function Inventory() {
             {/* Summary */}
             <div className="flex items-center justify-between px-4 py-3 bg-mono-950 dark:bg-[#171717] rounded-xl">
               <div>
-                <span className="text-sm text-[#9CA3AF] dark:text-mono-500">Total estime</span>
+                <span className="text-sm text-[#9CA3AF] dark:text-mono-500">Total estimé</span>
                 <p className="text-xl font-bold">
                   {formatCurrency(reorderGroups.reduce((sum, g) => sum + getGroupEstimatedCost(g), 0))}
                 </p>
@@ -2493,11 +2493,11 @@ export default function Inventory() {
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="text-[#9CA3AF] dark:text-mono-500 text-xs border-b border-mono-900 dark:border-mono-200">
-                          <th className="text-left px-4 py-2 font-medium">Ingredient</th>
+                          <th className="text-left px-4 py-2 font-medium">Ingrédient</th>
                           <th className="text-right px-2 py-2 font-medium">Stock</th>
                           <th className="text-right px-2 py-2 font-medium">Min</th>
                           <th className="text-center px-2 py-2 font-medium">Qte commande</th>
-                          <th className="text-right px-4 py-2 font-medium">Cout est.</th>
+                          <th className="text-right px-4 py-2 font-medium">Coût est.</th>
                         </tr>
                       </thead>
                       <tbody>

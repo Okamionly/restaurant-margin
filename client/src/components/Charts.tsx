@@ -559,7 +559,7 @@ export function TrendIndicator({
       : 'text-red-600 dark:text-red-400';
 
   const formatVal = (v: number) => {
-    if (format === 'percent') return `${v.toFixed(1)}%`;
+    if (format === 'percent') return `${v.toFixed(1).replace('.', ',')}%`;
     if (format === 'currency') return formatCurrency(v);
     return v.toFixed(1);
   };
@@ -591,7 +591,7 @@ export function TrendIndicator({
             >
               <path d="M5 1L9 6H1L5 1Z" fill="currentColor" />
             </svg>
-            <span className="tabular-nums">{Math.abs(changePct).toFixed(1)}%</span>
+            <span className="tabular-nums">{Math.abs(changePct).toFixed(1).replace('.', ',')}%</span>
           </div>
         </div>
       </div>

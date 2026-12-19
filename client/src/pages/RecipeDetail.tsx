@@ -489,7 +489,7 @@ export default function RecipeDetail() {
             {/* Overlay badges */}
             <div className="absolute top-3 left-3 flex items-center gap-2 z-10">
               <span className={`px-3 py-1 rounded-full text-xs font-bold ${(() => { const mb = getMarginBadgeColor(recipe.margin.marginPercent); return mb.bg + ' ' + mb.text; })()}`}>
-                {recipe.margin.marginPercent.toFixed(1)}% marge
+                {recipe.margin.marginPercent.toFixed(1).replace('.', ',')}% marge
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/20 text-white backdrop-blur-sm">
                 {recipe.category}
@@ -668,7 +668,7 @@ export default function RecipeDetail() {
           <div className="flex items-center gap-3 mb-2">
             <SlidersHorizontal aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-500" />
             <span className="text-sm font-semibold text-[#737373] dark:text-mono-500">Simulateur de prix</span>
-            <span className="text-lg font-bold text-indigo-600 dark:text-indigo-400 ml-auto">{(simPrice ?? 0).toFixed(2)} {getCurrencySymbol()}</span>
+            <span className="text-lg font-bold text-indigo-600 dark:text-indigo-400 ml-auto">{(simPrice ?? 0).toFixed(2).replace('.', ',')} {getCurrencySymbol()}</span>
           </div>
           <input
             type="range"
@@ -681,9 +681,9 @@ export default function RecipeDetail() {
             className="w-full h-2 bg-mono-900 dark:bg-mono-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
           />
           <div className="flex justify-between text-xs text-[#737373] dark:text-mono-500 mt-1">
-            <span>Coût : {m.totalCostPerPortion.toFixed(2)} {getCurrencySymbol()}</span>
-            <span>Actuel : {recipe.sellingPrice.toFixed(2)} {getCurrencySymbol()}</span>
-            <span>Max : {(recipe.sellingPrice * 2.5).toFixed(2)} {getCurrencySymbol()}</span>
+            <span>Coût : {m.totalCostPerPortion.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</span>
+            <span>Actuel : {recipe.sellingPrice.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</span>
+            <span>Max : {(recipe.sellingPrice * 2.5).toFixed(2).replace('.', ',')} {getCurrencySymbol()}</span>
           </div>
           {simData && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
@@ -801,7 +801,7 @@ export default function RecipeDetail() {
               <tfoot>
                 <tr className="border-t-2 border-[#9CA3AF] dark:border-[#6B7280] font-bold text-mono-100 dark:text-white">
                   <td colSpan={5} className="py-2 pl-1 text-xs uppercase tracking-wide">Coût matière total</td>
-                  <td className="py-2 text-right font-mono pr-1 text-sm">{(m.foodCost * portionMultiplier).toFixed(2)} {getCurrencySymbol()}</td>
+                  <td className="py-2 text-right font-mono pr-1 text-sm">{(m.foodCost * portionMultiplier).toFixed(2).replace('.', ',')} {getCurrencySymbol()}</td>
                 </tr>
               </tfoot>
             </table>
@@ -825,7 +825,7 @@ export default function RecipeDetail() {
                           <span className="ml-1 text-amber-500 text-[9px] font-bold align-super" title={ri.ingredient.allergens.join(', ')}>*</span>
                         )}
                       </span>
-                      <span className="shrink-0 font-mono font-bold text-mono-100 dark:text-[#E5E5E5] text-sm">{lineTotal.toFixed(2)} {getCurrencySymbol()}</span>
+                      <span className="shrink-0 font-mono font-bold text-mono-100 dark:text-[#E5E5E5] text-sm">{lineTotal.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-2 mt-2 text-[11px]">
                       <div className="flex items-center justify-between">
@@ -851,7 +851,7 @@ export default function RecipeDetail() {
               {/* Pied de totaux mobile */}
               <div className="flex items-center justify-between px-3 py-2.5 rounded-2xl bg-mono-1000 dark:bg-mono-50/50 border border-mono-900/10 dark:border-mono-200 font-bold text-mono-100 dark:text-white">
                 <span className="text-xs uppercase tracking-wide">Coût matière total</span>
-                <span className="font-mono text-sm">{(m.foodCost * portionMultiplier).toFixed(2)} {getCurrencySymbol()}</span>
+                <span className="font-mono text-sm">{(m.foodCost * portionMultiplier).toFixed(2).replace('.', ',')} {getCurrencySymbol()}</span>
               </div>
             </div>
           </div>
@@ -936,7 +936,7 @@ export default function RecipeDetail() {
                     <div key={i} className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-sm inline-block flex-shrink-0" style={{ backgroundColor: DONUT_COLORS[i] }} />
                       <span className="text-[#737373] dark:text-mono-500 flex-1">{d.name}</span>
-                      <span className="font-mono font-bold text-mono-100 dark:text-[#E5E5E5]">{d.value.toFixed(2)} {getCurrencySymbol()}</span>
+                      <span className="font-mono font-bold text-mono-100 dark:text-[#E5E5E5]">{d.value.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</span>
                     </div>
                   ))}
                 </div>
@@ -1272,7 +1272,7 @@ export default function RecipeDetail() {
                       {portionMultiplier !== 1 ? baseQty.toFixed(2) : ri.quantity} {ri.ingredient.unit}
                     </div>
                     <div className="text-[11px] text-[#737373] dark:text-mono-500">
-                      {formatCurrency(lineTotal)} ({pctOfTotal.toFixed(0)}%)
+                      {formatCurrency(lineTotal)} ({pctOfTotal.toFixed(0).replace('.', ',')}%)
                     </div>
                   </div>
                   {/* Cost bar */}
@@ -1411,7 +1411,7 @@ export default function RecipeDetail() {
                 style={{ left: `${Math.min(100, Math.max(0, m.marginPercent))}%` }}
               >
                 <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-mono-100 dark:bg-white text-white dark:text-mono-100 text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
-                  {m.marginPercent.toFixed(1)}%
+                  {m.marginPercent.toFixed(1).replace('.', ',')}%
                 </div>
               </div>
             </div>
@@ -1938,19 +1938,19 @@ export default function RecipeDetail() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="bg-mono-1000 dark:bg-mono-50 rounded-xl p-4 border border-mono-900 dark:border-mono-200 text-center">
                   <div className="text-xs text-[#737373] dark:text-mono-500 font-medium mb-1">Coût actuel</div>
-                  <div className="text-2xl font-bold text-red-400">{optimizationResult.optimization.currentTotalCost.toFixed(2)} {getCurrencySymbol()}</div>
-                  <div className="text-xs text-[#737373] dark:text-mono-700 mt-0.5">{optimizationResult.costPerPortion.toFixed(2)} {getCurrencySymbol()}/portion</div>
+                  <div className="text-2xl font-bold text-red-400">{optimizationResult.optimization.currentTotalCost.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</div>
+                  <div className="text-xs text-[#737373] dark:text-mono-700 mt-0.5">{optimizationResult.costPerPortion.toFixed(2).replace('.', ',')} {getCurrencySymbol()}/portion</div>
                 </div>
                 <div className="bg-mono-1000 dark:bg-mono-50 rounded-xl p-4 border border-teal-600/50 text-center relative">
                   <div className="absolute -top-2 left-1/2 -translate-x-1/2 bg-teal-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">OPTIMISE</div>
                   <div className="text-xs text-[#737373] dark:text-mono-500 font-medium mb-1">Coût optimise</div>
-                  <div className="text-2xl font-bold text-teal-400">{optimizationResult.optimization.optimizedTotalCost.toFixed(2)} {getCurrencySymbol()}</div>
-                  <div className="text-xs text-[#737373] dark:text-mono-700 mt-0.5">{(optimizationResult.optimization.optimizedTotalCost / (optimizationResult.recipe.nbPortions || 1)).toFixed(2)} {getCurrencySymbol()}/portion</div>
+                  <div className="text-2xl font-bold text-teal-400">{optimizationResult.optimization.optimizedTotalCost.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</div>
+                  <div className="text-xs text-[#737373] dark:text-mono-700 mt-0.5">{(optimizationResult.optimization.optimizedTotalCost / (optimizationResult.recipe.nbPortions || 1)).toFixed(2).replace('.', ',')} {getCurrencySymbol()}/portion</div>
                 </div>
                 <div className="bg-mono-1000 dark:bg-mono-50 rounded-xl p-4 border border-emerald-600/50 text-center">
                   <div className="text-xs text-[#737373] dark:text-mono-500 font-medium mb-1">Economies</div>
-                  <div className="text-2xl font-bold text-emerald-400">-{optimizationResult.optimization.totalSavingsEuros.toFixed(2)} {getCurrencySymbol()}</div>
-                  <div className="text-xs text-emerald-500 mt-0.5 font-semibold">-{optimizationResult.optimization.totalSavingsPercent.toFixed(1)}%</div>
+                  <div className="text-2xl font-bold text-emerald-400">-{optimizationResult.optimization.totalSavingsEuros.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</div>
+                  <div className="text-xs text-emerald-500 mt-0.5 font-semibold">-{optimizationResult.optimization.totalSavingsPercent.toFixed(1).replace('.', ',')}%</div>
                 </div>
               </div>
             </div>
@@ -2011,10 +2011,10 @@ export default function RecipeDetail() {
                           <div className="text-sm font-semibold text-mono-100 dark:text-white mb-1">{suggestion.ingredientName}</div>
                           <p className="text-xs text-[#737373] dark:text-mono-500 mb-2">{suggestion.suggestion}</p>
                           <div className="flex items-center gap-3 text-xs">
-                            <span className="text-red-400 line-through">{suggestion.currentCost.toFixed(2)} {getCurrencySymbol()}</span>
+                            <span className="text-red-400 line-through">{suggestion.currentCost.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</span>
                             <ArrowRight aria-hidden="true" className="w-3 h-3 text-[#737373] dark:text-mono-700" />
-                            <span className="text-teal-400 font-semibold">{suggestion.estimatedNewCost.toFixed(2)} {getCurrencySymbol()}</span>
-                            <span className="text-emerald-400 font-bold">-{suggestion.savingsPercent.toFixed(0)}%</span>
+                            <span className="text-teal-400 font-semibold">{suggestion.estimatedNewCost.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</span>
+                            <span className="text-emerald-400 font-bold">-{suggestion.savingsPercent.toFixed(0).replace('.', ',')}%</span>
                           </div>
                           {suggestion.reasoning && (
                             <p className="text-[11px] text-[#737373] dark:text-mono-700 mt-2 italic">{suggestion.reasoning}</p>

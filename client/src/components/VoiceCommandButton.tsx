@@ -159,7 +159,7 @@ export default function VoiceCommandButton() {
           const foodCostPct = recipe.margin?.foodCost || 0;
           const marginPct = recipe.margin?.marginPercent || 0;
           return {
-            result: `${recipe.name}:\n- Coût matiere/portion: ${formatCurrency(costPerPortion)}\n- Prix de vente: ${formatCurrency(price)}\n- Food cost: ${foodCostPct.toFixed(1)}%\n- Marge: ${marginPct.toFixed(1)}%`,
+            result: `${recipe.name}:\n- Coût matiere/portion: ${formatCurrency(costPerPortion)}\n- Prix de vente: ${formatCurrency(price)}\n- Food cost: ${foodCostPct.toFixed(1).replace('.', ',')}%\n- Marge: ${marginPct.toFixed(1).replace('.', ',')}%`,
             success: true,
             undoable: false,
           };

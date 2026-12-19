@@ -218,7 +218,7 @@ export default function EditorialRecipes() {
               <div className="text-xs text-[#6B7280] dark:text-mono-700">Prix suggéré</div>
             </div>
             <div className="text-center">
-              <div className="text-lg font-bold text-teal-400">{parseFloat(String(r.margin_percent)).toFixed(0)}%</div>
+              <div className="text-lg font-bold text-teal-400">{parseFloat(String(r.margin_percent)).toFixed(0).replace('.', ',')}%</div>
               <div className="text-xs text-[#6B7280] dark:text-mono-700">Marge</div>
             </div>
           </div>
@@ -448,7 +448,7 @@ export default function EditorialRecipes() {
                   <MarginGauge percent={parseFloat(String(r.margin_percent))} />
                   <div className="flex justify-between items-center mt-1.5">
                     <span className="text-sm text-[#9CA3AF] dark:text-mono-500">Prix suggéré : <span className="text-emerald-400 font-semibold">{formatCurrency(parseFloat(String(r.suggested_price)))}</span></span>
-                    <span className="text-sm font-semibold text-teal-400">marge {parseFloat(String(r.margin_percent)).toFixed(0)}%</span>
+                    <span className="text-sm font-semibold text-teal-400">marge {parseFloat(String(r.margin_percent)).toFixed(0).replace('.', ',')}%</span>
                   </div>
                 </div>
 

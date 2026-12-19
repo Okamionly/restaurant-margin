@@ -320,7 +320,7 @@ export default function NotificationCenter() {
     const parts: string[] = [];
     if (stockCritical.length > 0) parts.push(`${stockCritical.length} rupture${stockCritical.length > 1 ? 's' : ''} de stock`);
     if (priceChanges.length > 0) parts.push(`${priceChanges.length} variation${priceChanges.length > 1 ? 's' : ''} de prix`);
-    if (lowestMargin) parts.push(`marge min. ${Number(lowestMargin.margin || 0).toFixed(0)}% (${lowestMargin.name})`);
+    if (lowestMargin) parts.push(`marge min. ${Number(lowestMargin.margin || 0).toFixed(0).replace('.', ',')}% (${lowestMargin.name})`);
 
     setBriefing({
       lowestMarginRecipe: lowestMargin,
@@ -614,7 +614,7 @@ export default function NotificationCenter() {
               </div>
               <div className="bg-white/15 rounded-lg p-2 text-center">
                 <TrendingUp className="w-3.5 h-3.5 text-white/80 mx-auto mb-0.5" />
-                <div className="text-lg font-bold text-white tabular-nums">{dailySummary.averageMargin.toFixed(1)}%</div>
+                <div className="text-lg font-bold text-white tabular-nums">{dailySummary.averageMargin.toFixed(1).replace('.', ',')}%</div>
                 <div className="text-[9px] text-white/70 font-medium">marge moy.</div>
               </div>
             </div>
@@ -626,7 +626,7 @@ export default function NotificationCenter() {
                   <Trophy className="w-3.5 h-3.5 text-amber-300 flex-shrink-0" />
                   <span className="text-[11px] text-white/90 truncate">
                     Meilleure vente : <strong className="text-white">{dailySummary.bestRecipe.name}</strong>
-                    <span className="text-emerald-300 ml-1">({dailySummary.bestRecipe.margin.toFixed(1)}%)</span>
+                    <span className="text-emerald-300 ml-1">({dailySummary.bestRecipe.margin.toFixed(1).replace('.', ',')}%)</span>
                   </span>
                 </div>
               )}
@@ -676,7 +676,7 @@ export default function NotificationCenter() {
               {briefing.lowestMarginRecipe && (
                 <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-purple-500/20">
                   <AlertTriangle className="w-3 h-3 text-purple-400" />
-                  <span className="text-[10px] font-bold text-purple-400">{Number(briefing.lowestMarginRecipe.margin || 0).toFixed(0)}%</span>
+                  <span className="text-[10px] font-bold text-purple-400">{Number(briefing.lowestMarginRecipe.margin || 0).toFixed(0).replace('.', ',')}%</span>
                 </div>
               )}
             </div>

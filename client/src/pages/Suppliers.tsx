@@ -951,7 +951,7 @@ export default function Suppliers() {
   function handleWhatsAppReorder(supplier: Supplier) {
     const supplierIngs = ingredients.filter((ing) => ing.supplierId === supplier.id);
     if (supplierIngs.length === 0) {
-      showToast('Aucun ingredient lie a ce fournisseur', 'error');
+      showToast('Aucun ingrédient lie a ce fournisseur', 'error');
       return;
     }
 
@@ -980,7 +980,7 @@ export default function Suppliers() {
 
   function handleWhatsAppPriceInquiry(supplier: Supplier, ingredientNames: string[]) {
     if (ingredientNames.length === 0) {
-      showToast('Selectionnez des ingredients', 'error');
+      showToast('Sélectionnez des ingrédients', 'error');
       return;
     }
     const restaurantName = selectedRestaurant?.name || 'Mon Restaurant';
@@ -1000,7 +1000,7 @@ export default function Suppliers() {
     e.stopPropagation();
     const supplierIngs = ingredients.filter((ing) => ing.supplierId === supplier.id);
     if (supplierIngs.length === 0) {
-      showToast('Aucun ingredient lie a ce fournisseur', 'error');
+      showToast('Aucun ingrédient lie a ce fournisseur', 'error');
       return;
     }
     // Build items list from all supplier ingredients (prioritize low-stock)
@@ -1806,7 +1806,7 @@ export default function Suppliers() {
                     {/* Product count footer */}
                     <div className="flex items-center justify-between mt-2 text-[10px] text-[#9CA3AF] dark:text-mono-500">
                       <span>{catalog?.count ?? 0} produits</span>
-                      <span className="flex items-center gap-0.5">{(supplier.categories || []).length} categories</span>
+                      <span className="flex items-center gap-0.5">{(supplier.categories || []).length} catégories</span>
                     </div>
                   </div>
                 );
@@ -1896,7 +1896,7 @@ export default function Suppliers() {
                           return (
                             <div className={`flex items-center gap-1 text-[10px] ${isOld ? 'text-amber-600 dark:text-amber-400' : 'text-[#9CA3AF] dark:text-mono-500'}`}>
                               <Clock className="w-2.5 h-2.5" />
-                              <span>Derniere commande : {daysAgo}j</span>
+                              <span>Dernière commande : {daysAgo}j</span>
                               {isOld && (
                                 <span className="px-1 py-0.5 rounded bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 font-bold text-[8px]">
                                   30+ jours
@@ -2021,7 +2021,7 @@ export default function Suppliers() {
                         <button
                           onClick={() => fetchSupplierBrief(detailSupplier.id)}
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-mono-950 dark:bg-[#171717] hover:bg-mono-900 dark:hover:bg-mono-300 text-mono-100 dark:text-white text-xs font-medium transition-colors"
-                          title="Brief negociation IA"
+                          title="Brief négociation IA"
                         >
                           <Zap className="w-3.5 h-3.5" />
                           Brief IA
@@ -2047,7 +2047,7 @@ export default function Suppliers() {
                         </div>
                         <HealthScoreBar score={supplierHealthScores[detailSupplier.id] ?? 0} />
                         <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500 mt-2">
-                          Base sur le nombre d'ingredients ({detailSupplier._count?.ingredients ?? 0}) et la competitivite prix ({bestForIngredients[detailSupplier.id]?.length ?? 0} meilleur{(bestForIngredients[detailSupplier.id]?.length ?? 0) > 1 ? 's' : ''} prix)
+                          Base sur le nombre d'ingrédients ({detailSupplier._count?.ingredients ?? 0}) et la competitivite prix ({bestForIngredients[detailSupplier.id]?.length ?? 0} meilleur{(bestForIngredients[detailSupplier.id]?.length ?? 0) > 1 ? 's' : ''} prix)
                         </p>
                       </div>
                       {/* Last Order Card */}
@@ -2058,7 +2058,7 @@ export default function Suppliers() {
                           <div className={`rounded-xl border p-4 ${isOld ? 'bg-amber-50 dark:bg-amber-950/10 border-amber-200 dark:border-amber-800/40' : 'bg-mono-950 dark:bg-[#0F0F0F] border-mono-900 dark:border-mono-200/50'}`}>
                             <div className="flex items-center gap-2 mb-2">
                               <CalendarDays className={`w-4 h-4 ${isOld ? 'text-amber-500' : 'text-blue-500'}`} />
-                              <span className="text-sm font-bold text-mono-100 dark:text-white">Derniere Commande</span>
+                              <span className="text-sm font-bold text-mono-100 dark:text-white">Dernière Commande</span>
                             </div>
                             <div className="flex items-center gap-2">
                               <span className={`text-2xl font-black ${isOld ? 'text-amber-600 dark:text-amber-400' : 'text-mono-100 dark:text-white'}`}>
@@ -2145,7 +2145,7 @@ export default function Suppliers() {
                           <div className="flex flex-wrap gap-1.5 mb-4">
                             <ScoreBadge score={starData.reliability} label="Fiabilite livraison" />
                             <ScoreBadge score={starData.price} label="Competitivite prix" />
-                            <ScoreBadge score={starData.quality} label="Qualite produits" />
+                            <ScoreBadge score={starData.quality} label="Qualité produits" />
                           </div>
                         ) : null;
                       })()}
@@ -2240,7 +2240,7 @@ export default function Suppliers() {
                           </span>
                         </div>
                         <p className="text-xs text-[#6B7280] dark:text-mono-700 mb-3">
-                          Envoyez une commande WhatsApp avec tous les ingredients liés à ce fournisseur
+                          Envoyez une commande WhatsApp avec tous les ingrédients liés à ce fournisseur
                         </p>
                         <div className="flex flex-wrap gap-2">
                           <button
@@ -2326,7 +2326,7 @@ export default function Suppliers() {
                             </div>
                             <div className="bg-mono-950 dark:bg-[#0F0F0F] rounded-lg px-3 py-2 text-center">
                               <div className="text-lg font-bold text-purple-400">{sortedCategories.length}</div>
-                              <div className="text-[10px] text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">Categories</div>
+                              <div className="text-[10px] text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide">Catégories</div>
                             </div>
                             <div className="bg-mono-950 dark:bg-[#0F0F0F] rounded-lg px-3 py-2 text-center">
                               <div className="text-lg font-bold text-emerald-400">{formatCurrency(avgPrice)}</div>
@@ -2957,7 +2957,7 @@ export default function Suppliers() {
               <Scale className="w-12 h-12 mx-auto text-mono-500 dark:text-mono-700 mb-3" />
               <p className="text-[#9CA3AF] dark:text-mono-700 mb-2">Aucun produit comparable</p>
               <p className="text-sm text-[#9CA3AF] dark:text-mono-700">
-                Liez le meme ingredient a plusieurs fournisseurs pour activer la comparaison des prix.
+                Liez le meme ingrédient a plusieurs fournisseurs pour activer la comparaison des prix.
               </p>
             </div>
           ) : (
@@ -2966,7 +2966,7 @@ export default function Suppliers() {
                 <table className="w-full text-sm min-w-[600px]">
                   <thead>
                     <tr className="bg-mono-1000 dark:bg-mono-200 text-left text-xs text-[#9CA3AF] dark:text-mono-500">
-                      <th className="sticky left-0 z-10 bg-mono-1000 dark:bg-mono-200 px-4 py-3 font-medium">Ingredient</th>
+                      <th className="sticky left-0 z-10 bg-mono-1000 dark:bg-mono-200 px-4 py-3 font-medium">Ingrédient</th>
                       {suppliers.filter(s => (s.ingredients || []).length > 0).map(s => (
                         <th key={s.id} className="px-4 py-3 font-medium text-center whitespace-nowrap">
                           <div className="flex flex-col items-center gap-0.5">
@@ -3454,7 +3454,7 @@ export default function Suppliers() {
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-mono-100 dark:bg-white hover:bg-[#333] dark:hover:bg-[#E5E5E5] text-white dark:text-black text-xs font-medium transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
-              Modele CSV
+              Modèle CSV
             </a>
           </div>
 
@@ -3498,7 +3498,7 @@ export default function Suppliers() {
           {/* Preview table */}
           {importPreview.length > 0 && !importResult && (
             <div>
-              <h4 className="text-sm font-semibold text-mono-100 dark:text-white mb-2">Apercu ({Math.min(importPreview.length - 1, 5)} premieres lignes)</h4>
+              <h4 className="text-sm font-semibold text-mono-100 dark:text-white mb-2">Apercu ({Math.min(importPreview.length - 1, 5)} premières lignes)</h4>
               <div className="overflow-x-auto rounded-lg border border-mono-900 dark:border-mono-200">
                 <table className="w-full text-sm">
                   <thead>
@@ -3566,13 +3566,13 @@ export default function Suppliers() {
                 <div className="flex items-start gap-3 p-4 bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800/30 rounded-xl">
                   <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">{importResult.notFound.length} ingredients non trouves</p>
+                    <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">{importResult.notFound.length} ingrédients non trouves</p>
                     <div className="mt-1 flex flex-wrap gap-1">
                       {importResult.notFound.map((n, i) => (
                         <span key={i} className="px-2 py-0.5 rounded-full text-xs bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">{n}</span>
                       ))}
                     </div>
-                    <p className="text-xs text-amber-600/80 dark:text-amber-400/60 mt-2">Verifiez que les noms correspondent exactement a vos ingredients.</p>
+                    <p className="text-xs text-amber-600/80 dark:text-amber-400/60 mt-2">Vérifiez que les noms correspondent exactement a vos ingredients.</p>
                   </div>
                 </div>
               )}
@@ -3624,7 +3624,7 @@ export default function Suppliers() {
                   <Zap className="w-5 h-5 text-white dark:text-black" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-mono-100 dark:text-white">Brief Negociation IA</h3>
+                  <h3 className="text-lg font-bold text-mono-100 dark:text-white">Brief Négociation IA</h3>
                   {briefData?.supplierName && (
                     <p className="text-xs text-[#9CA3AF] dark:text-mono-500">{briefData.supplierName}</p>
                   )}
@@ -3658,7 +3658,7 @@ export default function Suppliers() {
                     <div>
                       <h4 className="text-sm font-semibold text-mono-100 dark:text-white mb-2 flex items-center gap-2">
                         <Star className="w-4 h-4" />
-                        Points de negociation
+                        Points de négociation
                       </h4>
                       <ul className="space-y-2">
                         {briefData.negotiationPoints.map((point: string, i: number) => (
@@ -3718,7 +3718,7 @@ export default function Suppliers() {
                     <div>
                       <h4 className="text-sm font-semibold text-mono-100 dark:text-white mb-2 flex items-center gap-2">
                         <Mail className="w-4 h-4" />
-                        Email de negociation
+                        Email de négociation
                       </h4>
                       <div className="bg-mono-950 dark:bg-[#171717] rounded-xl p-4 max-h-60 overflow-y-auto">
                         <pre className="text-sm text-[#374151] dark:text-mono-800 whitespace-pre-wrap font-sans leading-relaxed">

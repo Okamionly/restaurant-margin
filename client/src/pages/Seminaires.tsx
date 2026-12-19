@@ -1159,7 +1159,7 @@ export default function Seminaires() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#6B7280] dark:text-mono-700 mb-1">Total estime</label>
+                <label className="block text-xs font-medium text-[#6B7280] dark:text-mono-700 mb-1">Total estimé</label>
                 <div className="px-3 py-2 bg-mono-1000 dark:bg-mono-50/50 border border-mono-900 dark:border-mono-200 rounded-lg text-sm font-bold text-mono-100 dark:text-white">
                   {formatEuro(form.prixParPersonne * form.nbConvivesMax)}
                 </div>

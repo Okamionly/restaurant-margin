@@ -67,7 +67,7 @@ function convertToBaseUnit(quantity: number, inputUnit: string, priceUnit: strin
 
 function MarginBadge({ percent }: { percent: number }) {
   const color = percent >= 70 ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' : percent >= 60 ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300' : 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300';
-  return <span className={`px-2 py-1 rounded-full text-xs font-medium ${color}`}>{percent.toFixed(1)}%</span>;
+  return <span className={`px-2 py-1 rounded-full text-xs font-medium ${color}`}>{percent.toFixed(1).replace('.', ',')}%</span>;
 }
 
 // ── Margin Alert Badge ──────────────────────────────────────────────────
@@ -202,7 +202,7 @@ function generateFicheHTML(recipe: Recipe, restaurantName: string): string {
   // Build donut SVG (pure inline)
   const donutParts = (() => {
     const data = [
-      { label: 'Cout matiere', value: costPerPortion, color: '#ef4444' },
+      { label: 'Coût matiere', value: costPerPortion, color: '#ef4444' },
       { label: 'Main d\'oeuvre', value: laborCost, color: '#f59e0b' },
       { label: 'Marge', value: marginAmount, color: '#22c55e' },
     ].filter(d => d.value > 0);
@@ -244,7 +244,7 @@ function generateFicheHTML(recipe: Recipe, restaurantName: string): string {
 <!-- Info bar -->
 <div style="display:flex;justify-content:center;gap:24px;padding:10px 20px;background:#f8fafc;border-bottom:1px solid #e2e8f0">
   <div style="text-align:center">
-    <div style="font-size:9px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px">Categorie</div>
+    <div style="font-size:9px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px">Catégorie</div>
     <div style="font-size:13px;font-weight:600;color:#0f172a">${recipe.category}</div>
   </div>
   <div style="text-align:center">
@@ -268,7 +268,7 @@ function generateFicheHTML(recipe: Recipe, restaurantName: string): string {
     <table style="width:100%;border-collapse:collapse;font-size:11px">
       <thead>
         <tr style="border-bottom:2px solid #94a3b8">
-          <th scope="col" style="padding:6px 10px;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;color:#64748b;font-weight:600">Ingredient</th>
+          <th scope="col" style="padding:6px 10px;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;color:#64748b;font-weight:600">Ingrédient</th>
           <th scope="col" style="padding:6px 10px;text-align:center;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;color:#64748b;font-weight:600">Qte</th>
           <th scope="col" style="padding:6px 10px;text-align:center;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;color:#64748b;font-weight:600">Unite</th>
           <th scope="col" style="padding:6px 10px;text-align:center;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;color:#64748b;font-weight:600">Perte</th>
@@ -279,7 +279,7 @@ function generateFicheHTML(recipe: Recipe, restaurantName: string): string {
       <tbody>${ingredientRows}</tbody>
       <tfoot>
         <tr style="border-top:2px solid #64748b">
-          <td colspan="5" style="padding:8px 10px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.5px">Cout matiere total</td>
+          <td colspan="5" style="padding:8px 10px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.5px">Coût matiere total</td>
           <td style="padding:8px 10px;text-align:right;font-family:monospace;font-weight:800;font-size:13px">${totalCost.toFixed(2)} ${getCurrencySymbol()}</td>
         </tr>
       </tfoot>
@@ -291,16 +291,16 @@ function generateFicheHTML(recipe: Recipe, restaurantName: string): string {
     <h2 style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px;font-weight:700">Indicateurs cles</h2>
     <table style="width:100%;border-collapse:collapse;font-size:11px">
       <tr style="border-bottom:1px solid #e2e8f0"><td style="padding:5px 8px;color:#64748b">Prix de vente</td><td style="padding:5px 8px;text-align:right;font-family:monospace;font-weight:600">${recipe.sellingPrice.toFixed(2)} ${getCurrencySymbol()}</td></tr>
-      <tr style="border-bottom:1px solid #e2e8f0;background:#ffffff"><td style="padding:5px 8px;color:#64748b">Cout matiere / portion</td><td style="padding:5px 8px;text-align:right;font-family:monospace;font-weight:600">${costPerPortion.toFixed(2)} ${getCurrencySymbol()}</td></tr>
-      ${laborCost > 0 ? `<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:5px 8px;color:#64748b">Cout M.O. / portion</td><td style="padding:5px 8px;text-align:right;font-family:monospace;font-weight:600">${laborCost.toFixed(2)} ${getCurrencySymbol()}</td></tr>` : ''}
-      <tr style="border-bottom:1px solid #e2e8f0;background:#ffffff"><td style="padding:5px 8px;color:#64748b;font-weight:700">Cout total / portion</td><td style="padding:5px 8px;text-align:right;font-family:monospace;font-weight:800">${totalCostPerPortion.toFixed(2)} ${getCurrencySymbol()}</td></tr>
+      <tr style="border-bottom:1px solid #e2e8f0;background:#ffffff"><td style="padding:5px 8px;color:#64748b">Coût matiere / portion</td><td style="padding:5px 8px;text-align:right;font-family:monospace;font-weight:600">${costPerPortion.toFixed(2)} ${getCurrencySymbol()}</td></tr>
+      ${laborCost > 0 ? `<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:5px 8px;color:#64748b">Coût M.O. / portion</td><td style="padding:5px 8px;text-align:right;font-family:monospace;font-weight:600">${laborCost.toFixed(2)} ${getCurrencySymbol()}</td></tr>` : ''}
+      <tr style="border-bottom:1px solid #e2e8f0;background:#ffffff"><td style="padding:5px 8px;color:#64748b;font-weight:700">Coût total / portion</td><td style="padding:5px 8px;text-align:right;font-family:monospace;font-weight:800">${totalCostPerPortion.toFixed(2)} ${getCurrencySymbol()}</td></tr>
       <tr style="border-bottom:1px solid #e2e8f0"><td style="padding:5px 8px;color:#64748b">Marge brute</td><td style="padding:5px 8px;text-align:right;font-family:monospace;font-weight:700;color:${marginColor}">${marginAmount.toFixed(2)} ${getCurrencySymbol()}</td></tr>
-      <tr style="border-bottom:1px solid #e2e8f0;background:#ffffff"><td style="padding:5px 8px;color:#64748b;font-weight:700">Marge %</td><td style="padding:5px 8px;text-align:right;font-family:monospace;font-weight:800;font-size:14px;color:${marginColor}">${marginPct.toFixed(1)}%</td></tr>
+      <tr style="border-bottom:1px solid #e2e8f0;background:#ffffff"><td style="padding:5px 8px;color:#64748b;font-weight:700">Marge %</td><td style="padding:5px 8px;text-align:right;font-family:monospace;font-weight:800;font-size:14px;color:${marginColor}">${marginPct.toFixed(1).replace('.', ',')}%</td></tr>
       <tr><td style="padding:5px 8px;color:#64748b">Coefficient</td><td style="padding:5px 8px;text-align:right;font-family:monospace;font-weight:600">${coefficient.toFixed(2)}</td></tr>
     </table>
 
     <!-- Donut chart -->
-    <h2 style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin:16px 0 6px;font-weight:700">Repartition du prix</h2>
+    <h2 style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin:16px 0 6px;font-weight:700">Répartition du prix</h2>
     <div style="display:flex;align-items:center;gap:8px">
       ${donutParts.svg}
       <div style="flex:1">${donutParts.legend}</div>
@@ -320,7 +320,7 @@ ${recipe.description ? `<div style="margin:0;padding:10px 16px;border-top:1px so
 
 <!-- Footer -->
 <div style="padding:8px 16px;border-top:1px solid #cbd5e1;background:#f1f5f9;display:flex;justify-content:space-between;font-size:9px;color:#94a3b8">
-  <span>Genere par RestauMargin &mdash; ${new Date().toLocaleDateString('fr-FR')}</span>
+  <span>Généré par RestauMargin &mdash; ${new Date().toLocaleDateString('fr-FR')}</span>
   <span>${restaurantName || 'Mon Restaurant'} &mdash; Fiche N°${String(recipe.id).padStart(3, '0')}</span>
 </div>
 </div>`;
@@ -366,7 +366,7 @@ function printAllFichesTechniques(recipes: Recipe[], restaurantName: string) {
       <td style="padding:6px 12px;font-size:11px;color:#64748b">${r.category}</td>
       <td style="padding:6px 12px;font-size:11px;text-align:center">${r.nbPortions}</td>
       <td style="padding:6px 12px;font-size:11px;text-align:right;font-family:monospace">${r.sellingPrice.toFixed(2)} ${getCurrencySymbol()}</td>
-      <td style="padding:6px 12px;font-size:11px;text-align:right;font-family:monospace;font-weight:700;color:${marginColor}">${marginPct.toFixed(1)}%</td>
+      <td style="padding:6px 12px;font-size:11px;text-align:right;font-family:monospace;font-weight:700;color:${marginColor}">${marginPct.toFixed(1).replace('.', ',')}%</td>
     </tr>`;
   }).join('');
 
@@ -380,7 +380,7 @@ function printAllFichesTechniques(recipes: Recipe[], restaurantName: string) {
       </div>
       <div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:2px;margin-top:8px">${restaurantName || 'Mon Restaurant'}</div>
       <h1 style="font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:700;color:#0f172a;margin:12px 0 4px">Recueil des Fiches Techniques</h1>
-      <p style="font-size:13px;color:#64748b">${recipes.length} recettes &mdash; Genere le ${new Date().toLocaleDateString('fr-FR')}</p>
+      <p style="font-size:13px;color:#64748b">${recipes.length} recettes &mdash; Généré le ${new Date().toLocaleDateString('fr-FR')}</p>
       <div style="display:flex;justify-content:center;gap:24px;margin-top:16px">
         <div style="text-align:center;background:#f8fafc;padding:8px 16px;border-radius:8px;border:1px solid #e2e8f0">
           <div style="font-size:9px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px">Recettes</div>
@@ -388,7 +388,7 @@ function printAllFichesTechniques(recipes: Recipe[], restaurantName: string) {
         </div>
         <div style="text-align:center;background:#f8fafc;padding:8px 16px;border-radius:8px;border:1px solid #e2e8f0">
           <div style="font-size:9px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px">Marge moyenne</div>
-          <div style="font-size:22px;font-weight:800;color:${avgColor}">${avgMargin.toFixed(1)}%</div>
+          <div style="font-size:22px;font-weight:800;color:${avgColor}">${avgMargin.toFixed(1).replace('.', ',')}%</div>
         </div>
       </div>
     </div>
@@ -397,7 +397,7 @@ function printAllFichesTechniques(recipes: Recipe[], restaurantName: string) {
       <thead><tr style="border-bottom:2px solid #94a3b8">
         <th scope="col" style="padding:8px 12px;text-align:left;font-size:9px;text-transform:uppercase;color:#64748b;font-weight:600">#</th>
         <th scope="col" style="padding:8px 12px;text-align:left;font-size:9px;text-transform:uppercase;color:#64748b;font-weight:600">Recette</th>
-        <th scope="col" style="padding:8px 12px;text-align:left;font-size:9px;text-transform:uppercase;color:#64748b;font-weight:600">Categorie</th>
+        <th scope="col" style="padding:8px 12px;text-align:left;font-size:9px;text-transform:uppercase;color:#64748b;font-weight:600">Catégorie</th>
         <th scope="col" style="padding:8px 12px;text-align:center;font-size:9px;text-transform:uppercase;color:#64748b;font-weight:600">Portions</th>
         <th scope="col" style="padding:8px 12px;text-align:right;font-size:9px;text-transform:uppercase;color:#64748b;font-weight:600">Prix</th>
         <th scope="col" style="padding:8px 12px;text-align:right;font-size:9px;text-transform:uppercase;color:#64748b;font-weight:600">Marge</th>
@@ -448,7 +448,7 @@ function CostDonut({ costPercent, marginPercent }: { costPercent: number; margin
   const deg = (clampedCost / 100) * 360;
 
   return (
-    <div className="relative" title={`Cout: ${clampedCost.toFixed(0)}% | Marge: ${clampedMargin.toFixed(0)}%`}>
+    <div className="relative" title={`Cout: ${clampedCost.toFixed(0).replace('.', ',')}% | Marge: ${clampedMargin.toFixed(0).replace('.', ',')}%`}>
       <div
         className="w-12 h-12 rounded-full"
         style={{
@@ -456,7 +456,7 @@ function CostDonut({ costPercent, marginPercent }: { costPercent: number; margin
         }}
       >
         <div className="absolute inset-[3px] rounded-full bg-white dark:bg-mono-50 flex items-center justify-center">
-          <span className="text-[9px] font-bold text-mono-100 dark:text-white leading-none">{marginPercent.toFixed(0)}%</span>
+          <span className="text-[9px] font-bold text-mono-100 dark:text-white leading-none">{marginPercent.toFixed(0).replace('.', ',')}%</span>
         </div>
       </div>
     </div>
@@ -568,14 +568,14 @@ function PriceSimulator({ recipe }: { recipe: Recipe }) {
         className="w-full h-1.5 bg-mono-900 dark:bg-mono-200 rounded-lg appearance-none cursor-pointer accent-mono-100 dark:accent-white"
       />
       <div className="flex items-center justify-between text-xs">
-        <span className="font-mono text-mono-100 dark:text-white font-bold">{simPrice.toFixed(2)}{getCurrencySymbol()}</span>
+        <span className="font-mono text-mono-100 dark:text-white font-bold">{simPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
         {diff !== 0 && (
           <span className={`font-mono text-[10px] ${diff > 0 ? 'text-emerald-500' : 'text-red-500'}`}>
             {diff > 0 ? '+' : ''}{diff.toFixed(2)}
           </span>
         )}
         <span className={`font-bold ${simMargin >= 70 ? 'text-emerald-500' : simMargin >= 50 ? 'text-amber-500' : 'text-red-500'}`}>
-          {simMargin.toFixed(1)}%
+          {simMargin.toFixed(1).replace('.', ',')}%
         </span>
       </div>
     </div>
@@ -660,15 +660,15 @@ function RecipeComparisonPanel({ recipes, onClose }: { recipes: [Recipe, Recipe]
               <div className="bg-mono-1000 dark:bg-mono-50 rounded-xl p-3">
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[#737373] dark:text-mono-500">Prix de vente</span>
-                  <span className="text-sm font-bold font-mono text-mono-100 dark:text-white">{r.sellingPrice.toFixed(2)}{getCurrencySymbol()}</span>
+                  <span className="text-sm font-bold font-mono text-mono-100 dark:text-white">{r.sellingPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
                 </div>
               </div>
 
               {/* Cost per portion */}
               <div className="bg-mono-1000 dark:bg-mono-50 rounded-xl p-3">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#737373] dark:text-mono-500">Cout / portion</span>
-                  <span className="text-sm font-bold font-mono text-mono-100 dark:text-white">{r.margin.costPerPortion.toFixed(2)}{getCurrencySymbol()}</span>
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#737373] dark:text-mono-500">Coût / portion</span>
+                  <span className="text-sm font-bold font-mono text-mono-100 dark:text-white">{r.margin.costPerPortion.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
                 </div>
               </div>
 
@@ -677,7 +677,7 @@ function RecipeComparisonPanel({ recipes, onClose }: { recipes: [Recipe, Recipe]
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[#737373] dark:text-mono-500">Marge</span>
                   <span className={`text-base font-bold ${marginColor(r.margin.marginPercent)}`}>
-                    {r.margin.marginPercent.toFixed(1)}%
+                    {r.margin.marginPercent.toFixed(1).replace('.', ',')}%
                   </span>
                 </div>
                 <div className="h-2 bg-mono-900 dark:bg-mono-200 rounded-full overflow-hidden">
@@ -688,7 +688,7 @@ function RecipeComparisonPanel({ recipes, onClose }: { recipes: [Recipe, Recipe]
               {/* Ingredient count */}
               <div className="bg-mono-1000 dark:bg-mono-50 rounded-xl p-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#737373] dark:text-mono-500">Ingredients</span>
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#737373] dark:text-mono-500">Ingrédients</span>
                   <span className="text-sm font-bold text-mono-100 dark:text-white">{r.ingredients.length}</span>
                 </div>
               </div>
@@ -713,7 +713,7 @@ function RecipeComparisonPanel({ recipes, onClose }: { recipes: [Recipe, Recipe]
                 {ings.map((ing, j) => (
                   <div key={j} className="flex items-center justify-between text-xs py-1 border-b border-mono-950 dark:border-mono-200 last:border-0">
                     <span className="text-[#737373] dark:text-mono-700 truncate mr-2">{ing.name}</span>
-                    <span className="font-mono text-mono-100 dark:text-white whitespace-nowrap">{ing.cost.toFixed(2)}{getCurrencySymbol()}</span>
+                    <span className="font-mono text-mono-100 dark:text-white whitespace-nowrap">{ing.cost.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
                   </div>
                 ))}
               </div>
@@ -734,7 +734,7 @@ function RecipeComparisonPanel({ recipes, onClose }: { recipes: [Recipe, Recipe]
                   {winnerIdx === 0 ? a.name : b.name}
                 </span>
                 <span className="text-emerald-600 dark:text-emerald-400 font-bold text-sm">
-                  {Math.max(a.margin.marginPercent, b.margin.marginPercent).toFixed(1)}%
+                  {Math.max(a.margin.marginPercent, b.margin.marginPercent).toFixed(1).replace('.', ',')}%
                 </span>
               </div>
             </div>
@@ -996,7 +996,7 @@ function IngredientCombobox({
                 }}
               >
                 <span className="text-mono-100 dark:text-white">{i.name}</span>
-                <span className="text-xs text-[#737373] dark:text-mono-500">{i.pricePerUnit.toFixed(2)}{getCurrencySymbol()}/{i.unit}</span>
+                <span className="text-xs text-[#737373] dark:text-mono-500">{i.pricePerUnit.toFixed(2).replace('.', ',')}{getCurrencySymbol()}/{i.unit}</span>
               </button>
             ))
           ) : null}
@@ -1013,7 +1013,7 @@ function IngredientCombobox({
             </button>
           )}
           {!inputValue.trim() && filtered.length === 0 && (
-            <div className="px-3 py-2 text-sm text-[#737373] dark:text-mono-500">Tapez un nom d&apos;ingredient</div>
+            <div className="px-3 py-2 text-sm text-[#737373] dark:text-mono-500">Tapez un nom d&apos;ingrédient</div>
           )}
         </div>
       )}
@@ -1060,7 +1060,7 @@ const SEASONAL_CALENDAR: Record<number, { patterns: string[]; discount: number; 
     { patterns: ['poireau', 'chou', 'navet', 'endive', 'celeri', 'mache', 'topinambour'], discount: 25, label: 'Legumes d\'hiver' },
     { patterns: ['pomme', 'poire', 'clementine', 'orange', 'kiwi', 'mandarine'], discount: 20, label: 'Fruits d\'hiver' },
   ],
-  1: [ // Fevrier
+  1: [ // Février
     { patterns: ['poireau', 'chou', 'navet', 'endive', 'betterave', 'carotte'], discount: 20, label: 'Legumes d\'hiver' },
     { patterns: ['pomme', 'poire', 'citron', 'orange', 'pamplemousse'], discount: 20, label: 'Agrumes' },
   ],
@@ -1081,11 +1081,11 @@ const SEASONAL_CALENDAR: Record<number, { patterns: string[]; discount: number; 
     { patterns: ['fraise', 'cerise', 'abricot', 'peche', 'framboise', 'melon'], discount: 30, label: 'Fruits d\'ete' },
   ],
   6: [ // Juillet
-    { patterns: ['tomate', 'courgette', 'aubergine', 'poivron', 'haricot vert', 'mais', 'fenouil'], discount: 35, label: 'Plein ete' },
+    { patterns: ['tomate', 'courgette', 'aubergine', 'poivron', 'haricot vert', 'mais', 'fenouil'], discount: 35, label: 'Plein été' },
     { patterns: ['peche', 'nectarine', 'abricot', 'melon', 'pasteque', 'figue', 'myrtille', 'framboise', 'mure'], discount: 35, label: 'Fruits d\'ete' },
   ],
-  7: [ // Aout
-    { patterns: ['tomate', 'courgette', 'aubergine', 'poivron', 'mais', 'basilic'], discount: 35, label: 'Plein ete' },
+  7: [ // Août
+    { patterns: ['tomate', 'courgette', 'aubergine', 'poivron', 'mais', 'basilic'], discount: 35, label: 'Plein été' },
     { patterns: ['peche', 'melon', 'pasteque', 'figue', 'prune', 'mirabelle', 'raisin', 'mure'], discount: 35, label: 'Fruits d\'ete' },
   ],
   8: [ // Septembre
@@ -1100,7 +1100,7 @@ const SEASONAL_CALENDAR: Record<number, { patterns: string[]; discount: number; 
     { patterns: ['potiron', 'courge', 'butternut', 'poireau', 'chou', 'endive', 'topinambour', 'panais'], discount: 20, label: 'Legumes d\'automne/hiver' },
     { patterns: ['pomme', 'poire', 'clementine', 'kiwi', 'chataigne', 'mandarine'], discount: 20, label: 'Premiers agrumes' },
   ],
-  11: [ // Decembre
+  11: [ // Décembre
     { patterns: ['poireau', 'chou', 'endive', 'topinambour', 'panais', 'navet', 'mache', 'truffe'], discount: 20, label: 'Legumes d\'hiver' },
     { patterns: ['pomme', 'poire', 'clementine', 'orange', 'mandarine', 'litchi'], discount: 20, label: 'Fruits d\'hiver / fetes' },
   ],
@@ -1345,7 +1345,7 @@ function CostOptimizerPanel({
             </div>
             <div>
               <h3 id="recipe-optimization-title" className="text-lg font-bold text-mono-100 dark:text-white">Optimisation : {recipe.name}</h3>
-              <p className="text-xs text-[#737373] dark:text-mono-500">Analyse du cout et suggestions d'economies</p>
+              <p className="text-xs text-[#737373] dark:text-mono-500">Analyse du coût et suggestions d'economies</p>
             </div>
           </div>
           <button onClick={onClose} aria-label="Fermer" className="p-2 rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors">
@@ -1357,26 +1357,26 @@ function CostOptimizerPanel({
         <div className="p-4 sm:p-5 border-b border-mono-900 dark:border-mono-200">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="bg-mono-1000 dark:bg-mono-100 rounded-xl p-3 text-center">
-              <div className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500 mb-1">Cout actuel</div>
-              <div className="text-lg font-bold font-mono text-mono-100 dark:text-white">{(totalCost / recipe.nbPortions).toFixed(2)}{getCurrencySymbol()}</div>
+              <div className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500 mb-1">Coût actuel</div>
+              <div className="text-lg font-bold font-mono text-mono-100 dark:text-white">{(totalCost / recipe.nbPortions).toFixed(2).replace('.', ',')}{getCurrencySymbol()}</div>
             </div>
             <div className="bg-mono-1000 dark:bg-mono-100 rounded-xl p-3 text-center">
-              <div className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500 mb-1">Cout optimise</div>
-              <div className="text-lg font-bold font-mono text-emerald-600 dark:text-emerald-400">{(optimizedCost / recipe.nbPortions).toFixed(2)}{getCurrencySymbol()}</div>
+              <div className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500 mb-1">Coût optimise</div>
+              <div className="text-lg font-bold font-mono text-emerald-600 dark:text-emerald-400">{(optimizedCost / recipe.nbPortions).toFixed(2).replace('.', ',')}{getCurrencySymbol()}</div>
             </div>
             <div className="bg-mono-1000 dark:bg-mono-100 rounded-xl p-3 text-center">
               <div className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500 mb-1">Marge actuelle</div>
-              <div className={`text-lg font-bold ${currentMargin >= 70 ? 'text-emerald-500' : currentMargin >= 50 ? 'text-amber-500' : 'text-red-500'}`}>{currentMargin.toFixed(1)}%</div>
+              <div className={`text-lg font-bold ${currentMargin >= 70 ? 'text-emerald-500' : currentMargin >= 50 ? 'text-amber-500' : 'text-red-500'}`}>{currentMargin.toFixed(1).replace('.', ',')}%</div>
             </div>
             <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-3 text-center border border-emerald-200 dark:border-emerald-800">
               <div className="text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1">Marge optimisee</div>
-              <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{optimizedMargin.toFixed(1)}%</div>
+              <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{optimizedMargin.toFixed(1).replace('.', ',')}%</div>
             </div>
           </div>
           {totalPotentialSavings > 0 && (
             <div className="mt-3 flex items-center gap-2 text-sm text-emerald-600 dark:text-emerald-400 font-medium">
               <TrendingDown aria-hidden="true" className="w-4 h-4" />
-              Economie potentielle : {(totalPotentialSavings / recipe.nbPortions).toFixed(2)}{getCurrencySymbol()} / portion ({((totalPotentialSavings / totalCost) * 100).toFixed(0)}%)
+              Economie potentielle : {(totalPotentialSavings / recipe.nbPortions).toFixed(2).replace('.', ',')}{getCurrencySymbol()} / portion ({((totalPotentialSavings / totalCost) * 100).toFixed(0).replace('.', ',')}%)
             </div>
           )}
         </div>
@@ -1385,7 +1385,7 @@ function CostOptimizerPanel({
         <div className="p-4 sm:p-5 border-b border-mono-900 dark:border-mono-200">
           <div className="flex items-center gap-2 mb-3">
             <BarChart3 aria-hidden="true" className="w-4 h-4 text-mono-100 dark:text-white" />
-            <h4 className="text-sm font-semibold text-mono-100 dark:text-white">Repartition du cout par ingredient</h4>
+            <h4 className="text-sm font-semibold text-mono-100 dark:text-white">Répartition du coût par ingrédient</h4>
           </div>
           <div className="space-y-2">
             {ingredientCosts.map((ic, idx) => {
@@ -1405,7 +1405,7 @@ function CostOptimizerPanel({
                         </span>
                       )}
                     </div>
-                    <span className="font-mono text-mono-100 dark:text-white ml-2 flex-shrink-0">{ic.cost.toFixed(2)}{getCurrencySymbol()} ({pct.toFixed(0)}%)</span>
+                    <span className="font-mono text-mono-100 dark:text-white ml-2 flex-shrink-0">{ic.cost.toFixed(2).replace('.', ',')}{getCurrencySymbol()} ({pct.toFixed(0).replace('.', ',')}%)</span>
                   </div>
                   <div className="w-full h-3 rounded-full bg-mono-950 dark:bg-[#171717] overflow-hidden">
                     <div
@@ -1438,7 +1438,7 @@ function CostOptimizerPanel({
               <div key={ic.ri.id} className="mb-3 p-3 rounded-xl bg-mono-1000 dark:bg-mono-100 border border-mono-900 dark:border-mono-200">
                 <div className="flex items-center justify-between mb-2">
                   <div className="text-sm font-medium text-mono-100 dark:text-white">{ic.ri.ingredient.name}</div>
-                  <span className="text-xs font-mono text-red-500">{ic.cost.toFixed(2)}{getCurrencySymbol()}</span>
+                  <span className="text-xs font-mono text-red-500">{ic.cost.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
                 </div>
                 <div className="space-y-2">
                   {ic.alternatives.alternatives.slice(0, 3).map((alt, aIdx) => {
@@ -1450,12 +1450,12 @@ function CostOptimizerPanel({
                         <ArrowRight aria-hidden="true" className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />
                         <div className="flex-1 min-w-0">
                           <div className="text-xs text-mono-100 dark:text-white">
-                            Si vous remplacez <strong>{ic.ri.ingredient.name}</strong> par <strong>{alt.ingredient.name}</strong>, vous economisez <strong className="text-emerald-500">{(savings / recipe.nbPortions).toFixed(2)}{getCurrencySymbol()}</strong>/portion
+                            Si vous remplacez <strong>{ic.ri.ingredient.name}</strong> par <strong>{alt.ingredient.name}</strong>, vous economisez <strong className="text-emerald-500">{(savings / recipe.nbPortions).toFixed(2).replace('.', ',')}{getCurrencySymbol()}</strong>/portion
                           </div>
                           <div className="flex flex-wrap items-center gap-3 mt-1 text-[10px]">
-                            <span className="text-[#737373] dark:text-mono-500">{alt.ingredient.pricePerUnit.toFixed(2)}{getCurrencySymbol()}/{alt.ingredient.unit}</span>
+                            <span className="text-[#737373] dark:text-mono-500">{alt.ingredient.pricePerUnit.toFixed(2).replace('.', ',')}{getCurrencySymbol()}/{alt.ingredient.unit}</span>
                             <span className={`font-medium ${newMargin >= 70 ? 'text-emerald-500' : newMargin >= 50 ? 'text-amber-500' : 'text-red-500'}`}>
-                              Marge → {newMargin.toFixed(1)}%
+                              Marge → {newMargin.toFixed(1).replace('.', ',')}%
                             </span>
                             <span className={`px-1.5 py-0.5 rounded-full font-medium ${alt.quality === 'aucun' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300' : alt.quality === 'minimal' ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300' : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300'}`}>
                               Impact: {alt.quality}
@@ -1475,7 +1475,7 @@ function CostOptimizerPanel({
         <div className="p-4 sm:p-5 border-b border-mono-900 dark:border-mono-200">
           <div className="flex items-center gap-2 mb-3">
             <SeasonIcon month={currentMonth} />
-            <h4 className="text-sm font-semibold text-mono-100 dark:text-white">Ingredients de saison — {monthNames[currentMonth]}</h4>
+            <h4 className="text-sm font-semibold text-mono-100 dark:text-white">Ingrédients de saison — {monthNames[currentMonth]}</h4>
           </div>
           {seasonalIngredients.length > 0 ? (
             <div className="space-y-2">
@@ -1492,7 +1492,7 @@ function CostOptimizerPanel({
             </div>
           ) : (
             <div className="space-y-2">
-              <p className="text-xs text-[#737373] dark:text-mono-500">Aucun ingredient de saison dans cette recette. Suggestions :</p>
+              <p className="text-xs text-[#737373] dark:text-mono-500">Aucun ingrédient de saison dans cette recette. Suggestions :</p>
               {(SEASONAL_CALENDAR[currentMonth] || []).slice(0, 2).map((group, gIdx) => (
                 <div key={gIdx} className="p-2 rounded-lg bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800/50">
                   <div className="text-[10px] font-semibold text-green-700 dark:text-green-300 mb-1">{group.label} (-{group.discount}% ce mois)</div>
@@ -1523,14 +1523,14 @@ function CostOptimizerPanel({
                   <div key={ic.ri.id} className="p-3 rounded-xl bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800/50">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-medium text-mono-100 dark:text-white">{ic.ri.ingredient.name}</span>
-                      <span className="text-xs font-mono text-red-500">+{pctAbove.toFixed(0)}% vs moyenne categorie</span>
+                      <span className="text-xs font-mono text-red-500">+{pctAbove.toFixed(0).replace('.', ',')}% vs moyenne catégorie</span>
                     </div>
                     <div className="text-[10px] text-[#737373] dark:text-mono-500 mt-1">
-                      Prix: {ic.ri.ingredient.pricePerUnit.toFixed(2)}{getCurrencySymbol()}/{ic.ri.ingredient.unit} | Moyenne: {avgPrice.toFixed(2)}{getCurrencySymbol()}/{ic.ri.ingredient.unit}
+                      Prix: {ic.ri.ingredient.pricePerUnit.toFixed(2).replace('.', ',')}{getCurrencySymbol()}/{ic.ri.ingredient.unit} | Moyenne: {avgPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}/{ic.ri.ingredient.unit}
                     </div>
                     {ic.alternatives && ic.alternatives.alternatives.length > 0 && (
                       <div className="mt-1.5 text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
-                        Action : remplacer par {ic.alternatives.alternatives[0].ingredient.name} ({ic.alternatives.alternatives[0].ingredient.pricePerUnit.toFixed(2)}{getCurrencySymbol()}/{ic.alternatives.alternatives[0].ingredient.unit})
+                        Action : remplacer par {ic.alternatives.alternatives[0].ingredient.name} ({ic.alternatives.alternatives[0].ingredient.pricePerUnit.toFixed(2).replace('.', ',')}{getCurrencySymbol()}/{ic.alternatives.alternatives[0].ingredient.unit})
                       </div>
                     )}
                   </div>
@@ -1543,7 +1543,7 @@ function CostOptimizerPanel({
         {/* Footer */}
         <div className="p-5 bg-mono-1000 dark:bg-mono-100 rounded-b-2xl">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#737373] dark:text-mono-500">Calcule a partir de vos donnees reelles — aucun appel IA</span>
+            <span className="text-xs text-[#737373] dark:text-mono-500">Calcule a partir de vos données reelles — aucun appel IA</span>
             <button onClick={onClose} className="px-4 py-2 text-sm font-semibold bg-mono-100 dark:bg-white text-white dark:text-mono-100 rounded-lg hover:opacity-90 transition-opacity">
               Fermer
             </button>
@@ -1662,15 +1662,15 @@ function BatchOptimizerPanel({
             </div>
             <div className="bg-mono-1000 dark:bg-mono-100 rounded-xl p-3 text-center">
               <div className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500 mb-1">Marge moy. actuelle</div>
-              <div className={`text-xl font-bold ${avgMarginBefore >= 70 ? 'text-emerald-500' : avgMarginBefore >= 50 ? 'text-amber-500' : 'text-red-500'}`}>{avgMarginBefore.toFixed(1)}%</div>
+              <div className={`text-xl font-bold ${avgMarginBefore >= 70 ? 'text-emerald-500' : avgMarginBefore >= 50 ? 'text-amber-500' : 'text-red-500'}`}>{avgMarginBefore.toFixed(1).replace('.', ',')}%</div>
             </div>
             <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-3 text-center border border-emerald-200 dark:border-emerald-800">
               <div className="text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1">Marge moy. optimisee</div>
-              <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{avgMarginAfter.toFixed(1)}%</div>
+              <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{avgMarginAfter.toFixed(1).replace('.', ',')}%</div>
             </div>
             <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-3 text-center border border-emerald-200 dark:border-emerald-800">
               <div className="text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1">Eco. mensuelle est.</div>
-              <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{totalMonthlySavings.toFixed(0)}{getCurrencySymbol()}</div>
+              <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{totalMonthlySavings.toFixed(0).replace('.', ',')}{getCurrencySymbol()}</div>
             </div>
           </div>
         </div>
@@ -1680,7 +1680,7 @@ function BatchOptimizerPanel({
           <div className="p-4 sm:p-5 border-b border-mono-900 dark:border-mono-200">
             <div className="flex items-center gap-2 mb-3">
               <BarChart3 aria-hidden="true" className="w-4 h-4 text-mono-100 dark:text-white" />
-              <h4 className="text-sm font-semibold text-mono-100 dark:text-white">Ingredients couteux communs ({commonExpensive.length})</h4>
+              <h4 className="text-sm font-semibold text-mono-100 dark:text-white">Ingrédients coûteux communs ({commonExpensive.length})</h4>
             </div>
             <div className="space-y-2">
               {commonExpensive.slice(0, 8).map((ing, idx) => {
@@ -1694,7 +1694,7 @@ function BatchOptimizerPanel({
                           {ing.recipeCount} recettes
                         </span>
                       </div>
-                      <span className="font-mono text-mono-100 dark:text-white">{ing.totalCost.toFixed(2)}{getCurrencySymbol()}</span>
+                      <span className="font-mono text-mono-100 dark:text-white">{ing.totalCost.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
                     </div>
                     <div className="w-full h-2.5 rounded-full bg-mono-950 dark:bg-[#171717] overflow-hidden">
                       <div className="h-full rounded-full bg-red-500 transition-all duration-500" style={{ width: `${Math.max(pct, 1)}%` }} />
@@ -1722,11 +1722,11 @@ function BatchOptimizerPanel({
                       <ArrowRight aria-hidden="true" className="w-3.5 h-3.5 text-emerald-500" />
                       <span className="text-sm font-medium text-emerald-600 dark:text-emerald-400">{item.bestAlt.ingredient.name}</span>
                     </div>
-                    <span className="text-xs font-bold text-emerald-500">-{item.savings.toFixed(2)}{getCurrencySymbol()}</span>
+                    <span className="text-xs font-bold text-emerald-500">-{item.savings.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-4 text-[10px] text-[#737373] dark:text-mono-500">
                     <span>Affecte {item.recipeCount} recettes</span>
-                    <span>{item.ingredient.pricePerUnit.toFixed(2)} → {item.bestAlt.ingredient.pricePerUnit.toFixed(2)}{getCurrencySymbol()}/{item.ingredient.unit}</span>
+                    <span>{item.ingredient.pricePerUnit.toFixed(2)} → {item.bestAlt.ingredient.pricePerUnit.toFixed(2).replace('.', ',')}{getCurrencySymbol()}/{item.ingredient.unit}</span>
                     <span className={`px-1.5 py-0.5 rounded-full font-medium ${item.bestAlt.quality === 'aucun' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300' : item.bestAlt.quality === 'minimal' ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300' : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300'}`}>
                       Impact: {item.bestAlt.quality}
                     </span>
@@ -1758,7 +1758,7 @@ function BatchOptimizerPanel({
               </div>
             ))}
             <p className="text-[10px] text-[#737373] dark:text-mono-500 italic">
-              Ce mois-ci, privilegiez les ingredients de saison pour reduire les couts et ameliorer la fraicheur.
+              Ce mois-ci, privilegiez les ingrédients de saison pour réduire les coûts et améliorer la fraicheur.
             </p>
           </div>
         </div>
@@ -1766,7 +1766,7 @@ function BatchOptimizerPanel({
         {/* Footer */}
         <div className="p-5 bg-mono-1000 dark:bg-mono-100 rounded-b-2xl">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#737373] dark:text-mono-500">Analyse basee sur {sortedIngredients.length} ingredients — {recipes.length} recettes</span>
+            <span className="text-xs text-[#737373] dark:text-mono-500">Analyse basee sur {sortedIngredients.length} ingrédients — {recipes.length} recettes</span>
             <button onClick={onClose} className="px-4 py-2 text-sm font-semibold bg-mono-100 dark:bg-white text-white dark:text-mono-100 rounded-lg hover:opacity-90 transition-opacity">
               Fermer
             </button>
@@ -1966,7 +1966,7 @@ export default function Recipes() {
       key: 'category',
       label: 'Categorie',
       type: 'select',
-      placeholder: 'Toutes les categories',
+      placeholder: 'Toutes les catégories',
       options: RECIPE_CATEGORIES.map((c) => ({ value: c, label: c })),
     },
     {
@@ -1978,7 +1978,7 @@ export default function Recipes() {
     },
     {
       key: 'cost',
-      label: 'Cout portion',
+      label: 'Coût portion',
       type: 'range',
       step: 0.1,
       unit: '€',
@@ -2707,7 +2707,7 @@ export default function Recipes() {
   // ── Export CSV ────────────────────────────────────────────────────
   function exportRecipesCSV() {
     if (recipes.length === 0) { showToast(t('recipes.csvNoRecipes'), 'error'); return; }
-    const header = ['Nom', 'Categorie', 'Prix de vente', 'Cout portion', 'Marge %', 'Portions', 'Temps prep (min)', 'Temps cuisson (min)'];
+    const header = ['Nom', 'Categorie', 'Prix de vente', 'Coût portion', 'Marge %', 'Portions', 'Temps prep (min)', 'Temps cuisson (min)'];
     const rows = recipes.map(r => [
       r.name,
       r.category,
@@ -2770,14 +2770,14 @@ export default function Recipes() {
           </div>
           <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-5 sm:p-6">
             <div className="text-xs font-general-sans text-mono-500 dark:text-mono-700 mb-1">{t("recipes.kpiAvgMargin")}</div>
-            <div className={`text-2xl font-bold font-satoshi tabular-nums ${kpis.avgMargin >= 70 ? 'text-emerald-600 dark:text-emerald-400' : kpis.avgMargin >= 60 ? 'text-amber-600 dark:text-amber-400' : 'text-red-600 dark:text-red-400'}`}>{kpis.avgMargin.toFixed(1)}%</div>
+            <div className={`text-2xl font-bold font-satoshi tabular-nums ${kpis.avgMargin >= 70 ? 'text-emerald-600 dark:text-emerald-400' : kpis.avgMargin >= 60 ? 'text-amber-600 dark:text-amber-400' : 'text-red-600 dark:text-red-400'}`}>{kpis.avgMargin.toFixed(1).replace('.', ',')}%</div>
           </div>
           <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-5 sm:p-6">
             <div className="flex items-center gap-1 text-xs font-general-sans text-mono-500 dark:text-mono-700 mb-1">
               <Trophy aria-hidden="true" className="w-3 h-3" /> {t("recipes.kpiBestMargin")}
             </div>
             <div className="text-sm font-bold font-satoshi text-emerald-600 dark:text-emerald-400 truncate" title={kpis.bestName}>{kpis.bestName}</div>
-            <div className="text-xs font-general-sans tabular-nums text-mono-500 dark:text-mono-700">{kpis.bestMargin.toFixed(1)}%</div>
+            <div className="text-xs font-general-sans tabular-nums text-mono-500 dark:text-mono-700">{kpis.bestMargin.toFixed(1).replace('.', ',')}%</div>
           </div>
           <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-5 sm:p-6">
             <div className="flex items-center gap-1 text-xs font-general-sans text-mono-500 dark:text-mono-700 mb-1">
@@ -2936,7 +2936,7 @@ export default function Recipes() {
                     checked={filtered.length > 0 && selectedRecipeIds.size === filtered.length}
                     onChange={toggleSelectAllRecipes}
                     className="w-4 h-4 rounded accent-mono-100 dark:accent-white cursor-pointer"
-                    aria-label="Tout selectionner"
+                    aria-label="Tout sélectionner"
                   />
                 </th>
                 {[
@@ -2972,17 +2972,17 @@ export default function Recipes() {
                           <FoodIllustration recipeName="steak" size="lg" />
                         </div>
                         <h3 className="text-lg font-bold text-mono-100 dark:text-white font-satoshi mb-1">
-                          Creez votre premiere fiche technique
+                          Creez votre première fiche technique
                         </h3>
                         <p className="text-sm text-[#737373] dark:text-mono-500 max-w-md mb-4">
-                          Composez vos recettes avec ingredients et prix de vente — RestauMargin calcule automatiquement vos marges, food cost et coefficient multiplicateur.
+                          Composez vos recettes avec ingrédients et prix de vente — RestauMargin calcule automatiquement vos marges, food cost et coefficient multiplicateur.
                         </p>
                         <div className="flex flex-wrap gap-3 justify-center">
                           <button
                             onClick={openNew}
                             className="inline-flex items-center gap-2 px-5 py-2.5 bg-mono-100 dark:bg-white text-white dark:text-mono-100 text-sm font-medium rounded-xl hover:bg-[#333333] dark:hover:bg-mono-900 transition-colors"
                           >
-                            <Plus aria-hidden="true" className="w-4 h-4" /> Creer une recette
+                            <Plus aria-hidden="true" className="w-4 h-4" /> Créer une recette
                           </button>
                           <button
                             onClick={() => setActiveTab('templates')}
@@ -3005,7 +3005,7 @@ export default function Recipes() {
                       checked={selectedRecipeIds.has(recipe.id)}
                       onChange={() => toggleSelectRecipe(recipe.id)}
                       className="w-4 h-4 rounded accent-mono-100 dark:accent-white cursor-pointer"
-                      aria-label={`Selectionner ${recipe.name}`}
+                      aria-label={`Sélectionner ${recipe.name}`}
                     />
                   </td>
                   <td className="px-4 py-3 font-medium text-mono-100 dark:text-white">
@@ -3015,8 +3015,8 @@ export default function Recipes() {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-[#737373] dark:text-mono-700">{recipe.category}</td>
-                  <td className="px-4 py-3 font-mono text-[#737373] dark:text-mono-700">{recipe.sellingPrice.toFixed(2)}{getCurrencySymbol()}</td>
-                  <td className="px-4 py-3 font-mono text-[#737373] dark:text-mono-700">{recipe.margin.costPerPortion.toFixed(2)}{getCurrencySymbol()}</td>
+                  <td className="px-4 py-3 font-mono text-[#737373] dark:text-mono-700">{recipe.sellingPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</td>
+                  <td className="px-4 py-3 font-mono text-[#737373] dark:text-mono-700">{recipe.margin.costPerPortion.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</td>
                   <td className="px-4 py-3"><MarginBadge percent={recipe.margin.marginPercent} /></td>
                   <td className="px-4 py-3 font-mono text-[#737373] dark:text-mono-700">
                     {recipe.margin.coefficient.toFixed(2)}
@@ -3032,13 +3032,13 @@ export default function Recipes() {
                       <button onClick={() => openEdit(recipe)} className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded hover:bg-mono-950 dark:hover:bg-[#171717]" title={t("recipes.editTooltip")} aria-label="Modifier la recette">
                         <Pencil aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-700" />
                       </button>
-                      <button onClick={() => handleQuickDuplicate(recipe)} className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded hover:bg-blue-50 dark:hover:bg-blue-900/20" title="Dupliquer avec ingredients" aria-label="Dupliquer la recette">
+                      <button onClick={() => handleQuickDuplicate(recipe)} className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded hover:bg-blue-50 dark:hover:bg-blue-900/20" title="Dupliquer avec ingrédients" aria-label="Dupliquer la recette">
                         <Copy aria-hidden="true" className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                       </button>
                       <button onClick={() => printFicheTechnique(recipe, selectedRestaurant?.name || '')} className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded hover:bg-mono-950 dark:hover:bg-[#171717]" title="Imprimer fiche technique" aria-label="Imprimer fiche technique">
                         <Printer aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-700" />
                       </button>
-                      <button onClick={() => setOptimizingRecipe(recipe)} className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/30" title="Optimiser les couts" aria-label="Optimiser la recette">
+                      <button onClick={() => setOptimizingRecipe(recipe)} className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/30" title="Optimiser les coûts" aria-label="Optimiser la recette">
                         <Sparkles aria-hidden="true" className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       </button>
                       <button onClick={() => setDeleteTarget(recipe.id)} className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded hover:bg-red-100 dark:hover:bg-red-900/30" title={t("recipes.deleteTooltip")} aria-label="Supprimer la recette">
@@ -3060,17 +3060,17 @@ export default function Recipes() {
                   <FoodIllustration recipeName="steak" size="lg" />
                 </div>
                 <h3 className="text-lg font-bold text-mono-100 dark:text-white font-satoshi mb-1">
-                  Creez votre premiere fiche technique
+                  Creez votre première fiche technique
                 </h3>
                 <p className="text-sm text-[#737373] dark:text-mono-500 max-w-md mb-4">
-                  Composez vos recettes avec ingredients et prix de vente — RestauMargin calcule automatiquement vos marges, food cost et coefficient multiplicateur.
+                  Composez vos recettes avec ingrédients et prix de vente — RestauMargin calcule automatiquement vos marges, food cost et coefficient multiplicateur.
                 </p>
                 <div className="flex flex-wrap gap-3 justify-center">
                   <button
                     onClick={openNew}
                     className="inline-flex items-center gap-2 px-5 py-2.5 bg-mono-100 dark:bg-white text-white dark:text-mono-100 text-sm font-medium rounded-xl hover:bg-[#333333] dark:hover:bg-mono-900 transition-colors"
                   >
-                    <Plus aria-hidden="true" className="w-4 h-4" /> Creer une recette
+                    <Plus aria-hidden="true" className="w-4 h-4" /> Créer une recette
                   </button>
                   <button
                     onClick={() => setActiveTab('templates')}
@@ -3094,7 +3094,7 @@ export default function Recipes() {
                   checked={selectedRecipeIds.has(recipe.id)}
                   onChange={() => toggleSelectRecipe(recipe.id)}
                   className="w-4 h-4 rounded accent-mono-100 dark:accent-white cursor-pointer shrink-0"
-                  aria-label={`Selectionner ${recipe.name}`}
+                  aria-label={`Sélectionner ${recipe.name}`}
                 />
                 <FoodIllustration recipeName={recipe.name} category={recipe.category} size="sm" animated={false} />
                 <div className="min-w-0 flex-1">
@@ -3106,11 +3106,11 @@ export default function Recipes() {
               <div className="grid grid-cols-3 gap-2 mt-2 text-sm">
                 <div>
                   <div className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500">{t("recipes.colSellingPrice")}</div>
-                  <div className="font-mono text-mono-100 dark:text-white">{recipe.sellingPrice.toFixed(2)}{getCurrencySymbol()}</div>
+                  <div className="font-mono text-mono-100 dark:text-white">{recipe.sellingPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</div>
                 </div>
                 <div>
                   <div className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500">{t("recipes.colCost")}</div>
-                  <div className="font-mono text-mono-100 dark:text-white">{recipe.margin.costPerPortion.toFixed(2)}{getCurrencySymbol()}</div>
+                  <div className="font-mono text-mono-100 dark:text-white">{recipe.margin.costPerPortion.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</div>
                 </div>
                 <div className="min-w-0">
                   <div className="text-[10px] uppercase tracking-wider text-[#737373] dark:text-mono-500 truncate">{t("recipes.colCoefficient")}</div>
@@ -3127,13 +3127,13 @@ export default function Recipes() {
                 <button onClick={() => openEdit(recipe)} className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded hover:bg-mono-950 dark:hover:bg-[#171717]" title={t("recipes.editTooltip")} aria-label="Modifier la recette">
                   <Pencil aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-700" />
                 </button>
-                <button onClick={() => handleQuickDuplicate(recipe)} className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded hover:bg-blue-50 dark:hover:bg-blue-900/20" title="Dupliquer avec ingredients" aria-label="Dupliquer la recette">
+                <button onClick={() => handleQuickDuplicate(recipe)} className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded hover:bg-blue-50 dark:hover:bg-blue-900/20" title="Dupliquer avec ingrédients" aria-label="Dupliquer la recette">
                   <Copy aria-hidden="true" className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 </button>
                 <button onClick={() => printFicheTechnique(recipe, selectedRestaurant?.name || '')} className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded hover:bg-mono-950 dark:hover:bg-[#171717]" title="Imprimer fiche technique" aria-label="Imprimer fiche technique">
                   <Printer aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-700" />
                 </button>
-                <button onClick={() => setOptimizingRecipe(recipe)} className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/30" title="Optimiser les couts" aria-label="Optimiser la recette">
+                <button onClick={() => setOptimizingRecipe(recipe)} className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/30" title="Optimiser les coûts" aria-label="Optimiser la recette">
                   <Sparkles aria-hidden="true" className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 </button>
                 <button onClick={() => setDeleteTarget(recipe.id)} className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded hover:bg-red-100 dark:hover:bg-red-900/30" title={t("recipes.deleteTooltip")} aria-label="Supprimer la recette">
@@ -3154,17 +3154,17 @@ export default function Recipes() {
                 <FoodIllustration recipeName="pizza" size="lg" />
               </div>
               <h3 className="text-lg font-bold text-mono-100 dark:text-white font-satoshi mb-1">
-                Creez votre premiere fiche technique
+                Creez votre première fiche technique
               </h3>
               <p className="text-sm text-[#737373] dark:text-mono-500 max-w-md mb-4">
-                Composez vos recettes avec ingredients et prix de vente — RestauMargin calcule automatiquement vos marges, food cost et coefficient multiplicateur.
+                Composez vos recettes avec ingrédients et prix de vente — RestauMargin calcule automatiquement vos marges, food cost et coefficient multiplicateur.
               </p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <button
                   onClick={openNew}
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-mono-100 dark:bg-white text-white dark:text-mono-100 text-sm font-medium rounded-xl hover:bg-[#333333] dark:hover:bg-mono-900 transition-colors"
                 >
-                  <Plus aria-hidden="true" className="w-4 h-4" /> Creer une recette
+                  <Plus aria-hidden="true" className="w-4 h-4" /> Créer une recette
                 </button>
                 <button
                   onClick={() => setActiveTab('templates')}
@@ -3230,7 +3230,7 @@ export default function Recipes() {
                       </span>
                     </div>
                     <div className="flex items-center gap-2 mt-1.5">
-                      <span className="text-sm font-semibold text-mono-100 dark:text-white">{recipe.sellingPrice.toFixed(2)}{getCurrencySymbol()}</span>
+                      <span className="text-sm font-semibold text-mono-100 dark:text-white">{recipe.sellingPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
                       <span className="text-[#737373] dark:text-mono-500">/</span>
                       <MarginBadge percent={recipe.margin.marginPercent} />
                     </div>
@@ -3243,16 +3243,16 @@ export default function Recipes() {
                 <div className="grid grid-cols-3 gap-2 text-center mb-3">
                   <div className="bg-mono-1000 dark:bg-mono-50 rounded-lg py-2 px-1">
                     <div className="text-[11px] text-[#737373] dark:text-mono-500">{t("recipes.sale")}</div>
-                    <div className="text-sm font-bold text-mono-100 dark:text-white">{recipe.sellingPrice.toFixed(2)}{getCurrencySymbol()}</div>
+                    <div className="text-sm font-bold text-mono-100 dark:text-white">{recipe.sellingPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</div>
                   </div>
                   <div className="bg-mono-1000 dark:bg-mono-50 rounded-lg py-2 px-1">
                     <div className="text-[11px] text-[#737373] dark:text-mono-500">{t("recipes.cost")}</div>
-                    <div className="text-sm font-bold text-mono-100 dark:text-white">{recipe.margin.costPerPortion.toFixed(2)}{getCurrencySymbol()}</div>
+                    <div className="text-sm font-bold text-mono-100 dark:text-white">{recipe.margin.costPerPortion.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</div>
                   </div>
                   <div className="bg-mono-1000 dark:bg-mono-50 rounded-lg py-2 px-1">
                     <div className="text-[11px] text-[#737373] dark:text-mono-500">{t("recipes.margin")}</div>
                     <div className={`text-sm font-bold tabular-nums ${recipe.margin.marginPercent >= 70 ? 'text-emerald-600 dark:text-emerald-400' : recipe.margin.marginPercent >= 60 ? 'text-amber-600 dark:text-amber-400' : 'text-red-600 dark:text-red-400'}`}>
-                      {recipe.margin.marginPercent.toFixed(1)}%
+                      {recipe.margin.marginPercent.toFixed(1).replace('.', ',')}%
                     </div>
                   </div>
                 </div>
@@ -3317,13 +3317,13 @@ export default function Recipes() {
                   <button onClick={() => openEdit(recipe)} className="p-2.5 sm:p-2 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center roundedhover:bg-mono-950 dark:hover:bg-[#171717]" title={t("recipes.editTooltip")} aria-label="Modifier la recette">
                     <Pencil aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-700" />
                   </button>
-                  <button onClick={() => handleQuickDuplicate(recipe)} className="p-2.5 sm:p-2 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center roundedhover:bg-blue-50 dark:hover:bg-blue-900/20" title="Dupliquer avec ingredients" aria-label="Dupliquer la recette">
+                  <button onClick={() => handleQuickDuplicate(recipe)} className="p-2.5 sm:p-2 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center roundedhover:bg-blue-50 dark:hover:bg-blue-900/20" title="Dupliquer avec ingrédients" aria-label="Dupliquer la recette">
                     <Copy aria-hidden="true" className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   </button>
                   <button onClick={() => printFicheTechnique(recipe, selectedRestaurant?.name || '')} className="p-2.5 sm:p-2 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center roundedhover:bg-mono-950 dark:hover:bg-[#171717]" title="Imprimer fiche technique" aria-label="Imprimer fiche technique">
                     <Printer aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-700" />
                   </button>
-                  <button onClick={() => setOptimizingRecipe(recipe)} className="p-2.5 sm:p-2 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center roundedhover:bg-emerald-100 dark:hover:bg-emerald-900/30" title="Optimiser les couts" aria-label="Optimiser la recette">
+                  <button onClick={() => setOptimizingRecipe(recipe)} className="p-2.5 sm:p-2 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center roundedhover:bg-emerald-100 dark:hover:bg-emerald-900/30" title="Optimiser les coûts" aria-label="Optimiser la recette">
                     <Sparkles aria-hidden="true" className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   </button>
                   <button onClick={() => setDeleteTarget(recipe.id)} className="p-2.5 sm:p-2 shrink-0 min-w-[40px] min-h-[40px] lg:min-w-0 lg:min-h-0 inline-flex items-center justify-center roundedhover:bg-red-100 dark:hover:bg-red-900/30" title={t("recipes.deleteTooltip")} aria-label="Supprimer la recette">
@@ -3503,10 +3503,10 @@ export default function Recipes() {
                     {preview.foundCount > 0 && (
                       <div className="flex items-center gap-3 mt-2 text-xs">
                         <span className="text-[#737373] dark:text-mono-700">
-                          Cout estime : <strong className="font-mono">{preview.costPerPortion.toFixed(2)}{getCurrencySymbol()}</strong>
+                          Cout estime : <strong className="font-mono">{preview.costPerPortion.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</strong>
                         </span>
                         <span className={`font-medium ${preview.margin >= 70 ? 'text-green-600 dark:text-green-400' : preview.margin >= 60 ? 'text-amber-600 dark:text-amber-400' : 'text-red-600 dark:text-red-400'}`}>
-                          Marge : {preview.margin.toFixed(0)}%
+                          Marge : {preview.margin.toFixed(0).replace('.', ',')}%
                         </span>
                         {preview.foundCount < tpl.suggestedIngredients.length && (
                           <span className="text-amber-500">
@@ -3565,7 +3565,7 @@ export default function Recipes() {
                 </p>
                 <p className="text-xs text-green-600 dark:text-green-400">
                   {importResult.created} recette(s) creee(s) sur {importResult.total}
-                  {importResult.created < importResult.total && ' (les doublons ont ete ignores)'}
+                  {importResult.created < importResult.total && ' (les doublons ont été ignores)'}
                 </p>
               </div>
             </div>
@@ -3581,7 +3581,7 @@ export default function Recipes() {
         {/* Pack description */}
         <div className="mb-6">
           <p className="text-sm text-[#737373] dark:text-mono-700">
-            Importez un pack complet de recettes en un clic. Chaque pack cree automatiquement les ingredients et les recettes avec des quantites et prix realistes.
+            Importez un pack complet de recettes en un clic. Chaque pack créé automatiquement les ingrédients et les recettes avec des quantités et prix realistes.
           </p>
         </div>
 
@@ -3627,10 +3627,10 @@ export default function Recipes() {
                       <UtensilsCrossed aria-hidden="true" className="w-3 h-3" /> {pack.recipes.length} recettes
                     </span>
                     <span className="flex items-center gap-1">
-                      <Tag aria-hidden="true" className="w-3 h-3" /> {totalIngredients} ingredients
+                      <Tag aria-hidden="true" className="w-3 h-3" /> {totalIngredients} ingrédients
                     </span>
                     <span className={`flex items-center gap-1 font-medium ${avgMargin >= 70 ? 'text-green-600 dark:text-green-400' : avgMargin >= 60 ? 'text-amber-600 dark:text-amber-400' : 'text-red-600 dark:text-red-400'}`}>
-                      ~{avgMargin.toFixed(0)}% marge
+                      ~{avgMargin.toFixed(0).replace('.', ',')}% marge
                     </span>
                   </div>
                 </div>
@@ -3707,7 +3707,7 @@ export default function Recipes() {
                     ) : (
                       <Sparkles aria-hidden="true" className="w-3.5 h-3.5" />
                     )}
-                    Suggerer les ingredients
+                    Suggerer les ingrédients
                   </button>
                 )}
               </div>
@@ -3752,10 +3752,10 @@ export default function Recipes() {
                           {preview.foundCount > 0 && (
                             <>
                               <span className="text-[#737373] dark:text-mono-500">
-                                {t("recipes.estimatedCost")} : {preview.costPerPortion.toFixed(2)}{getCurrencySymbol()}
+                                {t("recipes.estimatedCost")} : {preview.costPerPortion.toFixed(2).replace('.', ',')}{getCurrencySymbol()}
                               </span>
                               <span className={`font-medium ${preview.margin >= 70 ? 'text-green-600' : preview.margin >= 60 ? 'text-amber-600' : 'text-red-600'}`}>
-                                {t("recipes.estimatedMargin")} : {preview.margin.toFixed(0)}%
+                                {t("recipes.estimatedMargin")} : {preview.margin.toFixed(0).replace('.', ',')}%
                               </span>
                             </>
                           )}
@@ -3788,7 +3788,7 @@ export default function Recipes() {
                     <div className="flex items-center gap-2">
                       <Sparkles aria-hidden="true" className="w-4 h-4 text-mono-100 dark:text-white" />
                       <span className="text-sm font-semibold text-mono-100 dark:text-white">
-                        Ingredients suggeres par l'IA
+                        Ingrédients suggeres par l'IA
                       </span>
                       <span className="text-xs text-[#737373] dark:text-mono-700 bg-mono-950 dark:bg-[#171717] px-2 py-0.5 rounded-full">
                         {aiSuggestionsChecked.filter(Boolean).length}/{aiSuggestions.length} selectionnes
@@ -3819,7 +3819,7 @@ export default function Recipes() {
                           </div>
                           {s.priceMin != null && s.priceMax != null ? (
                             <span className="text-xs text-[#737373] dark:text-mono-700">
-                              {'📊'} Marche : {s.priceMin.toFixed(2)}-{s.priceMax.toFixed(2)}{getCurrencySymbol()}/{s.unit}
+                              {'📊'} Marche : {s.priceMin.toFixed(2)}-{s.priceMax.toFixed(2).replace('.', ',')}{getCurrencySymbol()}/{s.unit}
                               {s.supplier && ` (${s.supplier})`}
                               {s.trend === 'baisse' && <span className="text-emerald-400 ml-1">{'↘'} {s.trendDetail}</span>}
                               {s.trend === 'hausse' && <span className="text-red-400 ml-1">{'↗'} {s.trendDetail}</span>}
@@ -3831,7 +3831,7 @@ export default function Recipes() {
                         </div>
                         {s.marketPrice != null && (
                           <span className="text-sm text-mono-100 dark:text-white font-semibold flex-shrink-0">
-                            {s.marketPrice.toFixed(2)}{getCurrencySymbol()}
+                            {s.marketPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}
                           </span>
                         )}
                       </label>
@@ -3961,21 +3961,21 @@ export default function Recipes() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
               <div className="flex justify-between text-[#737373] dark:text-mono-700">
                 <span>{t("recipes.materialCost")}</span>
-                <strong className="font-mono">{liveCost.toFixed(2)} {getCurrencySymbol()}</strong>
+                <strong className="font-mono">{liveCost.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</strong>
               </div>
               <div className="flex justify-between text-[#737373] dark:text-mono-700">
                 <span>{t("recipes.costPerPortion")}</span>
-                <strong className="font-mono">{liveCostPerPortion.toFixed(2)} {getCurrencySymbol()}</strong>
+                <strong className="font-mono">{liveCostPerPortion.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</strong>
               </div>
               {liveLaborPerPortion > 0 && (
                 <div className="flex justify-between text-[#737373] dark:text-mono-700">
                   <span>{t("recipes.laborPerPortion")}</span>
-                  <strong className="font-mono">{liveLaborPerPortion.toFixed(2)} {getCurrencySymbol()}</strong>
+                  <strong className="font-mono">{liveLaborPerPortion.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</strong>
                 </div>
               )}
               <div className="flex justify-between text-[#737373] dark:text-mono-700">
                 <span>{t("recipes.totalPerPortion")}</span>
-                <strong className="font-mono">{liveTotalPerPortion.toFixed(2)} {getCurrencySymbol()}</strong>
+                <strong className="font-mono">{liveTotalPerPortion.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</strong>
               </div>
             </div>
             {/* Suggested price based on coefficient */}
@@ -4034,7 +4034,7 @@ export default function Recipes() {
                   onClick={() => setForm(prev => ({ ...prev, sellingPrice: liveSuggestedPrice.toFixed(2) }))}
                   title="Appliquer comme prix de vente"
                 >
-                  {liveSuggestedPrice.toFixed(2)} {getCurrencySymbol()}
+                  {liveSuggestedPrice.toFixed(2).replace('.', ',')} {getCurrencySymbol()}
                 </button>
               </div>
             )}
@@ -4042,7 +4042,7 @@ export default function Recipes() {
               <div className="flex items-center justify-between mt-2 pt-2 border-t border-mono-900 dark:border-mono-200">
                 <span className="text-sm font-semibold text-[#737373] dark:text-mono-700">{t("recipes.estimatedMarginLabel")}</span>
                 <span className={`text-lg font-bold ${liveMargin >= 70 ? 'text-green-600' : liveMargin >= 60 ? 'text-amber-600' : 'text-red-600'}`}>
-                  {liveMargin.toFixed(1)}%
+                  {liveMargin.toFixed(1).replace('.', ',')}%
                 </span>
               </div>
             )}
@@ -4104,7 +4104,7 @@ export default function Recipes() {
                 <BatchWeighingPanel
                   ingredientItems={formIngredients.map((fi, idx) => {
                     const ing = fi.ingredientId ? ingredients.find(i => i.id === fi.ingredientId) : null;
-                    return { index: idx, name: ing?.name || fi.newName || `Ingredient ${idx + 1}`, unit: fi.unit || ing?.unit || fi.newUnit || 'kg', targetQty: parseFloat(fi.quantity) || undefined, done: weighedLines.has(idx) };
+                    return { index: idx, name: ing?.name || fi.newName || `Ingrédient ${idx + 1}`, unit: fi.unit || ing?.unit || fi.newUnit || 'kg', targetQty: parseFloat(fi.quantity) || undefined, done: weighedLines.has(idx) };
                   })}
                   onWeighComplete={handleBatchWeighComplete}
                   onClose={() => setShowBatchWeighing(false)}
@@ -4196,7 +4196,7 @@ export default function Recipes() {
                             </select>
                           </div>
                           <div>
-                            <label className="text-[10px] text-[#737373] dark:text-mono-500 uppercase">Categorie</label>
+                            <label className="text-[10px] text-[#737373] dark:text-mono-500 uppercase">Catégorie</label>
                             <select
                               aria-label="Catégorie du nouvel ingrédient"
                               className="input w-full text-sm"
@@ -4244,7 +4244,7 @@ export default function Recipes() {
                               ? 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 border border-green-200 dark:border-green-800'
                               : 'bg-mono-950 dark:bg-[#171717] text-[#737373] dark:text-mono-700 border border-mono-900 dark:border-mono-200 hover:bg-mono-900 dark:hover:bg-mono-300'
                           }`}
-                          title="Peser cet ingredient"
+                          title="Peser cet ingrédient"
                         >
                           <Scale aria-hidden="true" className="w-3 h-3" />
                           {weighedLines.has(idx) ? <Check aria-hidden="true" className="w-3 h-3" /> : 'Peser'}
@@ -4269,16 +4269,16 @@ export default function Recipes() {
                         <span className="text-xs text-[#737373] dark:text-mono-500 w-4">%</span>
                         <div className="w-full sm:w-auto sm:ml-auto flex items-center justify-between gap-2">
                           <span className="text-xs text-[#737373] dark:text-mono-500">
-                            {unitPrice > 0 && <>{unitPrice.toFixed(2)}{getCurrencySymbol()}/{unitLabel}</>}
+                            {unitPrice > 0 && <>{unitPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}/{unitLabel}</>}
                           </span>
-                          <span className={`text-sm font-mono w-20 text-right font-bold ${lineTotal > 0 ? 'text-mono-100 dark:text-white' : 'text-[#737373] dark:text-mono-500'}`}>{lineTotal.toFixed(2)} {getCurrencySymbol()}</span>
+                          <span className={`text-sm font-mono w-20 text-right font-bold ${lineTotal > 0 ? 'text-mono-100 dark:text-white' : 'text-[#737373] dark:text-mono-500'}`}>{lineTotal.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</span>
                         </div>
                       </div>
 
                       {/* Inline Weighing Panel */}
                       {weighingLineIdx === idx && (
                         <InlineWeighPanel
-                          ingredientName={ing?.name || fi.newName || `Ingredient ${idx + 1}`}
+                          ingredientName={ing?.name || fi.newName || `Ingrédient ${idx + 1}`}
                           ingredientUnit={unitLabel || 'kg'}
                           onWeighComplete={(qty) => handleWeighComplete(idx, qty)}
                           onClose={() => setWeighingLineIdx(null)}
@@ -4299,7 +4299,7 @@ export default function Recipes() {
                 {/* Running total of food cost */}
                 <div className="flex items-center justify-end gap-2 pt-2 border-t border-mono-900 dark:border-mono-200">
                   <span className="text-sm text-[#737373] dark:text-mono-500">{t("recipes.materialTotal")}</span>
-                  <span className="text-sm font-bold font-mono text-mono-100 dark:text-white">{liveCost.toFixed(2)} {getCurrencySymbol()}</span>
+                  <span className="text-sm font-bold font-mono text-mono-100 dark:text-white">{liveCost.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</span>
                 </div>
               </div>
             )}
@@ -4375,17 +4375,17 @@ export default function Recipes() {
                       <div className="flex items-center justify-between mb-1">
                         <span className="text-sm font-medium text-mono-100 dark:text-white truncate">{r.name}</span>
                         <span className={`text-xs font-bold ${r.currentMargin >= batchTargetMargin ? 'text-emerald-500' : 'text-red-500'}`}>
-                          {r.currentMargin.toFixed(1)}%
+                          {r.currentMargin.toFixed(1).replace('.', ',')}%
                         </span>
                       </div>
                       <div className="flex items-center gap-2 text-xs text-[#737373] dark:text-mono-700">
-                        <span>Cout: {r.cost.toFixed(2)}{getCurrencySymbol()}</span>
+                        <span>Cout: {r.cost.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
                         <span className="text-[#737373] dark:text-mono-500">|</span>
-                        <span>Actuel: {r.currentPrice.toFixed(2)}{getCurrencySymbol()}</span>
+                        <span>Actuel: {r.currentPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
                         {needsChange && (
                           <>
                             <span className="text-mono-100 dark:text-white font-bold">
-                              &rarr; {r.suggestedPrice.toFixed(2)}{getCurrencySymbol()}
+                              &rarr; {r.suggestedPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}
                             </span>
                             <span className={`font-mono text-[10px] ${priceDiff > 0 ? 'text-red-500' : 'text-emerald-500'}`}>
                               ({priceDiff > 0 ? '+' : ''}{priceDiff.toFixed(2)})

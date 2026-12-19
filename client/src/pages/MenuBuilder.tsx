@@ -394,7 +394,7 @@ export default function MenuBuilder() {
         updatedAt: new Date().toISOString(),
       };
       saveSavedMenu(menu);
-      showToast('Menu enregistre avec succes', 'success');
+      showToast('Menu enregistré avec succes', 'success');
       updateOnboardingStep('menuCreated', true);
     } catch {
       showToast('Erreur lors de l\'enregistrement', 'error');
@@ -473,7 +473,7 @@ export default function MenuBuilder() {
   // ── Export PDF placeholder ──
 
   const handleExportPDF = useCallback(() => {
-    showToast('Export PDF bientot disponible ! Utilisez Imprimer > PDF pour le moment.', 'info');
+    showToast('Export PDF bientôt disponible ! Utilisez Imprimer > PDF pour le moment.', 'info');
   }, [showToast]);
 
   // ── Allergen keywords for card badges ──
@@ -627,13 +627,13 @@ export default function MenuBuilder() {
                             <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1">
                               <span className="text-[11px] text-[#6B7280] dark:text-mono-700 flex items-center gap-1">
                                 <DollarSign className="w-3 h-3" />
-                                {(100 - recipe.margin.marginPercent).toFixed(1)}% coût
+                                {(100 - recipe.margin.marginPercent).toFixed(1).replace('.', ',')}% coût
                               </span>
                               <span className="text-[11px] text-[#9CA3AF] dark:text-mono-500">
                                 {formatCurrency(recipe.sellingPrice)}
                               </span>
                               <span className={`text-[11px] font-semibold ${marginColor(recipe.margin.marginPercent)}`}>
-                                {recipe.margin.marginPercent.toFixed(0)}%
+                                {recipe.margin.marginPercent.toFixed(0).replace('.', ',')}%
                               </span>
                             </div>
                           </div>
@@ -675,10 +675,10 @@ export default function MenuBuilder() {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#6B7280] dark:text-mono-700">
               <span>{stats.totalItems} plats</span>
               <span className="w-px h-3 bg-mono-950 dark:bg-[#171717]" />
-              <span>Food cost moy. {stats.avgFoodCostPercent.toFixed(1)}%</span>
+              <span>Food cost moy. {stats.avgFoodCostPercent.toFixed(1).replace('.', ',')}%</span>
               <span className="w-px h-3 bg-mono-950 dark:bg-[#171717]" />
               <span className={marginColor(stats.avgMarginPercent)}>
-                Marge moy. {stats.avgMarginPercent.toFixed(1)}%
+                Marge moy. {stats.avgMarginPercent.toFixed(1).replace('.', ',')}%
               </span>
             </div>
           </div>
@@ -722,7 +722,7 @@ export default function MenuBuilder() {
                               <div className="h-32 bg-gradient-to-br from-mono-950 to-mono-900 dark:from-[#171717] dark:to-mono-50 flex items-center justify-center relative">
                                 <FoodIllustration recipeName={recipe.name} category={recipe.category} size="lg" />
                                 <span className={`absolute top-2 right-2 text-[10px] px-2 py-0.5 rounded-full font-bold ${marginBg(recipe.margin.marginPercent)}`}>
-                                  {recipe.margin.marginPercent.toFixed(0)}% marge
+                                  {recipe.margin.marginPercent.toFixed(0).replace('.', ',')}% marge
                                 </span>
                               </div>
                               <div className="p-4">
@@ -868,10 +868,10 @@ export default function MenuBuilder() {
                                     {formatCurrency(recipe.sellingPrice)}
                                   </span>
                                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${marginBg(recipe.margin.marginPercent)}`}>
-                                    {recipe.margin.marginPercent.toFixed(0)}%
+                                    {recipe.margin.marginPercent.toFixed(0).replace('.', ',')}%
                                   </span>
                                   <span className="text-[10px] text-[#6B7280] dark:text-mono-700">
-                                    FC {(100 - recipe.margin.marginPercent).toFixed(0)}%
+                                    FC {(100 - recipe.margin.marginPercent).toFixed(0).replace('.', ',')}%
                                   </span>
                                 </div>
                               </div>
@@ -999,7 +999,7 @@ export default function MenuBuilder() {
                       <span className="text-xs text-[#9CA3AF] dark:text-mono-500 flex-1">{getSectionLabel(d.category)}</span>
                       <span className="text-xs text-mono-100 dark:text-white font-medium">{d.count}</span>
                       <span className={`text-[10px] px-1.5 py-0.5 rounded ${marginBg(100 - d.foodCost)}`}>
-                        FC {d.foodCost.toFixed(0)}%
+                        FC {d.foodCost.toFixed(0).replace('.', ',')}%
                       </span>
                     </div>
                   ))}
@@ -1139,7 +1139,7 @@ function DonutChart({
             <span className="text-[11px] text-[#9CA3AF] dark:text-mono-500 truncate flex-1">
               {getSectionLabel(s.category)}
             </span>
-            <span className="text-[11px] text-white font-medium">{s.pct.toFixed(0)}%</span>
+            <span className="text-[11px] text-white font-medium">{s.pct.toFixed(0).replace('.', ',')}%</span>
           </div>
         ))}
       </div>
@@ -1159,10 +1159,10 @@ function MenuBalanceIndicator({ balance }: { balance: 'empty' | 'poor' | 'fair' 
       width: 'w-0',
     },
     poor: {
-      label: 'A ameliorer',
+      label: 'A améliorer',
       color: 'text-red-400',
       icon: <AlertCircle className="w-4 h-4" />,
-      description: 'Diversifiez les categories',
+      description: 'Diversifiez les catégories',
       width: 'w-1/4',
     },
     fair: {
@@ -1176,7 +1176,7 @@ function MenuBalanceIndicator({ balance }: { balance: 'empty' | 'poor' | 'fair' 
       label: 'Bon',
       color: 'text-emerald-400',
       icon: <CheckCircle2 className="w-4 h-4" />,
-      description: 'Bon equilibre des categories',
+      description: 'Bon equilibre des catégories',
       width: 'w-3/4',
     },
     excellent: {

@@ -1017,12 +1017,12 @@ export default function InvoiceScanner() {
     );
     if (diff > 0) return (
       <span className="inline-flex items-center gap-1 text-xs font-medium text-red-600 dark:text-red-400">
-        <TrendingUp className="w-3 h-3" /> Hausse +{pct.toFixed(1)}%
+        <TrendingUp className="w-3 h-3" /> Hausse +{pct.toFixed(1).replace('.', ',')}%
       </span>
     );
     return (
       <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-        <TrendingDown className="w-3 h-3" /> Baisse {pct.toFixed(1)}%
+        <TrendingDown className="w-3 h-3" /> Baisse {pct.toFixed(1).replace('.', ',')}%
       </span>
     );
   };

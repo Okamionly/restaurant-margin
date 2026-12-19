@@ -461,7 +461,7 @@ export default function LogicielMargeGastronomique() {
                   <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-mono-1000'}>
                     <td className="py-3 px-4 text-mono-100">{s.service}</td>
                     <td className="py-3 px-4 text-right font-mono">{s.cout.toFixed(2)} EUR</td>
-                    <td className="py-3 px-4 text-right text-mono-500">{((s.cout / totalCost) * 100).toFixed(1)} %</td>
+                    <td className="py-3 px-4 text-right text-mono-500">{((s.cout / totalCost) * 100).toFixed(1).replace('.', ',')} %</td>
                   </tr>
                 ))}
                 <tr className="bg-amber-50 font-bold border-t-2 border-amber-300">

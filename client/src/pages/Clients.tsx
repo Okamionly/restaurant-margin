@@ -180,11 +180,11 @@ const TYPE_COLORS: Record<ClientType, { bg: string; text: string }> = {
 
 const EMAIL_TEMPLATES = [
   { id: 'confirmation', label: 'Confirmation de reservation', subject: 'Confirmation de votre reservation', body: 'Bonjour,\n\nNous avons le plaisir de confirmer votre reservation pour le [DATE].\n\nCordialement,' },
-  { id: 'rappel', label: 'Rappel evenement J-3', subject: 'Rappel : votre evenement dans 3 jours', body: 'Bonjour,\n\nNous vous rappelons que votre evenement est prevu dans 3 jours.\n\nCordialement,' },
+  { id: 'rappel', label: 'Rappel evenement J-3', subject: 'Rappel : votre evenement dans 3 jours', body: 'Bonjour,\n\nNous vous rappelons que votre evenement est prévu dans 3 jours.\n\nCordialement,' },
   { id: 'remerciement', label: 'Remerciement post-evenement', subject: 'Merci pour votre confiance !', body: 'Bonjour,\n\nNous tenions a vous remercier pour votre confiance lors de votre dernier evenement.\n\nCordialement,' },
   { id: 'relance', label: 'Relance devis en attente', subject: 'Votre devis en attente', body: 'Bonjour,\n\nNous revenons vers vous concernant le devis que nous vous avons transmis.\n\nCordialement,' },
   { id: 'promo', label: 'Offre speciale / promotion', subject: 'Offre speciale pour vous !', body: 'Bonjour,\n\nNous avons le plaisir de vous faire parvenir une offre exclusive.\n\nCordialement,' },
-  { id: 'anniversaire', label: 'Anniversaire client', subject: 'Joyeux anniversaire !', body: 'Cher [prenom],\n\nToute notre equipe vous souhaite un tres joyeux anniversaire !\n\nPour celebrer ce jour special, nous vous offrons -15% sur votre prochaine visite.\n\nCordialement,' },
+  { id: 'anniversaire', label: 'Anniversaire client', subject: 'Joyeux anniversaire !', body: 'Cher [prenom],\n\nToute notre équipe vous souhaite un très joyeux anniversaire !\n\nPour celebrer ce jour special, nous vous offrons -15% sur votre prochaine visite.\n\nCordialement,' },
 ];
 
 const CAMPAIGN_TEMPLATES: Record<SegmentId, { subject: string; body: string }> = {
@@ -273,8 +273,8 @@ const LOYALTY_REWARDS = [
 ];
 
 const AUTOMATED_CAMPAIGNS = [
-  { id: 'inactifs', segment: 'inactifs' as SegmentId, label: 'Clients inactifs', subject: 'Vous nous manquez ! -10% sur votre prochaine visite', body: 'Cher [prenom],\n\nCela fait un moment que nous ne vous avons pas vu ! Votre table preferee vous attend.\n\nPour celebrer votre retour, beneficiez de -10% sur votre prochaine visite avec le code RETOUR10.\n\nA tres bientot !\nVotre restaurant', icon: UserMinus, color: 'text-red-500' },
-  { id: 'anniversaire', segment: 'tous' as SegmentId, label: 'Anniversaires cette semaine', subject: 'Joyeux anniversaire ! Dessert offert', body: 'Cher [prenom],\n\nToute notre equipe vous souhaite un merveilleux anniversaire !\n\nPour celebrer, nous vous offrons un dessert de votre choix lors de votre prochaine visite.\n\nA bientot !\nVotre restaurant', icon: Cake, color: 'text-pink-500' },
+  { id: 'inactifs', segment: 'inactifs' as SegmentId, label: 'Clients inactifs', subject: 'Vous nous manquez ! -10% sur votre prochaine visite', body: 'Cher [prenom],\n\nCela fait un moment que nous ne vous avons pas vu ! Votre table preferee vous attend.\n\nPour celebrer votre retour, beneficiez de -10% sur votre prochaine visite avec le code RETOUR10.\n\nA très bientôt !\nVotre restaurant', icon: UserMinus, color: 'text-red-500' },
+  { id: 'anniversaire', segment: 'tous' as SegmentId, label: 'Anniversaires cette semaine', subject: 'Joyeux anniversaire ! Dessert offert', body: 'Cher [prenom],\n\nToute notre équipe vous souhaite un merveilleux anniversaire !\n\nPour celebrer, nous vous offrons un dessert de votre choix lors de votre prochaine visite.\n\nA bientôt !\nVotre restaurant', icon: Cake, color: 'text-pink-500' },
   { id: 'vip', segment: 'vip' as SegmentId, label: 'VIP', subject: 'Invitation exclusive : soiree degustation', body: 'Cher [prenom],\n\nEn tant que client VIP, nous avons le plaisir de vous convier a une soiree degustation exclusive.\n\nDate : ce vendredi a 20h\nMenu : 5 plats accords mets & vins\n\nPlaces limitees, reservez vite !\n\nCordialement,\nVotre restaurant', icon: Crown, color: 'text-amber-500' },
 ];
 
@@ -551,7 +551,7 @@ export default function Clients() {
     },
     {
       key: 'lastVisit',
-      label: 'Derniere visite',
+      label: 'Dernière visite',
       type: 'date-range',
     },
   ], []);
@@ -763,14 +763,14 @@ export default function Clients() {
     a.download = `client_${c.nom}_${c.prenom}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast(t('clients.dataExported') || 'Donnees exportees', 'success');
+    showToast(t('clients.dataExported') || 'Données exportees', 'success');
   }
 
   function handleRGPDForget(c: Client) {
     setClients(prev => prev.filter(cl => cl.id !== c.id));
     setShowDetail(false);
     if (sidebarClient && sidebarClient.id === c.id) closeSidebar();
-    showToast(`Donnees de ${c.prenom} ${c.nom} supprimees (RGPD)`, 'success');
+    showToast(`Données de ${c.prenom} ${c.nom} supprimees (RGPD)`, 'success');
   }
 
   function handleCSVImport() {
@@ -782,7 +782,7 @@ export default function Clients() {
       showToast('Aucun client a exporter', 'error');
       return;
     }
-    const headers = ['Prenom', 'Nom', 'Email', 'Telephone', 'Entreprise', 'Type', 'CA Total', 'Nb Commandes', 'Derniere Visite', 'Date Naissance', 'Date Creation', 'Tags', 'Notes'];
+    const headers = ['Prenom', 'Nom', 'Email', 'Telephone', 'Entreprise', 'Type', 'CA Total', 'Nb Commandes', 'Dernière Visite', 'Date Naissance', 'Date Creation', 'Tags', 'Notes'];
     const rows = filtered.map(c => [
       c.prenom,
       c.nom,
@@ -933,8 +933,8 @@ export default function Clients() {
     };
     setNpsData(prev => [entry, ...prev]);
     // Also auto-add loyalty points for giving feedback
-    addLoyaltyPoints(npsClient.id, 10, 'Feedback NPS enregistre');
-    showToast(`Score NPS ${npsScore}/10 enregistre pour ${npsClient.prenom}`, 'success');
+    addLoyaltyPoints(npsClient.id, 10, 'Feedback NPS enregistré');
+    showToast(`Score NPS ${npsScore}/10 enregistré pour ${npsClient.prenom}`, 'success');
     setShowNPS(false);
   }
 
@@ -1085,7 +1085,7 @@ export default function Clients() {
 
   const segmentDescriptions: Record<SegmentId, string> = {
     tous: 'Tous les clients',
-    vip: '>500 EUR depenses',
+    vip: '>500 EUR dépenses',
     reguliers: '3+ visites',
     nouveaux: '<30 jours',
     inactifs: '>60 jours sans visite',
@@ -2157,7 +2157,7 @@ export default function Clients() {
                       onClick={() => openLoyaltyPanel(sidebarClient)}
                       className="w-full px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/30 transition-colors flex items-center justify-center gap-1.5"
                     >
-                      <Gem className="w-3 h-3" /> Gerer les points
+                      <Gem className="w-3 h-3" /> Gérer les points
                     </button>
                   </div>
                 );
@@ -2223,7 +2223,7 @@ export default function Clients() {
               </button>
               <button onClick={() => openLoyaltyPanel(sidebarClient)}
                 className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/30 transition-colors">
-                <Gem className="w-4 h-4" /> Gerer les points
+                <Gem className="w-4 h-4" /> Gérer les points
               </button>
               <button onClick={() => openNPSModal(sidebarClient)}
                 className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900/30 transition-colors">
@@ -2341,7 +2341,7 @@ export default function Clients() {
                   </div>
                   <div className="space-y-3">
                     <div><label className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500">Email</label><p className="text-sm text-mono-100 dark:text-white">{selectedClient.email}</p></div>
-                    <div><label className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500">Telephone</label><p className="text-sm text-mono-100 dark:text-white">{selectedClient.telephone}</p></div>
+                    <div><label className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500">Téléphone</label><p className="text-sm text-mono-100 dark:text-white">{selectedClient.telephone}</p></div>
                     <div><label className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500">Date de naissance</label><p className="text-sm text-mono-100 dark:text-white">{selectedClient.dateNaissance ? fmtDate(selectedClient.dateNaissance) : '--'}</p></div>
                     <div><label className="text-xs font-medium text-[#9CA3AF] dark:text-mono-500">Client depuis</label><p className="text-sm text-mono-100 dark:text-white">{fmtDate(selectedClient.dateCreation)}</p></div>
                   </div>
@@ -2469,7 +2469,7 @@ export default function Clients() {
                 <div className="grid grid-cols-3 gap-4 mb-4">
                   <div className="bg-[#F9FAFB] dark:bg-black rounded-xl p-3 text-center">
                     <div className="text-lg font-bold text-mono-100 dark:text-white">{fmt(selectedClient.caTotal)}</div>
-                    <div className="text-xs text-[#9CA3AF] dark:text-mono-500">Total depense</div>
+                    <div className="text-xs text-[#9CA3AF] dark:text-mono-500">Total dépense</div>
                   </div>
                   <div className="bg-[#F9FAFB] dark:bg-black rounded-xl p-3 text-center">
                     <div className="text-lg font-bold text-mono-100 dark:text-white">
@@ -2484,7 +2484,7 @@ export default function Clients() {
                 </div>
 
                 {selectedClient.historique.length === 0 ? (
-                  <p className="text-sm text-[#9CA3AF] dark:text-mono-500 text-center py-8">Aucune interaction enregistree</p>
+                  <p className="text-sm text-[#9CA3AF] dark:text-mono-500 text-center py-8">Aucune interaction enregistrée</p>
                 ) : (
                   <div className="relative pl-6 border-l-2 border-mono-900 dark:border-mono-200 space-y-4">
                     {selectedClient.historique.map(h => (
@@ -2545,21 +2545,21 @@ export default function Clients() {
                 <div className="bg-[#F9FAFB] dark:bg-black rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <Shield className="w-5 h-5 text-[#374151] dark:text-mono-800" />
-                    <h4 className="text-sm font-semibold text-[#9CA3AF] dark:text-mono-500">Protection des donnees</h4>
+                    <h4 className="text-sm font-semibold text-[#9CA3AF] dark:text-mono-500">Protection des données</h4>
                   </div>
                   <div className="space-y-2 text-sm">
                     <p className="text-[#6B7280] dark:text-mono-700">
                       Date de consentement RGPD : <strong className="text-mono-100 dark:text-white">{fmtDate(selectedClient.consentementRGPD)}</strong>
                     </p>
                     <p className="text-[#6B7280] dark:text-mono-700">
-                      Donnees collectees : nom, coordonnees, preferences alimentaires, historique commercial
+                      Données collectees : nom, coordonnees, preferences alimentaires, historique commercial
                     </p>
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-3">
                   <button onClick={() => exportClientData(selectedClient)}
                     className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F9FAFB] dark:bg-mono-50/30 text-mono-100 dark:text-mono-700 hover:bg-mono-950 dark:hover:bg-mono-50/50 text-sm font-medium transition-colors">
-                    <Download className="w-4 h-4" /> Exporter donnees
+                    <Download className="w-4 h-4" /> Exporter données
                   </button>
                   <button onClick={() => handleRGPDForget(selectedClient)}
                     className="flex items-center gap-2 px-4 py-2 rounded-xl bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/50 text-sm font-medium transition-colors">
@@ -2603,7 +2603,7 @@ export default function Clients() {
                 className="w-full px-3 py-2 rounded-xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black text-sm text-mono-100 dark:text-white" />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#9CA3AF] dark:text-mono-500 mb-1">Telephone</label>
+              <label className="block text-xs font-medium text-[#9CA3AF] dark:text-mono-500 mb-1">Téléphone</label>
               <input type="tel" value={form.telephone} onChange={e => setForm({ ...form, telephone: e.target.value })}
                 className="w-full px-3 py-2 rounded-xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black text-sm text-mono-100 dark:text-white" />
             </div>
@@ -2641,7 +2641,7 @@ export default function Clients() {
                 }
               }}
                 className="w-full px-3 py-2 rounded-xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black text-sm text-mono-100 dark:text-white">
-                <option value="">-- Selectionner --</option>
+                <option value="">-- Sélectionner --</option>
                 <option value="Google">Google</option>
                 <option value="Instagram">Instagram</option>
                 <option value="Bouche-a-oreille">Bouche-a-oreille</option>
@@ -2689,7 +2689,7 @@ export default function Clients() {
                 className="w-full px-3 py-2 rounded-xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black text-sm text-mono-100 dark:text-white" />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#9CA3AF] dark:text-mono-500 mb-1">Derniere visite</label>
+              <label className="block text-xs font-medium text-[#9CA3AF] dark:text-mono-500 mb-1">Dernière visite</label>
               <input type="date" value={form.derniereVisite} onChange={e => setForm({ ...form, derniereVisite: e.target.value })}
                 className="w-full px-3 py-2 rounded-xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black text-sm text-mono-100 dark:text-white" />
             </div>
@@ -2946,7 +2946,7 @@ export default function Clients() {
                 <div className="flex gap-2">
                   <input type="number" value={addPointsAmount}
                     onChange={e => setAddPointsAmount(e.target.value)}
-                    placeholder="Montant depense (EUR)"
+                    placeholder="Montant dépense (EUR)"
                     className="flex-1 px-3 py-2 rounded-xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black text-sm text-mono-100 dark:text-white" />
                   <button onClick={() => {
                     const amount = Math.round(parseFloat(addPointsAmount) || 0);

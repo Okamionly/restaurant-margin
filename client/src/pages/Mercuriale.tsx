@@ -419,7 +419,7 @@ export default function Mercuriale() {
   function generateTalkingPoints(p: MercurialePrice, avgPrice: number, marketEstimate: number): string[] {
     const points: string[] = [];
     const diff = avgPrice - marketEstimate;
-    points.push(`L'écart de ${formatCurrency(diff)}/kg represente ${((diff / avgPrice) * 100).toFixed(0)}% au-dessus du marche`);
+    points.push(`L'écart de ${formatCurrency(diff)}/kg represente ${((diff / avgPrice) * 100).toFixed(0).replace('.', ',')}% au-dessus du marche`);
     if (p.trend === 'hausse') {
       points.push(`Ce produit est en hausse - demandez un prix fixe sur 3 mois`);
     }

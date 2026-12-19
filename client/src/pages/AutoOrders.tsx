@@ -326,7 +326,7 @@ function SmartReorderSection({ suggestions, onCreateOrder }: {
         </div>
         <div>
           <h2 className="text-base font-bold text-mono-100 dark:text-white">Suggestions de reapprovisionnement</h2>
-          <p className="text-xs text-[#6B7280] dark:text-mono-700">Analyse IA : stock, consommation, delai de livraison</p>
+          <p className="text-xs text-[#6B7280] dark:text-mono-700">Analyse IA : stock, consommation, délai de livraison</p>
         </div>
         <Sparkles className="w-4 h-4 text-amber-400 ml-1" />
       </div>
@@ -614,7 +614,7 @@ function BudgetTracker({ monthlySpend, budget }: { monthlySpend: number; budget:
       <div className="flex items-end justify-between mb-2">
         <div>
           <p className="text-2xl font-bold text-mono-100 dark:text-white">{fmtEuro(monthlySpend)}</p>
-          <p className="text-xs text-[#6B7280] dark:text-mono-700">sur {fmtEuro(budget)} prevu</p>
+          <p className="text-xs text-[#6B7280] dark:text-mono-700">sur {fmtEuro(budget)} prévu</p>
         </div>
         <p className={`text-sm font-semibold ${isOverBudget ? 'text-red-500' : 'text-emerald-500'}`}>
           {isOverBudget ? '+' : ''}{fmtEuro(remaining)}
@@ -729,7 +729,7 @@ function SpendingChart({ data }: { data: SpendingData | null }) {
   if (!data || Object.keys(data.spending).length === 0) {
     return (
       <div className="text-center py-8 text-[#6B7280] dark:text-mono-700 text-sm">
-        Aucune donnee de depenses disponible
+        Aucune donnee de dépenses disponible
       </div>
     );
   }
@@ -1166,7 +1166,7 @@ export default function AutoOrders() {
       date: new Date().toISOString(),
       expectedDelivery: null,
       receivedAt: null,
-      notes: `Recommande depuis commande du ${fmtDate(order.date)}`,
+      notes: `Recommandé depuis commande du ${fmtDate(order.date)}`,
       lines: order.lines.map((l) => ({ ...l, id: nextLineId++, receivedQuantity: null })),
     };
 
@@ -1231,7 +1231,7 @@ export default function AutoOrders() {
           const fromApi = apiOrderToLocal(updated);
           setOrders((prev) => prev.map((o) => (o.id === receiveOrder.id ? fromApi : o)));
         } else {
-          throw new Error('Erreur reception');
+          throw new Error('Erreur réception');
         }
       } else {
         setOrders((prev) =>
@@ -1267,8 +1267,8 @@ export default function AutoOrders() {
         ``,
         `Nous revenons vers vous concernant la commande envoyee le ${fmtDate(order.date)}.`,
         ``,
-        `A ce jour, nous n'avons pas encore recu la marchandise ou de confirmation de livraison.`,
-        `Pourriez-vous nous tenir informes de l'etat d'avancement de cette commande ?`,
+        `A ce jour, nous n'avons pas encore reçu la marchandise ou de confirmation de livraison.`,
+        `Pourriez-vous nous tenir informes de l'état d'avancement de cette commande ?`,
         ``,
         `--- Rappel de la commande ---`,
         ``,
@@ -1315,7 +1315,7 @@ export default function AutoOrders() {
       `Fournisseur : ${order.supplierName}`,
       `Date : ${fmtDate(order.date)}`,
       ``,
-      `--- Detail de la commande ---`,
+      `--- Détail de la commande ---`,
       ``,
     ];
     order.lines.forEach((line) => {
@@ -1793,7 +1793,7 @@ export default function AutoOrders() {
               label="Montant total ce mois"
               value={fmtEuro(monthTotal)}
               trend={monthTrend > 0 ? 'up' : monthTrend < 0 ? 'down' : 'neutral'}
-              trendLabel={`${monthTrend >= 0 ? '+' : ''}${monthTrend.toFixed(1)}% vs precedent`}
+              trendLabel={`${monthTrend >= 0 ? '+' : ''}${monthTrend.toFixed(1).replace('.', ',')}% vs précédent`}
               accent="border-mono-100/20 dark:border-white/20"
             />
             <KPICard
@@ -1818,7 +1818,7 @@ export default function AutoOrders() {
                 <div className="bg-white dark:bg-black/50 border border-mono-900 dark:border-mono-300 rounded-2xl p-8 text-center">
                   <CheckCircle2 className="w-10 h-10 mx-auto mb-3 text-emerald-400" />
                   <p className="font-semibold text-mono-100 dark:text-white">Stock optimal</p>
-                  <p className="text-sm text-[#6B7280] dark:text-mono-700 mt-1">Tous vos ingredients sont au-dessus du seuil minimum</p>
+                  <p className="text-sm text-[#6B7280] dark:text-mono-700 mt-1">Tous vos ingrédients sont au-dessus du seuil minimum</p>
                 </div>
               )}
             </div>
@@ -1982,7 +1982,7 @@ export default function AutoOrders() {
                       {lowStockItems.length} article{lowStockItems.length > 1 ? 's' : ''} en rupture de stock
                     </p>
                     <p className="text-xs text-[#6B7280] dark:text-mono-700 mt-0.5">
-                      Cliquez sur un article pour creer une commande rapide
+                      Cliquez sur un article pour créer une commande rapide
                     </p>
                   </div>
                 </div>
@@ -2279,7 +2279,7 @@ export default function AutoOrders() {
         <section className="bg-white dark:bg-black/50 border border-mono-900 dark:border-mono-300 rounded-2xl overflow-hidden">
           <div className="px-6 py-4 border-b border-mono-900 dark:border-mono-300 flex items-center gap-3">
             <BarChart3 className="w-5 h-5 text-[#6B7280] dark:text-mono-700" />
-            <h2 className="text-lg font-semibold text-mono-100 dark:text-white">Depenses par fournisseur</h2>
+            <h2 className="text-lg font-semibold text-mono-100 dark:text-white">Dépenses par fournisseur</h2>
             <span className="text-sm text-[#6B7280] dark:text-mono-700">12 derniers mois</span>
           </div>
           <div className="p-6">
@@ -2321,7 +2321,7 @@ export default function AutoOrders() {
 
           {/* Expected delivery date */}
           <div>
-            <label className="block text-sm font-medium text-[#6B7280] dark:text-mono-700 mb-1">Date de livraison prevue</label>
+            <label className="block text-sm font-medium text-[#6B7280] dark:text-mono-700 mb-1">Date de livraison prévue</label>
             <input
               type="date"
               value={formExpectedDelivery}
@@ -2337,14 +2337,14 @@ export default function AutoOrders() {
               {formLines.map((line) => (
                 <div key={line.id} className="flex flex-wrap items-end gap-2 p-3 bg-mono-1000 dark:bg-mono-50/60 rounded-lg border border-mono-900 dark:border-mono-300">
                   <div className="flex-1 min-w-[160px]">
-                    <label className="text-xs text-[#6B7280] dark:text-mono-700">Ingredient</label>
+                    <label className="text-xs text-[#6B7280] dark:text-mono-700">Ingrédient</label>
                     {ingredients.length > 0 ? (
                       <select
                         value={line.ingredientId ?? ''}
                         onChange={(e) => handleIngredientSelect(line.id, e.target.value)}
                         className="w-full px-2 py-1.5 border border-mono-900 dark:border-mono-300 rounded-md text-sm bg-mono-1000 dark:bg-mono-50 text-mono-100 dark:text-white focus:ring-2 focus:ring-mono-100 dark:focus:ring-white"
                       >
-                        <option value="">-- Selectionner --</option>
+                        <option value="">-- Sélectionner --</option>
                         {ingredients.map((i) => (
                           <option key={i.id} value={i.id}>{i.name}</option>
                         ))}
@@ -2543,7 +2543,7 @@ export default function AutoOrders() {
       <Modal
         isOpen={!!receiveOrder}
         onClose={() => setReceiveOrder(null)}
-        title="Reception de commande"
+        title="Réception de commande"
       >
         {receiveOrder && (
           <div className="space-y-4 max-h-[70vh] overflow-y-auto">
@@ -2556,7 +2556,7 @@ export default function AutoOrders() {
             </div>
 
             <p className="text-sm text-[#6B7280] dark:text-mono-700">
-              Cochez les articles recus et ajustez les quantites si necessaire. L'inventaire sera mis a jour automatiquement.
+              Cochez les articles recus et ajustez les quantités si necessaire. L'inventaire sera mis a jour automatiquement.
             </p>
 
             <div className="space-y-2">
@@ -2573,7 +2573,7 @@ export default function AutoOrders() {
                     <p className="text-xs text-[#6B7280] dark:text-mono-700">Commande : {line.orderedQty} {line.unit}</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <label className="text-xs text-[#6B7280] dark:text-mono-700">Recu :</label>
+                    <label className="text-xs text-[#6B7280] dark:text-mono-700">Reçu :</label>
                     <input
                       type="number"
                       min={0}
@@ -2607,7 +2607,7 @@ export default function AutoOrders() {
                 className="flex items-center gap-2 px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-medium transition shadow-sm disabled:opacity-50"
               >
                 {receivingId ? <Loader2 className="w-4 h-4 animate-spin" /> : <ClipboardCheck className="w-4 h-4" />}
-                Valider la reception
+                Valider la réception
               </button>
             </div>
           </div>
@@ -2623,7 +2623,7 @@ export default function AutoOrders() {
         <div className="space-y-4 max-h-[70vh] overflow-y-auto">
           <p className="text-sm text-[#9CA3AF] dark:text-mono-500">
             {autoGeneratedOrders.length} commande(s) generee(s) a partir des articles en rupture de stock.
-            Verifiez les quantites avant de confirmer.
+            Vérifiez les quantités avant de confirmer.
           </p>
           {autoGeneratedOrders.map((order) => (
             <div key={order.id} className="border border-mono-900 dark:border-mono-300 rounded-xl overflow-hidden">
@@ -2956,7 +2956,7 @@ function OrderRow({
             {/* Dates info + WhatsApp quick action */}
             <div className="mt-3 pt-3 border-t border-mono-900 dark:border-mono-300 flex flex-wrap items-center gap-4 text-xs text-[#6B7280] dark:text-mono-700">
               <span>Creee : {fmtDate(order.date)}</span>
-              {order.expectedDelivery && <span>Livraison prevue : {fmtDate(order.expectedDelivery)}</span>}
+              {order.expectedDelivery && <span>Livraison prévue : {fmtDate(order.expectedDelivery)}</span>}
               {order.receivedAt && <span>Recue : {fmtDate(order.receivedAt)}</span>}
               {onWhatsApp && (order.status === 'brouillon' || order.status === 'envoyé') && (
                 <button

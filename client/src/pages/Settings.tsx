@@ -682,7 +682,7 @@ export default function Settings() {
   function handleSaveSettings(section?: string) {
     saveSettingsToStorage(settings);
     showToast(
-      section ? `${section} sauvegarde avec succes` : 'Parametres sauvegardes avec succes',
+      section ? `${section} sauvegarde avec succes` : 'Paramètres sauvegardes avec succes',
       'success',
     );
   }
@@ -1045,7 +1045,7 @@ export default function Settings() {
               <div>
                 <label className="text-xs font-medium text-[#6B7280] dark:text-mono-700 mb-1.5 block flex items-center gap-1.5">
                   <Phone className="w-3.5 h-3.5" />
-                  Telephone
+                  Téléphone
                 </label>
                 <input
                   className="w-full px-3 py-2.5 text-sm bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-xl text-mono-100 dark:text-white focus:border-mono-100 dark:focus:border-white focus:ring-1 focus:ring-mono-100 dark:focus:ring-white outline-none transition-colors"
@@ -1172,7 +1172,7 @@ export default function Settings() {
         <div>
           <h3 className="text-base font-semibold text-mono-100 dark:text-white mb-4 flex items-center gap-2">
             <Calculator className="w-5 h-5 text-emerald-500" />
-            Parametres financiers
+            Paramètres financiers
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* FIX 2026-04-28 : champ "Objectif coefficient" SUPPRIMÉ — il était stocké
@@ -1193,7 +1193,7 @@ export default function Settings() {
               <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-1">Sur place : 10%</p>
             </div>
             <div>
-              <label className="text-xs font-medium text-[#6B7280] dark:text-mono-700 mb-1.5 block">Cout main d'oeuvre (€/h)</label>
+              <label className="text-xs font-medium text-[#6B7280] dark:text-mono-700 mb-1.5 block">Coût main d'oeuvre (€/h)</label>
               <input
                 type="number"
                 step="0.5"
@@ -1252,7 +1252,7 @@ export default function Settings() {
         <div>
           <h3 className="text-base font-semibold text-mono-100 dark:text-white mb-4 flex items-center gap-2">
             <Users className="w-5 h-5 text-teal-500" />
-            Membres de l'equipe
+            Membres de l'équipe
             <span className="text-xs bg-mono-950 dark:bg-[#171717] text-[#9CA3AF] px-2 py-0.5 rounded-full ml-2">
               {teamMembers.length}
             </span>
@@ -1261,7 +1261,7 @@ export default function Settings() {
           {teamMembers.length === 0 ? (
             <div className="text-center py-12 bg-mono-1000 dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
               <Users className="w-10 h-10 mx-auto text-[#D1D5DB] dark:text-mono-350 mb-3" />
-              <p className="text-sm text-[#9CA3AF] dark:text-mono-500">Aucun membre dans l'equipe</p>
+              <p className="text-sm text-[#9CA3AF] dark:text-mono-500">Aucun membre dans l'équipe</p>
               <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-1">Invitez vos collaborateurs par email</p>
             </div>
           ) : (
@@ -1327,7 +1327,7 @@ export default function Settings() {
               {
                 key: 'alertStockBas' as const,
                 label: 'Alertes stock bas',
-                desc: 'Prevenir quand un ingredient passe sous le seuil minimum',
+                desc: 'Prevenir quand un ingrédient passe sous le seuil minimum',
                 icon: <AlertTriangle className="w-4 h-4 text-orange-500" />,
               },
               {
@@ -1350,8 +1350,8 @@ export default function Settings() {
               },
               {
                 key: 'alertMessages' as const,
-                label: 'Messages equipe',
-                desc: "Notifications de messages de l'equipe",
+                label: 'Messages équipe',
+                desc: "Notifications de messages de l'équipe",
                 icon: <Mail className="w-4 h-4 text-violet-500" />,
               },
             ].map((item, idx) => (
@@ -1392,7 +1392,7 @@ export default function Settings() {
                 <AlertTriangle className="w-4 h-4 text-orange-500 mt-0.5" />
                 <div>
                   <p className="text-sm font-medium text-mono-100 dark:text-white">Email alertes stock bas</p>
-                  <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-0.5">Recevoir un email quand un ingredient passe sous le seuil</p>
+                  <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-0.5">Recevoir un email quand un ingrédient passe sous le seuil</p>
                 </div>
               </div>
               <ToggleSwitch
@@ -1407,7 +1407,7 @@ export default function Settings() {
                 <BarChart3 className="w-4 h-4 text-emerald-500 mt-0.5" />
                 <div>
                   <p className="text-sm font-medium text-mono-100 dark:text-white">Rapport hebdomadaire</p>
-                  <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-0.5">Recevoir un resume hebdomadaire par email chaque lundi</p>
+                  <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-0.5">Recevoir un résumé hebdomadaire par email chaque lundi</p>
                 </div>
               </div>
               <ToggleSwitch
@@ -1666,7 +1666,7 @@ export default function Settings() {
               className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border-2 border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors text-sm font-medium flex-1"
             >
               <Trash2 className="w-4 h-4" />
-              Supprimer toutes les donnees
+              Supprimer toutes les données
             </button>
           </div>
         </div>
@@ -1850,7 +1850,7 @@ export default function Settings() {
       {
         id: 'bluetooth',
         name: 'Balance Bluetooth',
-        description: 'Pesee automatique des ingredients via balance connectee',
+        description: 'Pesee automatique des ingrédients via balance connectee',
         icon: <Bluetooth className="w-6 h-6" />,
         color: 'text-cyan-500',
         bgColor: 'bg-cyan-100 dark:bg-cyan-900/30',
@@ -1958,7 +1958,7 @@ export default function Settings() {
         <div className="border-t border-mono-900 dark:border-mono-200 pt-6">
           <h3 className="text-base font-semibold text-mono-100 dark:text-white mb-4 flex items-center gap-2">
             <Download className="w-5 h-5 text-teal-500" />
-            Export de donnees
+            Export de données
           </h3>
           <div className="flex flex-col sm:flex-row gap-3">
             <button
@@ -1987,7 +1987,7 @@ export default function Settings() {
                 a.click();
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
-                showToast('Donnees exportees avec succes', 'success');
+                showToast('Données exportees avec succes', 'success');
               }}
               className="flex items-center justify-center gap-2 px-4 py-2.5 border border-mono-900 dark:border-mono-200 hover:bg-mono-1000 dark:hover:bg-[#171717] text-mono-100 dark:text-white text-sm font-medium rounded-xl transition-colors flex-1"
             >
@@ -2058,7 +2058,7 @@ export default function Settings() {
       <Modal
         isOpen={showDeleteDataModal}
         onClose={() => setShowDeleteDataModal(false)}
-        title="Supprimer toutes les donnees"
+        title="Supprimer toutes les données"
       >
         <div className="space-y-4">
           <div className="flex items-start gap-3 p-4 bg-red-50 dark:bg-red-900/20 rounded-xl">
@@ -2068,7 +2068,7 @@ export default function Settings() {
                 Cette action est irreversible
               </p>
               <p className="text-sm text-red-600 dark:text-red-400 mt-1">
-                Toutes vos recettes, ingredients, parametres et preferences seront definitivement supprimes.
+                Toutes vos recettes, ingrédients, paramètres et preferences seront definitivement supprimes.
               </p>
             </div>
           </div>
@@ -2117,7 +2117,7 @@ export default function Settings() {
                 Suppression definitive du compte
               </p>
               <p className="text-sm text-red-600 dark:text-red-400 mt-1">
-                Votre compte et toutes les donnees associees seront definitivement supprimes. Cette action ne
+                Votre compte et toutes les données associees seront definitivement supprimes. Cette action ne
                 peut pas etre annulee.
               </p>
             </div>

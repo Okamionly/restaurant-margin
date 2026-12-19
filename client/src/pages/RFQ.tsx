@@ -206,7 +206,7 @@ function CreateModal({ isOpen, onClose, onCreate }: {
         <div className="flex items-center justify-between px-6 py-4 border-b border-mono-900 dark:border-mono-200">
           <div>
             <h2 className="text-lg font-bold text-mono-100 dark:text-white">Nouvel appel d'offres</h2>
-            <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-0.5">Etape {step}/2</p>
+            <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-0.5">Étape {step}/2</p>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] text-[#9CA3AF] dark:text-mono-500 transition-colors">
             <X className="w-5 h-5" />
@@ -336,7 +336,7 @@ function CreateModal({ isOpen, onClose, onCreate }: {
               onClick={handleSubmit}
               className="px-6 py-2.5 bg-mono-100 dark:bg-white text-white dark:text-black rounded-xl text-sm font-bold hover:bg-[#333] dark:hover:bg-[#E5E5E5] transition-colors flex items-center gap-2"
             >
-              <Plus className="w-4 h-4" /> Creer
+              <Plus className="w-4 h-4" /> Créer
             </button>
           )}
         </div>
@@ -586,7 +586,7 @@ function RFQCard({ rfq, onDelete, onStatusChange, onAward }: {
                   <div className="divide-y divide-mono-900 dark:divide-mono-200">
                     {item.quotes.length === 0 ? (
                       <div className="px-4 py-4 text-center text-xs text-[#9CA3AF] dark:text-mono-500 italic">
-                        Aucun devis recu pour ce produit
+                        Aucun devis reçu pour ce produit
                       </div>
                     ) : (
                       item.quotes
@@ -817,7 +817,7 @@ export default function RFQPage() {
     };
     setRfqs(prev => [newRfq, ...prev]);
     setShowCreate(false);
-    showToast('Appel d\'offres cree avec succes !');
+    showToast('Appel d\'offres créé avec succes !');
   }
 
   function handleDelete(id: number) {
@@ -926,7 +926,7 @@ export default function RFQPage() {
             className="flex items-center gap-2 px-5 py-2.5 bg-mono-100 dark:bg-white text-white dark:text-black rounded-xl font-bold text-sm transition-all hover:bg-[#333] dark:hover:bg-[#E5E5E5] hover:shadow-md active:scale-[0.98] shrink-0"
           >
             <Plus className="w-4 h-4" />
-            Creer un appel d'offres
+            Créer un appel d'offres
           </button>
         </div>
 
@@ -947,7 +947,7 @@ export default function RFQPage() {
               <span className="text-[11px] text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wide font-bold">En cours</span>
             </div>
             <p className="text-3xl font-black text-mono-100 dark:text-white">{(stats.byStatus['envoyee'] || 0) + (stats.byStatus['reponses'] || 0)}</p>
-            <p className="text-[11px] text-[#9CA3AF] dark:text-mono-500 mt-0.5">en negociation</p>
+            <p className="text-[11px] text-[#9CA3AF] dark:text-mono-500 mt-0.5">en négociation</p>
           </div>
 
           <div className="bg-[#F9FAFB] dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl p-4">
@@ -1058,7 +1058,7 @@ export default function RFQPage() {
                   onClick={() => setShowCreate(true)}
                   className="mt-4 px-5 py-2.5 bg-mono-100 dark:bg-white text-white dark:text-black rounded-xl text-sm font-bold hover:bg-[#333] dark:hover:bg-[#E5E5E5] transition-colors"
                 >
-                  Creer un appel d'offres
+                  Créer un appel d'offres
                 </button>
               )}
             </div>

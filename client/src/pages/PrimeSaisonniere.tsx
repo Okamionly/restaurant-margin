@@ -152,7 +152,7 @@ export default function PrimeSaisonniere() {
               {[
                 { label: 'Prime par employé',    value: fmt(r.parEmploye),        sub: 'versée en fin de saison' },
                 { label: 'Enveloppe totale',      value: fmt(r.enveloppe),         sub: `pour ${r.nb} employé${r.nb > 1 ? 's' : ''}` },
-                { label: 'Taux effectif',         value: `${(r.tauxEff * 100).toFixed(1)} %`, sub: 'du salaire brut mensuel' },
+                { label: 'Taux effectif',         value: `${(r.tauxEff * 100).toFixed(1).replace('.', ',')} %`, sub: 'du salaire brut mensuel' },
               ].map(k => (
                 <div key={k.label} className="bg-white dark:bg-[#0A0A0A]/50 border border-[#E5E7EB] dark:border-[#1A1A1A] rounded-2xl p-4 text-center">
                   <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">{k.label}</p>
@@ -189,7 +189,7 @@ export default function PrimeSaisonniere() {
                             {isActive && <span className="ml-2 text-xs bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 px-1.5 py-0.5 rounded-full">Vous</span>}
                           </td>
                           <td className={`py-2 ${t.badgeClass}`}>{t.label}</td>
-                          <td className="py-2 text-right text-[#111111] dark:text-white">{(t.bonusMult * num(tauxMax)).toFixed(1)} %</td>
+                          <td className="py-2 text-right text-[#111111] dark:text-white">{(t.bonusMult * num(tauxMax)).toFixed(1).replace('.', ',')} %</td>
                           <td className="py-2 text-right text-teal-600 dark:text-teal-400">{fmt(primeCalc)}</td>
                         </tr>
                       );

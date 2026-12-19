@@ -156,13 +156,13 @@ function computeScore(data: GamificationData): { total: number; breakdown: { lab
   let foodCostPts = 0;
   if (data.avgFoodCost > 0 && data.avgFoodCost < 30) foodCostPts = 200;
   else if (data.avgFoodCost >= 30 && data.avgFoodCost <= 35) foodCostPts = 100;
-  breakdown.push({ label: 'Food Cost', points: foodCostPts, max: 200, detail: data.avgFoodCost > 0 ? `${data.avgFoodCost.toFixed(1)}%` : 'N/A' });
+  breakdown.push({ label: 'Food Cost', points: foodCostPts, max: 200, detail: data.avgFoodCost > 0 ? `${data.avgFoodCost.toFixed(1).replace('.', ',')}%` : 'N/A' });
 
   // Margin average (>70% = +200)
   let marginPts = 0;
   if (data.avgMargin > 70) marginPts = 200;
   else if (data.avgMargin > 50) marginPts = Math.round((data.avgMargin - 50) / 20 * 200);
-  breakdown.push({ label: 'Marge moyenne', points: marginPts, max: 200, detail: data.avgMargin > 0 ? `${data.avgMargin.toFixed(1)}%` : 'N/A' });
+  breakdown.push({ label: 'Marge moyenne', points: marginPts, max: 200, detail: data.avgMargin > 0 ? `${data.avgMargin.toFixed(1).replace('.', ',')}%` : 'N/A' });
 
   // Stock management (no alerts = +150)
   let stockPts = data.stockAlerts === 0 ? 150 : Math.max(0, 150 - data.stockAlerts * 30);

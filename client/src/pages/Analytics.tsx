@@ -380,7 +380,7 @@ export default function Analytics() {
         icon: 'zap',
         title: `Suggestion: ajuster le prix de ${worst.name}`,
         description: priceDelta > 0
-          ? `Augmenter le prix de ${formatCurrency(priceDelta)} porterait la marge de ${worst.marginPercent.toFixed(0)}% a environ 65%. Impact estime: +${formatCurrency(priceDelta * 30)}/mois.`
+          ? `Augmenter le prix de ${formatCurrency(priceDelta)} porterait la marge de ${worst.marginPercent.toFixed(0).replace('.', ',')}% a environ 65%. Impact estime: +${formatCurrency(priceDelta * 30)}/mois.`
           : `Revoir la composition pour réduire le food cost de ${formatCurrency(Math.abs(priceDelta))} par portion.`,
         color: '#111111',
       });
@@ -392,7 +392,7 @@ export default function Analytics() {
         insights.push({
           icon: 'zap',
           title: 'Marges saines !',
-          description: `Votre marge moyenne de ${report.summary.avgMarginPercent.toFixed(1)}% depasse l'objectif de 65%. Continuez a surveiller les variations de prix fournisseurs.`,
+          description: `Votre marge moyenne de ${report.summary.avgMarginPercent.toFixed(1).replace('.', ',')}% depasse l'objectif de 65%. Continuez a surveiller les variations de prix fournisseurs.`,
           color: '#111111',
         });
       }
@@ -446,7 +446,7 @@ export default function Analytics() {
     if (unique.length > 0) {
       const best = unique.reduce((a, b) => a.marginPercent > b.marginPercent ? a : b);
       insights.push({
-        text: `Votre meilleure recette: ${best.name} (${best.marginPercent.toFixed(0)}% marge)`,
+        text: `Votre meilleure recette: ${best.name} (${best.marginPercent.toFixed(0).replace('.', ',')}% marge)`,
         type: 'success',
       });
     }
@@ -456,7 +456,7 @@ export default function Analytics() {
       const worst = unique.reduce((a, b) => a.marginPercent < b.marginPercent ? a : b);
       if (worst.marginPercent < 40) {
         insights.push({
-          text: `Attention: ${worst.name} a une marge de seulement ${worst.marginPercent.toFixed(0)}%`,
+          text: `Attention: ${worst.name} a une marge de seulement ${worst.marginPercent.toFixed(0).replace('.', ',')}%`,
           type: 'warning',
         });
       }
@@ -468,19 +468,19 @@ export default function Analytics() {
       : 0;
     const foodCostOk = avgFoodCostPercent < 30;
     insights.push({
-      text: `Food cost moyen: ${avgFoodCostPercent.toFixed(0)}% (objectif <30% ${foodCostOk ? '\u2705' : '\u274C'})`,
+      text: `Food cost moyen: ${avgFoodCostPercent.toFixed(0).replace('.', ',')}% (objectif <30% ${foodCostOk ? '\u2705' : '\u274C'})`,
       type: foodCostOk ? 'info' : 'warning',
     });
 
     // Margin health
     if (report.summary.avgMarginPercent >= 65) {
       insights.push({
-        text: `Marge moyenne saine a ${report.summary.avgMarginPercent.toFixed(1)}% — au-dessus de l'objectif de 65%`,
+        text: `Marge moyenne saine a ${report.summary.avgMarginPercent.toFixed(1).replace('.', ',')}% — au-dessus de l'objectif de 65%`,
         type: 'success',
       });
     } else if (report.summary.avgMarginPercent > 0) {
       insights.push({
-        text: `Marge moyenne a ${report.summary.avgMarginPercent.toFixed(1)}% — en dessous de l'objectif de 65%`,
+        text: `Marge moyenne a ${report.summary.avgMarginPercent.toFixed(1).replace('.', ',')}% — en dessous de l'objectif de 65%`,
         type: 'warning',
       });
     }
@@ -527,21 +527,21 @@ export default function Analytics() {
       '── KPI PRINCIPAUX ──',
       `  Chiffre d'affaires potentiel: ${formatCurrency(s.totalRevenuePotential)}`,
       `  Coût matieres total:          ${formatCurrency(s.totalCostPotential)}`,
-      `  Marge brute:                   ${localMargeBrute.toFixed(1)}%`,
+      `  Marge brute:                   ${localMargeBrute.toFixed(1).replace('.', ',')}%`,
       `  Food cost moyen:               ${formatCurrency(s.avgFoodCost)}/portion`,
-      `  Food cost %:                   ${avgFoodCostPct.toFixed(1)}%`,
+      `  Food cost %:                   ${avgFoodCostPct.toFixed(1).replace('.', ',')}%`,
       `  Nombre de recettes:            ${s.totalRecipes}`,
       `  Nombre d'ingredients:          ${s.totalIngredients}`,
       `  Score de performance:          ${report.performanceScore}/100`,
       '',
       '── TOP 5 RECETTES LES PLUS RENTABLES ──',
       ...(report.topProfitable || []).map((r, i) =>
-        `  ${i + 1}. ${r.name} — ${r.marginPercent.toFixed(1)}% marge (${formatCurrency(r.marginAmount)} profit)`
+        `  ${i + 1}. ${r.name} — ${r.marginPercent.toFixed(1).replace('.', ',')}% marge (${formatCurrency(r.marginAmount)} profit)`
       ),
       '',
       '── TOP 5 MARGES LES PLUS FAIBLES ──',
       ...(report.bottomMargin || []).map((r, i) =>
-        `  ${i + 1}. ${r.name} — ${r.marginPercent.toFixed(1)}% marge (${formatCurrency(r.sellingPrice)} prix de vente)`
+        `  ${i + 1}. ${r.name} — ${r.marginPercent.toFixed(1).replace('.', ',')}% marge (${formatCurrency(r.sellingPrice)} prix de vente)`
       ),
       '',
       '── INSIGHTS ──',
@@ -564,10 +564,10 @@ export default function Analytics() {
     }
 
     if (best) {
-      lines.push(`Meilleure recette: ${best.name} (${best.marginPercent.toFixed(0)}% marge)`);
+      lines.push(`Meilleure recette: ${best.name} (${best.marginPercent.toFixed(0).replace('.', ',')}% marge)`);
     }
     if (worst) {
-      lines.push(`Pire recette:     ${worst.name} (${worst.marginPercent.toFixed(0)}% marge)`);
+      lines.push(`Pire recette:     ${worst.name} (${worst.marginPercent.toFixed(0).replace('.', ',')}% marge)`);
     }
     lines.push('');
     lines.push('═══════════════════════════════════════════════');
@@ -865,7 +865,7 @@ export default function Analytics() {
               return (
                 <div key={i} className="flex-1 flex flex-col items-center gap-1">
                   <span className="text-xs font-bold" style={{ color: barColor }}>
-                    {bar.value.toFixed(1)}%
+                    {bar.value.toFixed(1).replace('.', ',')}%
                   </span>
                   <div
                     className="w-full rounded-t-lg transition-all duration-700"
@@ -1099,7 +1099,7 @@ export default function Analytics() {
                   <p className="text-xs text-[#6B7280] dark:text-mono-700">{r.category} — {formatCurrency(r.sellingPrice)}</p>
                 </div>
                 <div className="text-right flex-shrink-0">
-                  <p className="text-sm font-bold text-mono-100 dark:text-white">{r.marginPercent.toFixed(1)}%</p>
+                  <p className="text-sm font-bold text-mono-100 dark:text-white">{r.marginPercent.toFixed(1).replace('.', ',')}%</p>
                   <p className="text-xs text-[#6B7280] dark:text-mono-700">{formatCurrency(r.marginAmount)}</p>
                 </div>
               </div>
@@ -1128,7 +1128,7 @@ export default function Analytics() {
                 </div>
                 <div className="text-right flex-shrink-0">
                   <p className={`text-sm font-bold ${r.marginPercent < 30 ? 'text-[#6B7280] dark:text-mono-500' : 'text-mono-100 dark:text-white'}`}>
-                    {r.marginPercent.toFixed(1)}%
+                    {r.marginPercent.toFixed(1).replace('.', ',')}%
                   </p>
                   <p className="text-xs text-[#6B7280] dark:text-mono-700">{formatCurrency(r.marginAmount)}</p>
                 </div>
@@ -1436,7 +1436,7 @@ function KPICard({ icon, label, value, unit, trend, trendLabel, invertTrend, hig
         {trend < 0 && <ArrowDownRight className="w-3 h-3 flex-shrink-0" />}
         {trend === 0 && <Minus className="w-3 h-3 flex-shrink-0" />}
         <span className="text-[10px] font-medium">
-          {trend > 0 ? '+' : ''}{trend.toFixed(1)}%
+          {trend > 0 ? '+' : ''}{trend.toFixed(1).replace('.', ',')}%
         </span>
         <span className="text-[10px] text-[#9CA3AF] dark:text-mono-400 truncate ml-0.5">{trendLabel}</span>
       </div>
@@ -1471,7 +1471,7 @@ function MarginBucket({ label, count, total, colorClass, textClass, bgClass, bor
       <span className={`text-2xl font-bold ${textClass}`}>{count}</span>
       <span className="text-[10px] font-medium text-[#6B7280] dark:text-mono-700 mt-0.5">recettes</span>
       <span className={`text-xs font-semibold mt-1 ${textClass}`}>{label}</span>
-      <span className="text-[10px] text-[#9CA3AF] dark:text-mono-400">{percent.toFixed(0)}% du total</span>
+      <span className="text-[10px] text-[#9CA3AF] dark:text-mono-400">{percent.toFixed(0).replace('.', ',')}% du total</span>
     </div>
   );
 }

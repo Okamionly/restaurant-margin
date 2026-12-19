@@ -156,7 +156,7 @@ async function handleAverageCost(): Promise<string> {
   const avgCost =
     withMargin.reduce((sum, r) => sum + (r.margin?.foodCost ?? 0), 0) / withMargin.length;
 
-  return `Sur ${withMargin.length} recette${withMargin.length !== 1 ? 's' : ''} :\n- Coût matiere moyen : ${formatCurrency(avgCost)}\n- Marge moyenne : ${avg.toFixed(1)}%`;
+  return `Sur ${withMargin.length} recette${withMargin.length !== 1 ? 's' : ''} :\n- Coût matiere moyen : ${formatCurrency(avgCost)}\n- Marge moyenne : ${avg.toFixed(1).replace('.', ',')}%`;
 }
 
 const UNKNOWN_RESPONSE =
@@ -171,10 +171,10 @@ async function getRestaurantContext(): Promise<string> {
       .filter((r: Recipe) => r.margin)
       .sort((a: Recipe, b: Recipe) => (b.margin?.marginPercent ?? 0) - (a.margin?.marginPercent ?? 0))
       .slice(0, 15)
-      .map((r: Recipe) => `- ${r.name} (${r.category}): prix ${formatCurrency(r.sellingPrice)}, coût ${r.margin?.foodCost != null ? formatCurrency(r.margin.foodCost) : '?'}, marge ${r.margin?.marginPercent?.toFixed(1)}%`)
+      .map((r: Recipe) => `- ${r.name} (${r.category}): prix ${formatCurrency(r.sellingPrice)}, coût ${r.margin?.foodCost != null ? formatCurrency(r.margin.foodCost) : '?'}, marge ${r.margin?.marginPercent?.toFixed(1).replace('.', ',')}%`)
       .join('\n');
     const avgMargin = recipes.filter((r: Recipe) => r.margin).reduce((s: number, r: Recipe) => s + (r.margin?.marginPercent ?? 0), 0) / (recipes.filter((r: Recipe) => r.margin).length || 1);
-    return `Restaurant: ${recipes.length} recettes, marge moyenne ${avgMargin.toFixed(1)}%.\nTop recettes:\n${topRecipes}`;
+    return `Restaurant: ${recipes.length} recettes, marge moyenne ${avgMargin.toFixed(1).replace('.', ',')}%.\nTop recettes:\n${topRecipes}`;
   } catch {
     return 'Données non disponibles.';
   }

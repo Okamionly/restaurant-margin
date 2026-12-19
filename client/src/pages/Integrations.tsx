@@ -149,7 +149,7 @@ const INTEGRATIONS: Integration[] = [
     setupSteps: [
       'Créez un compte WhatsApp Business API',
       'Configurez un numéro de téléphone dédié',
-      'Obtenez le token d\'acces permanent',
+      'Obtenez le token d\'accès permanent',
       'Ajoutez le token dans RestauMargin',
     ],
   },
@@ -413,7 +413,7 @@ export default function Integrations() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: 'Intégrations actives', value: `${connectedCount}/${integrations.length}`, icon: Wifi, color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
-          { label: 'Disponibilité moyenne', value: `${avgUptime.toFixed(2)}%`, icon: Activity, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-900/20' },
+          { label: 'Disponibilité moyenne', value: `${avgUptime.toFixed(2).replace('.', ',')}%`, icon: Activity, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-900/20' },
           { label: 'Requêtes aujourd\'hui', value: integrations.reduce((s, i) => s + (i.requestsToday || 0), 0).toLocaleString(), icon: TrendingUp, color: 'text-violet-600 dark:text-violet-400', bg: 'bg-violet-50 dark:bg-violet-900/20' },
           { label: 'Webhooks actifs', value: `${webhooks.filter(w => w.active).length}/${webhooks.length}`, icon: Webhook, color: 'text-purple-600 dark:text-purple-400', bg: 'bg-purple-50 dark:bg-purple-900/20' },
         ].map((stat, idx) => (

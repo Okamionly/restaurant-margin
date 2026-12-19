@@ -954,7 +954,7 @@ export default function OnboardingWizard({ onComplete }: { onComplete: () => voi
                   <div className="flex items-center justify-between text-sm mt-1">
                     <span className="text-[#6B7280] dark:text-mono-700">Marge estimee</span>
                     <span className={`font-bold ${marginData.margin >= 70 ? 'text-[#10B981]' : marginData.margin >= 60 ? 'text-[#F59E0B]' : 'text-[#EF4444]'}`}>
-                      {marginData.margin.toFixed(1)}%
+                      {marginData.margin.toFixed(1).replace('.', ',')}%
                     </span>
                   </div>
                 </div>
@@ -983,7 +983,7 @@ export default function OnboardingWizard({ onComplete }: { onComplete: () => voi
                 </div>
                 <div className="p-4 sm:p-5 rounded-2xl border-2 border-mono-100 dark:border-white bg-mono-100 dark:bg-white">
                   <div className="text-2xl sm:text-3xl font-bold text-white dark:text-mono-100 font-satoshi animate-counter">
-                    {marginData.margin.toFixed(1)}%
+                    {marginData.margin.toFixed(1).replace('.', ',')}%
                   </div>
                   <div className="text-[10px] sm:text-xs text-[#D1D5DB] dark:text-[#6B7280] mt-1">Marge Brute</div>
                 </div>

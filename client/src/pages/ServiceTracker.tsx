@@ -798,7 +798,7 @@ export default function ServiceTracker() {
       `Couverts: ${svc.totalCouverts}`,
       `CA: ${formatCurrency(svc.totalCA)}`,
       `Coût matieres: ${formatCurrency(svc.totalCout)}`,
-      `Marge brute: ${formatCurrency(svc.margeBrute)} (${svc.margePercent.toFixed(1)}%)`,
+      `Marge brute: ${formatCurrency(svc.margeBrute)} (${svc.margePercent.toFixed(1).replace('.', ',')}%)`,
       ``,
       `--- TOP PLATS ---`,
       ...svc.topPlats.map((p, i) => `  ${i + 1}. ${p.name} -- ${p.qty}x (${formatCurrency(p.ca)})`),
@@ -972,7 +972,7 @@ export default function ServiceTracker() {
                             </div>
                             <div className="bg-white dark:bg-black border border-mono-900 dark:border-mono-200 rounded-xl p-3 text-center">
                               <div className={`text-lg font-bold ${todayMarge >= 70 ? 'text-emerald-500' : 'text-amber-500'}`}>
-                                {todayMarge.toFixed(1)}%
+                                {todayMarge.toFixed(1).replace('.', ',')}%
                               </div>
                               <div className="text-[10px] text-mono-500 dark:text-mono-700">Marge</div>
                             </div>
@@ -1102,7 +1102,7 @@ export default function ServiceTracker() {
                       >
                         {plBarPercent.marge > 20 && (
                           <span className="text-[10px] font-bold text-white drop-shadow">
-                            Marge {plBarPercent.marge.toFixed(0)}%
+                            Marge {plBarPercent.marge.toFixed(0).replace('.', ',')}%
                           </span>
                         )}
                       </div>
@@ -1112,7 +1112,7 @@ export default function ServiceTracker() {
                       >
                         {plBarPercent.cout > 20 && (
                           <span className="text-[10px] font-bold text-white drop-shadow">
-                            Cout {plBarPercent.cout.toFixed(0)}%
+                            Cout {plBarPercent.cout.toFixed(0).replace('.', ',')}%
                           </span>
                         )}
                       </div>
@@ -1354,7 +1354,7 @@ export default function ServiceTracker() {
                     { label: 'CA Total', value: formatCurrency(summaryData.totalCA), icon: DollarSign, accent: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
                     { label: 'Coût matieres', value: formatCurrency(summaryData.totalCout), icon: ShoppingBag, accent: 'text-red-500', bg: 'bg-red-50 dark:bg-red-900/20' },
                     { label: 'Marge brute', value: formatCurrency(summaryData.margeBrute), icon: BarChart3, accent: 'text-teal-500', bg: 'bg-teal-50 dark:bg-teal-900/20' },
-                    { label: 'Marge %', value: `${summaryData.margePercent.toFixed(1)}%`, icon: Target, accent: summaryData.margePercent >= 70 ? 'text-emerald-500' : 'text-amber-500', bg: summaryData.margePercent >= 70 ? 'bg-emerald-50 dark:bg-emerald-900/20' : 'bg-amber-50 dark:bg-amber-900/20' },
+                    { label: 'Marge %', value: `${summaryData.margePercent.toFixed(1).replace('.', ',')}%`, icon: Target, accent: summaryData.margePercent >= 70 ? 'text-emerald-500' : 'text-amber-500', bg: summaryData.margePercent >= 70 ? 'bg-emerald-50 dark:bg-emerald-900/20' : 'bg-amber-50 dark:bg-amber-900/20' },
                   ].map(s => (
                     <div key={s.label} className={`${s.bg} rounded-xl p-4 text-center`}>
                       <s.icon className={`w-5 h-5 mx-auto mb-1.5 ${s.accent}`} />
@@ -1399,7 +1399,7 @@ export default function ServiceTracker() {
                     <div className="grid grid-cols-3 gap-3 text-center">
                       <div>
                         <div className={`text-xl font-black ${lastWeekComparison.caDiff >= 0 ? 'text-emerald-500' : 'text-red-500'}`}>
-                          {lastWeekComparison.caDiff >= 0 ? '+' : ''}{lastWeekComparison.caDiffPercent.toFixed(1)}%
+                          {lastWeekComparison.caDiff >= 0 ? '+' : ''}{lastWeekComparison.caDiffPercent.toFixed(1).replace('.', ',')}%
                         </div>
                         <div className="text-[11px] text-mono-500 dark:text-mono-700 font-medium">CA</div>
                       </div>
@@ -1553,7 +1553,7 @@ export default function ServiceTracker() {
                     </div>
                     <div className="bg-mono-975 dark:bg-mono-50 rounded-lg p-2 text-center">
                       <div className={`text-sm font-bold ${dayStats.avgMarge >= 70 ? 'text-emerald-500' : 'text-amber-500'}`}>
-                        {dayStats.avgMarge.toFixed(1)}%
+                        {dayStats.avgMarge.toFixed(1).replace('.', ',')}%
                       </div>
                       <div className="text-[9px] text-mono-500 dark:text-mono-700">Marge moy.</div>
                     </div>
@@ -1588,7 +1588,7 @@ export default function ServiceTracker() {
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-mono-500 dark:text-mono-700">Marge moy.</span>
                     <span className={`text-sm font-bold ${monthlySummary.avgMarge >= 70 ? 'text-emerald-500' : 'text-amber-500'}`}>
-                      {monthlySummary.avgMarge.toFixed(1)}%
+                      {monthlySummary.avgMarge.toFixed(1).replace('.', ',')}%
                     </span>
                   </div>
                   <div className="pt-2 border-t border-mono-900 dark:border-mono-200 flex items-center justify-between">
@@ -1644,7 +1644,7 @@ export default function ServiceTracker() {
                           { label: 'CA', value: formatCurrency(svc.totalCA), cls: 'text-emerald-500' },
                           { label: 'Cout', value: formatCurrency(svc.totalCout), cls: 'text-red-400' },
                           { label: 'Marge', value: formatCurrency(svc.margeBrute), cls: 'text-teal-500' },
-                          { label: 'Marge %', value: `${svc.margePercent.toFixed(1)}%`, cls: svc.margePercent >= 70 ? 'text-emerald-500' : 'text-amber-500' },
+                          { label: 'Marge %', value: `${svc.margePercent.toFixed(1).replace('.', ',')}%`, cls: svc.margePercent >= 70 ? 'text-emerald-500' : 'text-amber-500' },
                         ].map(item => (
                           <div key={item.label} className="bg-mono-975 dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-lg p-2.5 text-center">
                             <div className={`text-lg font-bold ${item.cls}`}>{item.value}</div>
@@ -1700,7 +1700,7 @@ export default function ServiceTracker() {
                         <div className="text-right">
                           <div className="text-sm font-bold text-emerald-500">{formatCurrency(svc.totalCA)}</div>
                           <div className={`text-[11px] font-semibold ${svc.margePercent >= 70 ? 'text-emerald-500' : 'text-amber-500'}`}>
-                            {svc.margePercent.toFixed(1)}% marge
+                            {svc.margePercent.toFixed(1).replace('.', ',')}% marge
                           </div>
                         </div>
                         <ArrowRight className="w-4 h-4 text-mono-400 group-hover:text-teal-500 transition-colors ml-2 flex-shrink-0" />

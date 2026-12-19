@@ -217,32 +217,32 @@ function generateSuggestions(entries: WasteEntry[], ingredients: Ingredient[]): 
     const top = topIngredients[0];
     const saving10 = top[1].cost * 0.1;
     tips.push(
-      `L'IA suggere : Reduisez les portions de ${top[1].name} de 10% pour economiser ${formatCurrency(saving10)}/mois`
+      `L'IA suggère : Reduisez les portions de ${top[1].name} de 10% pour economiser ${formatCurrency(saving10)}/mois`
     );
   }
   if (topIngredients.length > 1) {
     tips.push(
-      `L'IA suggere : Commandez ${topIngredients[1][1].name} plus frequemment en plus petites quantites pour reduire les pertes`
+      `L'IA suggère : Commandez ${topIngredients[1][1].name} plus frequemment en plus petites quantités pour réduire les pertes`
     );
   }
   if (topReason && topReason[0] === 'expired') {
     tips.push(
-      'L\'IA suggere : Appliquez le FIFO (First In, First Out) pour reduire les pertes par peremption. Verifiez les DLC chaque matin.'
+      'L\'IA suggère : Appliquez le FIFO (First In, First Out) pour réduire les pertes par peremption. Vérifiez les DLC chaque matin.'
     );
   }
   if (topReason && topReason[0] === 'overproduction') {
     tips.push(
-      'L\'IA suggere : Analysez vos donnees de frequentation pour ajuster les quantites preparees. Utilisez les previsions du planning.'
+      'L\'IA suggère : Analysez vos données de frequentation pour ajuster les quantités preparees. Utilisez les prévisions du planning.'
     );
   }
   if (topReason && topReason[0] === 'damaged') {
     tips.push(
-      'L\'IA suggere : Renforcez la formation des equipes sur les fiches techniques. Utilisez la station balance pour un dosage precis.'
+      'L\'IA suggère : Renforcez la formation des equipes sur les fiches techniques. Utilisez la station balance pour un dosage precis.'
     );
   }
   if (totalCost > 500) {
     tips.push(
-      `L'IA suggere : Votre gaspillage mensuel depasse 500 ${getCurrencySymbol()}. Mettez en place un "plat du jour" avec les surplus pour valoriser les excedents.`
+      `L'IA suggère : Votre gaspillage mensuel depasse 500 ${getCurrencySymbol()}. Mettez en place un "plat du jour" avec les surplus pour valoriser les excedents.`
     );
   }
 
@@ -257,7 +257,7 @@ function generateSuggestions(entries: WasteEntry[], ingredients: Ingredient[]): 
   const topCat = Object.entries(ingByCategory).sort((a, b) => b[1] - a[1])[0];
   if (topCat) {
     tips.push(
-      `L'IA suggere : La categorie "${topCat[0]}" represente votre plus grosse source de gaspillage (${formatCurrency(topCat[1])}). Negociez des conditionnements plus petits.`
+      `L'IA suggère : La catégorie "${topCat[0]}" represente votre plus grosse source de gaspillage (${formatCurrency(topCat[1])}). Negociez des conditionnements plus petits.`
     );
   }
 
@@ -274,7 +274,7 @@ function generateSuggestions(entries: WasteEntry[], ingredients: Ingredient[]): 
     const avgDayCost = Object.values(byDayOfWeek).reduce((a, b) => a + b, 0) / Object.keys(byDayOfWeek).length;
     if (sortedDays[0][1] > avgDayCost * 1.3) {
       tips.push(
-        `L'IA suggere : Le gaspillage augmente le ${sortedDays[0][0]} (${formatCurrency(sortedDays[0][1])} vs ${formatCurrency(avgDayCost)} en moyenne). Ajustez les commandes et les preparations ce jour-la.`
+        `L'IA suggère : Le gaspillage augmente le ${sortedDays[0][0]} (${formatCurrency(sortedDays[0][1])} vs ${formatCurrency(avgDayCost)} en moyenne). Ajustez les commandes et les preparations ce jour-la.`
       );
     }
   }
@@ -290,11 +290,11 @@ function generateSuggestions(entries: WasteEntry[], ingredients: Ingredient[]): 
   if (topRootCause) {
     const label = ROOT_CAUSE_LABELS[topRootCause[0] as RootCause] || topRootCause[0];
     tips.push(
-      `L'IA suggere : La cause racine la plus frequente est "${label}" (${topRootCause[1]} occurrences). Concentrez vos efforts de reduction sur ce point.`
+      `L'IA suggère : La cause racine la plus frequente est "${label}" (${topRootCause[1]} occurrences). Concentrez vos efforts de réduction sur ce point.`
     );
   }
 
-  tips.push('L\'IA suggere : Utilisez une app anti-gaspi (Too Good To Go) pour vendre les invendus en fin de service.');
+  tips.push('L\'IA suggère : Utilisez une app anti-gaspi (Too Good To Go) pour vendre les invendus en fin de service.');
 
   return tips;
 }
@@ -494,7 +494,7 @@ export default function WasteTracker() {
       const data: AiWasteAnalysis = await res.json();
       setAiAnalysis(data);
       setShowAiPanel(true);
-      showToast('Analyse IA terminee', 'success');
+      showToast('Analyse IA terminée', 'success');
     } catch (err: unknown) {
       showToast(err instanceof Error ? err.message : 'Erreur analyse IA', 'error');
     } finally {
@@ -508,7 +508,7 @@ export default function WasteTracker() {
     loadSummary();
     fetchIngredients()
       .then(setIngredients)
-      .catch(() => showToast('Impossible de charger les ingredients', 'error'));
+      .catch(() => showToast('Impossible de charger les ingrédients', 'error'));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedRestaurant, restaurantLoading]);
 
@@ -822,14 +822,14 @@ export default function WasteTracker() {
     // Generate relevant suggestions
     const reportSuggestions: string[] = [];
     if (trend > 0) {
-      reportSuggestions.push(`Le gaspillage a augmente de ${trend.toFixed(1)}% — revisez les quantites commandees.`);
+      reportSuggestions.push(`Le gaspillage a augmente de ${trend.toFixed(1).replace('.', ',')}% — revisez les quantités commandees.`);
     } else if (trend < 0) {
-      reportSuggestions.push(`Le gaspillage a diminue de ${Math.abs(trend).toFixed(1)}% — continuez vos efforts !`);
+      reportSuggestions.push(`Le gaspillage a diminue de ${Math.abs(trend).toFixed(1).replace('.', ',')}% — continuez vos efforts !`);
     }
     if (top3.length > 0) {
-      reportSuggestions.push(`Priorite de la semaine : reduire les pertes de ${top3[0].name} (${formatEuro(top3[0].cost)}).`);
+      reportSuggestions.push(`Priorité de la semaine : réduire les pertes de ${top3[0].name} (${formatEuro(top3[0].cost)}).`);
     }
-    reportSuggestions.push('Verifiez les DLC de tous les produits frais chaque lundi matin.');
+    reportSuggestions.push('Vérifiez les DLC de tous les produits frais chaque lundi matin.');
 
     return {
       weekStart: lastMonday.toISOString().split('T')[0],
@@ -874,9 +874,9 @@ export default function WasteTracker() {
 
   async function handleAddWaste() {
     const ing = ingredients.find(i => i.id === parseInt(form.ingredientId));
-    if (!ing) { showToast('Selectionnez un ingredient', 'error'); return; }
+    if (!ing) { showToast('Sélectionnez un ingrédient', 'error'); return; }
     const qty = parseFloat(form.quantity);
-    if (!qty || qty <= 0) { showToast('Quantite invalide', 'error'); return; }
+    if (!qty || qty <= 0) { showToast('Quantité invalide', 'error'); return; }
 
     setSubmitting(true);
     try {
@@ -953,12 +953,12 @@ export default function WasteTracker() {
       });
       if (!res.ok) {
         // If endpoint doesn't exist yet, show a success preview anyway
-        showToast('Rapport hebdomadaire genere. L\'envoi par email sera bientot disponible.', 'success');
+        showToast('Rapport hebdomadaire genere. L\'envoi par email sera bientôt disponible.', 'success');
       } else {
         showToast('Rapport hebdomadaire envoye par email !', 'success');
       }
     } catch {
-      showToast('Rapport genere localement. Envoi email bientot disponible.', 'success');
+      showToast('Rapport généré localement. Envoi email bientôt disponible.', 'success');
     } finally {
       setWeeklyReportSending(false);
     }
@@ -967,7 +967,7 @@ export default function WasteTracker() {
   // ── Export dechets CSV ──────────────────────────────────────────────
   function exportWasteCSV() {
     if (entries.length === 0) { showToast('Aucune perte a exporter', 'error'); return; }
-    const header = ['Date', 'Ingredient', 'Quantite', 'Unite', 'Cout unitaire', 'Cout total', 'Raison', 'Cause racine', 'Notes'];
+    const header = ['Date', 'Ingredient', 'Quantite', 'Unite', 'Coût unitaire', 'Coût total', 'Raison', 'Cause racine', 'Notes'];
     const rows = entries.map(e => {
       const totalCost = (e.quantity * e.costPerUnit).toFixed(2);
       const reasonLabels: Record<WasteReason, string> = { expired: 'Perime', spoiled: 'Avarie', overproduction: 'Surproduction', damaged: 'Endommage', other: 'Autre' };
@@ -1064,7 +1064,7 @@ export default function WasteTracker() {
           <div className="flex items-center gap-2 mb-2">
             <Flame className="w-5 h-5 text-red-500" />
             <span className="text-sm font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase tracking-wider">
-              Cout total gaspillage -- ce mois
+              Coût total gaspillage -- ce mois
             </span>
           </div>
           <div className="flex items-end gap-4 flex-wrap">
@@ -1085,7 +1085,7 @@ export default function WasteTracker() {
                 ) : (
                   <ArrowDownRight className="w-4 h-4" />
                 )}
-                {monthTrend > 0 ? '+' : ''}{monthTrend.toFixed(1)}% vs mois dernier
+                {monthTrend > 0 ? '+' : ''}{monthTrend.toFixed(1).replace('.', ',')}% vs mois dernier
               </div>
             )}
           </div>
@@ -1115,7 +1115,7 @@ export default function WasteTracker() {
             <div className="mt-3 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#F9FAFB] dark:bg-[#171717] border border-mono-900 dark:border-mono-200 w-fit">
               <Target className="w-4 h-4 text-[#9CA3AF]" />
               <span className="text-sm text-[#9CA3AF] dark:text-mono-500">
-                Objectif : -15% vs mois dernier (recommande)
+                Objectif : -15% vs mois dernier (recommandé)
               </span>
               <button
                 onClick={() => { setGoalInput('15'); setShowGoalModal(true); }}
@@ -1144,7 +1144,7 @@ export default function WasteTracker() {
                 costChange > 0 ? 'text-red-500' : 'text-green-500'
               }`}>
                 {costChange > 0 ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-                {Math.abs(costChange).toFixed(1)}%
+                {Math.abs(costChange).toFixed(1).replace('.', ',')}%
               </span>
             )}
             <span className="text-xs text-[#9CA3AF] dark:text-mono-500">{periodLabels[period]}</span>
@@ -1184,7 +1184,7 @@ export default function WasteTracker() {
             </div>
           </div>
           <div className="text-2xl font-bold text-mono-100 dark:text-white">
-            {wasteRevenueRatio ? `${wasteRevenueRatio.ratio.toFixed(1)}%` : '--'}
+            {wasteRevenueRatio ? `${wasteRevenueRatio.ratio.toFixed(1).replace('.', ',')}%` : '--'}
           </div>
           {wasteRevenueRatio && (
             <div className="flex items-center gap-1.5 mt-1">
@@ -1256,7 +1256,7 @@ export default function WasteTracker() {
                 </div>
                 <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-1">
                   {benchmark.label === 'Excellent' && 'Gestion optimale des stocks et productions'}
-                  {benchmark.label === 'Acceptable' && 'Marge d\'amelioration identifiable'}
+                  {benchmark.label === 'Acceptable' && 'Marge d\'amélioration identifiable'}
                   {benchmark.label === 'Problematique' && 'Action immediate requise sur les processus'}
                 </p>
               </div>
@@ -1268,7 +1268,7 @@ export default function WasteTracker() {
             <div className="flex items-center gap-3">
               <span className="text-sm text-[#9CA3AF] dark:text-mono-500">Votre ratio actuel :</span>
               <span className="text-lg font-black" style={{ color: wasteRevenueRatio.color }}>
-                {wasteRevenueRatio.ratio.toFixed(1)}%
+                {wasteRevenueRatio.ratio.toFixed(1).replace('.', ',')}%
               </span>
               <div className="flex-1 h-2 bg-mono-950 dark:bg-[#171717] rounded-full overflow-hidden relative">
                 {/* Green zone */}
@@ -1311,7 +1311,7 @@ export default function WasteTracker() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {/* Ingredient autocomplete */}
               <div className="relative" ref={suggestionsRef}>
-                <label className="block text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 mb-1 uppercase">Ingredient</label>
+                <label className="block text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 mb-1 uppercase">Ingrédient</label>
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF] dark:text-mono-500" />
                   <input
@@ -1345,7 +1345,7 @@ export default function WasteTracker() {
 
               {/* Quantity */}
               <div>
-                <label className="block text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 mb-1 uppercase">Quantite</label>
+                <label className="block text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 mb-1 uppercase">Quantité</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="number"
@@ -1385,7 +1385,7 @@ export default function WasteTracker() {
                   type="text"
                   value={form.notes}
                   onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
-                  placeholder="Details supplementaires..."
+                  placeholder="Détails supplementaires..."
                   className="w-full px-3 py-2 border border-[#D1D5DB] dark:border-mono-200 rounded-lg bg-white dark:bg-mono-50 text-[#1F2937] dark:text-white text-sm focus:ring-2 focus:ring-mono-100 dark:focus:ring-white"
                 />
               </div>
@@ -1403,7 +1403,7 @@ export default function WasteTracker() {
                   onChange={e => setForm(f => ({ ...f, rootCause: e.target.value as RootCause }))}
                   className="w-full px-3 py-2 border border-[#D1D5DB] dark:border-mono-200 rounded-lg bg-white dark:bg-mono-50 text-[#1F2937] dark:text-white text-sm focus:ring-2 focus:ring-mono-100 dark:focus:ring-white"
                 >
-                  <option value="">-- Selectionnez --</option>
+                  <option value="">-- Sélectionnez --</option>
                   {(Object.entries(ROOT_CAUSE_LABELS) as [RootCause, string][]).map(([key, label]) => (
                     <option key={key} value={key}>{label}</option>
                   ))}
@@ -1453,7 +1453,7 @@ export default function WasteTracker() {
                 const ing = ingredients.find(i => i.id === parseInt(form.ingredientId));
                 return ing ? (
                   <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/40 rounded-lg px-4 py-2 text-sm">
-                    <span className="text-[#6B7280] dark:text-mono-700">Cout estime : </span>
+                    <span className="text-[#6B7280] dark:text-mono-700">Coût estimé : </span>
                     <span className="font-bold text-red-600 dark:text-red-400">
                       {formatEuro((parseFloat(form.quantity || '0') / getUnitDivisor(ing.unit)) * ing.pricePerUnit)}
                     </span>
@@ -1540,7 +1540,7 @@ export default function WasteTracker() {
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-[#9CA3AF] dark:text-mono-500">Aucune perte enregistree ce jour</p>
+              <p className="text-sm text-[#9CA3AF] dark:text-mono-500">Aucune perte enregistrée ce jour</p>
             )}
           </div>
         )}
@@ -1554,7 +1554,7 @@ export default function WasteTracker() {
         <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-5">
           <div className="flex items-center gap-2 mb-4">
             <Package className="w-5 h-5 text-mono-100 dark:text-white" />
-            <h2 className="font-semibold text-[#1F2937] dark:text-white">Gaspillage par categorie</h2>
+            <h2 className="font-semibold text-[#1F2937] dark:text-white">Gaspillage par catégorie</h2>
           </div>
           {categoryData.length > 0 ? (
             <CSSBarChart
@@ -1596,7 +1596,7 @@ export default function WasteTracker() {
                       </span>
                       <div className="flex items-center gap-3">
                         <span className="text-xs text-[#9CA3AF] dark:text-mono-500">
-                          {item.pctOfTotal.toFixed(1)}% du total
+                          {item.pctOfTotal.toFixed(1).replace('.', ',')}% du total
                         </span>
                         <span className="font-bold text-red-600 dark:text-red-400">{formatEuro(item.cost)}</span>
                       </div>
@@ -1701,7 +1701,7 @@ export default function WasteTracker() {
           <div className="text-center py-8">
             <ShieldCheck className="w-10 h-10 text-[#D1D5DB] dark:text-mono-350 mx-auto mb-3" />
             <p className="text-sm text-[#9CA3AF] dark:text-mono-500">
-              Aucune cause racine enregistree. Selectionnez une cause racine lors de chaque declaration pour activer l'analyse.
+              Aucune cause racine enregistree. Sélectionnez une cause racine lors de chaque declaration pour activer l'analyse.
             </p>
           </div>
         )}
@@ -1714,7 +1714,7 @@ export default function WasteTracker() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
             <Target className="w-5 h-5 text-green-500" />
-            <h2 className="font-semibold text-[#1F2937] dark:text-white">Objectif de reduction mensuel</h2>
+            <h2 className="font-semibold text-[#1F2937] dark:text-white">Objectif de réduction mensuel</h2>
           </div>
           <button
             onClick={() => setShowGoalModal(true)}
@@ -1747,7 +1747,7 @@ export default function WasteTracker() {
                 style={{ width: `${goalProgress.pct}%` }}
               />
               <div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-[#374151] dark:text-white">
-                {goalProgress.pct.toFixed(0)}% de l'objectif atteint
+                {goalProgress.pct.toFixed(0).replace('.', ',')}% de l'objectif atteint
               </div>
             </div>
             <div className="flex items-center justify-between text-xs text-[#9CA3AF] dark:text-mono-500">
@@ -1764,7 +1764,7 @@ export default function WasteTracker() {
                 <div>
                   <p className="font-bold text-green-700 dark:text-green-300">Objectif atteint !</p>
                   <p className="text-sm text-green-600 dark:text-green-400">
-                    Vous avez reduit votre gaspillage de {((1 - thisMonthCost / reductionGoal.baselineCost) * 100).toFixed(1)}% ce mois.
+                    Vous avez reduit votre gaspillage de {((1 - thisMonthCost / reductionGoal.baselineCost) * 100).toFixed(1).replace('.', ',')}% ce mois.
                     Continuez ainsi !
                   </p>
                 </div>
@@ -1776,7 +1776,7 @@ export default function WasteTracker() {
           <div className="text-center py-6">
             <Target className="w-10 h-10 text-[#D1D5DB] dark:text-mono-350 mx-auto mb-3" />
             <p className="text-sm text-[#9CA3AF] dark:text-mono-500">
-              Aucun objectif defini. Definissez un objectif de reduction pour suivre vos progres.
+              Aucun objectif defini. Definissez un objectif de réduction pour suivre vos progres.
             </p>
           </div>
         )}
@@ -1835,7 +1835,7 @@ export default function WasteTracker() {
                   outerRadius={100}
                   paddingAngle={3}
                   dataKey="value"
-                  label={({ percent }: { percent?: number }) => `${((percent ?? 0) * 100).toFixed(0)}%`}
+                  label={({ percent }: { percent?: number }) => `${((percent ?? 0) * 100).toFixed(0).replace('.', ',')}%`}
                 >
                   {pieData.map((entry, i) => (
                     <Cell key={i} fill={entry.color} />
@@ -1952,7 +1952,7 @@ export default function WasteTracker() {
             <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-5">
               <div className="flex items-center gap-2 mb-4">
                 <Zap className="w-5 h-5 text-mono-100 dark:text-white" />
-                <h3 className="font-semibold text-[#1F2937] dark:text-white">Top 5 ingredients gaspilles</h3>
+                <h3 className="font-semibold text-[#1F2937] dark:text-white">Top 5 ingrédients gaspilles</h3>
               </div>
               <div className="space-y-3">
                 {aiAnalysis.topWasteItems.map((item, i) => {
@@ -2038,7 +2038,7 @@ export default function WasteTracker() {
                             <div className="flex-1 h-1.5 bg-mono-950 dark:bg-[#171717] rounded-full overflow-hidden">
                               <div className="h-full bg-mono-100 dark:bg-white rounded-full" style={{ width: `${pct}%` }} />
                             </div>
-                            <span className="w-12 text-right font-medium text-[#374151] dark:text-mono-800">{pct.toFixed(0)}%</span>
+                            <span className="w-12 text-right font-medium text-[#374151] dark:text-mono-800">{pct.toFixed(0).replace('.', ',')}%</span>
                           </div>
                         );
                       })}
@@ -2046,7 +2046,7 @@ export default function WasteTracker() {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase mb-2">Par categorie</h4>
+                  <h4 className="text-xs font-semibold text-[#9CA3AF] dark:text-mono-500 uppercase mb-2">Par catégorie</h4>
                   <div className="flex flex-wrap gap-2">
                     {Object.entries(aiAnalysis.patterns.byCategory)
                       .sort((a, b) => b[1] - a[1])
@@ -2118,7 +2118,7 @@ export default function WasteTracker() {
               })}
               {aiAnalysis.recommendations.length === 0 && (
                 <p className="text-sm text-[#9CA3AF] dark:text-mono-500 text-center py-4">
-                  Pas assez de donnees pour generer des recommandations
+                  Pas assez de données pour générer des recommandations
                 </p>
               )}
             </div>
@@ -2180,7 +2180,7 @@ export default function WasteTracker() {
                 </ResponsiveContainer>
               ) : (
                 <div className="h-[280px] flex items-center justify-center text-[#9CA3AF] dark:text-mono-500">
-                  Pas assez de donnees pour afficher la tendance
+                  Pas assez de données pour afficher la tendance
                 </div>
               )}
             </div>
@@ -2188,7 +2188,7 @@ export default function WasteTracker() {
             <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-5">
               <div className="flex items-center gap-2 mb-4">
                 <CalendarDays className="w-5 h-5 text-mono-100 dark:text-white" />
-                <h3 className="font-semibold text-[#1F2937] dark:text-white">Prediction semaine prochaine</h3>
+                <h3 className="font-semibold text-[#1F2937] dark:text-white">Prédiction semaine prochaine</h3>
               </div>
               <div className="space-y-2">
                 {aiAnalysis.prediction.map((pred) => (
@@ -2239,7 +2239,7 @@ export default function WasteTracker() {
                   </span>
                 </div>
                 <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500 mt-1">
-                  Base sur les patterns des 30 derniers jours. Les jours en gras presentent un risque eleve de gaspillage.
+                  Base sur les patterns des 30 derniers jours. Les jours en gras presentent un risque élevé de gaspillage.
                 </p>
               </div>
             </div>
@@ -2290,9 +2290,9 @@ export default function WasteTracker() {
               <p className="text-lg font-bold text-mono-100 dark:text-white">{weeklyReport.entryCount}</p>
             </div>
             <div className="bg-[#F9FAFB] dark:bg-[#171717] rounded-xl p-3 text-center">
-              <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mb-1">vs semaine precedente</p>
+              <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mb-1">vs semaine précédente</p>
               <p className={`text-lg font-bold ${weeklyReport.trendVsLastWeek > 0 ? 'text-red-600' : 'text-green-600'}`}>
-                {weeklyReport.trendVsLastWeek > 0 ? '+' : ''}{weeklyReport.trendVsLastWeek.toFixed(1)}%
+                {weeklyReport.trendVsLastWeek > 0 ? '+' : ''}{weeklyReport.trendVsLastWeek.toFixed(1).replace('.', ',')}%
               </p>
             </div>
             <div className="bg-[#F9FAFB] dark:bg-[#171717] rounded-xl p-3 text-center">
@@ -2313,7 +2313,7 @@ export default function WasteTracker() {
             {/* Total & Trend */}
             <div className="flex items-center gap-4 flex-wrap">
               <div>
-                <p className="text-sm text-[#9CA3AF] dark:text-mono-500">Cout total du gaspillage</p>
+                <p className="text-sm text-[#9CA3AF] dark:text-mono-500">Coût total du gaspillage</p>
                 <p className="text-3xl font-black text-red-600 dark:text-red-400">{formatEuro(weeklyReport.totalCost)}</p>
               </div>
               <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold ${
@@ -2326,13 +2326,13 @@ export default function WasteTracker() {
                 ) : (
                   <ArrowDownRight className="w-4 h-4" />
                 )}
-                {weeklyReport.trendVsLastWeek > 0 ? '+' : ''}{weeklyReport.trendVsLastWeek.toFixed(1)}% vs semaine precedente
+                {weeklyReport.trendVsLastWeek > 0 ? '+' : ''}{weeklyReport.trendVsLastWeek.toFixed(1).replace('.', ',')}% vs semaine précédente
               </div>
             </div>
 
             {/* Top 3 wasted items */}
             <div>
-              <h4 className="text-sm font-semibold text-mono-100 dark:text-white mb-2">Top 3 ingredients gaspilles</h4>
+              <h4 className="text-sm font-semibold text-mono-100 dark:text-white mb-2">Top 3 ingrédients gaspilles</h4>
               <div className="space-y-2">
                 {weeklyReport.top3.map((item, i) => (
                   <div key={item.name} className="flex items-center gap-3">
@@ -2364,7 +2364,7 @@ export default function WasteTracker() {
 
             <div className="pt-3 border-t border-mono-900 dark:border-mono-200">
               <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500">
-                Ce rapport est genere automatiquement chaque lundi. Il sera envoye a l'adresse email du compte.
+                Ce rapport est généré automatiquement chaque lundi. Il sera envoye a l'adresse email du compte.
               </p>
             </div>
           </div>
@@ -2697,11 +2697,11 @@ export default function WasteTracker() {
       </Modal>
 
       {/* Goal Modal */}
-      <Modal isOpen={showGoalModal} onClose={() => setShowGoalModal(false)} title="Definir l'objectif de reduction">
+      <Modal isOpen={showGoalModal} onClose={() => setShowGoalModal(false)} title="Definir l'objectif de réduction">
         <div className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-[#9CA3AF] dark:text-mono-500 mb-1">
-              Reduction souhaitee (%)
+              Réduction souhaitee (%)
             </label>
             <div className="flex items-center gap-3">
               <span className="text-lg font-bold text-mono-100 dark:text-white">-</span>

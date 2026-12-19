@@ -335,7 +335,7 @@ export default function Demo() {
                   <span className="text-xs font-semibold text-mono-700 uppercase tracking-wider">Food cost global</span>
                   <Percent className="w-5 h-5 text-teal-600" />
                 </div>
-                <p className="text-3xl font-extrabold text-mono-100">{(foodCostAnim.value / 10).toFixed(1)}%</p>
+                <p className="text-3xl font-extrabold text-mono-100">{(foodCostAnim.value / 10).toFixed(1).replace('.', ',')}%</p>
                 <p className="text-xs text-emerald-600 mt-1 font-semibold flex items-center gap-1">
                   <TrendingUp className="w-3 h-3" /> Sous l'objectif de {FAKE_KPIS.foodCostTarget}%
                 </p>
@@ -348,7 +348,7 @@ export default function Demo() {
                   <span className="text-xs font-semibold text-mono-700 uppercase tracking-wider">Marge brute</span>
                   <TrendingUp className="w-5 h-5 text-emerald-600" />
                 </div>
-                <p className="text-3xl font-extrabold text-mono-100">{(marginAnim.value / 10).toFixed(1)}%</p>
+                <p className="text-3xl font-extrabold text-mono-100">{(marginAnim.value / 10).toFixed(1).replace('.', ',')}%</p>
                 <p className="text-xs text-emerald-600 mt-1 font-semibold flex items-center gap-1">
                   <TrendingUp className="w-3 h-3" /> +4.7 pts en 6 mois
                 </p>
@@ -626,7 +626,7 @@ export default function Demo() {
                                   <td className="px-4 py-2 font-medium text-mono-100">{ing.name}</td>
                                   <td className="px-4 py-2 text-right text-mono-500">{ing.qty}</td>
                                   <td className="px-4 py-2 text-right font-semibold text-mono-350">{formatCurrency(ing.cost)}</td>
-                                  <td className="px-4 py-2 text-right text-mono-700">{((ing.cost / totalCost) * 100).toFixed(0)}%</td>
+                                  <td className="px-4 py-2 text-right text-mono-700">{((ing.cost / totalCost) * 100).toFixed(0).replace('.', ',')}%</td>
                                 </tr>
                               ))}
                             </tbody>
@@ -653,7 +653,7 @@ export default function Demo() {
                                 key={i}
                                 className="h-full transition-all duration-500 first:rounded-l-full last:rounded-r-full"
                                 style={{ width: `${pct}%`, backgroundColor: colors[i % colors.length] }}
-                                title={`${ing.name}: ${pct.toFixed(0)}%`}
+                                title={`${ing.name}: ${pct.toFixed(0).replace('.', ',')}%`}
                               />
                             );
                           })}

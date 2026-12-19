@@ -75,7 +75,7 @@ const TEMPLATE_BODIES: Record<TemplateId, string> = {
     <div style="text-align: center; margin: 32px 0;">
       <a href="#" style="background: #0d9488; color: white; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; display: inline-block;">Decouvrir notre carte</a>
     </div>
-    <p style="color: #6b7280; font-size: 14px; text-align: center;">A tres bientot !</p>
+    <p style="color: #6b7280; font-size: 14px; text-align: center;">A très bientôt !</p>
   </div>
 </div>`,
   relance: `<div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e5e7eb;">
@@ -85,7 +85,7 @@ const TEMPLATE_BODIES: Record<TemplateId, string> = {
   </div>
   <div style="padding: 32px;">
     <p style="color: #374151; font-size: 16px; line-height: 1.6;">Bonjour,</p>
-    <p style="color: #374151; font-size: 16px; line-height: 1.6;">Nous avons remarque que vous n'etes pas venu nous voir recemment. Notre chef a prepare de nouvelles creations qui n'attendent que vous !</p>
+    <p style="color: #374151; font-size: 16px; line-height: 1.6;">Nous avons remarque que vous n'êtes pas venu nous voir recemment. Notre chef a prepare de nouvelles creations qui n'attendent que vous !</p>
     <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 20px; margin: 24px 0; text-align: center;">
       <p style="color: #92400e; font-size: 18px; font-weight: 700; margin: 0;">-15% sur votre prochaine visite</p>
       <p style="color: #b45309; font-size: 14px; margin-top: 4px;">Code : COMEBACK15</p>
@@ -135,7 +135,7 @@ const TEMPLATE_BODIES: Record<TemplateId, string> = {
   </div>
   <div style="padding: 32px;">
     <p style="color: #374151; font-size: 16px; line-height: 1.6;">Bonjour,</p>
-    <p style="color: #374151; font-size: 16px; line-height: 1.6;">Toute l'equipe vous souhaite un merveilleux anniversaire ! Pour celebrer avec vous, nous vous offrons un dessert de votre choix.</p>
+    <p style="color: #374151; font-size: 16px; line-height: 1.6;">Toute l'équipe vous souhaite un merveilleux anniversaire ! Pour celebrer avec vous, nous vous offrons un dessert de votre choix.</p>
     <div style="background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 12px; padding: 20px; margin: 24px 0; text-align: center;">
       <p style="color: #9d174d; font-size: 20px; font-weight: 700; margin: 0;">🎁 Dessert offert</p>
       <p style="color: #be185d; font-size: 14px; margin-top: 4px;">Presentez cet email lors de votre visite</p>
@@ -235,7 +235,7 @@ export default function EmailMarketing() {
       return;
     }
     if (scheduleType === 'scheduled' && !scheduledDate) {
-      showToast('Selectionnez une date d\'envoi', 'error');
+      showToast('Sélectionnez une date d\'envoi', 'error');
       return;
     }
 
@@ -293,7 +293,7 @@ export default function EmailMarketing() {
       setManualEmails('');
       setScheduledDate('');
     } catch {
-      showToast('Erreur lors de l\'envoi. Verifiez la configuration Resend.', 'error');
+      showToast('Erreur lors de l\'envoi. Vérifiez la configuration Resend.', 'error');
     } finally {
       setSending(false);
     }
@@ -609,7 +609,7 @@ export default function EmailMarketing() {
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-sm font-semibold text-mono-100 dark:text-white flex items-center gap-2">
                 <Eye className="w-4 h-4 text-teal-500" />
-                Apercu en temps reel
+                Apercu en temps réel
               </h3>
               <span className="text-xs px-2 py-1 rounded-full bg-teal-50 dark:bg-teal-900/20 text-teal-600 dark:text-teal-400 font-medium">
                 {TEMPLATE_META[selectedTemplate].label}
@@ -754,7 +754,7 @@ export default function EmailMarketing() {
               <div className="text-center py-12 text-mono-500 dark:text-mono-700">
                 <Mail className="w-12 h-12 mx-auto mb-3 opacity-30" />
                 <p className="font-medium">Aucune campagne trouvée</p>
-                <p className="text-sm mt-1">Creez votre premiere campagne dans l'onglet "Campagne"</p>
+                <p className="text-sm mt-1">Creez votre première campagne dans l'onglet "Campagne"</p>
               </div>
             )}
           </div>
@@ -959,7 +959,7 @@ export default function EmailMarketing() {
                 </p>
                 <p className="text-sm text-blue-600 dark:text-blue-400 mt-1">
                   Chaque nouveau inscrit via le widget newsletter declenche automatiquement cette sequence.
-                  Les emails sont envoyes aux delais configures. Vous pouvez activer/desactiver chaque etape individuellement.
+                  Les emails sont envoyes aux délais configures. Vous pouvez activer/desactiver chaque étape individuellement.
                 </p>
               </div>
             </div>
@@ -1002,7 +1002,7 @@ export default function EmailMarketing() {
                   { label: 'Taux de delivrabilite', value: analyticsData.totalSent > 0 ? Math.round((analyticsData.totalDelivered / analyticsData.totalSent) * 100) : 0, color: 'bg-blue-500' },
                   { label: "Taux d'ouverture", value: analyticsData.totalSent > 0 ? Math.round((analyticsData.totalOpened / analyticsData.totalSent) * 100) : 0, color: 'bg-emerald-500' },
                   { label: 'Taux de clic', value: analyticsData.totalSent > 0 ? Math.round((analyticsData.totalClicked / analyticsData.totalSent) * 100) : 0, color: 'bg-teal-500' },
-                  { label: "Taux d'echec", value: analyticsData.totalSent > 0 ? Math.round((analyticsData.totalFailed / analyticsData.totalSent) * 100) : 0, color: 'bg-red-500' },
+                  { label: "Taux d'échec", value: analyticsData.totalSent > 0 ? Math.round((analyticsData.totalFailed / analyticsData.totalSent) * 100) : 0, color: 'bg-red-500' },
                 ].map(rate => (
                   <div key={rate.label}>
                     <div className="flex items-center justify-between mb-1.5">

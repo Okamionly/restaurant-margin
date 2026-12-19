@@ -174,7 +174,7 @@ const DEFAULT_TEMPLATES: ShiftTemplate[] = [
   },
   {
     id: 4,
-    name: 'Equipe reduite',
+    name: 'Équipe reduite',
     description: '1 cuisinier + 1 serveur, pour jour calme',
     assignments: [
       { role: 'Chef', count: 1, startTime: '11:00', endTime: '15:00', type: 'cuisine' },
@@ -741,7 +741,7 @@ export default function Planning() {
   // Apply template to a date
   async function applyTemplate(template: ShiftTemplate, date: string) {
     if (!date) {
-      showToast('Selectionnez une date', 'error');
+      showToast('Sélectionnez une date', 'error');
       return;
     }
     let addedCount = 0;
@@ -1266,7 +1266,7 @@ export default function Planning() {
         />
         <StatCard
           icon={<Euro className="w-5 h-5 text-emerald-400" />}
-          label="Cout estime jour"
+          label="Coût estimé jour"
           value={formatCurrency(todayEstCost)}
         />
         <StatCard
@@ -1388,7 +1388,7 @@ export default function Planning() {
                     </div>
                     {/* Labor cost badge per day */}
                     {dayCost > 0 && (
-                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold mt-0.5" title="Cout personnel du jour">
+                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold mt-0.5" title="Coût personnel du jour">
                         <Euro className="w-2.5 h-2.5" /> Cout: {formatCurrency(dayCost)}
                       </span>
                     )}
@@ -2143,7 +2143,7 @@ export default function Planning() {
               <span className="font-semibold text-mono-100 dark:text-white text-sm">Code du travail francais</span>
             </div>
             <div className="text-xs text-[#6B7280] dark:text-mono-700 space-y-0.5 pl-6">
-              <div>Duree legale : {LEGAL_WEEKLY_HOURS}h/semaine</div>
+              <div>Durée legale : {LEGAL_WEEKLY_HOURS}h/semaine</div>
               <div>Maximum absolu : {LEGAL_MAX_WEEKLY_HOURS}h/semaine</div>
               <div>Maximum journalier : {LEGAL_MAX_DAILY_HOURS}h/jour</div>
               <div>Heures sup 36h-43h : +25% | 44h+ : +50%</div>
@@ -3064,7 +3064,7 @@ function PointageTab({
             </div>
           ) : (
             <p className="text-center text-[#9CA3AF] dark:text-mono-500 text-sm py-6">
-              Aucun pointage enregistre aujourd'hui.
+              Aucun pointage enregistré aujourd'hui.
             </p>
           )}
         </div>
@@ -3098,7 +3098,7 @@ function PointageTab({
                   <th key={j} className="px-3 py-2.5 text-center text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase">{j}</th>
                 ))}
                 <th className="px-3 py-2.5 text-center text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase">Total</th>
-                <th className="px-4 py-2.5 text-right text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase">Cout</th>
+                <th className="px-4 py-2.5 text-right text-xs font-medium text-[#9CA3AF] dark:text-mono-500 uppercase">Coût</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-mono-900 dark:divide-mono-200">
@@ -3158,7 +3158,7 @@ function PointageTab({
               ) : (
                 <tr>
                   <td colSpan={10} className="px-5 py-8 text-center text-[#9CA3AF] dark:text-mono-500 text-sm">
-                    Aucun pointage enregistre cette semaine.
+                    Aucun pointage enregistré cette semaine.
                   </td>
                 </tr>
               )}

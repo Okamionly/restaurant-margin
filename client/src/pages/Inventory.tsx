@@ -32,15 +32,9 @@ declare global {
 import { useToast } from '../hooks/useToast';
 import { useRestaurant } from '../hooks/useRestaurant';
 import Modal from '../components/Modal';
-import { ProgressRing } from '../components/Charts';
 import ConfirmDialog from '../components/ConfirmDialog';
 import WeighModal from '../components/WeighModal';
 import VoiceWeighInventory from '../components/inventory/VoiceWeighInventory';
-import RecettesPossibles, { type BrouillonFiche } from '../components/RecettesPossibles';
-import { normaliser } from '../utils/encyclopedie';
-import { quantityToGrams, amountToQuantity, unitKind } from '../utils/weighingSession';
-import { createRecipe } from '../services/api';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '../hooks/useTranslation';
 import { updateOnboardingStep } from '../components/OnboardingWizard';
 
@@ -194,7 +188,7 @@ function buildWhatsAppMessage(supplierName: string, orderItems: { name: string; 
   orderItems.forEach((item, i) => {
     msg += `${i + 1}. ${item.name} : ${item.qty} ${item.unit}\n`;
   });
-  msg += `\nMerci de confirmer la disponibilite et le délai de livraison.\n\nCordialement`;
+  msg += `\nMerci de confirmer la disponibilité et le délai de livraison.\n\nCordialement`;
   return encodeURIComponent(msg);
 }
 
@@ -216,6 +210,72 @@ function getStockBarTrack(pct: number): string {
   if (pct < 20) return 'bg-red-100 dark:bg-red-900/30';
   if (pct < 50) return 'bg-amber-100 dark:bg-amber-900/30';
   return 'bg-emerald-100 dark:bg-emerald-900/30';
+}
+
+/** Valeur d'un article en stock (prix au kg/L ramené à l'unité de stock). */
+function valeurArticle(item: InventoryItem): number {
+  return (item.currentStock / getUnitDivisor(item.ingredient.unit)) * item.ingredient.pricePerUnit;
+}
+
+/** Nombre au format français (virgule décimale). */
+function fmtNum(n: number, maxDecimales = 2): string {
+  return n.toLocaleString('fr-FR', { maximumFractionDigits: maxDecimales });
+}
+
+/** Part en pourcentage, format français. */
+function fmtPct(part: number, total: number): string {
+  if (total <= 0) return '0 %';
+  return `${((part / total) * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %`;
+}
+
+// Palette des catégories : contrastée en clair comme en sombre
+const CAT_COLORS = ['#0D9488', '#F59E0B', '#8B5CF6', '#3B82F6', '#EC4899', '#10B981', '#F97316', '#06B6D4', '#6366F1', '#EF4444'];
+
+/** Barre de niveau : remplissage = stock / maximum (ou 3 × minimum), trait = seuil minimum. */
+function StockBar({ item }: { item: InventoryItem }) {
+  const pct = getStockPercent(item);
+  const max = item.maxStock && item.maxStock > 0 ? item.maxStock : item.minStock * 3;
+  const minPct = max > 0 && item.minStock > 0 ? Math.min(100, (item.minStock / max) * 100) : null;
+  const status = getStatus(item);
+  const couleur = status === 'critical' ? 'bg-red-500' : status === 'low' ? 'bg-amber-500' : 'bg-emerald-500';
+  return (
+    <div
+      className="relative h-2.5 w-full rounded-full bg-mono-950 dark:bg-mono-300"
+      role="img"
+      aria-label={`Niveau ${Math.round(pct)} %${minPct !== null ? `, minimum à ${Math.round(minPct)} %` : ''}`}
+    >
+      <div className={`h-full rounded-full ${couleur}`} style={{ width: `${item.currentStock > 0 ? Math.max(pct, 4) : 0}%` }} />
+      {minPct !== null && (
+        <div className="absolute -top-1 -bottom-1 w-0.5 rounded bg-[#111111] dark:bg-white" style={{ left: `calc(${minPct}% - 1px)` }} />
+      )}
+    </div>
+  );
+}
+
+function StatutPastille({ status }: { status: 'ok' | 'low' | 'critical' }) {
+  if (status === 'ok') {
+    return <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"><CheckCircle2 className="w-3 h-3" /> OK</span>;
+  }
+  if (status === 'low') {
+    return <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"><MinusCircle className="w-3 h-3" /> Bas</span>;
+  }
+  return <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-red-600 text-white"><Flame className="w-3 h-3" /> Rupture</span>;
+}
+
+/** Les cinq actions d'un article, en cibles tactiles de 44 px. */
+function ActionsArticle({ onPerte, onPeser, onReappro, onModifier, onSupprimer, nom }: {
+  onPerte: () => void; onPeser: () => void; onReappro: () => void; onModifier: () => void; onSupprimer: () => void; nom: string;
+}) {
+  const b = 'inline-flex items-center justify-center w-11 h-11 rounded-xl transition-colors';
+  return (
+    <div className="flex items-center justify-end gap-0.5">
+      <button onClick={onPeser} className={`${b} hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400`} title="Peser avec la balance" aria-label={`Peser ${nom}`}><Scale className="w-5 h-5" /></button>
+      <button onClick={onReappro} className={`${b} hover:bg-teal-50 dark:hover:bg-teal-900/30 text-teal-600 dark:text-teal-400`} title="Réapprovisionner" aria-label={`Réapprovisionner ${nom}`}><RefreshCw className="w-5 h-5" /></button>
+      <button onClick={onModifier} className={`${b} hover:bg-mono-950 dark:hover:bg-[#171717] text-[#737373] dark:text-mono-700`} title="Modifier" aria-label={`Modifier ${nom}`}><Pencil className="w-5 h-5" /></button>
+      <button onClick={onPerte} className={`${b} hover:bg-red-50 dark:hover:bg-red-900/30 text-red-500 dark:text-red-400`} title="Déclarer une perte" aria-label={`Déclarer une perte sur ${nom}`}><Trash className="w-5 h-5" /></button>
+      <button onClick={onSupprimer} className={`${b} hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400`} title="Supprimer de l'inventaire" aria-label={`Supprimer ${nom} de l'inventaire`}><Trash2 className="w-5 h-5" /></button>
+    </div>
+  );
 }
 
 export default function Inventory() {
@@ -241,8 +301,8 @@ export default function Inventory() {
     expiry: { from: '', to: '' },
   });
 
-  // Low stock banner
-  const [bannerDismissed, setBannerDismissed] = useState(false);
+  // Catégories repliées dans la liste groupée
+  const [catsRepliees, setCatsRepliees] = useState<Set<string>>(new Set());
 
   // Modals
   const [showAddModal, setShowAddModal] = useState(false);
@@ -280,46 +340,6 @@ export default function Inventory() {
   // Inventaire à la balance piloté à la voix (plein écran)
   const [showVoiceWeigh, setShowVoiceWeigh] = useState(false);
 
-  // Encyclopédie : recettes réalisables avec le stock, et création de fiche pré-remplie
-  const navigateTo = useNavigate();
-  const stockEncyclo = useMemo(
-    () => items
-      .filter((i) => i.ingredient && i.currentStock > 0)
-      .map((i) => ({ nom: i.ingredient.name, quantite: i.currentStock, unite: i.unit || i.ingredient.unit })),
-    [items],
-  );
-  const creerFicheDepuisEncyclo = useCallback(async (b: BrouillonFiche) => {
-    try {
-      const ings = await fetchIngredients();
-      const parNom = new Map(ings.map((g) => [normaliser(g.name), g]));
-      const lignes: { ingredientId: number; quantity: number; wastePercent: number }[] = [];
-      const manquants: string[] = [];
-      for (const l of b.ingredients) {
-        const g = parNom.get(normaliser(l.nom));
-        if (!g) { manquants.push(l.nom); continue; }
-        const grammes = quantityToGrams(l.quantite, l.unite);
-        const compte = unitKind(g.unit) === 'count';
-        let q: number | null = null;
-        if (grammes != null && !compte) q = amountToQuantity(grammes, g.unit);
-        else if (grammes == null && compte) q = l.quantite;
-        if (q == null || !(q > 0)) { manquants.push(l.nom); continue; }
-        lignes.push({ ingredientId: g.id, quantity: q, wastePercent: 0 });
-      }
-      const note = manquants.length ? `\n\nIngrédients à ajouter à la fiche : ${manquants.join(', ')}` : '';
-      const r = await createRecipe({
-        name: b.name, category: b.category, sellingPrice: 0, nbPortions: b.nbPortions,
-        description: b.description + note, prepTimeMinutes: b.prepTimeMinutes, cookTimeMinutes: b.cookTimeMinutes,
-        ingredients: lignes,
-      });
-      showToast(manquants.length
-        ? `Fiche créée — ${manquants.length} ingrédient(s) à compléter, prix de vente à saisir`
-        : 'Fiche créée — prix de vente à saisir', 'success');
-      if (r?.id) navigateTo(`/recipes/${r.id}`);
-    } catch {
-      showToast('Impossible de créer la fiche', 'error');
-    }
-  }, [navigateTo, showToast]);
-
   // Smart dashboard visibility
   const [showSmartDashboard, setShowSmartDashboard] = useState(true);
 
@@ -340,9 +360,6 @@ export default function Inventory() {
 
   // Waste form
   const [wasteForm, setWasteForm] = useState({ itemId: 0, ingredientId: 0, ingredientName: '', unit: '', quantity: '', reason: 'expired', notes: '' });
-
-  // Category tabs scroll ref
-  const catScrollRef = useRef<HTMLDivElement>(null);
 
   async function loadData() {
     try {
@@ -463,36 +480,35 @@ export default function Inventory() {
       });
   }, [items]);
 
-  // ── INVENTORY VALUE: Category breakdown for CSS pie chart ──
-  const categoryValues = useMemo(() => {
-    const map = new Map<string, number>();
+  // ── CATÉGORIES : nombre d'articles, valeur et alertes (tuiles, graphique, en-têtes de groupe) ──
+  const categoryStats = useMemo(() => {
+    const map = new Map<string, { count: number; value: number; alerts: number }>();
     items.forEach(item => {
       const cat = item.ingredient.category;
-      const val = (item.currentStock / getUnitDivisor(item.ingredient.unit)) * item.ingredient.pricePerUnit;
-      map.set(cat, (map.get(cat) || 0) + val);
+      const st = map.get(cat) || { count: 0, value: 0, alerts: 0 };
+      st.count += 1;
+      st.value += valeurArticle(item);
+      if (getStatus(item) !== 'ok') st.alerts += 1;
+      map.set(cat, st);
     });
     return Array.from(map.entries())
-      .map(([category, value]) => ({ category, value: Math.round(value * 100) / 100 }))
-      .sort((a, b) => b.value - a.value);
+      .map(([category, st]) => ({ category, ...st, value: Math.round(st.value * 100) / 100 }))
+      .sort((a, b) => b.value - a.value || a.category.localeCompare(b.category));
   }, [items]);
 
-  // Build conic-gradient for CSS pie chart
-  const pieGradient = useMemo(() => {
-    const colors = ['#14B8A6', '#F59E0B', '#EF4444', '#8B5CF6', '#3B82F6', '#EC4899', '#10B981', '#F97316', '#06B6D4', '#6366F1'];
-    const total = categoryValues.reduce((s, c) => s + c.value, 0);
-    if (total <= 0) return 'conic-gradient(#E5E7EB 0% 100%)';
-    let acc = 0;
-    const stops: string[] = [];
-    categoryValues.forEach((cat, i) => {
-      const pct = (cat.value / total) * 100;
-      const color = colors[i % colors.length];
-      stops.push(`${color} ${acc.toFixed(1).replace('.', ',')}% ${(acc + pct).toFixed(1).replace('.', ',')}%`);
-      acc += pct;
-    });
-    return `conic-gradient(${stops.join(', ')})`;
-  }, [categoryValues]);
+  // Une couleur stable par catégorie (ordre de valeur), partagée par la barre, les tuiles et les en-têtes
+  const catColorMap = useMemo(() => {
+    const m = new Map<string, string>();
+    categoryStats.forEach((c, i) => m.set(c.category, CAT_COLORS[i % CAT_COLORS.length]));
+    return m;
+  }, [categoryStats]);
+  const catColor = (cat: string) => catColorMap.get(cat) || '#A3A3A3';
 
-  const pieColors = ['#14B8A6', '#F59E0B', '#EF4444', '#8B5CF6', '#3B82F6', '#EC4899', '#10B981', '#F97316', '#06B6D4', '#6366F1'];
+  // Alertes serveur qui ne figurent pas déjà dans la liste « à commander »
+  const alertsHorsCommande = useMemo(() => {
+    const ids = new Set(reorderItems.map(r => r.item.id));
+    return alerts.filter(a => !ids.has(a.id));
+  }, [alerts, reorderItems]);
 
   // Smart search suggestions for inventory
   const inventorySearchSuggestions = useMemo<SearchSuggestion[]>(() => {
@@ -520,12 +536,12 @@ export default function Inventory() {
         { value: 'critical', label: 'Critique' },
         { value: 'low', label: 'Bas' },
         { value: 'ok', label: 'OK' },
-        { value: 'over', label: 'Excedentaire' },
+        { value: 'over', label: 'Excédentaire' },
       ],
     },
     {
       key: 'category',
-      label: 'Categorie',
+      label: 'Catégorie',
       type: 'select',
       placeholder: 'Toutes les catégories',
       options: Object.keys(CATEGORY_EMOJIS).map((c) => ({ value: c, label: c })),
@@ -618,15 +634,17 @@ export default function Inventory() {
     else { setSortKey(key); setSortDir('asc'); }
   }
 
-  // Categories present in inventory with counts
-  const categoriesWithCounts = useMemo(() => {
-    const map = new Map<string, number>();
-    items.forEach(i => {
-      const cat = i.ingredient.category;
-      map.set(cat, (map.get(cat) || 0) + 1);
+  // Liste groupée par catégorie (même ordre que les tuiles : de la plus grosse valeur à la plus petite)
+  const groupedItems = useMemo(() => {
+    const ordre = new Map(categoryStats.map((c, i) => [c.category, i]));
+    const map = new Map<string, InventoryItem[]>();
+    filteredItems.forEach(item => {
+      const cat = item.ingredient.category;
+      if (!map.has(cat)) map.set(cat, []);
+      map.get(cat)!.push(item);
     });
-    return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
-  }, [items]);
+    return Array.from(map.entries()).sort((a, b) => (ordre.get(a[0]) ?? 999) - (ordre.get(b[0]) ?? 999));
+  }, [filteredItems, categoryStats]);
 
   // --- Bulk selection helpers ---
   function toggleSelect(id: number) {
@@ -663,13 +681,13 @@ export default function Inventory() {
     a.download = `inventaire_selection_${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast(`${selected.length} article(s) exporte(s) en CSV`, 'success');
+    showToast(`${selected.length} article(s) exporté(s) en CSV`, 'success');
   }
 
   async function handleBulkReorder() {
     const selected = items.filter(i => selectedIds.has(i.id) && i.currentStock < i.minStock);
     if (selected.length === 0) {
-      showToast('Aucun article en stock bas dans la selection', 'error');
+      showToast('Aucun article en stock bas dans la sélection', 'error');
       return;
     }
     // Open the reorder modal which handles the full workflow
@@ -682,7 +700,7 @@ export default function Inventory() {
     if (!qty || qty <= 0) { showToast('Quantité invalide', 'error'); return; }
     try {
       await restockInventoryItem(itemId, qty);
-      showToast(`+${qty} ajoute au stock`, 'success');
+      showToast(`+${fmtNum(qty)} ajouté au stock`, 'success');
       setQuickRestockId(null);
       setQuickRestockQty('');
       loadData();
@@ -708,7 +726,7 @@ export default function Inventory() {
         unit: addForm.unit || undefined,
         notes: notesStr || undefined,
       });
-      showToast('Ingrédient ajoute a l\'inventaire', 'success');
+      showToast('Ingrédient ajouté à l\'inventaire', 'success');
       updateOnboardingStep('stockConfigured', true);
       setShowAddModal(false);
       setAddForm({ ingredientId: 0, currentStock: '', minStock: '', unit: '', expirationDate: '', location: '' });
@@ -724,7 +742,7 @@ export default function Inventory() {
     if (!qty || qty <= 0) { showToast('Quantité invalide', 'error'); return; }
     try {
       await restockInventoryItem(restockForm.id, qty);
-      showToast('Stock mis a jour', 'success');
+      showToast('Stock mis à jour', 'success');
       setShowRestockModal(false);
       setRestockForm({ id: 0, name: '', quantity: '' });
       loadData();
@@ -757,7 +775,7 @@ export default function Inventory() {
       if (editForm.unit) data.unit = editForm.unit;
       data.notes = notesStr || undefined;
       await updateInventoryItem(editForm.id, data);
-      showToast('Inventaire mis a jour', 'success');
+      showToast('Inventaire mis à jour', 'success');
       setShowEditModal(false);
       loadData();
     } catch (err: unknown) {
@@ -770,7 +788,7 @@ export default function Inventory() {
     if (!deleteTarget) return;
     try {
       await deleteInventoryItem(deleteTarget);
-      showToast('Supprime de l\'inventaire', 'success');
+      showToast('Supprimé de l\'inventaire', 'success');
       setDeleteTarget(null);
       loadData();
     } catch (err: unknown) {
@@ -802,7 +820,7 @@ export default function Inventory() {
           added++;
         } catch { /* skip duplicates */ }
       }
-      showToast(`${added} ingredient(s) ajoute(s) a l'inventaire`, 'success');
+      showToast(`${added} ingrédient(s) ajouté(s) à l'inventaire`, 'success');
       loadData();
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur';
@@ -828,7 +846,7 @@ export default function Inventory() {
       setWeighTarget(null);
       loadData();
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Erreur lors de la mise a jour';
+      const message = err instanceof Error ? err.message : 'Erreur lors de la mise à jour';
       showToast(message, 'error');
     }
   }
@@ -975,7 +993,7 @@ export default function Inventory() {
     // Check BarcodeDetector support
     if (typeof BarcodeDetector === 'undefined') {
       setScannerSupported(false);
-      setScannerError('BarcodeDetector non supporte par ce navigateur. Utilisez Chrome 83+ ou Edge 83+.');
+      setScannerError('Lecture de code-barres non prise en charge par ce navigateur. Utilisez Chrome 83+ ou Edge 83+.');
       return;
     }
 
@@ -1021,8 +1039,8 @@ export default function Inventory() {
           }
         }, 300);
       } catch (err: unknown) {
-        const message = err instanceof Error ? err.message : 'Erreur camera';
-        setScannerError(`Impossible d'acceder a la camera: ${message}`);
+        const message = err instanceof Error ? err.message : 'Erreur caméra';
+        setScannerError(`Impossible d'accéder à la caméra : ${message}`);
       }
     }, 100);
   }
@@ -1035,7 +1053,7 @@ export default function Inventory() {
     const inventoryMatch = items.find(item => item.ingredient?.barcode === barcode);
     if (inventoryMatch) {
       openRestock(inventoryMatch);
-      showToast(`Code-barres detecte : ${inventoryMatch.ingredient.name}`, 'success');
+      showToast(`Code-barres détecté : ${inventoryMatch.ingredient.name}`, 'success');
       return;
     }
 
@@ -1052,12 +1070,12 @@ export default function Inventory() {
         location: '',
       });
       setShowAddModal(true);
-      showToast(`Code-barres detecte : ${ingredientMatch.name} (pas encore en inventaire)`, 'info');
+      showToast(`Code-barres détecté : ${ingredientMatch.name} (pas encore en inventaire)`, 'info');
       return;
     }
 
     // Not found
-    showToast(`Code-barres ${barcode} non trouve. Ajoutez-le d'abord dans les ingredients.`, 'error');
+    showToast(`Code-barres ${barcode} introuvable. Ajoutez-le d'abord dans les ingrédients.`, 'error');
   }
 
   function closeScanner() {
@@ -1089,7 +1107,7 @@ export default function Inventory() {
         const newStock = Math.max(0, item.currentStock - qty);
         await updateInventoryItem(wasteForm.itemId, { currentStock: newStock });
       }
-      showToast('Perte declaree et stock mis a jour', 'success');
+      showToast('Perte déclarée et stock mis à jour', 'success');
       setShowWasteModal(false);
       setWasteForm({ itemId: 0, ingredientId: 0, ingredientName: '', unit: '', quantity: '', reason: 'expired', notes: '' });
       loadData();
@@ -1127,7 +1145,7 @@ export default function Inventory() {
     a.download = `inventaire_${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('Export CSV telecharge', 'success');
+    showToast('Export CSV téléchargé', 'success');
   }
 
   function handlePrint() {
@@ -1169,550 +1187,501 @@ export default function Inventory() {
     );
   }
 
-  return (
-    <div className="space-y-5">
-      {/* ══════ 6. LOW STOCK SUMMARY BANNER ══════ */}
-      {!bannerDismissed && (criticalCount > 0 || lowCount > 0) && (
-        <div
-          className="rounded-2xl border p-4 flex items-center justify-between cursor-pointer transition-all hover:shadow-md"
-          style={{
-            background: criticalCount > 0
-              ? 'linear-gradient(135deg, rgba(239,68,68,0.08) 0%, rgba(239,68,68,0.02) 100%)'
-              : 'linear-gradient(135deg, rgba(245,158,11,0.08) 0%, rgba(245,158,11,0.02) 100%)',
-            borderColor: criticalCount > 0 ? '#FCA5A5' : '#FCD34D',
-          }}
-          onClick={() => { setFilterAlertOnly(true); setBannerDismissed(true); }}
-        >
-          <div className="flex items-center gap-3">
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${criticalCount > 0 ? 'bg-red-100 dark:bg-red-900/40' : 'bg-amber-100 dark:bg-amber-900/40'}`}>
-              <AlertTriangle className={`w-5 h-5 ${criticalCount > 0 ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400'}`} />
-            </div>
-            <div className="flex items-center gap-2 flex-wrap">
-              {criticalCount > 0 && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-600 text-white">
-                  {criticalCount} en rupture
-                </span>
-              )}
-              {lowCount > 0 && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-white">
-                  {lowCount} stock bas
-                </span>
-              )}
-              <span className="text-xs text-[#9CA3AF] dark:text-mono-500 ml-1">Cliquez pour filtrer</span>
-            </div>
-          </div>
-          <button
-            onClick={e => { e.stopPropagation(); setBannerDismissed(true); }}
-            className="p-1.5 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
-            title="Masquer"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-      )}
+  const totalAlertes = criticalCount + lowCount;
+  const coutCommande = reorderItems.reduce((s, r) => s + r.estimatedCost, 0);
+  const nbPerimes = expiringItems.filter(x => (x.days ?? 1) < 0).length;
+  const fifoIds = new Set(fifoAlerts.map(f => f.item.id));
+  const aFaireCommande = reorderItems.length > 0 || alertsHorsCommande.length > 0;
+  const aFaireUtiliser = expiringItems.length > 0 || stockPredictions.length > 0;
+  const sortValue = `${sortKey}-${sortDir}`;
 
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
+  function allerA(id: string) {
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+
+  function toggleCategorieRepliee(cat: string) {
+    setCatsRepliees(prev => {
+      const next = new Set(prev);
+      if (next.has(cat)) next.delete(cat);
+      else next.add(cat);
+      return next;
+    });
+  }
+
+  const tuileBase = 'text-left rounded-2xl border p-4 min-h-[104px] flex flex-col justify-between transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500';
+  const actionSecondaire = 'flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl border border-mono-900 dark:border-mono-200 text-sm text-[#737373] dark:text-mono-700 hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors';
+  const actionPrincipale = 'relative flex items-center gap-1.5 px-4 min-h-[48px] rounded-xl bg-[#111111] dark:bg-white text-white dark:text-[#111111] text-sm font-medium hover:opacity-90 transition-opacity';
+  const boutonIcone = 'inline-flex items-center justify-center w-11 h-11 rounded-xl transition-colors';
+
+  return (
+    <div className="space-y-5 min-w-0">
+      {/* ══════ EN-TÊTE + ACTIONS ══════ */}
+      <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
+        <div className="min-w-0">
           <h1 className="text-xl sm:text-2xl font-bold font-satoshi flex items-center gap-2 text-mono-100 dark:text-white">
             <Package className="w-6 h-6 sm:w-7 sm:h-7 text-teal-600" />
             Inventaire
           </h1>
           <p className="text-sm font-general-sans text-mono-500 dark:text-mono-700 mt-1">
-            Gestion des stocks d'ingrédients
+            Ce qui manque, ce qui part bientôt, puis tout le stock rangé par catégorie
+            {lastUpdate && (
+              <> · mis à jour le {lastUpdate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} à {lastUpdate.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</>
+            )}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <button
-            onClick={() => setShowVoiceWeigh(true)}
-            className="flex items-center gap-2 px-4 py-2 min-h-[56px] bg-teal-600 hover:bg-teal-500 text-white text-base font-semibold rounded-xl transition-colors"
-          >
-            <Scale className="w-5 h-5" /> Inventaire à la balance
-          </button>
-          <button onClick={openReorderModal} className="relative flex items-center gap-1.5 px-3 py-2 min-h-[44px] bg-mono-100 dark:bg-white text-white dark:text-black text-sm rounded-xl hover:bg-[#333] dark:hover:bg-[#E5E5E5] transition-colors">
-            <ShoppingCart className="w-4 h-4" /> Réappro auto
-            {reorderBelowCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 flex items-center justify-center px-1 text-[11px] font-bold rounded-full bg-red-600 text-white">
-                {reorderBelowCount}
-              </span>
-            )}
-          </button>
-          <button onClick={() => { setAddForm({ ingredientId: 0, currentStock: '', minStock: '', unit: '', expirationDate: '', location: '' }); setShowAddModal(true); }} className="flex items-center gap-1.5 px-3 py-2 min-h-[44px] bg-mono-100 dark:bg-white text-white dark:text-black text-sm rounded-xl hover:bg-[#333] dark:hover:bg-[#E5E5E5] transition-colors">
-            <Plus className="w-4 h-4" /> Ajouter
-          </button>
-          <button onClick={startScanner} className="flex items-center gap-1.5 px-3 py-2 min-h-[44px] bg-mono-100 dark:bg-white text-white dark:text-black text-sm rounded-xl hover:bg-[#333] dark:hover:bg-[#E5E5E5] transition-colors">
-            <ScanBarcode className="w-4 h-4" /> Scanner
-          </button>
-          {suggestions.length > 0 && (
-            <button onClick={handleBulkAdd} disabled={savingBulk} className="flex items-center gap-1.5 px-3 py-2 min-h-[44px] bg-purple-600 text-white text-sm rounded-xl hover:bg-purple-700 transition-colors disabled:opacity-50">
-              {savingBulk ? <Loader2 className="w-4 h-4 animate-spin" /> : <PackagePlus className="w-4 h-4" />}
-              Inventaire complet
+        <div className="flex flex-col gap-2 no-print">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 xl:justify-end">
+            <button
+              onClick={() => setShowVoiceWeigh(true)}
+              className="col-span-2 flex items-center justify-center gap-2 px-5 min-h-[56px] bg-teal-600 hover:bg-teal-500 text-white text-base font-semibold rounded-xl transition-colors"
+            >
+              <Scale className="w-5 h-5" /> Inventaire à la balance
             </button>
-          )}
-          <button onClick={handleExportCSV} className="flex items-center gap-1.5 px-3 py-2 min-h-[44px] bg-mono-950 dark:bg-[#171717] text-mono-500 dark:text-mono-700 text-sm rounded-xl hover:bg-mono-900 dark:hover:bg-[#171717] transition-colors">
-            <Download className="w-4 h-4" /> Export CSV
-          </button>
-          <button onClick={handlePrint} className="flex items-center gap-1.5 px-3 py-2 min-h-[44px] bg-mono-950 dark:bg-[#171717] text-mono-500 dark:text-mono-700 text-sm rounded-xl hover:bg-mono-900 dark:hover:bg-[#171717] transition-colors no-print">
-            <Printer className="w-4 h-4" /> Imprimer
-          </button>
-        </div>
-      </div>
-
-      {/* ══════ INVENTORY VALUE DASHBOARD ══════ */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        {/* Total Value - Hero Card with CSS Pie Chart */}
-        <div className="col-span-2 bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-5 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-emerald-50 dark:from-emerald-900/10 to-transparent rounded-bl-full" />
-          <div className="relative flex items-start justify-between gap-4">
-            <div className="flex-1">
-              <div className="flex items-center gap-2 text-[#9CA3AF] dark:text-mono-500 text-sm mb-2">
-                <div className="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
-                  <TrendingUp className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                </div>
-                Valeur totale du stock
-              </div>
-              <div className="text-3xl sm:text-4xl font-bold font-satoshi tabular-nums text-emerald-600 dark:text-emerald-400 tracking-tight">
-                {formatCurrency(computedTotalValue)}
-              </div>
-              <div className="flex items-center gap-4 mt-3">
-                <div className="text-xs text-[#9CA3AF] dark:text-mono-500">
-                  <span className="font-semibold text-black dark:text-white">{items.length}</span> articles
-                </div>
-                <div className="text-xs text-[#9CA3AF] dark:text-mono-500">
-                  <span className="font-semibold text-black dark:text-white">{categoriesWithCounts.length}</span> catégories
-                </div>
-                {lastUpdate && (
-                  <div className="text-xs text-[#9CA3AF] dark:text-mono-500">
-                    MaJ {lastUpdate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
-                  </div>
-                )}
-              </div>
-              {/* Category legend mini */}
-              <div className="flex flex-wrap gap-x-3 gap-y-1 mt-3">
-                {categoryValues.slice(0, 5).map((cat, i) => (
-                  <div key={cat.category} className="flex items-center gap-1">
-                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: pieColors[i % pieColors.length] }} />
-                    <span className="text-[10px] text-mono-500 dark:text-mono-700">{cat.category}</span>
-                  </div>
-                ))}
-                {categoryValues.length > 5 && (
-                  <span className="text-[10px] text-[#9CA3AF]">+{categoryValues.length - 5}</span>
-                )}
-              </div>
-            </div>
-            {/* CSS Conic Pie Chart */}
-            {categoryValues.length > 0 && (
-              <div className="flex-shrink-0 hidden sm:block">
-                <div
-                  className="w-20 h-20 rounded-full border-2 border-white dark:border-mono-200 shadow-sm"
-                  style={{ background: pieGradient }}
-                  title={categoryValues.map(c => `${c.category}: ${formatCurrency(c.value)}`).join('\n')}
-                />
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Alerts Card */}
-        <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-4">
-          <div className="flex items-center gap-2 text-[#9CA3AF] dark:text-mono-500 text-xs sm:text-sm mb-2">
-            <div className="w-7 h-7 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
-              <AlertTriangle className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
-            </div>
-            Alertes
-          </div>
-          <div className={`text-2xl font-bold font-satoshi tabular-nums ${alerts.length > 0 ? 'text-red-600 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
-            {alerts.length}
-          </div>
-          <div className="flex gap-1.5 mt-2 flex-wrap">
-            {criticalCount > 0 && (
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400">
-                {criticalCount} critique
-              </span>
-            )}
-            {lowCount > 0 && (
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400">
-                {lowCount} bas
-              </span>
-            )}
-            {fifoAlerts.length > 0 && (
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-400">
-                {fifoAlerts.length} FIFO
-              </span>
-            )}
-            {alerts.length === 0 && fifoAlerts.length === 0 && (
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400">
-                Tout OK
-              </span>
-            )}
-          </div>
-        </div>
-
-        {/* Expiring Soon + Predictions Card */}
-        <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-4">
-          <div className="flex items-center gap-2 text-[#9CA3AF] dark:text-mono-500 text-xs sm:text-sm mb-2">
-            <div className="w-7 h-7 rounded-lg bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center">
-              <Timer className="w-3.5 h-3.5 text-orange-600 dark:text-orange-400" />
-            </div>
-            Expirent bientôt
-          </div>
-          <div className={`text-2xl font-bold font-satoshi tabular-nums ${expiringItems.length > 0 ? 'text-orange-600 dark:text-orange-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
-            {expiringItems.length}
-          </div>
-          {expiringItems.length > 0 ? (
-            <div className="mt-2 space-y-0.5 max-h-16 overflow-hidden">
-              {expiringItems.slice(0, 2).map(({ item, days }) => (
-                <div key={item.id} className="text-[10px] truncate">
-                  <span className={`font-semibold ${(days ?? 0) <= 0 ? 'text-red-600 dark:text-red-400' : (days ?? 0) <= 3 ? 'text-red-500' : 'text-orange-500'}`}>
-                    {(days ?? 0) <= 0 ? 'Expire' : `${days}j`}
-                  </span>
-                  <span className="text-[#9CA3AF] dark:text-mono-500 ml-1">{item.ingredient.name}</span>
-                </div>
-              ))}
-              {expiringItems.length > 2 && (
-                <div className="text-[10px] text-[#9CA3AF] dark:text-mono-500">+{expiringItems.length - 2} autres</div>
+            <button onClick={() => { setAddForm({ ingredientId: 0, currentStock: '', minStock: '', unit: '', expirationDate: '', location: '' }); setShowAddModal(true); }} className={`${actionPrincipale} justify-center`}>
+              <Plus className="w-4 h-4" /> Ajouter
+            </button>
+            <button onClick={startScanner} className={`${actionPrincipale} justify-center`}>
+              <ScanBarcode className="w-4 h-4" /> Scanner
+            </button>
+            <button onClick={openReorderModal} className={`${actionPrincipale} justify-center col-span-2 sm:col-span-1`}>
+              <ShoppingCart className="w-4 h-4" /> Réappro auto
+              {reorderBelowCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] flex items-center justify-center px-1 text-[11px] font-bold rounded-full bg-red-600 text-white">
+                  {reorderBelowCount}
+                </span>
               )}
-            </div>
-          ) : (
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400 inline-block mt-2">
-              Aucun
-            </span>
-          )}
+            </button>
+          </div>
+          <div className="flex flex-wrap gap-2 xl:justify-end">
+            {suggestions.length > 0 && (
+              <button onClick={handleBulkAdd} disabled={savingBulk} className={`${actionSecondaire} disabled:opacity-50`} title="Ajouter d'un coup tous les ingrédients qui ne sont pas encore en inventaire">
+                {savingBulk ? <Loader2 className="w-4 h-4 animate-spin" /> : <PackagePlus className="w-4 h-4" />}
+                Inventaire complet ({suggestions.length})
+              </button>
+            )}
+            <button onClick={handleExportCSV} className={actionSecondaire}>
+              <Download className="w-4 h-4" /> Export CSV
+            </button>
+            <button onClick={handlePrint} className={actionSecondaire}>
+              <Printer className="w-4 h-4" /> Imprimer
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* ══════ SMART AUTO-REORDER DASHBOARD ══════ */}
-      {reorderItems.length > 0 && (
-        <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 overflow-hidden">
-          <button
-            onClick={() => setShowSmartDashboard(!showSmartDashboard)}
-            className="w-full flex items-center justify-between px-5 py-4 hover:bg-mono-1000 dark:hover:bg-mono-100 transition-colors"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
-                <ShoppingCart className="w-5 h-5 text-red-600 dark:text-red-400" />
-              </div>
-              <div className="text-left">
-                <h3 className="font-bold text-sm sm:text-base">
-                  {reorderItems.length} ingredient{reorderItems.length > 1 ? 's' : ''} a commander
-                </h3>
-                <p className="text-xs text-[#9CA3AF] dark:text-mono-500">
-                  {reorderBySupplier.length} fournisseur{reorderBySupplier.length > 1 ? 's' : ''} — Coût estimé : {formatCurrency(reorderItems.reduce((s, r) => s + r.estimatedCost, 0))}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-red-600 text-white">{reorderItems.length}</span>
-              {showSmartDashboard ? <ChevronUp className="w-4 h-4 text-[#9CA3AF]" /> : <ChevronDown className="w-4 h-4 text-[#9CA3AF]" />}
-            </div>
-          </button>
-
-          {showSmartDashboard && (
-            <div className="border-t border-mono-900 dark:border-mono-200">
-              {/* Per-supplier reorder cards */}
-              <div className="p-4 space-y-3">
-                {reorderBySupplier.map(([supplier, supplierItems]) => (
-                  <div key={supplier} className="border border-mono-900 dark:border-mono-200 rounded-xl overflow-hidden">
-                    {/* Supplier header */}
-                    <div className="flex items-center justify-between px-4 py-3 bg-mono-1000 dark:bg-[#171717]">
-                      <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-full bg-mono-100 dark:bg-white text-white dark:text-black flex items-center justify-center text-xs font-bold">
-                          {supplier.charAt(0).toUpperCase()}
-                        </div>
-                        <div>
-                          <p className="font-semibold text-sm">{supplier}</p>
-                          <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500">
-                            {supplierItems.length} article{supplierItems.length > 1 ? 's' : ''} — {formatCurrency(supplierItems.reduce((s, r) => s + r.estimatedCost, 0))}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          onClick={() => handleWhatsAppOrder(supplier)}
-                          className="flex items-center gap-1 px-2.5 py-1.5 bg-emerald-600 text-white text-[11px] font-medium rounded-lg hover:bg-emerald-700 transition-colors"
-                          title="Commander via WhatsApp"
-                        >
-                          <MessageCircle className="w-3.5 h-3.5" /> WhatsApp
-                        </button>
-                      </div>
-                    </div>
-                    {/* Items list */}
-                    <div className="divide-y divide-mono-900 dark:divide-mono-200">
-                      {supplierItems.map(ri => {
-                        const pct = ri.item.minStock > 0 ? Math.round((ri.item.currentStock / ri.item.minStock) * 100) : 0;
-                        return (
-                          <div key={ri.item.id} className="flex items-center justify-between px-4 py-2.5 text-sm">
-                            <div className="flex items-center gap-2 min-w-0 flex-1">
-                              <span className="text-base">{CATEGORY_EMOJIS[ri.item.ingredient.category] || '📦'}</span>
-                              <div className="min-w-0">
-                                <p className="font-medium truncate">{ri.item.ingredient.name}</p>
-                                <div className="flex items-center gap-2 text-[10px] text-[#9CA3AF] dark:text-mono-500">
-                                  <span className={ri.item.currentStock <= 0 ? 'text-red-600 dark:text-red-400 font-bold' : 'text-amber-600 dark:text-amber-400 font-semibold'}>
-                                    {ri.item.currentStock} {ri.item.unit}
-                                  </span>
-                                  <span>/</span>
-                                  <span>min {ri.item.minStock}</span>
-                                  <span className="text-[#D1D5DB] dark:text-mono-350">|</span>
-                                  <span>{pct}%</span>
-                                </div>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-3 flex-shrink-0 text-right">
-                              <div>
-                                <p className="text-xs font-semibold">+{ri.suggestedQty} {ri.item.unit}</p>
-                                <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500">~{formatCurrency(ri.estimatedCost)}</p>
-                              </div>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Action buttons */}
-              <div className="px-4 pb-4 flex flex-wrap gap-2">
-                <button
-                  onClick={openReorderModal}
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-mono-100 dark:bg-white text-white dark:text-black text-sm font-semibold rounded-xl hover:bg-[#333] dark:hover:bg-[#E5E5E5] transition-colors"
-                >
-                  <ShoppingCart className="w-4 h-4" /> Commander tout
-                </button>
-                <button
-                  onClick={handleWhatsAppOrderAll}
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" /> WhatsApp
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* ══════ SMART STOCK PREDICTIONS ══════ */}
-      {stockPredictions.length > 0 && (
-        <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-4">
-          <h3 className="font-semibold flex items-center gap-2 mb-3">
-            <CalendarClock className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-            Prédictions de rupture
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-            {stockPredictions.slice(0, 6).map(({ item, daysLeft, depletionDate, urgency, dailyRate }) => (
-              <div
-                key={item.id}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 border transition-all ${
-                  urgency === 'critical'
-                    ? 'bg-red-50 dark:bg-red-900/10 border-red-200 dark:border-red-800'
-                    : 'bg-amber-50 dark:bg-amber-900/10 border-amber-200 dark:border-amber-800'
-                }`}
-              >
-                <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                  urgency === 'critical' ? 'bg-red-100 dark:bg-red-900/30' : 'bg-amber-100 dark:bg-amber-900/30'
-                }`}>
-                  <TrendingDown className={`w-4 h-4 ${urgency === 'critical' ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400'}`} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold truncate">{item.ingredient.name}</p>
-                  <div className="flex items-center gap-2 text-[10px]">
-                    <span className={`font-bold ${urgency === 'critical' ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400'}`}>
-                      {daysLeft === 0 ? 'Rupture !' : `${daysLeft}j restant${(daysLeft ?? 0) > 1 ? 's' : ''}`}
-                    </span>
-                    {dailyRate && (
-                      <span className="text-[#9CA3AF] dark:text-mono-500">
-                        ({dailyRate.toFixed(1)} {item.unit}/j)
-                      </span>
-                    )}
-                  </div>
-                  {depletionDate && daysLeft !== null && daysLeft > 0 && (
-                    <p className="text-[10px] text-[#9CA3AF] dark:text-mono-500">
-                      Epuise le {depletionDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
-                    </p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-          {stockPredictions.length > 6 && (
-            <p className="text-xs text-[#9CA3AF] dark:text-mono-500 mt-2 text-center">
-              +{stockPredictions.length - 6} autre{stockPredictions.length - 6 > 1 ? 's' : ''} en alerte
-            </p>
-          )}
-        </div>
-      )}
-
-      {/* ══════ FIFO ALERTS ══════ */}
-      {fifoAlerts.length > 0 && (
-        <div className="bg-purple-50 dark:bg-purple-900/10 border border-purple-200 dark:border-purple-800 rounded-2xl p-4">
-          <h3 className="font-semibold text-purple-700 dark:text-purple-400 flex items-center gap-2 mb-3">
-            <RotateCcw className="w-5 h-5" />
-            Alerte FIFO ({fifoAlerts.length})
-          </h3>
-          <p className="text-xs text-purple-600 dark:text-purple-400 mb-3">
-            Stock ancien bientôt perime — utilisez en priorité le stock existant avant le nouveau.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {fifoAlerts.map(({ item, daysLeft }) => (
-              <div key={item.id} className="flex items-center justify-between bg-white dark:bg-mono-50 rounded-lg px-3 py-2 border border-purple-100 dark:border-purple-900/30">
-                <div className="flex items-center gap-2">
-                  <span className="text-base">{CATEGORY_EMOJIS[item.ingredient.category] || '📦'}</span>
-                  <div>
-                    <span className="text-sm font-medium">{item.ingredient.name}</span>
-                    <div className="text-[10px] text-[#9CA3AF] dark:text-mono-500">
-                      {daysLeft <= 0 ? (
-                        <span className="text-red-600 dark:text-red-400 font-bold animate-pulse">EXPIRE</span>
-                      ) : (
-                        <span className="text-red-500 font-semibold">Expire dans {daysLeft}j</span>
-                      )}
-                      {' — '}Restock recent
-                    </div>
-                  </div>
-                </div>
-                <button
-                  onClick={() => openWaste(item)}
-                  className="px-2 py-1 text-xs bg-purple-600 text-white rounded hover:bg-purple-700 transition-colors"
-                >
-                  Declarer perte
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Alert Panel */}
-      {alerts.length > 0 && (
-        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-2xl p-4">
-          <h3 className="font-semibold text-red-700 dark:text-red-400 flex items-center gap-2 mb-3">
-            <AlertTriangle className="w-5 h-5" />
-            Alertes de stock ({alerts.length})
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-            {alerts.map(item => (
-              <div key={item.id} className="flex items-center justify-between bg-white dark:bg-mono-50 rounded-lg px-3 py-2 border dark:border-mono-200">
-                <div>
-                  <span className="text-sm font-medium">{CATEGORY_EMOJIS[item.ingredient.category] || '📦'} {item.ingredient.name}</span>
-                  <div className="text-xs text-[#9CA3AF] dark:text-mono-500">
-                    {item.currentStock}{" / "}{item.minStock} {item.unit}
-                  </div>
-                </div>
-                <button onClick={() => openRestock(item)} className="px-2 py-1 text-xs bg-mono-100 dark:bg-white text-white dark:text-black rounded hover:bg-[#333] dark:hover:bg-[#E5E5E5] transition-colors">
-                  Reapprovisionner
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Value by category with CSS pie chart */}
-      {categoryValues.length > 0 && (
-        <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-4">
-          <h3 className="font-semibold flex items-center gap-2 mb-3">
-            <PieChart className="w-5 h-5 text-teal-600" />
-            Valeur par catégorie
-          </h3>
-          <div className="flex flex-col sm:flex-row gap-4 items-start">
-            {/* Pie Chart */}
-            <div className="flex-shrink-0 flex items-center justify-center">
-              <div
-                className="w-28 h-28 rounded-full shadow-inner border-2 border-mono-900 dark:border-mono-300"
-                style={{ background: pieGradient }}
-              />
-            </div>
-            {/* Legend */}
-            <div className="flex flex-wrap gap-2 flex-1">
-              {categoryValues.map((cat, i) => {
-                const totalVal = categoryValues.reduce((s, c) => s + c.value, 0);
-                const pct = totalVal > 0 ? (cat.value / totalVal * 100) : 0;
-                return (
-                  <div key={cat.category} className="flex items-center gap-2 bg-mono-1000 dark:bg-[#171717] rounded-lg px-3 py-2">
-                    <div className="w-3 h-3 rounded-sm flex-shrink-0" style={{ backgroundColor: pieColors[i % pieColors.length] }} />
-                    <span className="text-sm">{CATEGORY_EMOJIS[cat.category] || '📦'}</span>
-                    <div>
-                      <div className="text-sm font-medium">{cat.category}</div>
-                      <div className="text-xs text-[#9CA3AF] dark:text-mono-500">{formatCurrency(cat.value)} ({pct.toFixed(1).replace('.', ',')}%)</div>
-                    </div>
-                    <div className="w-16 h-2 bg-mono-900 dark:bg-mono-300 rounded-full overflow-hidden">
-                      <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: pieColors[i % pieColors.length] }} />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ══════ 5. CATEGORY FILTER TABS ══════ */}
-      <div ref={catScrollRef} className="flex gap-2 overflow-x-auto pb-1 scrollbar-none -mx-1 px-1">
+      {/* ══════ SITUATION EN UN COUP D'ŒIL (4 tuiles cliquables) ══════ */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <button
-          onClick={() => setFilterCategory('')}
-          className={`flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
-            filterCategory === ''
-              ? 'bg-mono-100 dark:bg-white text-white dark:text-black shadow-sm'
-              : 'bg-mono-950 dark:bg-[#171717] text-[#6B7280] dark:text-mono-700 hover:bg-mono-900 dark:hover:bg-mono-300'
-          }`}
+          onClick={() => { setShowSmartDashboard(true); allerA('inv-a-commander'); }}
+          disabled={!aFaireCommande}
+          className={`${tuileBase} ${reorderItems.length > 0 ? 'bg-red-50 dark:bg-red-900/15 border-red-200 dark:border-red-900/60 hover:bg-red-100/70 dark:hover:bg-red-900/25' : 'bg-white dark:bg-mono-50 border-mono-900 dark:border-mono-200 disabled:cursor-default'}`}
         >
-          <Package className="w-3.5 h-3.5" />
-          Tout
-          <span className={`ml-0.5 text-[11px] px-1.5 py-0 rounded-full ${
-            filterCategory === '' ? 'bg-white/20 dark:bg-black/20' : 'bg-mono-900 dark:bg-mono-300'
-          }`}>
-            {items.length}
+          <span className="flex items-center gap-1.5 text-sm font-medium text-[#737373] dark:text-mono-700">
+            <ShoppingCart className="w-4 h-4" /> À commander
+          </span>
+          <span>
+            <span className={`block text-3xl font-bold font-satoshi tabular-nums ${reorderItems.length > 0 ? 'text-red-600 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+              {reorderItems.length}
+            </span>
+            <span className="block text-xs text-[#737373] dark:text-mono-700">
+              {reorderItems.length > 0 ? `≈ ${formatCurrency(coutCommande)} · ${reorderBySupplier.length} fournisseur${reorderBySupplier.length > 1 ? 's' : ''}` : 'Rien à commander'}
+            </span>
           </span>
         </button>
-        {categoriesWithCounts.map(([cat, count]) => (
-          <button
-            key={cat}
-            onClick={() => setFilterCategory(filterCategory === cat ? '' : cat)}
-            className={`flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
-              filterCategory === cat
-                ? 'bg-mono-100 dark:bg-white text-white dark:text-black shadow-sm'
-                : 'bg-mono-950 dark:bg-[#171717] text-[#6B7280] dark:text-mono-700 hover:bg-mono-900 dark:hover:bg-mono-300'
-            }`}
-          >
-            <span className="text-sm">{CATEGORY_EMOJIS[cat] || '📦'}</span>
-            {cat}
-            <span className={`ml-0.5 text-[11px] px-1.5 py-0 rounded-full ${
-              filterCategory === cat ? 'bg-white/20 dark:bg-black/20' : 'bg-mono-900 dark:bg-mono-300'
-            }`}>
-              {count}
+
+        <button
+          onClick={() => { setFilterAlertOnly(v => !v); allerA('inv-liste'); }}
+          className={`${tuileBase} ${filterAlertOnly ? 'ring-2 ring-[#111111] dark:ring-white' : ''} ${totalAlertes > 0 ? 'bg-amber-50 dark:bg-amber-900/15 border-amber-200 dark:border-amber-900/60 hover:bg-amber-100/70 dark:hover:bg-amber-900/25' : 'bg-white dark:bg-mono-50 border-mono-900 dark:border-mono-200 hover:bg-mono-1000 dark:hover:bg-[#171717]'}`}
+          aria-pressed={filterAlertOnly}
+          title={filterAlertOnly ? 'Afficher tout le stock' : 'Ne montrer que les ruptures et stocks bas'}
+        >
+          <span className="flex items-center gap-1.5 text-sm font-medium text-[#737373] dark:text-mono-700">
+            <AlertTriangle className="w-4 h-4" /> Ruptures et stock bas
+          </span>
+          <span>
+            <span className={`block text-3xl font-bold font-satoshi tabular-nums ${totalAlertes > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+              {totalAlertes}
             </span>
-          </button>
-        ))}
+            <span className="flex flex-wrap gap-1 mt-0.5">
+              {criticalCount > 0 && <span className="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-red-600 text-white">{criticalCount} en rupture</span>}
+              {lowCount > 0 && <span className="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-amber-500 text-white">{lowCount} stock bas</span>}
+              {totalAlertes === 0 && <span className="text-xs text-[#737373] dark:text-mono-700">Tout est au-dessus du minimum</span>}
+            </span>
+          </span>
+        </button>
+
+        <button
+          onClick={() => allerA('inv-a-utiliser')}
+          disabled={!aFaireUtiliser}
+          className={`${tuileBase} ${expiringItems.length > 0 ? 'bg-orange-50 dark:bg-orange-900/15 border-orange-200 dark:border-orange-900/60 hover:bg-orange-100/70 dark:hover:bg-orange-900/25' : 'bg-white dark:bg-mono-50 border-mono-900 dark:border-mono-200 disabled:cursor-default'}`}
+        >
+          <span className="flex items-center gap-1.5 text-sm font-medium text-[#737373] dark:text-mono-700">
+            <Timer className="w-4 h-4" /> À utiliser sous 7 j
+          </span>
+          <span>
+            <span className={`block text-3xl font-bold font-satoshi tabular-nums ${expiringItems.length > 0 ? 'text-orange-600 dark:text-orange-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+              {expiringItems.length}
+            </span>
+            <span className="flex flex-wrap gap-1 mt-0.5 text-xs text-[#737373] dark:text-mono-700">
+              {expiringItems.length === 0 && 'Aucune date proche'}
+              {nbPerimes > 0 && <span className="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-red-600 text-white">{nbPerimes} périmé{nbPerimes > 1 ? 's' : ''}</span>}
+              {fifoAlerts.length > 0 && <span className="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-purple-600 text-white">{fifoAlerts.length} FIFO</span>}
+            </span>
+          </span>
+        </button>
+
+        <div className={`${tuileBase} bg-white dark:bg-mono-50 border-mono-900 dark:border-mono-200`}>
+          <span className="flex items-center gap-1.5 text-sm font-medium text-[#737373] dark:text-mono-700">
+            <TrendingUp className="w-4 h-4" /> Valeur du stock
+          </span>
+          <span>
+            <span className="block text-2xl sm:text-3xl font-bold font-satoshi tabular-nums text-mono-100 dark:text-white tracking-tight">
+              {formatCurrency(computedTotalValue)}
+            </span>
+            <span className="block text-xs text-[#737373] dark:text-mono-700">
+              {items.length} article{items.length > 1 ? 's' : ''} · {categoryStats.length} catégorie{categoryStats.length > 1 ? 's' : ''}
+            </span>
+          </span>
+        </div>
       </div>
 
-      {/* Search and Filter */}
-      <div className="space-y-2">
-        <div className="flex flex-col sm:flex-row gap-3">
+      {/* ══════ À FAIRE MAINTENANT : commander / utiliser vite ══════ */}
+      {(aFaireCommande || aFaireUtiliser) && (
+        <div className={`grid gap-4 ${aFaireCommande && aFaireUtiliser ? 'xl:grid-cols-2' : ''} items-start`}>
+          {aFaireCommande && (
+            <section id="inv-a-commander" className="scroll-mt-20 bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 overflow-hidden min-w-0" aria-label="Ingrédients à commander">
+              <button
+                onClick={() => setShowSmartDashboard(!showSmartDashboard)}
+                aria-expanded={showSmartDashboard}
+                className="w-full flex items-center justify-between gap-3 px-4 py-3 min-h-[60px] hover:bg-mono-1000 dark:hover:bg-[#171717] transition-colors text-left"
+              >
+                <span className="flex items-center gap-3 min-w-0">
+                  <span className="w-10 h-10 shrink-0 rounded-xl bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
+                    <ShoppingCart className="w-5 h-5 text-red-600 dark:text-red-400" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-bold text-base text-mono-100 dark:text-white">
+                      {reorderItems.length} ingrédient{reorderItems.length > 1 ? 's' : ''} à commander
+                    </span>
+                    <span className="block text-xs text-[#737373] dark:text-mono-700">
+                      {reorderBySupplier.length} fournisseur{reorderBySupplier.length > 1 ? 's' : ''} · coût estimé {formatCurrency(coutCommande)}
+                    </span>
+                  </span>
+                </span>
+                {showSmartDashboard ? <ChevronUp className="w-5 h-5 shrink-0 text-[#737373]" /> : <ChevronDown className="w-5 h-5 shrink-0 text-[#737373]" />}
+              </button>
+
+              {showSmartDashboard && (
+                <div className="border-t border-mono-900 dark:border-mono-200">
+                  <div className="p-3 sm:p-4 space-y-3">
+                    {reorderBySupplier.map(([supplier, supplierItems]) => (
+                      <div key={supplier} className="border border-mono-900 dark:border-mono-200 rounded-xl overflow-hidden">
+                        <div className="flex items-center justify-between gap-2 px-3 py-2 bg-mono-1000 dark:bg-[#171717]">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <div className="w-8 h-8 shrink-0 rounded-full bg-[#111111] dark:bg-white text-white dark:text-black flex items-center justify-center text-xs font-bold">
+                              {supplier.charAt(0).toUpperCase()}
+                            </div>
+                            <div className="min-w-0">
+                              <p className="font-semibold text-sm truncate">{supplier}</p>
+                              <p className="text-xs text-[#737373] dark:text-mono-700">
+                                {supplierItems.length} article{supplierItems.length > 1 ? 's' : ''} · {formatCurrency(supplierItems.reduce((s, r) => s + r.estimatedCost, 0))}
+                              </p>
+                            </div>
+                          </div>
+                          <button
+                            onClick={() => handleWhatsAppOrder(supplier)}
+                            className="shrink-0 flex items-center gap-1.5 px-3 min-h-[44px] bg-emerald-600 text-white text-sm font-medium rounded-xl hover:bg-emerald-700 transition-colors"
+                            title="Commander via WhatsApp"
+                          >
+                            <MessageCircle className="w-4 h-4" /> WhatsApp
+                          </button>
+                        </div>
+                        <ul className="divide-y divide-mono-900 dark:divide-mono-200">
+                          {supplierItems.map(ri => {
+                            const pct = ri.item.minStock > 0 ? Math.round((ri.item.currentStock / ri.item.minStock) * 100) : 0;
+                            return (
+                              <li key={ri.item.id} className="flex items-center gap-2 px-3 py-2 text-sm">
+                                <span className="text-base shrink-0">{CATEGORY_EMOJIS[ri.item.ingredient.category] || '📦'}</span>
+                                <div className="min-w-0 flex-1">
+                                  <p className="font-medium truncate">{ri.item.ingredient.name}</p>
+                                  <p className="text-xs text-[#737373] dark:text-mono-700">
+                                    <span className={ri.item.currentStock <= 0 ? 'text-red-600 dark:text-red-400 font-bold' : 'text-amber-600 dark:text-amber-400 font-semibold'}>
+                                      {fmtNum(ri.item.currentStock)} {ri.item.unit}
+                                    </span>
+                                    {' '}/ min {fmtNum(ri.item.minStock)} · {pct} %
+                                  </p>
+                                </div>
+                                <div className="text-right shrink-0">
+                                  <p className="text-sm font-semibold tabular-nums">+{fmtNum(ri.suggestedQty)} {ri.item.unit}</p>
+                                  <p className="text-xs text-[#737373] dark:text-mono-700 tabular-nums">≈ {formatCurrency(ri.estimatedCost)}</p>
+                                </div>
+                                <button
+                                  onClick={() => openRestock(ri.item)}
+                                  className={`${boutonIcone} shrink-0 text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/30`}
+                                  title="Réapprovisionner (marchandise reçue)"
+                                  aria-label={`Réapprovisionner ${ri.item.ingredient.name}`}
+                                >
+                                  <RefreshCw className="w-4 h-4" />
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    ))}
+
+                    {alertsHorsCommande.length > 0 && (
+                      <div className="border border-red-200 dark:border-red-900/60 rounded-xl overflow-hidden">
+                        <p className="px-3 py-2 text-sm font-semibold text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-900/15">
+                          Autres alertes de stock ({alertsHorsCommande.length})
+                        </p>
+                        <ul className="divide-y divide-mono-900 dark:divide-mono-200">
+                          {alertsHorsCommande.map(item => (
+                            <li key={item.id} className="flex items-center gap-2 px-3 py-2 text-sm">
+                              <span className="text-base shrink-0">{CATEGORY_EMOJIS[item.ingredient.category] || '📦'}</span>
+                              <div className="min-w-0 flex-1">
+                                <p className="font-medium truncate">{item.ingredient.name}</p>
+                                <p className="text-xs text-[#737373] dark:text-mono-700">{fmtNum(item.currentStock)} / {fmtNum(item.minStock)} {item.unit}</p>
+                              </div>
+                              <button onClick={() => openRestock(item)} className="shrink-0 px-3 min-h-[44px] text-sm rounded-xl bg-[#111111] dark:bg-white text-white dark:text-black hover:opacity-90 transition-opacity">
+                                Réapprovisionner
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+
+                  {reorderItems.length > 0 && (
+                    <div className="px-3 sm:px-4 pb-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <button
+                        onClick={openReorderModal}
+                        className="flex items-center justify-center gap-2 px-4 min-h-[52px] bg-[#111111] dark:bg-white text-white dark:text-black text-sm font-semibold rounded-xl hover:opacity-90 transition-opacity"
+                      >
+                        <ShoppingCart className="w-4 h-4" /> Commander tout
+                      </button>
+                      <button
+                        onClick={handleWhatsAppOrderAll}
+                        className="flex items-center justify-center gap-2 px-4 min-h-[52px] bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
+                      >
+                        <MessageCircle className="w-4 h-4" /> Tout envoyer par WhatsApp
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </section>
+          )}
+
+          {aFaireUtiliser && (
+            <div id="inv-a-utiliser" className="scroll-mt-20 space-y-4 min-w-0">
+              {expiringItems.length > 0 && (
+                <section className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-4" aria-label="À utiliser vite">
+                  <h3 className="font-bold flex items-center gap-2 text-mono-100 dark:text-white">
+                    <Timer className="w-5 h-5 text-orange-600 dark:text-orange-400" />
+                    À utiliser vite ({expiringItems.length})
+                  </h3>
+                  {fifoAlerts.length > 0 && (
+                    <p className="mt-1 flex items-start gap-1.5 text-xs text-purple-700 dark:text-purple-400">
+                      <RotateCcw className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+                      Alerte FIFO ({fifoAlerts.length}) : stock ancien bientôt périmé alors qu'un réassort vient d'arriver — utilisez d'abord l'ancien.
+                    </p>
+                  )}
+                  <ul className="mt-3 space-y-2">
+                    {expiringItems.slice(0, 8).map(({ item, days, expirationDate }) => {
+                      const d = days ?? 0;
+                      const estFifo = fifoIds.has(item.id);
+                      return (
+                        <li key={item.id} className={`flex items-center gap-2 rounded-xl px-3 py-2 border ${d < 0 ? 'border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-900/10' : d <= 3 ? 'border-orange-200 dark:border-orange-900/60 bg-orange-50/60 dark:bg-orange-900/10' : 'border-mono-900 dark:border-mono-200'}`}>
+                          <span className={`shrink-0 w-14 text-center text-sm font-bold tabular-nums ${d < 0 ? 'text-red-600 dark:text-red-400' : d <= 3 ? 'text-orange-600 dark:text-orange-400' : 'text-amber-600 dark:text-amber-400'}`}>
+                            {d < 0 ? 'Périmé' : d === 0 ? "Auj." : `${d} j`}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-medium truncate">{item.ingredient.name}</p>
+                            <p className="text-xs text-[#737373] dark:text-mono-700">
+                              {expirationDate ? new Date(expirationDate).toLocaleDateString('fr-FR') : ''} · {fmtNum(item.currentStock)} {item.unit}
+                              {estFifo && <span className="ml-1 font-semibold text-purple-700 dark:text-purple-400">· FIFO, réassort récent</span>}
+                            </p>
+                          </div>
+                          <button
+                            onClick={() => openWaste(item)}
+                            className="shrink-0 px-3 min-h-[44px] text-sm rounded-xl border border-mono-900 dark:border-mono-200 hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600 dark:text-red-400 transition-colors"
+                          >
+                            Déclarer perte
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  {expiringItems.length > 8 && (
+                    <p className="text-xs text-[#737373] dark:text-mono-700 mt-2">+{expiringItems.length - 8} autre{expiringItems.length - 8 > 1 ? 's' : ''} — voir la colonne Expiration de la liste</p>
+                  )}
+                </section>
+              )}
+
+              {stockPredictions.length > 0 && (
+                <section className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-4" aria-label="Prédictions de rupture">
+                  <h3 className="font-bold flex items-center gap-2 text-mono-100 dark:text-white">
+                    <CalendarClock className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                    Prédictions de rupture
+                  </h3>
+                  <p className="text-xs text-[#737373] dark:text-mono-700 mt-0.5">Estimées depuis le dernier réassort et la consommation depuis</p>
+                  <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {stockPredictions.slice(0, 6).map(({ item, daysLeft, depletionDate, urgency, dailyRate }) => (
+                      <li
+                        key={item.id}
+                        className={`flex items-center gap-3 rounded-xl px-3 py-2 border ${urgency === 'critical' ? 'bg-red-50 dark:bg-red-900/10 border-red-200 dark:border-red-900/60' : 'bg-amber-50 dark:bg-amber-900/10 border-amber-200 dark:border-amber-900/60'}`}
+                      >
+                        <TrendingDown className={`w-4 h-4 shrink-0 ${urgency === 'critical' ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400'}`} />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-semibold truncate">{item.ingredient.name}</p>
+                          <p className="text-xs">
+                            <span className={`font-bold ${urgency === 'critical' ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400'}`}>
+                              {daysLeft === 0 ? 'Rupture !' : `${daysLeft} j restant${(daysLeft ?? 0) > 1 ? 's' : ''}`}
+                            </span>
+                            {dailyRate ? <span className="text-[#737373] dark:text-mono-700"> · {fmtNum(dailyRate, 1)} {item.unit}/j</span> : null}
+                          </p>
+                          {depletionDate && daysLeft !== null && daysLeft > 0 && (
+                            <p className="text-xs text-[#737373] dark:text-mono-700">
+                              Épuisé le {depletionDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
+                            </p>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                  {stockPredictions.length > 6 && (
+                    <p className="text-xs text-[#737373] dark:text-mono-700 mt-2">
+                      +{stockPredictions.length - 6} autre{stockPredictions.length - 6 > 1 ? 's' : ''} en alerte
+                    </p>
+                  )}
+                </section>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ══════ CATÉGORIES : tuiles = filtre + graphique de valeur ══════ */}
+      {categoryStats.length > 0 && (
+        <section className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-4" aria-label="Catégories">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className="font-bold flex items-center gap-2 text-mono-100 dark:text-white">
+              <PieChart className="w-5 h-5 text-teal-600" /> Où est la valeur du stock ?
+            </h3>
+            <p className="text-xs text-[#737373] dark:text-mono-700">Touchez une catégorie pour n'afficher qu'elle</p>
+          </div>
+
+          {/* Barre de répartition : une seule lecture, de la plus grosse catégorie à la plus petite */}
+          <div className="mt-3 flex h-3 w-full rounded-full overflow-hidden bg-mono-950 dark:bg-mono-300" role="img" aria-label={`Répartition de la valeur : ${categoryStats.map(c => `${c.category} ${fmtPct(c.value, computedTotalValue)}`).join(', ')}`}>
+            {computedTotalValue > 0 && categoryStats.map(c => (
+              <div key={c.category} style={{ width: `${(c.value / computedTotalValue) * 100}%`, backgroundColor: catColor(c.category) }} title={`${c.category} : ${formatCurrency(c.value)} (${fmtPct(c.value, computedTotalValue)})`} />
+            ))}
+          </div>
+
+          <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2">
+            <button
+              onClick={() => setFilterCategory('')}
+              aria-pressed={filterCategory === ''}
+              className={`text-left rounded-xl border p-3 min-h-[88px] transition-colors ${filterCategory === '' ? 'bg-[#111111] dark:bg-white text-white dark:text-[#111111] border-[#111111] dark:border-white' : 'border-mono-900 dark:border-mono-200 hover:bg-mono-1000 dark:hover:bg-[#171717]'}`}
+            >
+              <span className="flex items-center gap-1.5 font-semibold text-sm"><Package className="w-4 h-4" /> Toutes</span>
+              <span className={`block mt-1 text-xs ${filterCategory === '' ? 'opacity-80' : 'text-[#737373] dark:text-mono-700'}`}>{items.length} article{items.length > 1 ? 's' : ''}</span>
+              <span className="block text-sm font-bold tabular-nums">{formatCurrency(computedTotalValue)}</span>
+            </button>
+            {categoryStats.map(c => {
+              const actif = filterCategory === c.category;
+              const part = computedTotalValue > 0 ? (c.value / computedTotalValue) * 100 : 0;
+              return (
+                <button
+                  key={c.category}
+                  onClick={() => { setFilterCategory(actif ? '' : c.category); if (!actif) allerA('inv-liste'); }}
+                  aria-pressed={actif}
+                  className={`text-left rounded-xl border p-3 min-h-[88px] transition-colors min-w-0 ${actif ? 'ring-2 ring-[#111111] dark:ring-white border-transparent bg-mono-1000 dark:bg-[#171717]' : 'border-mono-900 dark:border-mono-200 hover:bg-mono-1000 dark:hover:bg-[#171717]'}`}
+                >
+                  <span className="flex items-start justify-between gap-1">
+                    <span className="flex items-start gap-1.5 font-semibold text-sm min-w-0 break-words">
+                      <span aria-hidden="true">{CATEGORY_EMOJIS[c.category] || '📦'}</span>
+                      <span className="min-w-0">{c.category}</span>
+                    </span>
+                    {c.alerts > 0 && (
+                      <span className="shrink-0 min-w-[22px] h-[22px] px-1 rounded-full bg-red-600 text-white text-[11px] font-bold flex items-center justify-center" title={`${c.alerts} en rupture ou stock bas`}>
+                        {c.alerts}
+                      </span>
+                    )}
+                  </span>
+                  <span className="block mt-1 text-xs text-[#737373] dark:text-mono-700">{c.count} article{c.count > 1 ? 's' : ''} · {fmtPct(c.value, computedTotalValue)}</span>
+                  <span className="block text-sm font-bold tabular-nums text-mono-100 dark:text-white">{formatCurrency(c.value)}</span>
+                  <span className="mt-1.5 block h-1.5 w-full rounded-full bg-mono-950 dark:bg-mono-300 overflow-hidden">
+                    <span className="block h-full rounded-full" style={{ width: `${part}%`, backgroundColor: catColor(c.category) }} />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* ══════ RECHERCHE, TRI, FILTRES ══════ */}
+      <div id="inv-liste" className="scroll-mt-20 space-y-2">
+        <div className="flex flex-col md:flex-row gap-2">
           <SearchBar
             value={search}
             onChange={setSearch}
-            placeholder="Rechercher un ingredient..."
+            placeholder="Rechercher un ingrédient…"
             pageKey="inventory"
             suggestions={inventorySearchSuggestions}
-            className="flex-1"
+            className="flex-1 min-w-0"
           />
-          <select
-            value={filterLocation}
-            onChange={e => setFilterLocation(e.target.value as LocationType)}
-            className="px-3 py-2 rounded-lg border border-mono-900 dark:border-mono-200 bg-white dark:bg-mono-50 text-sm focus:ring-2 focus:ring-teal-500 outline-none"
-          >
-            <option value="">Tous emplacements</option>
-            {LOCATIONS.map(loc => (
-              <option key={loc} value={loc}>{loc}</option>
-            ))}
-          </select>
-          {filterAlertOnly && (
-            <button
-              onClick={() => setFilterAlertOnly(false)}
-              className="flex items-center gap-1.5 px-3 py-2 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-sm rounded-lg hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors"
+          <div className="grid grid-cols-2 md:flex gap-2">
+            <select
+              value={filterLocation}
+              onChange={e => setFilterLocation(e.target.value as LocationType)}
+              aria-label="Emplacement"
+              className="min-h-[44px] px-3 rounded-xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-mono-50 text-sm focus:ring-2 focus:ring-teal-500 outline-none min-w-0"
             >
-              <X className="w-3.5 h-3.5" /> Alertes uniquement
+              <option value="">Tous emplacements</option>
+              {LOCATIONS.map(loc => (
+                <option key={loc} value={loc}>{loc}</option>
+              ))}
+            </select>
+            <select
+              value={sortValue}
+              onChange={e => { const [k, d] = e.target.value.split('-'); setSortKey(k as SortKey); setSortDir(d as SortDir); }}
+              aria-label="Trier"
+              className="min-h-[44px] px-3 rounded-xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-mono-50 text-sm focus:ring-2 focus:ring-teal-500 outline-none min-w-0"
+            >
+              <option value="name-asc">Nom A → Z</option>
+              <option value="name-desc">Nom Z → A</option>
+              <option value="status-asc">Urgents d'abord</option>
+              <option value="currentStock-asc">Stock croissant</option>
+              <option value="currentStock-desc">Stock décroissant</option>
+              <option value="value-desc">Valeur décroissante</option>
+              <option value="value-asc">Valeur croissante</option>
+            </select>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => setFilterAlertOnly(v => !v)}
+            aria-pressed={filterAlertOnly}
+            className={`flex items-center gap-1.5 px-3 min-h-[44px] text-sm rounded-xl border transition-colors ${filterAlertOnly ? 'bg-red-600 border-red-600 text-white' : 'border-mono-900 dark:border-mono-200 text-[#737373] dark:text-mono-700 hover:bg-mono-950 dark:hover:bg-[#171717]'}`}
+          >
+            <AlertTriangle className="w-4 h-4" /> Alertes uniquement
+            {filterAlertOnly && <X className="w-3.5 h-3.5" />}
+          </button>
+          {filterCategory && (
+            <button
+              onClick={() => setFilterCategory('')}
+              className="flex items-center gap-1.5 px-3 min-h-[44px] text-sm rounded-xl bg-[#111111] dark:bg-white text-white dark:text-[#111111]"
+            >
+              {CATEGORY_EMOJIS[filterCategory] || '📦'} {filterCategory} <X className="w-3.5 h-3.5" />
             </button>
           )}
+          <span className="text-sm text-[#737373] dark:text-mono-700 ml-auto">
+            {filteredItems.length} article{filteredItems.length > 1 ? 's' : ''} affiché{filteredItems.length > 1 ? 's' : ''}
+          </span>
         </div>
         <FilterPanel
           filters={inventoryFilterDefs}
@@ -1722,416 +1691,379 @@ export default function Inventory() {
         />
       </div>
 
-      {/* ══════ 7. BULK ACTIONS BAR ══════ */}
+      {/* ══════ ACTIONS GROUPÉES ══════ */}
       {selectedIds.size > 0 && (
-        <div className="flex items-center gap-3 px-4 py-3 bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800 rounded-2xl">
+        <div className="flex flex-wrap items-center gap-2 px-4 py-2 bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800 rounded-2xl">
           <CheckSquare className="w-5 h-5 text-teal-600 dark:text-teal-400" />
           <span className="text-sm font-semibold text-teal-700 dark:text-teal-300">{selectedIds.size} sélectionné{selectedIds.size > 1 ? 's' : ''}</span>
           <div className="flex-1" />
           <button
             onClick={handleBulkReorder}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-mono-100 dark:bg-white text-white dark:text-black text-xs font-medium rounded-lg hover:bg-[#333] dark:hover:bg-[#E5E5E5] transition-colors"
+            className="flex items-center gap-1.5 px-3 min-h-[44px] bg-[#111111] dark:bg-white text-white dark:text-black text-sm font-medium rounded-xl hover:opacity-90 transition-opacity"
           >
-            <ShoppingCart className="w-3.5 h-3.5" /> Commander tout
+            <ShoppingCart className="w-4 h-4" /> Commander tout
           </button>
           <button
             onClick={handleBulkExportCSV}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-mono-950 dark:bg-[#171717] text-[#6B7280] dark:text-mono-700 text-xs font-medium rounded-lg hover:bg-mono-900 dark:hover:bg-mono-300 transition-colors"
+            className="flex items-center gap-1.5 px-3 min-h-[44px] bg-white dark:bg-[#171717] border border-mono-900 dark:border-mono-200 text-[#737373] dark:text-mono-700 text-sm font-medium rounded-xl hover:bg-mono-950 dark:hover:bg-mono-300 transition-colors"
           >
-            <Download className="w-3.5 h-3.5" /> Exporter CSV
+            <Download className="w-4 h-4" /> Exporter CSV
           </button>
           <button
             onClick={() => setSelectedIds(new Set())}
-            className="p-1.5 rounded-lg hover:bg-teal-100 dark:hover:bg-teal-900/40 text-teal-600 dark:text-teal-400 transition-colors"
+            className={`${boutonIcone} hover:bg-teal-100 dark:hover:bg-teal-900/40 text-teal-600 dark:text-teal-400`}
+            aria-label="Désélectionner tout"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
       )}
 
-      {/* ══════ INVENTORY TABLE (ordinateur >= lg ; Expiration et Valeur en colonnes dès xl) ══════ */}
-      <div className="hidden lg:block bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm tabular-nums">
-            <thead>
-              <tr className="bg-mono-1000 dark:bg-[#171717] text-left">
-                {/* Checkbox column */}
-                <th className="px-3 py-3 w-10">
-                  <button onClick={toggleSelectAll} className="p-0.5 rounded hover:bg-mono-900 dark:hover:bg-mono-300 transition-colors">
-                    {selectedIds.size === filteredItems.length && filteredItems.length > 0
-                      ? <CheckSquare className="w-4 h-4 text-teal-600 dark:text-teal-400" />
-                      : <Square className="w-4 h-4 text-[#9CA3AF] dark:text-mono-500" />
-                    }
-                  </button>
-                </th>
-                <th className="px-3 py-3 font-medium cursor-pointer select-none hover:bg-mono-950 dark:hover:bg-[#171717]" onClick={() => toggleSort('name')}>
-                  <span className="flex items-center gap-1">Ingrédient <ArrowUpDown className="w-3 h-3" /></span>
-                </th>
-                <th className="px-3 py-3 font-medium cursor-pointer select-none hover:bg-mono-950 dark:hover:bg-[#171717]" onClick={() => toggleSort('currentStock')}>
-                  <span className="flex items-center gap-1">Stock <ArrowUpDown className="w-3 h-3" /></span>
-                </th>
-                <th className="px-3 py-3 font-medium">Niveau</th>
-                <th className="px-3 py-3 font-medium hidden xl:table-cell">Expiration</th>
-                <th className="px-3 py-3 font-medium cursor-pointer select-none hover:bg-mono-950 dark:hover:bg-[#171717] hidden xl:table-cell" onClick={() => toggleSort('value')}>
-                  <span className="flex items-center gap-1">Valeur <ArrowUpDown className="w-3 h-3" /></span>
-                </th>
-                <th className="px-3 py-3 font-medium cursor-pointer select-none hover:bg-mono-950 dark:hover:bg-[#171717]" onClick={() => toggleSort('status')}>
-                  <span className="flex items-center gap-1">Statut <ArrowUpDown className="w-3 h-3" /></span>
-                </th>
-                <th className="px-3 py-3 font-medium text-right">Actions</th>
+      {/* Légende de la barre de niveau */}
+      {filteredItems.length > 0 && (
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#737373] dark:text-mono-700">
+          <span className="inline-flex items-center gap-1.5"><span className="inline-block w-6 h-2 rounded-full bg-emerald-500" /> Niveau du stock (plein = stock maximum)</span>
+          <span className="inline-flex items-center gap-1.5"><span className="inline-block w-0.5 h-3 bg-[#111111] dark:bg-white" /> Seuil minimum</span>
+        </p>
+      )}
+
+      {/* ══════ TABLEAU (ordinateur et tablette paysage ≥ xl), groupé par catégorie ══════ */}
+      <div className="hidden xl:block bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 overflow-hidden">
+        <table className="w-full text-sm tabular-nums">
+          <thead>
+            <tr className="bg-mono-1000 dark:bg-[#171717] text-left">
+              <th className="px-2 py-2 w-12">
+                <button onClick={toggleSelectAll} className={`${boutonIcone} hover:bg-mono-900 dark:hover:bg-mono-300`} aria-label="Tout sélectionner">
+                  {selectedIds.size === filteredItems.length && filteredItems.length > 0
+                    ? <CheckSquare className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+                    : <Square className="w-4 h-4 text-[#9CA3AF] dark:text-mono-500" />}
+                </button>
+              </th>
+              <th className="px-3 py-2 font-medium">
+                <button onClick={() => toggleSort('name')} className="flex items-center gap-1 min-h-[44px]">Ingrédient <ArrowUpDown className="w-3 h-3" /></button>
+              </th>
+              <th className="px-3 py-2 font-medium">
+                <button onClick={() => toggleSort('currentStock')} className="flex items-center gap-1 min-h-[44px]">Stock <ArrowUpDown className="w-3 h-3" /></button>
+              </th>
+              <th className="px-3 py-2 font-medium w-[200px]">
+                <button onClick={() => toggleSort('status')} className="flex items-center gap-1 min-h-[44px]">Niveau <ArrowUpDown className="w-3 h-3" /></button>
+              </th>
+              <th className="px-3 py-2 font-medium hidden min-[1400px]:table-cell">Expiration</th>
+              <th className="px-3 py-2 font-medium hidden min-[1400px]:table-cell">
+                <button onClick={() => toggleSort('value')} className="flex items-center gap-1 min-h-[44px]">Valeur <ArrowUpDown className="w-3 h-3" /></button>
+              </th>
+              <th className="px-3 py-2 font-medium text-right">Actions</th>
+            </tr>
+          </thead>
+          {filteredItems.length === 0 ? (
+            <tbody>
+              <tr>
+                <td colSpan={7} className="px-4 py-8 text-center text-[#737373] dark:text-mono-700">
+                  {items.length === 0 ? "Aucun article dans l'inventaire. Ajoutez des ingrédients pour commencer." : 'Aucun résultat pour cette recherche.'}
+                </td>
               </tr>
-            </thead>
-            <tbody className="divide-y divide-mono-900 dark:divide-mono-200">
-              {filteredItems.length === 0 ? (
-                <tr>
-                  <td colSpan={8} className="px-4 py-8 text-center text-[#9CA3AF] dark:text-mono-500">
-                    {items.length === 0 ? 'Aucun article dans l\'inventaire. Ajoutez des ingrédients pour commencer.' : 'Aucun resultat pour cette recherche.'}
+            </tbody>
+          ) : groupedItems.map(([cat, catItems]) => {
+            const replie = catsRepliees.has(cat);
+            const st = categoryStats.find(c => c.category === cat);
+            const alertesGroupe = catItems.filter(i => getStatus(i) !== 'ok').length;
+            return (
+              <tbody key={cat} className="divide-y divide-mono-900 dark:divide-mono-200 border-t border-mono-900 dark:border-mono-200">
+                <tr className="bg-mono-1000/60 dark:bg-[#111111]">
+                  <td colSpan={7} className="p-0">
+                    <button onClick={() => toggleCategorieRepliee(cat)} aria-expanded={!replie} className="w-full flex items-center gap-2 px-4 min-h-[48px] text-left hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors">
+                      {replie ? <ChevronDown className="w-4 h-4 text-[#737373]" /> : <ChevronUp className="w-4 h-4 text-[#737373]" />}
+                      <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: catColor(cat) }} />
+                      <span aria-hidden="true">{CATEGORY_EMOJIS[cat] || '📦'}</span>
+                      <span className="font-semibold text-mono-100 dark:text-white">{cat}</span>
+                      <span className="text-xs text-[#737373] dark:text-mono-700">{catItems.length} article{catItems.length > 1 ? 's' : ''}</span>
+                      {alertesGroupe > 0 && <span className="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-red-600 text-white">{alertesGroupe} alerte{alertesGroupe > 1 ? 's' : ''}</span>}
+                      <span className="ml-auto font-semibold tabular-nums">{formatCurrency(st?.value ?? 0)}</span>
+                    </button>
                   </td>
                 </tr>
-              ) : filteredItems.map(item => {
-                const status = getStatus(item);
-                const value = (item.currentStock / getUnitDivisor(item.ingredient.unit)) * item.ingredient.pricePerUnit;
-                const meta = parseMeta(item.notes);
-                const expStatus = getExpirationStatus(meta.expirationDate);
-                const daysLeft = getDaysUntilExpiry(meta.expirationDate);
-                const stockPct = getStockPercent(item);
-                const isSelected = selectedIds.has(item.id);
-                return (
-                  <tr
-                    key={item.id}
-                    className={`hover:bg-mono-1000 dark:hover:bg-[#171717]/30 transition-colors ${
-                      expStatus === 'expired' ? 'bg-red-50/50 dark:bg-red-900/10' : ''
-                    } ${isSelected ? 'bg-teal-50/50 dark:bg-teal-900/10' : ''}`}
-                  >
-                    {/* Checkbox */}
-                    <td className="px-3 py-3">
-                      <button onClick={() => toggleSelect(item.id)} className="p-0.5 rounded hover:bg-mono-900 dark:hover:bg-mono-300 transition-colors">
-                        {isSelected
-                          ? <CheckSquare className="w-4 h-4 text-teal-600 dark:text-teal-400" />
-                          : <Square className="w-4 h-4 text-[#D1D5DB] dark:text-mono-350" />
-                        }
-                      </button>
-                    </td>
+                {!replie && catItems.map(item => {
+                  const status = getStatus(item);
+                  const value = valeurArticle(item);
+                  const meta = parseMeta(item.notes);
+                  const expStatus = getExpirationStatus(meta.expirationDate);
+                  const daysLeft = getDaysUntilExpiry(meta.expirationDate);
+                  const isSelected = selectedIds.has(item.id);
+                  const daysRem = getDaysRemaining(item);
+                  const urgLevel = getDaysRemainingUrgency(daysRem);
+                  return (
+                    <tr
+                      key={item.id}
+                      className={`hover:bg-mono-1000 dark:hover:bg-[#171717]/40 transition-colors ${expStatus === 'expired' ? 'bg-red-50/50 dark:bg-red-900/10' : ''} ${isSelected ? 'bg-teal-50/50 dark:bg-teal-900/10' : ''}`}
+                    >
+                      <td className="px-2 py-2">
+                        <button onClick={() => toggleSelect(item.id)} className={`${boutonIcone} hover:bg-mono-900 dark:hover:bg-mono-300`} aria-label={`Sélectionner ${item.ingredient.name}`}>
+                          {isSelected ? <CheckSquare className="w-4 h-4 text-teal-600 dark:text-teal-400" /> : <Square className="w-4 h-4 text-[#9CA3AF] dark:text-mono-500" />}
+                        </button>
+                      </td>
 
-                    {/* Ingredient name + meta */}
-                    <td className="px-3 py-3">
-                      <div className="flex items-center gap-2">
-                        <span className="text-lg">{CATEGORY_EMOJIS[item.ingredient.category] || '📦'}</span>
-                        <div>
-                          <div className="font-medium flex items-center gap-1.5 flex-wrap">
-                            {item.ingredient.name}
+                      {/* Nom + statut + emplacement */}
+                      <td className="px-3 py-2">
+                        <div className="font-medium flex items-center gap-1.5 flex-wrap">
+                          {item.ingredient.name}
+                          <StatutPastille status={status} />
+                          {meta.location && (
+                            <span className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-medium ${LOCATION_COLORS[meta.location] || 'bg-mono-950 dark:bg-[#171717] text-[#6B7280] dark:text-mono-700'}`}>
+                              <MapPin className="w-3 h-3" /> {meta.location}
+                            </span>
+                          )}
+                        </div>
+                        {/* Sous 1400 px, Expiration n'a pas de colonne : on la garde ici */}
+                        {meta.expirationDate && daysLeft !== null && (
+                          <div className={`min-[1400px]:hidden flex items-center gap-1 text-xs font-semibold ${daysLeft <= 3 ? 'text-red-600 dark:text-red-400' : daysLeft <= 7 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                            <Clock className="w-3 h-3" />
+                            {daysLeft < 0 ? 'PÉRIMÉ' : daysLeft === 0 ? "Expire aujourd'hui" : `${daysLeft} j restant${daysLeft > 1 ? 's' : ''}`}
+                            <span className="font-normal text-[#737373] dark:text-mono-700">· {new Date(meta.expirationDate).toLocaleDateString('fr-FR')}</span>
+                          </div>
+                        )}
+                      </td>
+
+                      {/* Stock (modifiable) */}
+                      <td className="px-3 py-2">
+                        {editingStockId === item.id ? (
+                          <div className="flex items-center gap-1">
+                            <input
+                              type="number"
+                              value={inlineStock}
+                              onChange={e => setInlineStock(e.target.value)}
+                              onKeyDown={e => { if (e.key === 'Enter') handleInlineStockSave(item.id); if (e.key === 'Escape') setEditingStockId(null); }}
+                              className="w-20 px-2 min-h-[40px] text-sm border rounded-lg border-mono-900 dark:border-mono-200 dark:bg-[#171717] focus:ring-2 focus:ring-teal-500 outline-none"
+                              autoFocus
+                              step="0.01"
+                            />
+                            <button onClick={() => handleInlineStockSave(item.id)} className={`${boutonIcone} text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/30`} aria-label="Valider"><CheckCircle2 className="w-5 h-5" /></button>
+                            <button onClick={() => setEditingStockId(null)} className={`${boutonIcone} text-[#737373] hover:bg-mono-950 dark:hover:bg-[#171717]`} aria-label="Annuler"><XCircle className="w-5 h-5" /></button>
+                          </div>
+                        ) : (
+                          <button
+                            className="text-left min-h-[44px] hover:text-teal-600 transition-colors"
+                            onClick={() => { setEditingStockId(item.id); setInlineStock(String(item.currentStock)); }}
+                            title="Toucher pour modifier le stock"
+                          >
+                            <span className="font-semibold text-base">{fmtNum(item.currentStock)}</span> <span className="text-xs text-[#737373] dark:text-mono-700">{item.unit}</span>
+                            <span className="block text-xs text-[#737373] dark:text-mono-700">
+                              min {fmtNum(item.minStock)}{item.maxStock ? ` · max ${fmtNum(item.maxStock)}` : ''}
+                              <span className="min-[1400px]:hidden"> · {formatCurrency(value)}</span>
+                            </span>
+                          </button>
+                        )}
+                      </td>
+
+                      {/* Niveau : barre + prédiction + réassort rapide */}
+                      <td className="px-3 py-2">
+                        <StockBar item={item} />
+                        <div className="mt-1 flex items-center gap-2 text-xs">
+                          <span className="tabular-nums text-[#737373] dark:text-mono-700">{Math.round(getStockPercent(item))} %</span>
+                          {urgLevel !== 'unknown' && (
+                            <span className={`font-medium ${urgLevel === 'critical' ? 'text-red-600 dark:text-red-400' : urgLevel === 'warning' ? 'text-amber-600 dark:text-amber-400' : 'text-[#737373] dark:text-mono-700'}`}>
+                              {daysRem === 0 ? 'Rupture !' : `≈ ${daysRem} j restant${(daysRem ?? 0) > 1 ? 's' : ''}`}
+                            </span>
+                          )}
+                        </div>
+                        {quickRestockId === item.id ? (
+                          <div className="mt-1 flex items-center gap-1">
+                            <input
+                              type="number"
+                              value={quickRestockQty}
+                              onChange={e => setQuickRestockQty(e.target.value)}
+                              onKeyDown={e => { if (e.key === 'Enter') handleQuickRestock(item.id); if (e.key === 'Escape') { setQuickRestockId(null); setQuickRestockQty(''); } }}
+                              className="w-20 px-2 min-h-[40px] text-sm border rounded-lg border-mono-900 dark:border-mono-200 dark:bg-[#171717] focus:ring-2 focus:ring-teal-500 outline-none"
+                              placeholder="Qté"
+                              aria-label={`Quantité à ajouter à ${item.ingredient.name}`}
+                              autoFocus
+                              step="0.1"
+                            />
+                            <button onClick={() => handleQuickRestock(item.id)} className={`${boutonIcone} text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/30`} aria-label="Valider le réassort"><CheckCircle2 className="w-5 h-5" /></button>
+                            <button onClick={() => { setQuickRestockId(null); setQuickRestockQty(''); }} className={`${boutonIcone} text-[#737373] hover:bg-mono-950 dark:hover:bg-[#171717]`} aria-label="Annuler"><XCircle className="w-5 h-5" /></button>
+                          </div>
+                        ) : (
+                          <button
+                            onClick={() => { setQuickRestockId(item.id); setQuickRestockQty(''); }}
+                            className="mt-1 inline-flex items-center gap-1 px-3 min-h-[44px] rounded-lg text-xs font-medium bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 hover:bg-teal-100 dark:hover:bg-teal-900/50 transition-colors"
+                            title="Ajouter une quantité reçue"
+                          >
+                            <Plus className="w-3.5 h-3.5" /> Réassort rapide
+                          </button>
+                        )}
+                      </td>
+
+                      {/* Expiration (≥ 1400 px) */}
+                      <td className="px-3 py-2 hidden min-[1400px]:table-cell">
+                        {meta.expirationDate && daysLeft !== null ? (
+                          <div className="flex flex-col gap-0.5">
+                            <span className={`inline-flex items-center gap-1 text-xs font-semibold ${daysLeft < 0 ? 'text-red-600 dark:text-red-400' : daysLeft <= 3 ? 'text-red-500 dark:text-red-400' : daysLeft <= 7 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                              <Clock className="w-3 h-3" />
+                              {daysLeft < 0 ? (
+                                <span className="px-1.5 py-0.5 rounded bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 text-[11px] font-bold">PÉRIMÉ</span>
+                              ) : daysLeft === 0 ? "Aujourd'hui" : <>{daysLeft} j restant{daysLeft > 1 ? 's' : ''}</>}
+                            </span>
+                            {daysLeft > 0 && (
+                              <div className="w-20 h-1.5 rounded-full bg-mono-900 dark:bg-mono-300 overflow-hidden">
+                                <div className={`h-full rounded-full ${daysLeft <= 3 ? 'bg-red-500' : daysLeft <= 7 ? 'bg-amber-500' : 'bg-emerald-500'}`} style={{ width: `${Math.min(100, (daysLeft / 30) * 100)}%` }} />
+                              </div>
+                            )}
+                            <span className="text-xs text-[#737373] dark:text-mono-700">{new Date(meta.expirationDate).toLocaleDateString('fr-FR')}</span>
+                          </div>
+                        ) : (
+                          <span className="text-xs text-[#A3A3A3] dark:text-mono-400">—</span>
+                        )}
+                      </td>
+
+                      {/* Valeur (≥ 1400 px) */}
+                      <td className="px-3 py-2 font-medium hidden min-[1400px]:table-cell">{formatCurrency(value)}</td>
+
+                      {/* Actions */}
+                      <td className="px-2 py-2">
+                        <ActionsArticle
+                          onPerte={() => openWaste(item)}
+                          onPeser={() => setWeighTarget(item)}
+                          onReappro={() => openRestock(item)}
+                          onModifier={() => openEdit(item)}
+                          onSupprimer={() => setDeleteTarget(item.id)}
+                          nom={item.ingredient.name}
+                        />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            );
+          })}
+        </table>
+      </div>
+
+      {/* ══════ CARTES (téléphone et tablette < xl), groupées par catégorie ══════ */}
+      <div className="xl:hidden space-y-4 tabular-nums">
+        {filteredItems.length === 0 ? (
+          <div className="py-8 px-4 text-center text-[#737373] dark:text-mono-700 bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
+            {items.length === 0 ? "Aucun article dans l'inventaire. Ajoutez des ingrédients pour commencer." : 'Aucun résultat pour cette recherche.'}
+          </div>
+        ) : groupedItems.map(([cat, catItems]) => {
+          const replie = catsRepliees.has(cat);
+          const st = categoryStats.find(c => c.category === cat);
+          const alertesGroupe = catItems.filter(i => getStatus(i) !== 'ok').length;
+          return (
+            <section key={cat} aria-label={cat}>
+              <button onClick={() => toggleCategorieRepliee(cat)} aria-expanded={!replie} className="w-full flex items-center gap-2 px-3 min-h-[52px] rounded-xl bg-mono-1000 dark:bg-[#111111] border border-mono-900 dark:border-mono-200 text-left">
+                {replie ? <ChevronDown className="w-5 h-5 shrink-0 text-[#737373]" /> : <ChevronUp className="w-5 h-5 shrink-0 text-[#737373]" />}
+                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: catColor(cat) }} />
+                <span aria-hidden="true">{CATEGORY_EMOJIS[cat] || '📦'}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold text-mono-100 dark:text-white truncate">{cat}</span>
+                  <span className="block text-xs text-[#737373] dark:text-mono-700">{catItems.length} article{catItems.length > 1 ? 's' : ''} · {formatCurrency(st?.value ?? 0)}</span>
+                </span>
+                {alertesGroupe > 0 && <span className="shrink-0 px-2 py-0.5 rounded-full text-xs font-bold bg-red-600 text-white">{alertesGroupe}</span>}
+              </button>
+              {!replie && (
+                <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-2">
+                  {catItems.map(item => {
+                    const status = getStatus(item);
+                    const value = valeurArticle(item);
+                    const meta = parseMeta(item.notes);
+                    const expStatus = getExpirationStatus(meta.expirationDate);
+                    const daysLeft = getDaysUntilExpiry(meta.expirationDate);
+                    const isSelected = selectedIds.has(item.id);
+                    const daysRem = getDaysRemaining(item);
+                    const urgLevel = getDaysRemainingUrgency(daysRem);
+                    return (
+                      <div key={item.id} className={`p-3 rounded-2xl border bg-white dark:bg-mono-50 min-w-0 ${expStatus === 'expired' ? 'border-red-300 dark:border-red-800' : 'border-mono-900 dark:border-mono-200'} ${isSelected ? 'ring-2 ring-teal-500' : ''}`}>
+                        <div className="flex items-start gap-1">
+                          <button onClick={() => toggleSelect(item.id)} className={`${boutonIcone} -ml-2 -mt-2 shrink-0`} aria-label={`Sélectionner ${item.ingredient.name}`}>
+                            {isSelected ? <CheckSquare className="w-5 h-5 text-teal-600 dark:text-teal-400" /> : <Square className="w-5 h-5 text-[#9CA3AF] dark:text-mono-500" />}
+                          </button>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="min-w-0 font-semibold break-words">{item.ingredient.name}</div>
+                              <StatutPastille status={status} />
+                            </div>
                             {meta.location && (
-                              <span className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium ${LOCATION_COLORS[meta.location] || 'bg-mono-950 dark:bg-[#171717] text-[#6B7280] dark:text-mono-700'}`}>
-                                <MapPin className="w-2.5 h-2.5" /> {meta.location}
+                              <span className={`mt-1 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-medium ${LOCATION_COLORS[meta.location] || 'bg-mono-950 dark:bg-[#171717] text-[#6B7280] dark:text-mono-700'}`}>
+                                <MapPin className="w-3 h-3" /> {meta.location}
                               </span>
                             )}
                           </div>
-                          <div className="text-xs text-[#9CA3AF] dark:text-mono-500">{item.ingredient.category}</div>
                         </div>
-                      </div>
-                    </td>
 
-                    {/* Stock with inline edit */}
-                    <td className="px-3 py-3">
-                      {editingStockId === item.id ? (
-                        <div className="flex items-center gap-1">
-                          <input
-                            type="number"
-                            value={inlineStock}
-                            onChange={e => setInlineStock(e.target.value)}
-                            onKeyDown={e => { if (e.key === 'Enter') handleInlineStockSave(item.id); if (e.key === 'Escape') setEditingStockId(null); }}
-                            className="w-20 px-2 py-1 text-sm border rounded border-mono-900 dark:border-mono-200 dark:bg-[#171717] focus:ring-2 focus:ring-teal-500 outline-none"
-                            autoFocus
-                            step="0.01"
-                          />
-                          <button onClick={() => handleInlineStockSave(item.id)} className="text-emerald-600 hover:text-emerald-700">
-                            <CheckCircle2 className="w-4 h-4" />
-                          </button>
-                          <button onClick={() => setEditingStockId(null)} className="text-[#9CA3AF] dark:text-mono-500 hover:text-[#4B5563]">
-                            <XCircle className="w-4 h-4" />
-                          </button>
-                        </div>
-                      ) : (
-                        <div>
-                          <span
-                            className="cursor-pointer hover:text-teal-600 transition-colors font-semibold"
-                            onClick={() => { setEditingStockId(item.id); setInlineStock(String(item.currentStock)); }}
-                            title="Cliquer pour modifier"
-                          >
-                            {item.currentStock} <span className="text-xs font-normal text-[#9CA3AF] dark:text-mono-500">{item.unit}</span>
-                          </span>
-                          <div className="text-[10px] text-[#9CA3AF] dark:text-mono-500">
-                            min {item.minStock}{item.maxStock ? ` / max ${item.maxStock}` : ''}
-                          </div>
-                          {/* Entre lg et xl, Valeur et Expiration n'ont pas de colonne : on les garde ici */}
-                          <div className="xl:hidden text-[10px] text-[#9CA3AF] dark:text-mono-500">
-                            Valeur {formatCurrency(value)}
-                          </div>
-                          {meta.expirationDate && daysLeft !== null && (
-                            <div className={`xl:hidden flex items-center gap-1 text-[10px] font-semibold ${daysLeft <= 3 ? 'text-red-600 dark:text-red-400' : daysLeft <= 7 ? 'text-amber-500 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
-                              <Clock className="w-3 h-3" />
-                              {daysLeft <= 0 ? 'EXPIRÉ' : `${daysLeft}j restant${daysLeft > 1 ? 's' : ''}`}
-                              <span className="font-normal text-[#9CA3AF] dark:text-mono-500">· {new Date(meta.expirationDate).toLocaleDateString('fr-FR')}</span>
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </td>
-
-                    {/* ══════ 1. VISUAL STOCK RING ══════ */}
-                    <td className="px-3 py-3">
-                      <div className="flex items-center gap-2">
-                        <ProgressRing
-                          value={stockPct}
-                          max={100}
-                          size={40}
-                          strokeWidth={4}
-                          animated={true}
-                          showPercent={true}
-                        />
-                        <div className="flex flex-col">
-                          <span className={`text-[10px] font-semibold ${stockPct < 20 ? 'text-red-600 dark:text-red-400' : stockPct < 50 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
-                            {status === 'critical' ? 'Critique' : status === 'low' ? 'Bas' : 'OK'}
-                          </span>
-                          {/* ══════ STOCK PREDICTION INLINE ══════ */}
-                          {(() => {
-                            const daysRem = getDaysRemaining(item);
-                            const urgLevel = getDaysRemainingUrgency(daysRem);
-                            if (urgLevel === 'unknown') return null;
-                            return (
-                              <span className={`text-[9px] font-medium ${
-                                urgLevel === 'critical' ? 'text-red-600 dark:text-red-400' :
-                                urgLevel === 'warning' ? 'text-amber-600 dark:text-amber-400' :
-                                'text-[#9CA3AF] dark:text-mono-500'
-                              }`}>
-                                {daysRem === 0 ? 'Rupture !' : `~${daysRem}j restant${(daysRem ?? 0) > 1 ? 's' : ''}`}
-                              </span>
-                            );
-                          })()}
-                          {/* ══════ 4. QUICK RESTOCK BUTTON ══════ */}
-                          {quickRestockId === item.id ? (
-                            <div className="flex items-center gap-1">
-                              <input
-                                type="number"
-                                value={quickRestockQty}
-                                onChange={e => setQuickRestockQty(e.target.value)}
-                                onKeyDown={e => { if (e.key === 'Enter') handleQuickRestock(item.id); if (e.key === 'Escape') { setQuickRestockId(null); setQuickRestockQty(''); } }}
-                                className="w-14 px-1.5 py-0.5 text-[11px] border rounded border-mono-900 dark:border-mono-200 dark:bg-[#171717] focus:ring-1 focus:ring-teal-500 outline-none"
-                                placeholder="qty"
-                                autoFocus
-                                step="0.1"
-                              />
-                              <button
-                                onClick={() => handleQuickRestock(item.id)}
-                                className="text-emerald-600 hover:text-emerald-700"
-                              >
-                                <CheckCircle2 className="w-3.5 h-3.5" />
-                              </button>
-                              <button
-                                onClick={() => { setQuickRestockId(null); setQuickRestockQty(''); }}
-                                className="text-[#9CA3AF] hover:text-[#6B7280]"
-                              >
-                                <XCircle className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
-                          ) : (
-                            <button
-                              onClick={() => { setQuickRestockId(item.id); setQuickRestockQty(''); }}
-                              className="flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 hover:bg-teal-200 dark:hover:bg-teal-900/50 transition-colors"
-                              title="Restock rapide"
-                            >
-                              <Plus className="w-2.5 h-2.5" /> Restock
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    </td>
-
-                    {/* ══════ 3. EXPIRY COUNTDOWN ══════ */}
-                    <td className="px-3 py-3 hidden xl:table-cell">
-                      {meta.expirationDate ? (
-                        <div className="flex flex-col gap-0.5">
-                          {daysLeft !== null && (
-                            <span className={`inline-flex items-center gap-1 text-xs font-semibold ${
-                              daysLeft <= 0 ? 'text-red-600 dark:text-red-400' :
-                              daysLeft <= 3 ? 'text-red-500 dark:text-red-400' :
-                              daysLeft <= 7 ? 'text-amber-500 dark:text-amber-400' :
-                              'text-emerald-600 dark:text-emerald-400'
-                            }`}>
-                              <Clock className="w-3 h-3" />
-                              {daysLeft <= 0 ? (
-                                <span className="px-1.5 py-0.5 rounded bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 text-[10px] font-bold animate-pulse">
-                                  EXPIRE
+                        <div className="mt-2 flex items-end gap-3">
+                          <div className="min-w-0 flex-1">
+                            {editingStockId === item.id ? (
+                              <div className="flex items-center gap-1">
+                                <input type="number" value={inlineStock} onChange={e => setInlineStock(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') handleInlineStockSave(item.id); if (e.key === 'Escape') setEditingStockId(null); }} className="w-24 px-2 min-h-[44px] text-base border rounded-lg border-mono-900 dark:border-mono-200 dark:bg-[#171717] focus:ring-2 focus:ring-teal-500 outline-none" autoFocus step="0.01" aria-label="Nouveau stock" />
+                                <button onClick={() => handleInlineStockSave(item.id)} className={`${boutonIcone} text-emerald-600`} aria-label="Valider"><CheckCircle2 className="w-5 h-5" /></button>
+                                <button onClick={() => setEditingStockId(null)} className={`${boutonIcone} text-[#737373]`} aria-label="Annuler"><XCircle className="w-5 h-5" /></button>
+                              </div>
+                            ) : (
+                              <button className="text-left min-h-[44px] hover:text-teal-600 transition-colors" onClick={() => { setEditingStockId(item.id); setInlineStock(String(item.currentStock)); }} title="Toucher pour modifier le stock">
+                                <span className="text-xl font-bold">{fmtNum(item.currentStock)}</span> <span className="text-sm text-[#737373] dark:text-mono-700">{item.unit}</span>
+                                <span className="block text-xs text-[#737373] dark:text-mono-700">
+                                  min {fmtNum(item.minStock)}{item.maxStock ? ` · max ${fmtNum(item.maxStock)}` : ''} · {formatCurrency(value)}
                                 </span>
-                              ) : (
-                                <>
-                                  {daysLeft}j restant{daysLeft > 1 ? 's' : ''}
-                                </>
-                              )}
-                            </span>
-                          )}
-                          {/* Mini progress bar for expiry */}
-                          {daysLeft !== null && daysLeft > 0 && (
-                            <div className="w-20 h-1.5 rounded-full bg-mono-900 dark:bg-mono-300 overflow-hidden">
-                              <div
-                                className={`h-full rounded-full transition-all ${
-                                  daysLeft <= 3 ? 'bg-red-500' : daysLeft <= 7 ? 'bg-amber-500' : 'bg-emerald-500'
-                                }`}
-                                style={{ width: `${Math.min(100, (daysLeft / 30) * 100)}%` }}
+                              </button>
+                            )}
+                          </div>
+                          <div className="w-28 shrink-0 pb-1">
+                            <StockBar item={item} />
+                            <div className="mt-1 text-xs text-right tabular-nums text-[#737373] dark:text-mono-700">{Math.round(getStockPercent(item))} %</div>
+                          </div>
+                        </div>
+
+                        {(urgLevel !== 'unknown' || (meta.expirationDate && daysLeft !== null)) && (
+                          <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold">
+                            {urgLevel !== 'unknown' && (
+                              <span className={urgLevel === 'critical' ? 'text-red-600 dark:text-red-400' : urgLevel === 'warning' ? 'text-amber-600 dark:text-amber-400' : 'text-[#737373] dark:text-mono-700'}>
+                                {daysRem === 0 ? 'Rupture !' : `≈ ${daysRem} j de stock`}
+                              </span>
+                            )}
+                            {meta.expirationDate && daysLeft !== null && (
+                              <span className={`inline-flex items-center gap-1 ${daysLeft <= 3 ? 'text-red-600 dark:text-red-400' : daysLeft <= 7 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                                <Clock className="w-3 h-3" />
+                                {daysLeft < 0 ? 'PÉRIMÉ' : daysLeft === 0 ? "Expire aujourd'hui" : `${daysLeft} j restant${daysLeft > 1 ? 's' : ''}`}
+                                <span className="font-normal text-[#737373] dark:text-mono-700">· {new Date(meta.expirationDate).toLocaleDateString('fr-FR')}</span>
+                              </span>
+                            )}
+                          </div>
+                        )}
+
+                        {quickRestockId === item.id ? (
+                          <div className="mt-2 flex items-center gap-1">
+                            <input type="number" value={quickRestockQty} onChange={e => setQuickRestockQty(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') handleQuickRestock(item.id); if (e.key === 'Escape') { setQuickRestockId(null); setQuickRestockQty(''); } }} className="flex-1 min-w-0 px-2 min-h-[44px] text-base border rounded-lg border-mono-900 dark:border-mono-200 dark:bg-[#171717] focus:ring-2 focus:ring-teal-500 outline-none" placeholder={`Quantité reçue (${item.unit})`} aria-label={`Quantité à ajouter à ${item.ingredient.name}`} autoFocus step="0.1" />
+                            <button onClick={() => handleQuickRestock(item.id)} className={`${boutonIcone} text-emerald-600`} aria-label="Valider le réassort"><CheckCircle2 className="w-5 h-5" /></button>
+                            <button onClick={() => { setQuickRestockId(null); setQuickRestockQty(''); }} className={`${boutonIcone} text-[#737373]`} aria-label="Annuler"><XCircle className="w-5 h-5" /></button>
+                          </div>
+                        ) : (
+                          <div className="mt-2 flex items-center gap-1 border-t border-mono-900 dark:border-mono-200 pt-2">
+                            <button onClick={() => { setQuickRestockId(item.id); setQuickRestockQty(''); }} className="flex items-center gap-1 px-3 min-h-[44px] rounded-xl text-sm font-medium bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400" title="Ajouter une quantité reçue">
+                              <Plus className="w-4 h-4" /> Réassort
+                            </button>
+                            <div className="ml-auto">
+                              <ActionsArticle
+                                onPerte={() => openWaste(item)}
+                                onPeser={() => setWeighTarget(item)}
+                                onReappro={() => openRestock(item)}
+                                onModifier={() => openEdit(item)}
+                                onSupprimer={() => setDeleteTarget(item.id)}
+                                nom={item.ingredient.name}
                               />
                             </div>
-                          )}
-                          <span className="text-[10px] text-[#9CA3AF] dark:text-mono-500">
-                            {new Date(meta.expirationDate).toLocaleDateString('fr-FR')}
-                          </span>
-                        </div>
-                      ) : (
-                        <span className="text-xs text-[#D1D5DB] dark:text-mono-350">---</span>
-                      )}
-                    </td>
-
-                    {/* Value */}
-                    <td className="px-3 py-3 font-medium hidden xl:table-cell">{formatCurrency(value)}</td>
-
-                    {/* Status */}
-                    <td className="px-3 py-3">
-                      {status === 'ok' && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
-                          <CheckCircle2 className="w-3 h-3" /> OK
-                        </span>
-                      )}
-                      {status === 'low' && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
-                          <MinusCircle className="w-3 h-3" /> Bas
-                        </span>
-                      )}
-                      {status === 'critical' && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 animate-pulse">
-                          <Flame className="w-3 h-3" /> Critique
-                        </span>
-                      )}
-                    </td>
-
-                    {/* Actions */}
-                    <td className="px-3 py-3">
-                      <div className="flex items-center justify-end gap-1">
-                        <button onClick={() => openWaste(item)} className="p-1.5 rounded hover:bg-red-50 dark:hover:bg-red-900/30 text-red-400 hover:text-red-600 dark:hover:text-red-300 transition-colors" title="Declarer perte">
-                          <Trash className="w-4 h-4" />
-                        </button>
-                        <button onClick={() => setWeighTarget(item)} className="p-1.5 rounded hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 transition-colors" title="Peser avec la balance">
-                          <Scale className="w-4 h-4" />
-                        </button>
-                        <button onClick={() => openRestock(item)} className="p-1.5 rounded hover:bg-teal-50 dark:hover:bg-teal-900/30 text-teal-600 dark:text-teal-400 transition-colors" title="Reapprovisionner">
-                          <RefreshCw className="w-4 h-4" />
-                        </button>
-                        <button onClick={() => openEdit(item)} className="p-1.5 rounded hover:bg-mono-950 dark:hover:bg-[#171717] text-[#9CA3AF] dark:text-mono-500 transition-colors" title="Modifier">
-                          <Pencil className="w-4 h-4" />
-                        </button>
-                        <button onClick={() => setDeleteTarget(item.id)} className="p-1.5 rounded hover:bg-red-50 dark:hover:bg-red-900/30 text-red-500 transition-colors" title="Supprimer">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* ══════ INVENTORY CARDS (téléphone et tablette < lg, 2 colonnes dès sm) ══════ */}
-      <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-2 tabular-nums">
-        {filteredItems.length === 0 ? (
-          <div className="sm:col-span-2 py-8 px-4 text-center text-[#9CA3AF] dark:text-mono-500 bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
-            {items.length === 0 ? "Aucun article dans l'inventaire. Ajoutez des ingrédients pour commencer." : 'Aucun resultat pour cette recherche.'}
-          </div>
-        ) : filteredItems.map(item => {
-          const status = getStatus(item);
-          const value = (item.currentStock / getUnitDivisor(item.ingredient.unit)) * item.ingredient.pricePerUnit;
-          const meta = parseMeta(item.notes);
-          const expStatus = getExpirationStatus(meta.expirationDate);
-          const daysLeft = getDaysUntilExpiry(meta.expirationDate);
-          const stockPct = getStockPercent(item);
-          const isSelected = selectedIds.has(item.id);
-          return (
-            <div key={item.id} className={`p-3 rounded-2xl border bg-white dark:bg-mono-50 ${expStatus === 'expired' ? 'border-red-300 dark:border-red-800' : 'border-mono-900 dark:border-mono-200'} ${isSelected ? 'ring-2 ring-teal-500' : ''}`}>
-              <div className="flex items-start gap-2.5">
-                <button onClick={() => toggleSelect(item.id)} className="-m-2 inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded shrink-0" aria-label="Sélectionner">
-                  {isSelected ? <CheckSquare className="w-4 h-4 text-teal-600 dark:text-teal-400" /> : <Square className="w-4 h-4 text-[#D1D5DB] dark:text-mono-350" />}
-                </button>
-                <span className="text-lg leading-none mt-0.5">{CATEGORY_EMOJIS[item.ingredient.category] || '📦'}</span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="font-medium flex items-center gap-1.5 flex-wrap break-words">
-                        {item.ingredient.name}
-                        {meta.location && (
-                          <span className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium ${LOCATION_COLORS[meta.location] || 'bg-mono-950 dark:bg-[#171717] text-[#6B7280] dark:text-mono-700'}`}>
-                            <MapPin className="w-2.5 h-2.5" /> {meta.location}
-                          </span>
+                          </div>
                         )}
                       </div>
-                      <div className="text-xs text-[#9CA3AF] dark:text-mono-500">{item.ingredient.category}</div>
-                    </div>
-                    {status === 'ok' && (<span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"><CheckCircle2 className="w-3 h-3" /> OK</span>)}
-                    {status === 'low' && (<span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"><MinusCircle className="w-3 h-3" /> Bas</span>)}
-                    {status === 'critical' && (<span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"><Flame className="w-3 h-3" /> Critique</span>)}
-                  </div>
-
-                  <div className="mt-2 flex items-center gap-3">
-                    <ProgressRing value={stockPct} max={100} size={40} strokeWidth={4} animated={true} showPercent={true} />
-                    <div className="min-w-0 flex-1">
-                      {editingStockId === item.id ? (
-                        <div className="flex items-center gap-1">
-                          <input type="number" value={inlineStock} onChange={e => setInlineStock(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') handleInlineStockSave(item.id); if (e.key === 'Escape') setEditingStockId(null); }} className="w-20 px-2 py-1 text-sm border rounded border-mono-900 dark:border-mono-200 dark:bg-[#171717] focus:ring-2 focus:ring-teal-500 outline-none" autoFocus step="0.01" />
-                          <button onClick={() => handleInlineStockSave(item.id)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-emerald-600 hover:text-emerald-700" aria-label="Valider"><CheckCircle2 className="w-4 h-4" /></button>
-                          <button onClick={() => setEditingStockId(null)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-[#9CA3AF] dark:text-mono-500" aria-label="Annuler"><XCircle className="w-4 h-4" /></button>
-                        </div>
-                      ) : (
-                        <span className="cursor-pointer hover:text-teal-600 transition-colors font-semibold" onClick={() => { setEditingStockId(item.id); setInlineStock(String(item.currentStock)); }} title="Cliquer pour modifier">
-                          {item.currentStock} <span className="text-xs font-normal text-[#9CA3AF] dark:text-mono-500">{item.unit}</span>
-                        </span>
-                      )}
-                      <div className="text-[10px] text-[#9CA3AF] dark:text-mono-500">
-                        min {item.minStock}{item.maxStock ? ` / max ${item.maxStock}` : ''} · {formatCurrency(value)}
-                      </div>
-                    </div>
-                    {quickRestockId === item.id ? (
-                      <div className="flex items-center gap-1 shrink-0">
-                        <input type="number" value={quickRestockQty} onChange={e => setQuickRestockQty(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') handleQuickRestock(item.id); if (e.key === 'Escape') { setQuickRestockId(null); setQuickRestockQty(''); } }} className="w-14 px-1.5 py-0.5 text-[11px] border rounded border-mono-900 dark:border-mono-200 dark:bg-[#171717] focus:ring-1 focus:ring-teal-500 outline-none" placeholder="qty" autoFocus step="0.1" />
-                        <button onClick={() => handleQuickRestock(item.id)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-emerald-600" aria-label="Valider le restock"><CheckCircle2 className="w-4 h-4" /></button>
-                        <button onClick={() => { setQuickRestockId(null); setQuickRestockQty(''); }} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-[#9CA3AF]" aria-label="Annuler"><XCircle className="w-4 h-4" /></button>
-                      </div>
-                    ) : (
-                      <button onClick={() => { setQuickRestockId(item.id); setQuickRestockQty(''); }} className="shrink-0 flex items-center gap-1 px-3 min-h-[40px] rounded-lg text-xs font-medium bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400" title="Restock rapide"><Plus className="w-3.5 h-3.5" /> Restock</button>
-                    )}
-                  </div>
-
-                  {meta.expirationDate && daysLeft !== null && (
-                    <div className={`mt-2 inline-flex items-center gap-1 text-xs font-semibold ${daysLeft <= 3 ? 'text-red-600 dark:text-red-400' : daysLeft <= 7 ? 'text-amber-500 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
-                      <Clock className="w-3 h-3" />
-                      {daysLeft <= 0 ? <span className="px-1.5 py-0.5 rounded bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 text-[10px] font-bold">EXPIRE</span> : <>{daysLeft}j restant{daysLeft > 1 ? 's' : ''}</>}
-                      <span className="text-[10px] font-normal text-[#9CA3AF] dark:text-mono-500">· {new Date(meta.expirationDate).toLocaleDateString('fr-FR')}</span>
-                    </div>
-                  )}
-
-                  <div className="mt-2 flex items-center gap-1">
-                    <button onClick={() => openWaste(item)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-400 transition-colors" title="Declarer perte"><Trash className="w-4 h-4" /></button>
-                    <button onClick={() => setWeighTarget(item)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 transition-colors" title="Peser avec la balance"><Scale className="w-4 h-4" /></button>
-                    <button onClick={() => openRestock(item)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg hover:bg-teal-50 dark:hover:bg-teal-900/30 text-teal-600 dark:text-teal-400 transition-colors" title="Reapprovisionner"><RefreshCw className="w-4 h-4" /></button>
-                    <button onClick={() => openEdit(item)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg hover:bg-mono-950 dark:hover:bg-[#171717] text-[#9CA3AF] dark:text-mono-500 transition-colors" title="Modifier"><Pencil className="w-4 h-4" /></button>
-                    <button onClick={() => setDeleteTarget(item.id)} className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-500 transition-colors ml-auto" title="Supprimer"><Trash2 className="w-4 h-4" /></button>
-                  </div>
+                    );
+                  })}
                 </div>
-              </div>
-            </div>
+              )}
+            </section>
           );
         })}
       </div>
 
       {/* Add Modal */}
-      <Modal isOpen={showAddModal} onClose={() => setShowAddModal(false)} title="Ajouter a l'inventaire">
+      <Modal isOpen={showAddModal} onClose={() => setShowAddModal(false)} title="Ajouter à l'inventaire">
         <div className="space-y-4">
           <div>
             <label className="block text-sm font-medium mb-1">Ingrédient</label>
@@ -2213,16 +2145,16 @@ export default function Inventory() {
       </Modal>
 
       {/* Restock Modal */}
-      <Modal isOpen={showRestockModal} onClose={() => setShowRestockModal(false)} title={`Reapprovisionner : ${restockForm.name}`}>
+      <Modal isOpen={showRestockModal} onClose={() => setShowRestockModal(false)} title={`Réapprovisionner : ${restockForm.name}`}>
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium mb-1">Quantité a ajouter</label>
+            <label className="block text-sm font-medium mb-1">Quantité à ajouter</label>
             <input
               type="number"
               value={restockForm.quantity}
               onChange={e => setRestockForm(f => ({ ...f, quantity: e.target.value }))}
               className="w-full px-3 py-2 rounded-lg border border-mono-900 dark:border-mono-200 bg-white dark:bg-[#171717] text-sm focus:ring-2 focus:ring-teal-500 outline-none"
-              placeholder="Quantite"
+              placeholder="Quantité"
               step="0.01"
               autoFocus
             />
@@ -2232,7 +2164,7 @@ export default function Inventory() {
               Annuler
             </button>
             <button onClick={handleRestock} className="px-4 py-2 text-sm bg-mono-100 dark:bg-white text-white dark:text-black rounded-lg hover:bg-[#333] dark:hover:bg-[#E5E5E5] transition-colors">
-              Reapprovisionner
+              Réapprovisionner
             </button>
           </div>
         </div>
@@ -2253,7 +2185,7 @@ export default function Inventory() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Unite</label>
+              <label className="block text-sm font-medium mb-1">Unité</label>
               <input
                 type="text"
                 value={editForm.unit}
@@ -2331,7 +2263,7 @@ export default function Inventory() {
       </Modal>
 
       {/* Waste Modal */}
-      <Modal isOpen={showWasteModal} onClose={() => setShowWasteModal(false)} title={`Declarer perte : ${wasteForm.ingredientName}`}>
+      <Modal isOpen={showWasteModal} onClose={() => setShowWasteModal(false)} title={`Déclarer une perte : ${wasteForm.ingredientName}`}>
         <div className="space-y-4">
           <div>
             <label className="block text-sm font-medium mb-1">Quantité perdue ({wasteForm.unit})</label>
@@ -2340,7 +2272,7 @@ export default function Inventory() {
               value={wasteForm.quantity}
               onChange={e => setWasteForm(f => ({ ...f, quantity: e.target.value }))}
               className="w-full px-3 py-2 rounded-lg border border-mono-900 dark:border-mono-200 bg-white dark:bg-[#171717] text-sm focus:ring-2 focus:ring-teal-500 outline-none"
-              placeholder="Quantite"
+              placeholder="Quantité"
               step="0.01"
               autoFocus
             />
@@ -2364,7 +2296,7 @@ export default function Inventory() {
               onChange={e => setWasteForm(f => ({ ...f, notes: e.target.value }))}
               className="w-full px-3 py-2 rounded-lg border border-mono-900 dark:border-mono-200 bg-white dark:bg-[#171717] text-sm focus:ring-2 focus:ring-teal-500 outline-none"
               rows={2}
-              placeholder="Détails supplementaires..."
+              placeholder="Détails supplémentaires…"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
@@ -2372,15 +2304,11 @@ export default function Inventory() {
               Annuler
             </button>
             <button onClick={handleWasteSubmit} className="px-4 py-2 text-sm bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors flex items-center gap-1.5">
-              <Trash className="w-4 h-4" /> Declarer perte
+              <Trash className="w-4 h-4" /> Déclarer la perte
             </button>
           </div>
         </div>
       </Modal>
-
-      <section className="mt-6" aria-label="Ce que je peux cuisiner avec mon stock">
-        <RecettesPossibles stock={stockEncyclo} onCreerFiche={creerFicheDepuisEncyclo} />
-      </section>
 
       {/* Inventaire à la balance, piloté à la voix */}
       {showVoiceWeigh && (
@@ -2468,7 +2396,7 @@ export default function Inventory() {
                     </div>
                   </div>
                   <p className="text-xs text-center text-[#9CA3AF] dark:text-mono-500">
-                    Placez le code-barres dans le cadre. La detection est automatique.
+                    Placez le code-barres dans le cadre. La détection est automatique.
                   </p>
                   {lastScannedBarcode && (
                     <div className="text-center text-sm font-mono bg-mono-950 dark:bg-[#171717] rounded-lg px-3 py-2">
@@ -2505,7 +2433,7 @@ export default function Inventory() {
       )}
 
       {/* Auto-Reorder Modal */}
-      <Modal isOpen={showReorderModal} onClose={() => setShowReorderModal(false)} title="Reapprovisionnement automatique" className="max-w-3xl">
+      <Modal isOpen={showReorderModal} onClose={() => setShowReorderModal(false)} title="Réapprovisionnement automatique" className="max-w-3xl">
         {reorderLoading ? (
           <div className="flex items-center justify-center py-12">
             <Loader2 className="w-8 h-8 animate-spin text-mono-100 dark:text-white" />
@@ -2564,7 +2492,7 @@ export default function Inventory() {
                           <th className="text-left px-4 py-2 font-medium">Ingrédient</th>
                           <th className="text-right px-2 py-2 font-medium">Stock</th>
                           <th className="text-right px-2 py-2 font-medium">Min</th>
-                          <th className="text-center px-2 py-2 font-medium">Qte commande</th>
+                          <th className="text-center px-2 py-2 font-medium">Qté à commander</th>
                           <th className="text-right px-4 py-2 font-medium">Coût est.</th>
                         </tr>
                       </thead>
@@ -2638,7 +2566,7 @@ export default function Inventory() {
       <ConfirmDialog
         isOpen={deleteTarget !== null}
         title="Supprimer de l'inventaire"
-        message="Etes-vous sur de vouloir supprimer cet article de l'inventaire ? Cette action est irreversible."
+        message="Êtes-vous sûr de vouloir supprimer cet article de l'inventaire ? Cette action est irréversible."
         onConfirm={handleDelete}
         onCancel={() => setDeleteTarget(null)}
       />

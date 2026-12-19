@@ -210,7 +210,7 @@ export default function AppLayout() {
   const ecranKiosque = location.pathname === '/kitchen-mode';
   // Stations Balance et Factures (2026-12-18) : on garde la navigation, mais aucune bulle
   // (aide, assistant flottant, enquete NPS) ne doit couvrir le titre, les onglets ou la photo.
-  const ecranStation = ecranKiosque || location.pathname === '/station' || location.pathname === '/scanner-factures';
+  const ecranStation = ecranKiosque || location.pathname === '/station' || location.pathname === '/station-recettes' || location.pathname === '/scanner-factures';
   const navigate = useNavigate();
 
   // Check if onboarding wizard should show (first login, no recipes, not completed)
@@ -361,6 +361,8 @@ export default function AppLayout() {
       title: 'GESTION',
       items: [
         { to: '/recipes', icon: ClipboardList, label: 'Fiches techniques' },
+        // Pesée de recettes à part de l'inventaire (2026-12-19) ; le bouton Balance ouvre la Station Inventaire.
+        { to: '/station-recettes', icon: Scale, label: 'Station Recettes' },
         { to: '/ingredients', icon: ShoppingBasket, label: 'Ingrédients' },
         { to: '/inventory', icon: Package, label: 'Inventaire' },
         { to: '/menu-engineering', icon: Target, label: 'Menu Engineering' },
@@ -559,8 +561,8 @@ export default function AppLayout() {
       <div className={collapsed ? 'px-3 mb-3 mt-4 space-y-2' : 'px-3 mb-3 grid grid-cols-3 gap-2'}>
         <NavLink
           to="/station"
-          title="Station Balance"
-          aria-label="Station Balance"
+          title="Station Inventaire (balance)"
+          aria-label="Station Inventaire (balance)"
           className={`${collapsed ? 'flex items-center justify-center px-3 py-2.5' : 'flex flex-col items-center justify-center gap-1 px-1 py-2 text-xs leading-tight text-center'} rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-colors w-full overflow-hidden`}
         >
           <Scale className="w-5 h-5 flex-shrink-0" />

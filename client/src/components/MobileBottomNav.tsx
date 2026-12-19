@@ -6,6 +6,7 @@ import { useState, useEffect, useRef } from 'react';
 const MORE_LINKS = [
   { to: '/ingredients', label: 'Ingredients' },
   { to: '/inventory', label: 'Inventaire' },
+  { to: '/station-recettes', label: 'Station Recettes' },
   { to: '/suppliers', label: 'Fournisseurs' },
   { to: '/menu', label: 'La Carte' },
   { to: '/analytics', label: 'Analytiques' },

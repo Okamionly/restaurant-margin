@@ -24,6 +24,7 @@ import { useScale } from '../hooks/useScale';
 import { InlineWeighPanel, ModePeseeBar, BatchWeighingPanel, QuickWeighAdd } from '../components/RecipeWeighingPanel';
 import LoadingState from '../components/LoadingState';
 import ErrorState from '../components/ErrorState';
+import IdeesAvecMonStock from '../components/IdeesAvecMonStock';
 
 // Création de recette en pesant (plein écran, chargée à la demande).
 const WeighToCreate = lazy(() => import('../components/recipes/WeighToCreate'));
@@ -2815,6 +2816,9 @@ export default function Recipes() {
 
       {/* ── Margin Health Bar ─────────────────────────────────────────── */}
       {recipes.length > 0 && <MarginHealthBar recipes={recipes} />}
+
+      {/* ── Idées avec mon stock (déplacé de l'Inventaire, chargé à l'ouverture) ── */}
+      <IdeesAvecMonStock />
 
       {/* ── Tabs: Mes recettes / Templates ──────────────────────────────── */}
       <div className="flex items-center gap-1 mb-4 border-b border-mono-900 dark:border-mono-200 overflow-x-auto scrollbar-hide" style={{ WebkitOverflowScrolling: 'touch' }}>

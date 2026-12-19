@@ -251,7 +251,8 @@ export default function CommandPalette() {
       { id: 'p-seminaires', name: 'Seminaires', icon: PartyPopper, action: () => go('/seminaires'), category: 'page' },
       { id: 'p-qr', name: 'Menu QR Code', icon: QrCode, action: () => go('/qr-menu'), category: 'page' },
       { id: 'p-abonnement', name: 'Mon abonnement', icon: CreditCard, action: () => go('/abonnement'), category: 'page' },
-      { id: 'p-station', name: 'Station Balance', icon: Scale, action: () => go('/station'), category: 'page' },
+      { id: 'p-station', name: 'Station Inventaire (balance)', icon: Scale, action: () => go('/station'), category: 'page' },
+      { id: 'p-station-recettes', name: 'Station Recettes (pesée de recettes)', icon: Scale, action: () => go('/station-recettes'), category: 'page' },
       { id: 'p-feedback', name: 'Avis clients', icon: MessageSquare, action: () => go('/feedback'), category: 'page' },
       { id: 'p-analytics', name: 'Analytics', icon: BarChart3, action: () => go('/analytics'), category: 'page' },
     ],
@@ -361,6 +362,7 @@ export default function CommandPalette() {
       '/qr-menu': 'p-qr',
       '/abonnement': 'p-abonnement',
       '/station': 'p-station',
+      '/station-recettes': 'p-station-recettes',
       '/feedback': 'p-feedback',
       '/analytics': 'p-analytics',
     };

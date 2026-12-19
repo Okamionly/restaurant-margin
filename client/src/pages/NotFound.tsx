@@ -7,7 +7,7 @@ const quickLinks = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Tableau de bord' },
   { to: '/recipes', icon: ChefHat, label: 'Recettes' },
   { to: '/ingredients', icon: ShoppingBasket, label: 'Ingrédients' },
-  { to: '/station', icon: Scale, label: 'Station Balance' },
+  { to: '/station', icon: Scale, label: 'Station Inventaire' },
 ];
 
 export default function NotFound() {

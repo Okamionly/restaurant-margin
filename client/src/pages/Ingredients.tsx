@@ -23,6 +23,25 @@ import { updateOnboardingStep } from '../components/OnboardingWizard';
 import FoodIllustration from '../components/FoodIllustration';
 import LoadingState from '../components/LoadingState';
 import ErrorState from '../components/ErrorState';
+import PointsAttention, { type VueRapide } from '../components/ingredients/PointsAttention';
+
+// ── Format français d'un prix (virgule décimale) ─────────────────────
+function fmtPrix(n: number): string {
+  return `${(Number(n) || 0).toFixed(2).replace('.', ',')} ${getCurrencySymbol()}`;
+}
+
+// ── Groupe de la liste : une catégorie et ses ingrédients ─────────────
+interface GroupeCategorie {
+  categorie: string;
+  items: Ingredient[];
+  prixMoyen: number | null;
+  hausses: number;
+}
+
+const CLE_REPLIS = 'restaumargin_ingredients_categories_repliees';
+function lireReplis(): Set<string> {
+  try { return new Set(JSON.parse(localStorage.getItem(CLE_REPLIS) || '[]')); } catch { return new Set(); }
+}
 
 // ── Price alert helpers (localStorage) ─────────────────────────────────
 interface PriceAlert {
@@ -194,6 +213,8 @@ export default function Ingredients() {
   const [loadError, setLoadError] = useState(false);
   const [search, setSearch] = useState('');
   const [filterCategory, setFilterCategory] = useState('');
+  const [vue, setVue] = useState<VueRapide>('tout');
+  const [categoriesRepliees, setCategoriesRepliees] = useState<Set<string>>(lireReplis);
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState(emptyForm);
@@ -493,7 +514,7 @@ export default function Ingredients() {
     const val = parseFloat(alertInput);
     if (val > 0) {
       setPriceAlert(trackerIngredient.id, val);
-      showToast(t('ingredients.alertSet').replace('{name}', trackerIngredient.name).replace('{price}', val.toFixed(2)), 'success');
+      showToast(t('ingredients.alertSet').replace('{name}', trackerIngredient.name).replace('{price}', val.toFixed(2).replace('.', ',')), 'success');
     } else {
       removePriceAlert(trackerIngredient.id);
       showToast(t('ingredients.alertRemoved').replace('{name}', trackerIngredient.name), 'success');
@@ -534,14 +555,14 @@ export default function Ingredients() {
     },
     {
       key: 'unit',
-      label: 'Unite',
+      label: 'Unité',
       type: 'select',
-      placeholder: 'Toutes les unites',
+      placeholder: 'Toutes les unités',
       options: UNITS.map((u) => ({ value: u, label: u })),
     },
     {
       key: 'allergen',
-      label: 'Allergenes',
+      label: 'Allergènes',
       type: 'tags',
       options: ALLERGENS.map((a) => ({ value: a, label: a })),
     },
@@ -566,19 +587,78 @@ export default function Ingredients() {
       const matchPriceMax = !filterPriceMax || i.pricePerUnit <= parseFloat(filterPriceMax);
       const matchUnit = !filterUnit || i.unit === filterUnit;
       const matchAllergen = filterAllergens.length === 0 || filterAllergens.some((a) => (i as any).allergens?.includes(a));
-      return matchSearch && matchCategory && matchSupplier && matchPriceMin && matchPriceMax && matchUnit && matchAllergen;
+      const matchVue = vue === 'tout'
+        || (vue === 'hausse' && costAlertIds.alertIds.has(i.id))
+        || (vue === 'sansFournisseur' && !(i.supplierRef?.name || i.supplier))
+        || (vue === 'sansPrix' && !(i.pricePerUnit > 0));
+      return matchSearch && matchCategory && matchSupplier && matchPriceMin && matchPriceMax && matchUnit && matchAllergen && matchVue;
     });
     result.sort((a, b) => {
-      let aVal: string | number = a[sortKey as keyof typeof a] as string | number;
-      let bVal: string | number = b[sortKey as keyof typeof b] as string | number;
-      if (typeof aVal === 'string') aVal = (aVal || '').toLowerCase();
-      if (typeof bVal === 'string') bVal = (bVal || '').toLowerCase();
-      if (aVal < bVal) return sortDir === 'asc' ? -1 : 1;
-      if (aVal > bVal) return sortDir === 'asc' ? 1 : -1;
-      return 0;
+      const sens = sortDir === 'asc' ? 1 : -1;
+      if (sortKey === 'pricePerUnit') return (a.pricePerUnit - b.pricePerUnit) * sens;
+      // Tri alphabétique français : « Épaule » se range avec les E, pas après le Z
+      const aVal = sortKey === 'supplier' ? (a.supplierRef?.name || a.supplier || '') : String(a[sortKey] ?? '');
+      const bVal = sortKey === 'supplier' ? (b.supplierRef?.name || b.supplier || '') : String(b[sortKey] ?? '');
+      return aVal.localeCompare(bVal, 'fr', { sensitivity: 'base', numeric: true }) * sens;
     });
     return result;
-  }, [ingredients, search, filterCategory, sortKey, sortDir, advancedFilters]);
+  }, [ingredients, search, filterCategory, sortKey, sortDir, advancedFilters, vue, costAlertIds]);
+
+  // Liste regroupée par catégorie (ordre de la liste officielle, puis catégories inconnues)
+  const groupes = useMemo<GroupeCategorie[]>(() => {
+    const parCat = new Map<string, Ingredient[]>();
+    for (const ing of filtered) {
+      const cat = ing.category || 'Autres';
+      if (!parCat.has(cat)) parCat.set(cat, []);
+      parCat.get(cat)!.push(ing);
+    }
+    const ordre = [
+      ...INGREDIENT_CATEGORIES.filter((c) => parCat.has(c)),
+      ...[...parCat.keys()].filter((c) => !(INGREDIENT_CATEGORIES as readonly string[]).includes(c)).sort((a, b) => a.localeCompare(b, 'fr')),
+    ];
+    if (sortKey === 'category' && sortDir === 'desc') ordre.reverse();
+    return ordre.map((categorie) => {
+      const items = parCat.get(categorie)!;
+      const avecPrix = items.filter((i) => i.pricePerUnit > 0);
+      return {
+        categorie,
+        items,
+        prixMoyen: avecPrix.length ? avecPrix.reduce((s, i) => s + i.pricePerUnit, 0) / avecPrix.length : null,
+        hausses: items.filter((i) => costAlertIds.alertIds.has(i.id)).length,
+      };
+    });
+  }, [filtered, sortKey, sortDir, costAlertIds]);
+
+  const compteurs = useMemo(() => ({
+    sansFournisseur: ingredients.filter((i) => !(i.supplierRef?.name || i.supplier)).length,
+    sansPrix: ingredients.filter((i) => !(i.pricePerUnit > 0)).length,
+  }), [ingredients]);
+
+  const toutReplie = groupes.length > 0 && groupes.every((g) => categoriesRepliees.has(g.categorie));
+
+  function enregistrerReplis(next: Set<string>) {
+    setCategoriesRepliees(next);
+    try { localStorage.setItem(CLE_REPLIS, JSON.stringify([...next])); } catch { /* stockage plein ou privé : le repli reste en mémoire */ }
+  }
+
+  function basculerRepli(categorie: string) {
+    const next = new Set(categoriesRepliees);
+    if (next.has(categorie)) next.delete(categorie); else next.add(categorie);
+    enregistrerReplis(next);
+  }
+
+  function toutReplierOuDeplier() {
+    enregistrerReplis(toutReplie ? new Set() : new Set(groupes.map((g) => g.categorie)));
+  }
+
+  function basculerSelectionGroupe(g: GroupeCategorie) {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      const tous = g.items.every((i) => next.has(i.id));
+      g.items.forEach((i) => (tous ? next.delete(i.id) : next.add(i.id)));
+      return next;
+    });
+  }
 
   function togglePriceWatch(id: number) {
     const updated = new Set(watchedIds);
@@ -1014,165 +1094,186 @@ export default function Ingredients() {
   if (loading) return <LoadingState label={t('ingredients.loading')} />;
   if (loadError) return <ErrorState message={t('ingredients.loadError')} onRetry={loadIngredients} />;
 
+  const recherche = search.trim().length > 0;
+
+  // ── Badge de variation de prix (liste et cartes) ──────────────────────
+  function BadgeVariation({ id, taille = 'md' }: { id: number; taille?: 'sm' | 'md' }) {
+    const change = computePriceChange(allPriceHistories[id]);
+    if (!change || change.direction === 'stable') return null;
+    const pct = change.percent.toFixed(1).replace('.', ',');
+    return (
+      <span
+        aria-label={`Prix en ${change.direction === 'up' ? 'hausse' : 'baisse'} de ${pct} %`}
+        className={`inline-flex items-center gap-0.5 ${taille === 'sm' ? 'text-[10px]' : 'text-[11px]'} font-semibold px-1.5 py-0.5 rounded-full ${
+          change.direction === 'up'
+            ? 'text-red-600 bg-red-50 dark:bg-red-950/40 dark:text-red-400'
+            : 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400'
+        }`}
+      >
+        {change.direction === 'up' ? <TrendingUp className="w-3 h-3" aria-hidden="true" /> : <TrendingDown className="w-3 h-3" aria-hidden="true" />}
+        <span aria-hidden="true">{change.direction === 'up' ? '+' : '−'}{pct} %</span>
+      </span>
+    );
+  }
+
+  function IconeStatut({ id, className = 'w-3.5 h-3.5' }: { id: number; className?: string }) {
+    if (costAlertIds.alertIds.has(id)) return <span className="inline-flex text-red-500" title="Prix en hausse de plus de 10 %"><Flame aria-hidden="true" className={className} /></span>;
+    if (costAlertIds.stableIds.has(id)) return <span className="inline-flex text-emerald-500" title="Prix stable"><CheckCircle aria-hidden="true" className={className} /></span>;
+    return <span className="inline-flex text-[#737373] dark:text-[#A3A3A3]"><Minus aria-hidden="true" className={className} /></span>;
+  }
+
+  function BoutonsActions({ ing, grille }: { ing: Ingredient; grille?: boolean }) {
+    const surveille = watchedIds.has(ing.id);
+    return (
+      <div className={grille ? 'grid grid-cols-2 xl:flex gap-0.5 w-max' : 'flex gap-0.5 shrink-0'}>
+        <button
+          onClick={() => togglePriceWatch(ing.id)}
+          className={`min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg transition-colors ${surveille ? 'bg-teal-100 dark:bg-teal-900/30' : 'hover:bg-teal-50 dark:hover:bg-teal-900/20'}`}
+          title={surveille ? 'Retirer la surveillance' : 'Surveiller le prix'}
+          aria-label={surveille ? 'Ne plus surveiller' : 'Surveiller le prix'}
+          aria-pressed={surveille}
+        >
+          <Bell aria-hidden="true" className={`w-4 h-4 ${surveille ? 'text-teal-600 dark:text-teal-400 fill-teal-600 dark:fill-teal-400' : 'text-[#737373] dark:text-[#A3A3A3]'}`} />
+        </button>
+        <button onClick={() => openWeigh(ing)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-emerald-100 dark:hover:bg-emerald-900/30" title={t('ingredients.weighTooltip')} aria-label="Peser l'ingrédient">
+          <Scale aria-hidden="true" className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+        </button>
+        <button onClick={() => openEdit(ing)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-[#F5F5F5] dark:hover:bg-[#171717]" title={t('ingredients.editTooltip')} aria-label="Modifier l'ingrédient">
+          <Pencil aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-[#A3A3A3]" />
+        </button>
+        <button onClick={() => setDeleteTarget(ing.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30" title={t('ingredients.deleteTooltip')} aria-label="Supprimer l'ingrédient">
+          <Trash2 aria-hidden="true" className="w-4 h-4 text-red-500" />
+        </button>
+      </div>
+    );
+  }
+
+  function BadgeFournisseur({ ing, grand }: { ing: Ingredient; grand?: boolean }) {
+    const supplierName = ing.supplierRef?.name || ing.supplier || '';
+    if (!supplierName) {
+      return <span className="text-amber-600 dark:text-amber-400 italic text-xs">{t('ingredients.notAssigned')}</span>;
+    }
+    const badgeColor = getSupplierBadgeColor(supplierName);
+    return (
+      <button
+        onClick={() => navigate('/suppliers')}
+        className={`inline-flex items-center gap-1.5 rounded-full text-xs font-medium transition-colors min-w-0 max-w-full ${grand ? 'px-3 min-h-[44px]' : 'px-2.5 py-1'} ${badgeColor.bg} ${badgeColor.text} ${badgeColor.hover}`}
+        title={`Voir le fournisseur : ${supplierName}`}
+      >
+        <Truck aria-hidden="true" className="w-3 h-3 flex-shrink-0" />
+        <span className="truncate">{supplierName}</span>
+      </button>
+    );
+  }
+
+  function BoutonPrix({ ing, aligne }: { ing: Ingredient; aligne: 'gauche' | 'droite' }) {
+    const seuil = getAlertForIngredient(ing.id);
+    const sansPrix = !(ing.pricePerUnit > 0);
+    return (
+      <button
+        onClick={() => openPriceTracker(ing)}
+        className={`group min-h-[44px] inline-flex flex-col ${aligne === 'droite' ? 'items-end text-right' : 'items-start text-left'} justify-center gap-0.5`}
+        title="Voir l'historique des prix"
+      >
+        <span className={`inline-flex items-center gap-1 font-mono text-sm ${sansPrix ? 'text-amber-600 dark:text-amber-400' : 'text-[#111111] dark:text-white'}`}>
+          {sansPrix ? 'Sans prix' : <>{fmtPrix(ing.pricePerUnit)}<span className="text-[11px] text-[#737373] dark:text-[#A3A3A3] font-sans">/{ing.unit}</span></>}
+          {seuil !== null && (
+            <Bell aria-hidden="true" className={`w-3 h-3 ${ing.pricePerUnit > seuil ? 'text-red-500' : 'text-[#737373] dark:text-[#A3A3A3]'}`} />
+          )}
+          <BarChart3 aria-hidden="true" className="w-3.5 h-3.5 text-[#737373] dark:text-[#A3A3A3] opacity-60 group-hover:opacity-100 transition-opacity" />
+        </span>
+        {BadgeVariation({ id: ing.id, taille: 'sm' })}
+      </button>
+    );
+  }
+
+  // ── En-tête de groupe (catégorie) ─────────────────────────────────────
+  function EnTeteCategorie({ g }: { g: GroupeCategorie }) {
+    const colors = CATEGORY_COLORS[g.categorie] || CATEGORY_COLORS['Autres'];
+    const ouvert = recherche || !categoriesRepliees.has(g.categorie);
+    const seule = filterCategory === g.categorie;
+    const tousCoches = g.items.length > 0 && g.items.every((i) => selectedIds.has(i.id));
+    return (
+      <div className={`flex items-stretch rounded-xl border-l-4 ${colors.border} ${colors.darkBorder} bg-[#FAFAFA] dark:bg-[#0F0F0F]`}>
+        <label className="inline-flex items-center justify-center min-w-[44px] min-h-[48px] shrink-0 cursor-pointer" title={`Sélectionner toute la catégorie ${g.categorie}`}>
+          <input
+            type="checkbox"
+            checked={tousCoches}
+            onChange={() => basculerSelectionGroupe(g)}
+            className="w-4 h-4 rounded accent-[#111111] dark:accent-white cursor-pointer"
+            aria-label={`Sélectionner toute la catégorie ${g.categorie}`}
+          />
+        </label>
+        <button
+          type="button"
+          onClick={() => basculerRepli(g.categorie)}
+          disabled={recherche}
+          aria-expanded={ouvert}
+          className="flex-1 min-w-0 min-h-[48px] flex items-center gap-2 pr-2 text-left disabled:cursor-default"
+        >
+          {ouvert ? <ChevronDown aria-hidden="true" className="w-4 h-4 shrink-0 text-[#737373] dark:text-[#A3A3A3]" /> : <ChevronUp aria-hidden="true" className="w-4 h-4 shrink-0 rotate-90 text-[#737373] dark:text-[#A3A3A3]" />}
+          <span className="font-semibold font-satoshi text-[#111111] dark:text-white truncate">{g.categorie}</span>
+          <span className="shrink-0 text-xs font-semibold tabular-nums px-2 py-0.5 rounded-full bg-white dark:bg-[#171717] border border-[#E5E7EB] dark:border-[#262626] text-[#111111] dark:text-white">{g.items.length}</span>
+          {g.hausses > 0 && (
+            <span className="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-semibold px-1.5 py-0.5 rounded-full text-red-600 bg-red-50 dark:bg-red-950/40 dark:text-red-400" title="Ingrédients en hausse de plus de 10 %">
+              <Flame aria-hidden="true" className="w-3 h-3" /> {g.hausses}
+            </span>
+          )}
+          <span className="ml-auto shrink-0 text-xs tabular-nums text-[#737373] dark:text-[#A3A3A3] hidden sm:inline">
+            {g.prixMoyen !== null ? <>prix moyen <span className="font-mono text-[#111111] dark:text-white">{fmtPrix(g.prixMoyen)}</span></> : 'aucun prix'}
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setFilterCategory(seule ? '' : g.categorie)}
+          aria-pressed={seule}
+          className={`min-w-[44px] min-h-[48px] shrink-0 flex items-center justify-center rounded-r-xl transition-colors ${seule ? 'bg-[#111111] dark:bg-white text-white dark:text-[#111111]' : 'text-[#737373] dark:text-[#A3A3A3] hover:bg-[#F0F0F0] dark:hover:bg-[#171717]'}`}
+          title={seule ? 'Revenir à toutes les catégories' : `Afficher seulement : ${g.categorie}`}
+          aria-label={seule ? 'Revenir à toutes les catégories' : `Afficher seulement ${g.categorie}`}
+        >
+          <Filter aria-hidden="true" className="w-4 h-4" />
+        </button>
+      </div>
+    );
+  }
+
+  const boutonOutil = 'min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-2 px-3 rounded-xl border border-[#E5E7EB] dark:border-[#262626] bg-white dark:bg-[#0A0A0A] text-sm font-medium text-[#111111] dark:text-white hover:bg-[#F5F5F5] dark:hover:bg-[#171717] transition-colors no-print';
+  const filtreActif = vue !== 'tout' || !!filterCategory;
+  const libelleVue: Record<VueRapide, string> = { tout: '', hausse: 'En hausse', sansFournisseur: 'Sans fournisseur', sansPrix: 'Sans prix' };
+
   return (
-    <div>
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
-        <h2 className="text-xl sm:text-2xl font-bold font-satoshi text-mono-100 dark:text-white">{t('ingredients.title')}</h2>
-        <div className="flex flex-wrap gap-2 w-full sm:w-auto">
-          <button onClick={exportCSV} className="hidden sm:flex btn-secondary items-center gap-2 text-sm no-print" title="Exporter CSV">
-            <Download aria-hidden="true" className="w-4 h-4" /> Exporter CSV
+    <div className={`max-w-full ${selectedIds.size > 0 ? 'pb-48 lg:pb-32' : ''}`}>
+      {/* ── En-tête : titre, résumé, actions ─────────────────────────── */}
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div className="min-w-0">
+          <h2 className="text-xl sm:text-2xl font-bold font-satoshi text-[#111111] dark:text-white">{t('ingredients.title')}</h2>
+        </div>
+        <div className="flex gap-2 w-full sm:w-auto">
+          <button onClick={exportCSV} className={boutonOutil} title="Exporter en CSV" aria-label="Exporter en CSV">
+            <Download aria-hidden="true" className="w-4 h-4" /> <span className="hidden md:inline">Exporter</span>
           </button>
-          <button onClick={handleImportClick} className="hidden sm:flex btn-secondary items-center gap-2 text-sm no-print" title="Importer CSV">
-            <Upload aria-hidden="true" className="w-4 h-4" /> Importer CSV
+          <button onClick={handleImportClick} className={boutonOutil} title="Importer un CSV" aria-label="Importer un CSV">
+            <Upload aria-hidden="true" className="w-4 h-4" /> <span className="hidden md:inline">Importer</span>
           </button>
-          <button onClick={() => window.print()} className="hidden sm:flex btn-secondary items-center gap-2 text-sm no-print" title={t('ingredients.printTooltip')}>
-            <Printer aria-hidden="true" className="w-4 h-4" /> {t('ingredients.print')}
+          <button onClick={() => window.print()} className={boutonOutil} title={t('ingredients.printTooltip')} aria-label={t('ingredients.print')}>
+            <Printer aria-hidden="true" className="w-4 h-4" /> <span className="hidden md:inline">{t('ingredients.print')}</span>
           </button>
-          <button onClick={openNew} className="btn-primary flex items-center gap-2 flex-1 sm:flex-none justify-center">
+          <button onClick={openNew} className="btn-primary min-h-[44px] flex items-center gap-2 flex-1 sm:flex-none justify-center">
             <Plus aria-hidden="true" className="w-4 h-4" /> {t('ingredients.add')}
           </button>
         </div>
       </div>
 
-      {/* ── Category Summary Cards ──────────────────────────────────── */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3 mb-4 sm:mb-6">
-        {INGREDIENT_CATEGORIES.filter(cat => categorySummaries[cat]).map((cat) => {
-          const summary = categorySummaries[cat];
-          const colors = CATEGORY_COLORS[cat] || CATEGORY_COLORS['Autres'];
-          return (
-            <button
-              key={cat}
-              onClick={() => setFilterCategory(filterCategory === cat ? '' : cat)}
-              className={`${colors.bg} ${colors.darkBg} rounded-2xl border-l-4 ${colors.border} ${colors.darkBorder} p-3 text-left transition-all hover:scale-[1.02] ${filterCategory === cat ? 'ring-2 ring-mono-100 dark:ring-white' : ''}`}
-            >
-              <p className={`text-xs font-semibold ${colors.text} dark:text-white/70 truncate`}>{cat}</p>
-              <p className="text-lg font-bold font-satoshi tabular-nums text-mono-100 dark:text-white mt-0.5">{summary.count}</p>
-              <div className="flex items-center justify-between mt-1">
-                <span className="text-[10px] text-[#737373] dark:text-mono-700">Moy. {summary.avgPrice.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
-                <span className="text-[10px] text-[#737373] dark:text-mono-500">Tot. {summary.totalSpend.toFixed(0).replace('.', ',')}{getCurrencySymbol()}</span>
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* KPI Summary Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-4 sm:mb-6">
-        <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-5 sm:p-6 flex items-center gap-2 sm:gap-3">
-          <div className="p-2 sm:p-2.5 rounded-xl bg-mono-950 dark:bg-[#171717]">
-            <Package aria-hidden="true" className="w-5 h-5 text-mono-100 dark:text-white" />
-          </div>
-          <div>
-            <p className="text-xs font-general-sans text-mono-500 dark:text-mono-700">{t('ingredients.totalIngredients')}</p>
-            <p className="text-xl font-bold font-satoshi tabular-nums text-mono-100 dark:text-white">{summaryStats.total}</p>
-          </div>
-        </div>
-        <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-5 sm:p-6 flex items-center gap-2 sm:gap-3">
-          <div className="p-2 sm:p-2.5 rounded-xl bg-mono-950 dark:bg-[#171717]">
-            <Euro aria-hidden="true" className="w-5 h-5 text-mono-100 dark:text-white" />
-          </div>
-          <div>
-            <p className="text-xs font-general-sans text-mono-500 dark:text-mono-700">{t('ingredients.avgPrice')}</p>
-            <p className="text-xl font-bold font-satoshi tabular-nums text-mono-100 dark:text-white">{summaryStats.avgPrice.toFixed(2).replace('.', ',')} {getCurrencySymbol()}</p>
-          </div>
-        </div>
-        <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-5 sm:p-6 flex items-center gap-2 sm:gap-3">
-          <div className="p-2 sm:p-2.5 rounded-xl bg-mono-950 dark:bg-[#171717]">
-            <Tag aria-hidden="true" className="w-5 h-5 text-mono-100 dark:text-white" />
-          </div>
-          <div>
-            <p className="text-xs font-general-sans text-mono-500 dark:text-mono-700">{t('ingredients.expensiveCategory')}</p>
-            <p className="text-lg font-bold font-satoshi text-mono-100 dark:text-white truncate">{summaryStats.expensiveCat}</p>
-          </div>
-        </div>
-        <div className="bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200 p-5 sm:p-6 flex items-center gap-2 sm:gap-3">
-          <div className="p-2 sm:p-2.5 rounded-xl bg-mono-950 dark:bg-[#171717]">
-            <Truck aria-hidden="true" className="w-5 h-5 text-mono-100 dark:text-white" />
-          </div>
-          <div>
-            <p className="text-xs font-general-sans text-mono-500 dark:text-mono-700">{t('ingredients.linkedSuppliers')}</p>
-            <p className="text-xl font-bold font-satoshi tabular-nums text-mono-100 dark:text-white">{summaryStats.uniqueSuppliers}</p>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Prix Surveilles Section ───────────────────────────────────── */}
-      {watchedIngredients.length > 0 && (
-        <div className="mb-4 sm:mb-6">
-          <div className="flex items-center gap-2 mb-3">
-            <div className="w-7 h-7 rounded-lg bg-teal-600 flex items-center justify-center">
-              <Bell aria-hidden="true" className="w-3.5 h-3.5 text-white" />
-            </div>
-            <h3 className="text-sm font-bold text-mono-100 dark:text-white">Prix surveilles</h3>
-            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300">
-              {watchedIngredients.length}
-            </span>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
-            {watchedIngredients.map(ing => {
-              const sparklinePrices = allPriceHistories[ing.id];
-              const change = computePriceChange(sparklinePrices);
-              const hasAlert = change && change.direction !== 'stable';
-              return (
-                <div
-                  key={ing.id}
-                  className={`relative bg-white dark:bg-mono-50 rounded-xl border p-3 flex items-center gap-3 transition-all ${hasAlert ? 'border-red-300 dark:border-red-800 shadow-sm shadow-red-100 dark:shadow-red-950/20' : 'border-mono-900 dark:border-mono-200'}`}
-                >
-                  {hasAlert && (
-                    <div className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-red-500 flex items-center justify-center animate-pulse">
-                      <AlertTriangle aria-hidden="true" className="w-2.5 h-2.5 text-white" />
-                    </div>
-                  )}
-                  <IngredientAvatar name={ing.name} category={ing.category} size="sm" />
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-semibold text-mono-100 dark:text-white truncate">{ing.name}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 mt-0.5">
-                      <span className="text-xs font-mono text-[#737373] dark:text-mono-700">{ing.pricePerUnit.toFixed(2).replace('.', ',')} {getCurrencySymbol()}/{ing.unit}</span>
-                      {change && change.direction !== 'stable' && (
-                        <span
-                          aria-label={`Prix en ${change.direction === 'up' ? 'hausse' : 'baisse'} de ${change.percent.toFixed(1).replace('.', ',')}%`}
-                          className={`inline-flex items-center gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded-full ${
-                            change.direction === 'up'
-                              ? 'text-red-600 bg-red-50 dark:bg-red-950/40 dark:text-red-400'
-                              : 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400'
-                          }`}
-                        >
-                          {change.direction === 'up' ? <TrendingUp className="w-2.5 h-2.5" aria-hidden="true" /> : <TrendingDown className="w-2.5 h-2.5" aria-hidden="true" />}
-                          <span aria-hidden="true">{change.percent.toFixed(1).replace('.', ',')}%</span>
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  {sparklinePrices && <PriceSparkline prices={sparklinePrices} />}
-                  <button
-                    onClick={() => togglePriceWatch(ing.id)}
-                    className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md text-teal-500 hover:bg-teal-50 dark:hover:bg-teal-900/20 transition-colors flex-shrink-0"
-                    title="Retirer de la surveillance"
-                  >
-                    <X aria-hidden="true" className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* ── Smart Search + Advanced Filters ─────────────────────────── */}
+      {/* ── Recherche d'abord, filtres avancés ensuite ──────────────── */}
       <div className="mb-3 space-y-2">
-        <div className="flex gap-2">
-          <SearchBar
-            value={search}
-            onChange={setSearch}
-            placeholder={t('ingredients.searchPlaceholder') + ', catégorie, fournisseur...'}
-            pageKey="ingredients"
-            suggestions={searchSuggestions}
-            className="flex-1"
-          />
-        </div>
+        <SearchBar
+          value={search}
+          onChange={setSearch}
+          placeholder="Rechercher un ingrédient, une catégorie, un fournisseur…"
+          pageKey="ingredients"
+          suggestions={searchSuggestions}
+          className="w-full"
+        />
         <FilterPanel
           filters={ingredientFilterDefs}
           values={advancedFilters}
@@ -1181,343 +1282,281 @@ export default function Ingredients() {
         />
       </div>
 
-      {/* Category pill filters */}
-      <div className="flex flex-wrap gap-2 mb-4">
-        <button
-          onClick={() => setFilterCategory('')}
-          className={`px-3 py-1.5 min-h-[44px] inline-flex items-center justify-center rounded-full text-sm font-medium transition-colors ${
-            !filterCategory
-              ? 'bg-mono-100 dark:bg-white text-white dark:text-black'
-              : 'bg-mono-950 dark:bg-[#171717] text-[#737373] dark:text-mono-700 hover:bg-mono-900 dark:hover:bg-mono-300'
-          }`}
-        >
-          {t('ingredients.allCategories')} ({ingredients.length})
-        </button>
-        {INGREDIENT_CATEGORIES.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setFilterCategory(filterCategory === cat ? '' : cat)}
-            className={`px-3 py-1.5 min-h-[44px] inline-flex items-center justify-center rounded-full text-sm font-medium transition-colors ${
-              filterCategory === cat
-                ? 'bg-mono-100 dark:bg-white text-white dark:text-black'
-                : 'bg-mono-950 dark:bg-[#171717] text-[#737373] dark:text-mono-700 hover:bg-mono-900 dark:hover:bg-mono-300'
-            }`}
-          >
-            {cat} ({categoryCounts[cat] || 0})
-          </button>
-        ))}
-      </div>
+      {/* ── Points d'attention (filtres rapides) ─────────────────────── */}
+      <PointsAttention
+        total={ingredients.length}
+        nbCategories={Object.keys(categoryCounts).length}
+        nbFournisseurs={summaryStats.uniqueSuppliers}
+        hausses={costAlertIds.alertIds.size}
+        sansFournisseur={compteurs.sansFournisseur}
+        sansPrix={compteurs.sansPrix}
+        vue={vue}
+        onVue={setVue}
+      />
 
-      {/* ── Import/Export bar (mobile) ──────────────────────────────── */}
-      <div className="flex sm:hidden gap-2 mb-3">
-        <button onClick={exportCSV} className="flex-1 btn-secondary flex items-center justify-center gap-2 text-xs">
-          <Download aria-hidden="true" className="w-3.5 h-3.5" /> Exporter
-        </button>
-        <button onClick={handleImportClick} className="flex-1 btn-secondary flex items-center justify-center gap-2 text-xs">
-          <Upload aria-hidden="true" className="w-3.5 h-3.5" /> Importer
-        </button>
-      </div>
-
-      {/* Table */}
-      {/* Ordinateur (>= lg) : tableau dense. Catégorie, Tendance, Unité et Statut ont leur colonne dès xl ;
-          entre lg et xl ils sont repliés dans les cellules Nom et Prix (aucune information retirée). */}
-      <div className="hidden lg:block bg-white dark:bg-mono-50 rounded-2xl shadow overflow-x-auto border border-mono-900 dark:border-mono-200">
-        <table className="w-full text-sm tabular-nums">
-          <thead className="bg-mono-1000 dark:bg-mono-50 text-[#737373] dark:text-mono-700 text-left">
-            <tr>
-              <th scope="col" className="px-3 py-3 w-10">
-                <input
-                  type="checkbox"
-                  checked={filtered.length > 0 && selectedIds.size === filtered.length}
-                  onChange={toggleSelectAll}
-                  className="w-4 h-4 rounded accent-mono-100 dark:accent-white cursor-pointer"
-                  aria-label="Tout sélectionner"
-                />
-              </th>
-              <th scope="col" className="px-3 py-3"><SortHeader label={t('ingredients.nameColumn')} field="name" /></th>
-              <th scope="col" className="px-3 py-3 hidden xl:table-cell"><SortHeader label={t('ingredients.categoryColumn')} field="category" /></th>
-              <th scope="col" className="px-3 py-3"><SortHeader label={t('ingredients.unitPriceColumn')} field="pricePerUnit" /></th>
-              <th scope="col" className="px-3 py-3 font-medium text-xs hidden xl:table-cell">Tendance</th>
-              <th scope="col" className="px-3 py-3 hidden xl:table-cell"><SortHeader label={t('ingredients.unitColumn')} field="unit" /></th>
-              <th scope="col" className="px-3 py-3"><SortHeader label={t('ingredients.supplierColumn')} field="supplier" /></th>
-              <th scope="col" className="px-3 py-3 font-medium text-xs hidden xl:table-cell">Statut</th>
-              <th scope="col" className="px-3 py-3 font-medium">{t('ingredients.actionsColumn')}</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-mono-900 dark:divide-mono-200">
-            {filtered.length === 0 ? (
-              ingredients.length === 0 ? (
-                <tr>
-                  <td colSpan={9} className="p-0">
-                    <div className="py-16 px-6 flex flex-col items-center text-center">
-                      <div className="mb-4">
-                        <FoodIllustration recipeName="tomate" size="lg" />
-                      </div>
-                      <h3 className="text-lg font-bold text-mono-100 dark:text-white font-satoshi mb-1">
-                        Ajoutez votre premier ingrédient
-                      </h3>
-                      <p className="text-sm text-[#737373] dark:text-mono-500 max-w-sm mb-2">
-                        Commencez par ajouter vos ingrédients avec leurs prix fournisseur. L'IA peut suggerer les prix du marche.
-                      </p>
-                      <div className="flex flex-wrap gap-2 justify-center my-3">
-                        <span className="text-xs px-3 py-1 rounded-full bg-mono-950 dark:bg-[#171717] border border-mono-900 dark:border-mono-200 text-[#737373] dark:text-mono-700">
-                          Ex: Poulet (filet) — 9.50 EUR/kg
-                        </span>
-                        <span className="text-xs px-3 py-1 rounded-full bg-mono-950 dark:bg-[#171717] border border-mono-900 dark:border-mono-200 text-[#737373] dark:text-mono-700">
-                          Ex: Tomates — 2.80 EUR/kg
-                        </span>
-                      </div>
-                      <button
-                        onClick={openNew}
-                        className="mt-3 inline-flex items-center gap-2 px-5 py-2.5 bg-mono-100 dark:bg-white text-white dark:text-mono-100 text-sm font-medium rounded-xl hover:bg-[#333333] dark:hover:bg-mono-900 transition-colors"
-                      >
-                        <Plus aria-hidden="true" className="w-4 h-4" /> Ajouter un ingrédient
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ) : (
-                <tr>
-                  <td colSpan={9} className="px-4 py-8 text-center text-[#737373] dark:text-mono-500">
-                    {t('ingredients.noResults')}
-                  </td>
-                </tr>
-              )
-            ) : (
-              filtered.map((ing) => {
-                const supplierName = ing.supplierRef?.name || ing.supplier || '';
-                const badgeColor = supplierName ? getSupplierBadgeColor(supplierName) : null;
-                const sparklinePrices = allPriceHistories[ing.id];
-                const isAlert = costAlertIds.alertIds.has(ing.id);
-                const isStable = costAlertIds.stableIds.has(ing.id);
-
-                return (
-                  <tr key={ing.id} className={`hover:bg-mono-1000 dark:hover:bg-mono-50 ${selectedIds.has(ing.id) ? 'bg-mono-950 dark:bg-[#171717]' : ''}`}>
-                    <td className="px-3 py-3">
-                      <input
-                        type="checkbox"
-                        checked={selectedIds.has(ing.id)}
-                        onChange={() => toggleSelectOne(ing.id)}
-                        className="w-4 h-4 rounded accent-mono-100 dark:accent-white cursor-pointer"
-                        aria-label={`Sélectionner ${ing.name}`}
-                      />
-                    </td>
-                    <td className="px-3 py-3 font-medium text-mono-100 dark:text-white">
-                      <div className="flex items-center gap-2.5">
-                        <IngredientAvatar name={ing.name} category={ing.category} size="sm" />
-                        <span className="min-w-0">
-                          {ing.name}
-                          {isInSeason(ing.name) && (
-                            <span className="ml-1 text-xs text-emerald-500" title="Produit de saison">&#127807;</span>
-                          )}
-                          {/* Entre lg et xl : catégorie, unité et statut repliés sous le nom */}
-                          <span className="xl:hidden mt-1 flex flex-wrap items-center gap-1.5 font-normal">
-                            <span className="px-2 py-0.5 rounded-full text-[11px] bg-mono-950 dark:bg-[#171717] text-mono-100 dark:text-white">{ing.category}</span>
-                            <span className="text-[11px] text-[#737373] dark:text-mono-700">{ing.unit}</span>
-                            {isAlert ? (
-                              <span className="inline-flex text-red-500" title="Prix en hausse >10%"><Flame aria-hidden="true" className="w-3.5 h-3.5" /></span>
-                            ) : isStable ? (
-                              <span className="inline-flex text-emerald-500" title="Prix stable"><CheckCircle aria-hidden="true" className="w-3.5 h-3.5" /></span>
-                            ) : null}
-                          </span>
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-3 py-3 hidden xl:table-cell">
-                      <span className="px-2 py-1 rounded-full text-xs bg-mono-950 dark:bg-[#171717] text-mono-100 dark:text-white">{ing.category}</span>
-                    </td>
-                    <td className="px-3 py-3">
-                      <button
-                        onClick={() => openPriceTracker(ing)}
-                        className="inline-flex items-center gap-1.5 font-mono text-[#737373] dark:text-mono-700 hover:text-mono-100 dark:hover:text-white transition-colors group"
-                        title="Voir l'historique des prix"
-                      >
-                        {ing.pricePerUnit.toFixed(2).replace('.', ',')} {getCurrencySymbol()}
-                        {/* Price change indicator */}
-                        {(() => {
-                          const change = computePriceChange(allPriceHistories[ing.id]);
-                          if (!change || change.direction === 'stable') return null;
-                          return (
-                            <span
-                              aria-label={`Prix en ${change.direction === 'up' ? 'hausse' : 'baisse'} de ${change.percent.toFixed(1).replace('.', ',')}%`}
-                              className={`inline-flex items-center gap-0.5 text-[10px] font-semibold ml-1 px-1.5 py-0.5 rounded-full ${
-                                change.direction === 'up'
-                                  ? 'text-red-600 bg-red-50 dark:bg-red-950/40 dark:text-red-400'
-                                  : 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400'
-                              }`}
-                            >
-                              {change.direction === 'up' ? <TrendingUp className="w-3 h-3" aria-hidden="true" /> : <TrendingDown className="w-3 h-3" aria-hidden="true" />}
-                              <span aria-hidden="true">{change.percent.toFixed(1).replace('.', ',')}%</span>
-                            </span>
-                          );
-                        })()}
-                        <BarChart3 aria-hidden="true" className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                        {getAlertForIngredient(ing.id) !== null && (
-                          <Bell aria-hidden="true" className={`w-3 h-3 ${ing.pricePerUnit > (getAlertForIngredient(ing.id) || 0) ? 'text-red-500' : 'text-[#737373] dark:text-mono-500'}`} />
-                        )}
-                      </button>
-                      {/* Entre lg et xl : la tendance passe sous le prix */}
-                      {sparklinePrices && sparklinePrices.length >= 2 && (
-                        <div className="xl:hidden mt-1">
-                          <PriceSparkline prices={sparklinePrices} />
-                        </div>
-                      )}
-                    </td>
-                    {/* Sparkline */}
-                    <td className="px-3 py-3 hidden xl:table-cell">
-                      {sparklinePrices && sparklinePrices.length >= 2 ? (
-                        <PriceSparkline prices={sparklinePrices} />
-                      ) : (
-                        <span className="text-[10px] text-[#737373] dark:text-mono-500">--</span>
-                      )}
-                    </td>
-                    <td className="px-3 py-3 text-[#737373] dark:text-mono-700 hidden xl:table-cell">{ing.unit}</td>
-                    {/* Supplier Badge */}
-                    <td className="px-3 py-3">
-                      {supplierName && badgeColor ? (
-                        <button
-                          onClick={() => navigate('/suppliers')}
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${badgeColor.bg} ${badgeColor.text} ${badgeColor.hover}`}
-                          title={`Voir le fournisseur : ${supplierName}`}
-                        >
-                          <Truck aria-hidden="true" className="w-3 h-3 flex-shrink-0" />
-                          {supplierName}
-                        </button>
-                      ) : (
-                        <span className="text-[#737373] dark:text-mono-500 italic text-xs">{t('ingredients.notAssigned')}</span>
-                      )}
-                    </td>
-                    {/* Cost Alert */}
-                    <td className="px-3 py-3 hidden xl:table-cell">
-                      {isAlert ? (
-                        <span className="inline-flex items-center gap-1 text-red-500" title="Prix en hausse >10%">
-                          <Flame aria-hidden="true" className="w-4 h-4" />
-                        </span>
-                      ) : isStable ? (
-                        <span className="inline-flex items-center gap-1 text-emerald-500" title="Prix stable">
-                          <CheckCircle aria-hidden="true" className="w-4 h-4" />
-                        </span>
-                      ) : (
-                        <span className="text-[#737373] dark:text-mono-500">
-                          <Minus aria-hidden="true" className="w-4 h-4" />
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-3 py-3">
-                      {/* Entre lg et xl : 4 boutons en carré 2×2 pour tenir sans défilement */}
-                      <div className="grid grid-cols-2 xl:flex gap-0.5 w-max">
-                        <button
-                          onClick={() => togglePriceWatch(ing.id)}
-                          className={`p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded transition-colors ${watchedIds.has(ing.id) ? 'bg-teal-100 dark:bg-teal-900/30' : 'hover:bg-teal-50 dark:hover:bg-teal-900/20'}`}
-                          title={watchedIds.has(ing.id) ? 'Retirer la surveillance' : 'Surveiller le prix'}
-                          aria-label={watchedIds.has(ing.id) ? 'Ne plus surveiller' : 'Surveiller le prix'}
-                        >
-                          <Bell aria-hidden="true" className={`w-4 h-4 ${watchedIds.has(ing.id) ? 'text-teal-600 dark:text-teal-400 fill-teal-600 dark:fill-teal-400' : 'text-[#737373] dark:text-mono-500'}`} />
-                        </button>
-                        <button onClick={() => openWeigh(ing)} className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/30" title={t('ingredients.weighTooltip')} aria-label="Peser l'ingrédient">
-                          <Scale aria-hidden="true" className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                        </button>
-                        <button onClick={() => openEdit(ing)} className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-mono-950 dark:hover:bg-[#171717]" title={t('ingredients.editTooltip')} aria-label="Modifier l'ingrédient">
-                          <Pencil aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-700" />
-                        </button>
-                        <button onClick={() => setDeleteTarget(ing.id)} className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-red-100 dark:hover:bg-red-900/30" title={t('ingredients.deleteTooltip')} aria-label="Supprimer l'ingrédient">
-                          <Trash2 aria-hidden="true" className="w-4 h-4 text-red-500" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Téléphone et tablette (< lg) : une carte par ingrédient, 2 colonnes dès sm */}
-      <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-2 tabular-nums">
-        {filtered.length === 0 ? (
-          <div className="sm:col-span-2 py-12 px-4 flex flex-col items-center text-center bg-white dark:bg-mono-50 rounded-2xl border border-mono-900 dark:border-mono-200">
-            {ingredients.length === 0 ? (
-              <>
-                <FoodIllustration recipeName="tomate" size="lg" />
-                <h3 className="text-lg font-bold text-mono-100 dark:text-white font-satoshi mb-1 mt-3">Ajoutez votre premier ingrédient</h3>
-                <p className="text-sm text-[#737373] dark:text-mono-500 max-w-sm mb-3">Commencez par ajouter vos ingrédients avec leurs prix fournisseur.</p>
-                <button onClick={openNew} className="inline-flex items-center gap-2 px-5 py-2.5 bg-mono-100 dark:bg-white text-white dark:text-mono-100 text-sm font-medium rounded-xl hover:bg-[#333333] dark:hover:bg-mono-900 transition-colors">
-                  <Plus aria-hidden="true" className="w-4 h-4" /> Ajouter un ingrédient
-                </button>
-              </>
-            ) : (
-              <span className="text-[#737373] dark:text-mono-500 text-sm">{t('ingredients.noResults')}</span>
-            )}
+      {/* ── Prix surveillés ──────────────────────────────────────────── */}
+      {watchedIngredients.length > 0 && (
+        <section className="mb-4" aria-label="Prix surveillés">
+          <div className="flex items-center gap-2 mb-2">
+            <Bell aria-hidden="true" className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+            <h3 className="text-sm font-bold text-[#111111] dark:text-white">Prix surveillés</h3>
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300">
+              {watchedIngredients.length}
+            </span>
           </div>
-        ) : (
-          filtered.map((ing) => {
-            const supplierName = ing.supplierRef?.name || ing.supplier || '';
-            const badgeColor = supplierName ? getSupplierBadgeColor(supplierName) : null;
-            const sparklinePrices = allPriceHistories[ing.id];
-            const isAlert = costAlertIds.alertIds.has(ing.id);
-            const isStable = costAlertIds.stableIds.has(ing.id);
-            const change = computePriceChange(allPriceHistories[ing.id]);
-            return (
-              <div key={ing.id} className={`p-3 rounded-2xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-mono-50 ${selectedIds.has(ing.id) ? 'ring-2 ring-mono-100 dark:ring-white' : ''}`}>
-                <div className="flex items-start gap-2.5">
-                  <label className="-m-2 inline-flex items-center justify-center min-w-[40px] min-h-[40px] shrink-0 cursor-pointer">
-                    <input type="checkbox" checked={selectedIds.has(ing.id)} onChange={() => toggleSelectOne(ing.id)} className="w-4 h-4 rounded accent-mono-100 dark:accent-white cursor-pointer" aria-label={`Sélectionner ${ing.name}`} />
-                  </label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2">
+            {watchedIngredients.map(ing => {
+              const sparklinePrices = allPriceHistories[ing.id];
+              const change = computePriceChange(sparklinePrices);
+              const enHausse = change?.direction === 'up';
+              return (
+                <div
+                  key={ing.id}
+                  className={`bg-white dark:bg-[#0A0A0A] rounded-xl border pl-3 flex items-center gap-3 ${enHausse ? 'border-red-300 dark:border-red-800' : 'border-[#E5E7EB] dark:border-[#1A1A1A]'}`}
+                >
                   <IngredientAvatar name={ing.name} category={ing.category} size="sm" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="font-medium text-mono-100 dark:text-white break-words">
-                          {ing.name}
-                          {isInSeason(ing.name) && (<span className="ml-1 text-xs text-emerald-500" title="Produit de saison">&#127807;</span>)}
-                        </div>
-                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                          <span className="px-2 py-0.5 rounded-full text-[11px] bg-mono-950 dark:bg-[#171717] text-mono-100 dark:text-white">{ing.category}</span>
-                          <span className="text-[11px] text-[#737373] dark:text-mono-700">{ing.unit}</span>
-                          {isAlert ? (<Flame aria-hidden="true" className="w-3.5 h-3.5 text-red-500" />) : isStable ? (<CheckCircle aria-hidden="true" className="w-3.5 h-3.5 text-emerald-500" />) : null}
-                        </div>
-                      </div>
-                      <button onClick={() => openPriceTracker(ing)} className="shrink-0 min-h-[40px] text-right font-mono text-sm text-mono-100 dark:text-white" title="Voir l'historique des prix">
-                        <span className="flex items-center gap-1 justify-end">
-                          {ing.pricePerUnit.toFixed(2).replace('.', ',')} {getCurrencySymbol()}
-                          {getAlertForIngredient(ing.id) !== null && (<Bell aria-hidden="true" className={`w-3 h-3 ${ing.pricePerUnit > (getAlertForIngredient(ing.id) || 0) ? 'text-red-500' : 'text-[#737373] dark:text-mono-500'}`} />)}
-                        </span>
-                        {change && change.direction !== 'stable' && (
-                          <span className={`mt-0.5 inline-flex items-center gap-0.5 text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${change.direction === 'up' ? 'text-red-600 bg-red-50 dark:bg-red-950/40 dark:text-red-400' : 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400'}`}>
-                            {change.direction === 'up' ? <TrendingUp aria-hidden="true" className="w-3 h-3" /> : <TrendingDown aria-hidden="true" className="w-3 h-3" />}
-                            {change.percent.toFixed(1).replace('.', ',')}%
-                          </span>
-                        )}
-                      </button>
-                    </div>
-                    <div className="mt-2 flex items-center justify-between gap-2">
-                      {supplierName && badgeColor ? (
-                        <button onClick={() => navigate('/suppliers')} className={`inline-flex items-center gap-1.5 px-3 min-h-[40px] rounded-full text-xs font-medium transition-colors min-w-0 ${badgeColor.bg} ${badgeColor.text} ${badgeColor.hover}`} title={`Voir le fournisseur : ${supplierName}`}>
-                          <Truck aria-hidden="true" className="w-3 h-3 flex-shrink-0" /> <span className="truncate">{supplierName}</span>
-                        </button>
-                      ) : (
-                        <span className="text-[#737373] dark:text-mono-500 italic text-xs">{t('ingredients.notAssigned')}</span>
-                      )}
-                      {sparklinePrices && sparklinePrices.length >= 2 ? (<PriceSparkline prices={sparklinePrices} />) : null}
-                    </div>
-                    <div className="mt-2 flex gap-1">
-                      <button onClick={() => togglePriceWatch(ing.id)} className={`p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded transition-colors ${watchedIds.has(ing.id) ? 'bg-teal-100 dark:bg-teal-900/30' : 'hover:bg-teal-50 dark:hover:bg-teal-900/20'}`} aria-label={watchedIds.has(ing.id) ? 'Ne plus surveiller' : 'Surveiller le prix'}>
-                        <Bell aria-hidden="true" className={`w-4 h-4 ${watchedIds.has(ing.id) ? 'text-teal-600 dark:text-teal-400 fill-teal-600 dark:fill-teal-400' : 'text-[#737373] dark:text-mono-500'}`} />
-                      </button>
-                      <button onClick={() => openWeigh(ing)} className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/30" aria-label="Peser l'ingrédient"><Scale aria-hidden="true" className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /></button>
-                      <button onClick={() => openEdit(ing)} className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-mono-950 dark:hover:bg-[#171717]" aria-label="Modifier l'ingrédient"><Pencil aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-700" /></button>
-                      <button onClick={() => setDeleteTarget(ing.id)} className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded hover:bg-red-100 dark:hover:bg-red-900/30 ml-auto" aria-label="Supprimer l'ingrédient"><Trash2 aria-hidden="true" className="w-4 h-4 text-red-500" /></button>
-                    </div>
-                  </div>
+                  <button onClick={() => openPriceTracker(ing)} className="flex-1 min-w-0 min-h-[44px] text-left py-1.5" title="Voir l'historique des prix">
+                    <span className="block text-sm font-semibold text-[#111111] dark:text-white truncate">{ing.name}</span>
+                    <span className="flex items-center gap-1.5 mt-0.5">
+                      <span className="text-xs font-mono text-[#737373] dark:text-[#A3A3A3]">{fmtPrix(ing.pricePerUnit)}/{ing.unit}</span>
+                      {BadgeVariation({ id: ing.id, taille: 'sm' })}
+                    </span>
+                  </button>
+                  {sparklinePrices && <PriceSparkline prices={sparklinePrices} />}
+                  <button
+                    onClick={() => togglePriceWatch(ing.id)}
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-teal-600 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/20 transition-colors flex-shrink-0"
+                    title="Retirer de la surveillance"
+                    aria-label={`Retirer ${ing.name} de la surveillance`}
+                  >
+                    <X aria-hidden="true" className="w-4 h-4" />
+                  </button>
                 </div>
-              </div>
-            );
-          })
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* ── Barre de liste : filtre actif, tri, replier ─────────────── */}
+      <div className="flex flex-wrap items-center gap-2 mb-3">
+        <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mr-auto">
+          {t('ingredients.ingredientCount').replace('{count}', String(filtered.length))}
+          {filtered.length !== ingredients.length && <> sur {ingredients.length}</>}
+        </p>
+        {filtreActif && (
+          <button
+            onClick={() => { setVue('tout'); setFilterCategory(''); }}
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-3 rounded-full text-sm font-medium bg-[#111111] dark:bg-white text-white dark:text-[#111111]"
+            title="Retirer le filtre"
+          >
+            {[filterCategory, libelleVue[vue]].filter(Boolean).join(' · ')}
+            <X aria-hidden="true" className="w-4 h-4" />
+          </button>
+        )}
+        <label className="lg:hidden inline-flex items-center gap-2 text-sm text-[#737373] dark:text-[#A3A3A3]">
+          <ArrowUpDown aria-hidden="true" className="w-4 h-4" />
+          <span className="sr-only">Trier par</span>
+          <select
+            value={`${sortKey}:${sortDir}`}
+            onChange={(e) => { const [k, d] = e.target.value.split(':'); setSortKey(k as SortKey); setSortDir(d as SortDir); }}
+            className="min-h-[44px] rounded-xl border border-[#E5E7EB] dark:border-[#262626] bg-white dark:bg-[#0A0A0A] text-[#111111] dark:text-white text-sm px-2"
+            aria-label="Trier par"
+          >
+            <option value="name:asc">Nom (A → Z)</option>
+            <option value="name:desc">Nom (Z → A)</option>
+            <option value="pricePerUnit:asc">Prix croissant</option>
+            <option value="pricePerUnit:desc">Prix décroissant</option>
+            <option value="supplier:asc">Fournisseur</option>
+            <option value="unit:asc">Unité</option>
+          </select>
+        </label>
+        {groupes.length > 1 && !recherche && (
+          <button
+            onClick={toutReplierOuDeplier}
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-3 rounded-xl border border-[#E5E7EB] dark:border-[#262626] text-sm font-medium text-[#111111] dark:text-white hover:bg-[#F5F5F5] dark:hover:bg-[#171717]"
+          >
+            {toutReplie ? <ChevronDown aria-hidden="true" className="w-4 h-4" /> : <ChevronUp aria-hidden="true" className="w-4 h-4" />}
+            {toutReplie ? 'Tout déplier' : 'Tout replier'}
+          </button>
         )}
       </div>
 
-      <p className="text-sm text-[#737373] dark:text-mono-500 mt-3">{t('ingredients.ingredientCount').replace('{count}', String(filtered.length))}</p>
+      {/* ── États vides ──────────────────────────────────────────────── */}
+      {filtered.length === 0 && (
+        <div className="py-12 px-4 flex flex-col items-center text-center bg-white dark:bg-[#0A0A0A] rounded-2xl border border-[#E5E7EB] dark:border-[#1A1A1A]">
+          {ingredients.length === 0 ? (
+            <>
+              <FoodIllustration recipeName="tomate" size="lg" />
+              <h3 className="text-lg font-bold text-[#111111] dark:text-white font-satoshi mb-1 mt-3">Ajoutez votre premier ingrédient</h3>
+              <p className="text-sm text-[#737373] dark:text-[#A3A3A3] max-w-sm mb-2">Commencez par vos ingrédients et leurs prix fournisseur : le coût de chaque recette en découle.</p>
+              <div className="flex flex-wrap gap-2 justify-center my-2">
+                <span className="text-xs px-3 py-1 rounded-full bg-[#F5F5F5] dark:bg-[#171717] text-[#737373] dark:text-[#A3A3A3]">Ex. : Poulet (filet) — 9,50 €/kg</span>
+                <span className="text-xs px-3 py-1 rounded-full bg-[#F5F5F5] dark:bg-[#171717] text-[#737373] dark:text-[#A3A3A3]">Ex. : Tomates — 2,80 €/kg</span>
+              </div>
+              <button onClick={openNew} className="mt-2 min-h-[44px] inline-flex items-center gap-2 px-5 bg-[#111111] dark:bg-white text-white dark:text-[#111111] text-sm font-medium rounded-xl hover:bg-[#333333] dark:hover:bg-[#E5E5E5] transition-colors">
+                <Plus aria-hidden="true" className="w-4 h-4" /> Ajouter un ingrédient
+              </button>
+            </>
+          ) : (
+            <>
+              <span className="text-[#737373] dark:text-[#A3A3A3] text-sm">{t('ingredients.noResults')}</span>
+              {filtreActif && (
+                <button onClick={() => { setVue('tout'); setFilterCategory(''); }} className="mt-3 min-h-[44px] px-4 rounded-xl border border-[#E5E7EB] dark:border-[#262626] text-sm text-[#111111] dark:text-white">
+                  Retirer le filtre
+                </button>
+              )}
+            </>
+          )}
+        </div>
+      )}
+
+      {/* ── Ordinateur (≥ lg) : un tableau, une section par catégorie ── */}
+      {filtered.length > 0 && (
+        <div className="hidden lg:block bg-white dark:bg-[#0A0A0A] rounded-2xl overflow-hidden border border-[#E5E7EB] dark:border-[#1A1A1A]">
+          <table className="w-full text-sm tabular-nums">
+            <thead className="text-[#737373] dark:text-[#A3A3A3] text-left border-b border-[#E5E7EB] dark:border-[#1A1A1A]">
+              <tr>
+                <th scope="col" className="px-1 py-2 w-11">
+                  <label className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={filtered.length > 0 && selectedIds.size === filtered.length}
+                      onChange={toggleSelectAll}
+                      className="w-4 h-4 rounded accent-[#111111] dark:accent-white cursor-pointer"
+                      aria-label="Tout sélectionner"
+                    />
+                  </label>
+                </th>
+                <th scope="col" className="px-3 py-2"><SortHeader label={t('ingredients.nameColumn')} field="name" /></th>
+                <th scope="col" className="px-3 py-2"><SortHeader label={t('ingredients.unitPriceColumn')} field="pricePerUnit" /></th>
+                <th scope="col" className="px-3 py-2 font-medium text-xs hidden xl:table-cell">Tendance 90 j</th>
+                <th scope="col" className="px-3 py-2 hidden xl:table-cell"><SortHeader label={t('ingredients.unitColumn')} field="unit" /></th>
+                <th scope="col" className="px-3 py-2"><SortHeader label={t('ingredients.supplierColumn')} field="supplier" /></th>
+                <th scope="col" className="px-3 py-2 font-medium text-xs hidden xl:table-cell">Statut</th>
+                <th scope="col" className="px-3 py-2 font-medium">{t('ingredients.actionsColumn')}</th>
+              </tr>
+            </thead>
+            {groupes.map((g) => {
+              const ouvert = recherche || !categoriesRepliees.has(g.categorie);
+              return (
+                <tbody key={g.categorie} className="divide-y divide-[#F0F0F0] dark:divide-[#1A1A1A]">
+                  <tr>
+                    <td colSpan={8} className="px-2 pt-3 pb-2">
+                      {EnTeteCategorie({ g })}
+                    </td>
+                  </tr>
+                  {ouvert && g.items.map((ing) => {
+                    const sparklinePrices = allPriceHistories[ing.id];
+                    return (
+                      <tr key={ing.id} className={`hover:bg-[#FAFAFA] dark:hover:bg-[#111111] ${selectedIds.has(ing.id) ? 'bg-[#F5F5F5] dark:bg-[#171717]' : ''}`}>
+                        <td className="px-1 py-1">
+                          <label className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={selectedIds.has(ing.id)}
+                              onChange={() => toggleSelectOne(ing.id)}
+                              className="w-4 h-4 rounded accent-[#111111] dark:accent-white cursor-pointer"
+                              aria-label={`Sélectionner ${ing.name}`}
+                            />
+                          </label>
+                        </td>
+                        <td className="px-3 py-2 font-medium text-[#111111] dark:text-white">
+                          <div className="flex items-center gap-2.5">
+                            <IngredientAvatar name={ing.name} category={ing.category} size="sm" />
+                            <span className="min-w-0">
+                              {ing.name}
+                              {isInSeason(ing.name) && (
+                                <span className="ml-1 text-xs text-emerald-500" title="Produit de saison">&#127807;</span>
+                              )}
+                              {/* Entre lg et xl : unité et statut repliés sous le nom */}
+                              <span className="xl:hidden mt-0.5 flex flex-wrap items-center gap-1.5 font-normal">
+                                <span className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">{ing.unit}</span>
+                                {IconeStatut({ id: ing.id })}
+                              </span>
+                            </span>
+                          </div>
+                        </td>
+                        <td className="px-3 py-1">
+                          {BoutonPrix({ ing, aligne: 'gauche' })}
+                          {/* Entre lg et xl : la tendance passe sous le prix */}
+                          {sparklinePrices && sparklinePrices.length >= 2 && (
+                            <div className="xl:hidden">
+                              <PriceSparkline prices={sparklinePrices} />
+                            </div>
+                          )}
+                        </td>
+                        <td className="px-3 py-2 hidden xl:table-cell">
+                          {sparklinePrices && sparklinePrices.length >= 2 ? (
+                            <PriceSparkline prices={sparklinePrices} />
+                          ) : (
+                            <span className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">—</span>
+                          )}
+                        </td>
+                        <td className="px-3 py-2 text-[#737373] dark:text-[#A3A3A3] hidden xl:table-cell">{ing.unit}</td>
+                        <td className="px-3 py-2">{BadgeFournisseur({ ing })}</td>
+                        <td className="px-3 py-2 hidden xl:table-cell">{IconeStatut({ id: ing.id, className: 'w-4 h-4' })}</td>
+                        <td className="px-3 py-1">{BoutonsActions({ ing, grille: true })}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              );
+            })}
+          </table>
+        </div>
+      )}
+
+      {/* ── Téléphone et tablette (< lg) : sections par catégorie, cartes ── */}
+      {filtered.length > 0 && (
+        <div className="lg:hidden space-y-3 tabular-nums">
+          {groupes.map((g) => {
+            const ouvert = recherche || !categoriesRepliees.has(g.categorie);
+            return (
+              <section key={g.categorie} aria-label={g.categorie}>
+                {EnTeteCategorie({ g })}
+                {ouvert && (
+                  <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-2">
+                    {g.items.map((ing) => {
+                      const sparklinePrices = allPriceHistories[ing.id];
+                      return (
+                        <div key={ing.id} className={`p-3 rounded-2xl border border-[#E5E7EB] dark:border-[#1A1A1A] bg-white dark:bg-[#0A0A0A] min-w-0 ${selectedIds.has(ing.id) ? 'ring-2 ring-[#111111] dark:ring-white' : ''}`}>
+                          <div className="flex items-start gap-2">
+                            <label className="-m-2 inline-flex items-center justify-center min-w-[44px] min-h-[44px] shrink-0 cursor-pointer">
+                              <input type="checkbox" checked={selectedIds.has(ing.id)} onChange={() => toggleSelectOne(ing.id)} className="w-4 h-4 rounded accent-[#111111] dark:accent-white cursor-pointer" aria-label={`Sélectionner ${ing.name}`} />
+                            </label>
+                            <IngredientAvatar name={ing.name} category={ing.category} size="sm" />
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="min-w-0 pt-0.5">
+                                  <div className="font-medium text-[#111111] dark:text-white break-words leading-snug">
+                                    {ing.name}
+                                    {isInSeason(ing.name) && (<span className="ml-1 text-xs text-emerald-500" title="Produit de saison">&#127807;</span>)}
+                                  </div>
+                                  <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                                    <span className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">{ing.unit}</span>
+                                    {IconeStatut({ id: ing.id })}
+                                    {sparklinePrices && sparklinePrices.length >= 2 ? (<PriceSparkline prices={sparklinePrices} />) : null}
+                                  </div>
+                                </div>
+                                <div className="shrink-0">{BoutonPrix({ ing, aligne: 'droite' })}</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="mt-2 pt-1.5 border-t border-[#F0F0F0] dark:border-[#1A1A1A] flex items-center gap-1">
+                            <div className="flex-1 min-w-0">{BadgeFournisseur({ ing, grand: true })}</div>
+                            {BoutonsActions({ ing })}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            );
+          })}
+        </div>
+      )}
 
       {/* Hidden file input for CSV import */}
       <input type="file" aria-label="Importer un fichier CSV" ref={fileInputRef} accept=".csv" className="hidden" onChange={(e) => {
@@ -1564,10 +1603,10 @@ export default function Ingredients() {
 
       {/* ── Bulk Actions Floating Bar ──────────────────────────────────── */}
       {selectedIds.size > 0 && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-mono-100 dark:bg-white text-white dark:text-black rounded-2xl shadow-2xl px-4 sm:px-6 py-3 flex flex-wrap items-center gap-2 sm:gap-4 animate-in slide-in-from-bottom-4 max-w-[95vw]">
+        <div className="fixed bottom-[calc(64px+env(safe-area-inset-bottom,0px))] lg:bottom-4 left-2 right-[76px] lg:right-2 mx-auto w-fit z-[60] bg-mono-100 dark:bg-white text-white dark:text-black rounded-2xl shadow-2xl px-4 sm:px-6 py-3 flex flex-wrap items-center gap-2 sm:gap-4 animate-in slide-in-from-bottom-4 max-w-[95vw]">
           <span className="text-sm font-medium flex items-center gap-2">
             <CheckSquare aria-hidden="true" className="w-4 h-4" />
-            {selectedIds.size} ingredient{selectedIds.size > 1 ? 's' : ''} sélectionné{selectedIds.size > 1 ? 's' : ''}
+            {selectedIds.size} ingrédient{selectedIds.size > 1 ? 's' : ''} sélectionné{selectedIds.size > 1 ? 's' : ''}
           </span>
           <div className="w-px h-6 bg-white/20 dark:bg-black/20 hidden sm:block" />
 
@@ -1577,7 +1616,7 @@ export default function Ingredients() {
             className="flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-sm font-medium bg-white/10 dark:bg-black/10 hover:bg-white/20 dark:hover:bg-black/20 transition-colors"
           >
             <Download aria-hidden="true" className="w-4 h-4" />
-            <span className="hidden sm:inline">Exporter selection CSV</span>
+            <span className="hidden sm:inline">Exporter la sélection (CSV)</span>
             <span className="sm:hidden">CSV</span>
           </button>
 
@@ -1587,7 +1626,7 @@ export default function Ingredients() {
             className="flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-sm font-medium bg-amber-600 hover:bg-amber-500 text-white transition-colors"
           >
             <Percent aria-hidden="true" className="w-4 h-4" />
-            <span className="hidden sm:inline">Mettre a jour les prix</span>
+            <span className="hidden sm:inline">Mettre à jour les prix</span>
             <span className="sm:hidden">Prix</span>
           </button>
 
@@ -1597,7 +1636,7 @@ export default function Ingredients() {
             className="flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-sm font-medium bg-red-600 hover:bg-red-500 text-white transition-colors"
           >
             <Trash2 aria-hidden="true" className="w-4 h-4" />
-            <span className="hidden sm:inline">Supprimer selection ({selectedIds.size})</span>
+            <span className="hidden sm:inline">Supprimer la sélection ({selectedIds.size})</span>
             <span className="sm:hidden">{selectedIds.size}</span>
           </button>
 
@@ -1657,7 +1696,7 @@ export default function Ingredients() {
           <button
             onClick={() => { setSelectedIds(new Set()); setBulkCategoryOpen(false); setBulkSupplierOpen(false); }}
             className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/10 dark:hover:bg-black/10 transition-colors ml-1"
-            aria-label="Fermer la selection"
+            aria-label="Fermer la sélection"
           >
             <X aria-hidden="true" className="w-4 h-4" />
           </button>
@@ -1665,10 +1704,10 @@ export default function Ingredients() {
       )}
 
       {/* ── Bulk Price Update Modal ──────────────────────────────────── */}
-      <Modal isOpen={showBulkPriceModal} onClose={() => setShowBulkPriceModal(false)} title="Mettre a jour les prix en lot">
+      <Modal isOpen={showBulkPriceModal} onClose={() => setShowBulkPriceModal(false)} title="Mettre à jour les prix en lot">
         <div className="space-y-4">
           <p className="text-sm text-[#737373] dark:text-mono-700">
-            Appliquer un ajustement de prix a <strong className="text-mono-100 dark:text-white">{selectedIds.size}</strong> ingredient(s) selectionne(s).
+            Appliquer un ajustement de prix à <strong className="text-mono-100 dark:text-white">{selectedIds.size}</strong> ingrédient(s) sélectionné(s).
           </p>
 
           <div className="flex items-center gap-3">
@@ -1711,7 +1750,7 @@ export default function Ingredients() {
                     <th scope="col" className="px-3 py-2 text-left text-xs font-medium text-[#737373] dark:text-mono-700">Ingrédient</th>
                     <th scope="col" className="px-3 py-2 text-right text-xs font-medium text-[#737373] dark:text-mono-700">Avant</th>
                     <th scope="col" className="px-3 py-2 text-center text-xs font-medium text-[#737373] dark:text-mono-700"></th>
-                    <th scope="col" className="px-3 py-2 text-right text-xs font-medium text-[#737373] dark:text-mono-700">Apres</th>
+                    <th scope="col" className="px-3 py-2 text-right text-xs font-medium text-[#737373] dark:text-mono-700">Après</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-mono-900 dark:divide-mono-200">
@@ -1755,23 +1794,23 @@ export default function Ingredients() {
           <div className="mb-4 bg-mono-1000 dark:bg-mono-50 rounded-xl border border-mono-900 dark:border-mono-200 p-3">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-semibold text-[#737373] dark:text-mono-700 uppercase tracking-wider">
-                Historique des prix (30j)
+                Historique des prix (30 j)
               </span>
               {priceHistory.length >= 2 && (() => {
                 const first = priceHistory[0].price;
                 const last = priceHistory[priceHistory.length - 1].price;
                 const diff = last - first;
-                const pct = first > 0 ? ((diff / first) * 100).toFixed(1) : '0';
+                const pct = first > 0 ? ((diff / first) * 100).toFixed(1).replace('.', ',') : '0';
                 const isUp = diff > 0;
                 const isDown = diff < 0;
                 return (
                   <span
-                    aria-label={isUp ? `Prix en hausse de ${pct}%` : isDown ? `Prix en baisse de ${pct}%` : `Prix stable`}
+                    aria-label={isUp ? `Prix en hausse de ${pct} %` : isDown ? `Prix en baisse de ${pct} %` : `Prix stable`}
                     className={`flex items-center gap-1 text-xs font-semibold ${isUp ? 'text-red-500' : isDown ? 'text-emerald-500' : 'text-[#737373] dark:text-mono-500'}`}
                   >
                     {isUp && <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />}
                     {isDown && <TrendingDown className="w-3.5 h-3.5" aria-hidden="true" />}
-                    <span aria-hidden="true">{isUp ? '+' : ''}{pct}%</span>
+                    <span aria-hidden="true">{isUp ? '+' : ''}{pct} %</span>
                   </span>
                 );
               })()}
@@ -1799,7 +1838,7 @@ export default function Ingredients() {
                     <YAxis
                       tick={{ fontSize: 10, fill: '#737373' }}
                       width={40}
-                      tickFormatter={(v: number) => `${v.toFixed(1)}`}
+                      tickFormatter={(v: number) => v.toFixed(1).replace('.', ',')}
                       axisLine={false}
                       tickLine={false}
                       domain={['auto', 'auto']}
@@ -1821,10 +1860,10 @@ export default function Ingredients() {
                     <Line
                       type="monotone"
                       dataKey="price"
-                      stroke="#111111"
+                      stroke="#0D9488"
                       strokeWidth={2}
                       dot={false}
-                      activeDot={{ r: 3, fill: '#111111' }}
+                      activeDot={{ r: 3, fill: '#0D9488' }}
                     />
                   </LineChart>
                 </ResponsiveContainer>
@@ -2186,7 +2225,7 @@ export default function Ingredients() {
                     <YAxis
                       tick={{ fontSize: 10, fill: '#737373' }}
                       width={45}
-                      tickFormatter={(v: number) => `${v.toFixed(2)}`}
+                      tickFormatter={(v: number) => v.toFixed(2).replace('.', ',')}
                       axisLine={false}
                       tickLine={false}
                       domain={['auto', 'auto']}
@@ -2225,10 +2264,10 @@ export default function Ingredients() {
                     <Line
                       type="monotone"
                       dataKey="price"
-                      stroke="#111111"
+                      stroke="#0D9488"
                       strokeWidth={2}
                       dot={false}
-                      activeDot={{ r: 4, fill: '#111111', stroke: '#fff', strokeWidth: 2 }}
+                      activeDot={{ r: 4, fill: '#0D9488', stroke: '#fff', strokeWidth: 2 }}
                     />
                   </LineChart>
                 </ResponsiveContainer>
@@ -2237,7 +2276,7 @@ export default function Ingredients() {
               <div className="text-center py-8 text-[#737373] dark:text-mono-500">
                 <BarChart3 aria-hidden="true" className="w-8 h-8 mx-auto mb-2 opacity-40" />
                 <p className="text-sm">Pas d'historique de prix disponible</p>
-                <p className="text-xs mt-1">L'historique s'enregistré a chaque modification de prix.</p>
+                <p className="text-xs mt-1">L'historique s'enregistre à chaque modification de prix.</p>
               </div>
             )}
 
@@ -2272,7 +2311,7 @@ export default function Ingredients() {
             {trackerData && trackerData.data.length > 1 && (
               <div className="flex items-center gap-3 bg-mono-1000 dark:bg-mono-50 rounded-xl border border-mono-900 dark:border-mono-200 p-3">
                 <div className="flex-1">
-                  <p className="text-xs font-semibold text-[#737373] dark:text-mono-700 uppercase tracking-wider mb-1">Volatilite</p>
+                  <p className="text-xs font-semibold text-[#737373] dark:text-mono-700 uppercase tracking-wider mb-1">Volatilité</p>
                   <div className="flex items-center gap-2">
                     <div className="flex-1 h-2 bg-mono-900 dark:bg-mono-300 rounded-full overflow-hidden">
                       <div
@@ -2286,7 +2325,7 @@ export default function Ingredients() {
                       trackerData.volatility > 15 ? 'text-red-500' : trackerData.volatility > 5 ? 'text-yellow-500' : 'text-emerald-500'
                     }`}>
                       {trackerData.volatility > 15 ? 'Haute' : trackerData.volatility > 5 ? 'Moyenne' : 'Basse'}
-                      {' '}({trackerData.volatility.toFixed(1).replace('.', ',')}%)
+                      {' '}({trackerData.volatility.toFixed(1).replace('.', ',')} %)
                     </span>
                   </div>
                 </div>
@@ -2339,7 +2378,7 @@ export default function Ingredients() {
               <div className="flex items-center gap-2 mb-2">
                 <Bell aria-hidden="true" className="w-4 h-4 text-[#737373] dark:text-mono-700" />
                 <p className="text-xs font-semibold text-[#737373] dark:text-mono-700 uppercase tracking-wider">
-                  Alerte si prix depasse
+                  Alerte si le prix dépasse
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -2351,7 +2390,7 @@ export default function Ingredients() {
                   className="input flex-1"
                   value={alertInput}
                   onChange={(e) => setAlertInput(e.target.value)}
-                  placeholder={`Ex: ${(trackerIngredient.pricePerUnit * 1.1).toFixed(2)} €`}
+                  placeholder={`Ex. : ${(trackerIngredient.pricePerUnit * 1.1).toFixed(2).replace('.', ',')} €`}
                 />
                 <span className="text-sm text-[#737373] dark:text-mono-500">{getCurrencySymbol()}/{trackerIngredient.unit}</span>
                 <button
@@ -2366,8 +2405,8 @@ export default function Ingredients() {
                   <AlertTriangle aria-hidden="true" className={`w-3 h-3 ${trackerIngredient.pricePerUnit > (getAlertForIngredient(trackerIngredient.id) || 0) ? 'text-red-500' : 'text-emerald-500'}`} />
                   <span className={trackerIngredient.pricePerUnit > (getAlertForIngredient(trackerIngredient.id) || 0) ? 'text-red-500 font-semibold' : 'text-emerald-500'}>
                     {trackerIngredient.pricePerUnit > (getAlertForIngredient(trackerIngredient.id) || 0)
-                      ? t('ingredients.alertAbove').replace('{price}', trackerIngredient.pricePerUnit.toFixed(2))
-                      : t('ingredients.alertBelow').replace('{price}', (getAlertForIngredient(trackerIngredient.id) ?? 0).toFixed(2))
+                      ? t('ingredients.alertAbove').replace('{price}', trackerIngredient.pricePerUnit.toFixed(2).replace('.', ','))
+                      : t('ingredients.alertBelow').replace('{price}', (getAlertForIngredient(trackerIngredient.id) ?? 0).toFixed(2).replace('.', ','))
                     }
                   </span>
                 </p>
@@ -2406,7 +2445,7 @@ export default function Ingredients() {
         onConfirm={bulkDelete}
         onCancel={() => setShowBulkDeleteConfirm(false)}
         title={`Supprimer ${selectedIds.size} ingrédient${selectedIds.size > 1 ? 's' : ''}`}
-        message={`Etes-vous sur de vouloir supprimer ${selectedIds.size} ingrédient${selectedIds.size > 1 ? 's' : ''} ? Cette action est irreversible.`}
+        message={`Êtes-vous sûr de vouloir supprimer ${selectedIds.size} ingrédient${selectedIds.size > 1 ? 's' : ''} ? Cette action est irréversible.`}
       />
     </div>
   );

@@ -46,6 +46,10 @@ const MobileBottomNav = lazyRetry(() => import('./components/MobileBottomNav'));
 
 // Lazy-loaded pages for code splitting
 const WeighStation = lazyRetry(() => import('./pages/WeighStation'));
+const StationRecettes = lazyRetry(() => import('./pages/StationRecettes'));
+// Route parente des deux stations : garde UNE balance Bluetooth montée (ScaleProvider) entre
+// /station (Inventaire) et /station-recettes (Recettes), sans ré-appairage. 2026-12-19.
+const StationsShell = lazyRetry(() => import('./components/station/StationsShell'));
 const DevCorp = lazyRetry(() => import('./pages/DevCorp'));
 const MentionsLegales = lazyRetry(() => import('./pages/MentionsLegales'));
 const CGV = lazyRetry(() => import('./pages/CGV'));
@@ -195,7 +199,7 @@ const SEGMENTS_APPLICATION = new Set([
   'inventory', 'kitchen-mode', 'livraison-rentabilite', 'marketplace', 'menu', 'menu-calendar', 'menu-engineering', 'mercuriale',
   'mes-parrainages', 'messagerie', 'mon-score', 'negociation-ia', 'planning', 'prime-saisonniere', 'qr-menu',
   'reactivation', 'recettes-semaine', 'recipes', 'rendement-matiere', 'rentabilite', 'restaurants', 'rfqs', 'roi-equipement',
-  'saisonnalite', 'scanner-factures', 'seminaires', 'service-tracker', 'settings', 'simulateur-prix',
+  'saisonnalite', 'scanner-factures', 'seminaires', 'service-tracker', 'settings', 'simulateur-prix', 'station-recettes',
   'suppliers', 'users',
 ]);
 
@@ -413,15 +417,19 @@ function App() {
           {/* Catch-all: unknown public tool → redirect to home */}
           <Route path="/outils/*" element={<Navigate to="/" replace />} />
           <Route
-            path="/station"
             element={
               <ProtectedRoute>
                 <Suspense fallback={<div className="flex items-center justify-center h-64"><Loader2 className="w-8 h-8 animate-spin text-teal-500" /></div>}>
-                  <WeighStation />
+                  <StationsShell />
                 </Suspense>
               </ProtectedRoute>
             }
-          />
+          >
+            {/* Station Inventaire (ex-Station Balance, même adresse pour les liens et le kiosque) */}
+            <Route path="/station" element={<WeighStation />} />
+            {/* Station Recettes : toute la pesée de recettes, à part de l'inventaire */}
+            <Route path="/station-recettes" element={<StationRecettes />} />
+          </Route>
           <Route path="/*" element={<RouteApplicationOuIntrouvable />} />
           </Routes>
           <CookieBanner />

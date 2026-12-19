@@ -1021,7 +1021,8 @@ export default function AppLayout() {
         {/* Contextual tooltips for first-visit pages */}
         <ContextualTooltips />
         {/* Floating FAB bubble — single button that expands */}
-        <FloatingActionBubble />
+        {/* Masqué sur l'assistant IA : il recouvrait le micro et le bouton d'envoi (19/12/2026). */}
+        {location.pathname !== '/assistant' && <FloatingActionBubble />}
         {/* NPS survey — shows at J+14 after first login, once per user */}
         <NPSModal />
         </>)}

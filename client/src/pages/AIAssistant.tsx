@@ -1051,15 +1051,15 @@ export default function AIAssistant() {
   // ---- RENDER ----
 
   return (
-    <div className="flex flex-col h-[calc(100vh-6rem)] max-w-4xl mx-auto">
+    <div className="flex flex-col h-[calc(100dvh-9.5rem)] sm:h-[calc(100vh-6rem)] max-w-4xl mx-auto -mx-1 sm:mx-auto">
       {/* ===== HEADER BAR ===== */}
-      <div className="flex items-center gap-3 mb-3 px-1">
-        <div className="p-2 rounded-xl bg-black dark:bg-white">
+      <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3 px-1">
+        <div className="hidden sm:block p-2 rounded-xl bg-black dark:bg-white">
           <Sparkles className="w-5 h-5 text-white dark:text-black" />
         </div>
         <div className="flex-1 min-w-0">
-          <h1 className="text-xl font-bold font-satoshi text-mono-100 dark:text-white tracking-tight">Assistant IA</h1>
-          <p className="text-xs font-general-sans text-mono-500 dark:text-mono-700">Votre copilote restaurant intelligent</p>
+          <h1 className="text-lg sm:text-xl font-bold font-satoshi text-mono-100 dark:text-white tracking-tight">Assistant IA</h1>
+          <p className="hidden sm:block text-xs font-general-sans text-mono-500 dark:text-mono-700">Votre copilote restaurant intelligent</p>
         </div>
 
         {/* Mode selector */}
@@ -1125,7 +1125,7 @@ export default function AIAssistant() {
 
       {/* ===== CONTEXT BADGES ===== */}
       {restaurantContext && (
-        <div className="flex flex-wrap gap-2 mb-3 px-1">
+        <div className="hidden sm:flex flex-wrap gap-2 mb-3 px-1">
           <div className="flex items-center gap-1.5 px-2.5 py-1 bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-full">
             <Database className="w-3 h-3 text-emerald-500" />
             <span className="text-[11px] font-medium text-black dark:text-white">{restaurantContext.totalRecipes} recettes</span>
@@ -1155,7 +1155,7 @@ export default function AIAssistant() {
 
       {/* ===== QUOTA BAR (compact) ===== */}
       {aiUsage && (
-        <div className="mb-3 px-1">
+        <div className={`mb-3 px-1 ${aiUsage.percentage > 80 || quotaReached ? '' : 'hidden sm:block'}`}>
           <div className="flex items-center gap-3">
             <div className="flex-1 h-1.5 bg-mono-975 dark:bg-mono-100 rounded-full overflow-hidden">
               <div
@@ -1228,7 +1228,7 @@ export default function AIAssistant() {
 
       {/* ===== MAIN CHAT AREA ===== */}
       <div className="flex-1 flex flex-col bg-white dark:bg-mono-50 border border-mono-900 dark:border-mono-200 rounded-2xl overflow-hidden min-h-0">
-        <div className="flex-1 overflow-y-auto p-4">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-4">
           {/* EMPTY STATE: Prompt Cards Grid */}
           {isEmptyChat && !isTyping ? (
             <div className="flex flex-col h-full max-w-3xl mx-auto w-full">
@@ -1326,7 +1326,7 @@ export default function AIAssistant() {
                 >
                   {/* Avatar */}
                   <div
-                    className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center mt-0.5 ${
+                    className={`hidden sm:flex flex-shrink-0 w-8 h-8 rounded-full items-center justify-center mt-0.5 ${
                       msg.role === 'user'
                         ? 'bg-black dark:bg-white'
                         : 'bg-emerald-500'
@@ -1340,7 +1340,7 @@ export default function AIAssistant() {
                   </div>
 
                   {/* Message content */}
-                  <div className={`min-w-0 ${msg.role === 'user' ? 'max-w-[80%]' : 'max-w-[92%] sm:max-w-[85%] flex-1'}`}>
+                  <div className={`min-w-0 ${msg.role === 'user' ? 'max-w-[85%] sm:max-w-[80%]' : 'w-full sm:max-w-[85%] flex-1'}`}>
                     <div
                       className={`rounded-2xl ${
                         msg.role === 'user'

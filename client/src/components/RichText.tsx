@@ -254,11 +254,14 @@ function renderParagraph(lines: string[], key: string): ReactNode {
 // Une cellule qui ne contient qu'un nombre (prix, %, quantité) s'aligne à droite.
 const NUMERIC_CELL = /^[-+]?[\d\s.,]+\s?(€|%|kg|g|L|cl|h)?(\s?HT)?$/i;
 
+// Tableau lisible SANS défilement horizontal (19/12/2026) : sur téléphone, chaque
+// ligne devient une petite carte (1re colonne en titre, les autres « libellé : valeur »).
+// Un tableau de 2 colonnes tient toujours : il reste un tableau partout.
 function renderTable(header: string[], rows: string[][], key: string): ReactNode {
-  return (
+  const enCartes = header.length > 2;
+  const tableau = (
     <div
-      key={key}
-      className="-mx-1 overflow-x-auto rounded-xl border border-[#E5E7EB] dark:border-[#262626] bg-white dark:bg-[#0A0A0A]"
+      className={`${enCartes ? 'hidden sm:block' : ''} overflow-x-auto rounded-xl border border-[#E5E7EB] dark:border-[#262626] bg-white dark:bg-[#0A0A0A]`}
     >
       <table className="w-full text-[13px] border-collapse">
         <thead>
@@ -267,7 +270,7 @@ function renderTable(header: string[], rows: string[][], key: string): ReactNode
               <th
                 key={`${key}-h${i}`}
                 scope="col"
-                className="px-3 py-2 text-left font-semibold text-[#111111] dark:text-white whitespace-nowrap border-b border-[#E5E7EB] dark:border-[#262626]"
+                className={`px-3 py-2 font-semibold text-[#111111] dark:text-white border-b border-[#E5E7EB] dark:border-[#262626] ${i === 0 ? 'text-left' : 'text-right'}`}
               >
                 {renderInline(h, `${key}-h${i}`)}
               </th>
@@ -276,15 +279,12 @@ function renderTable(header: string[], rows: string[][], key: string): ReactNode
         </thead>
         <tbody>
           {rows.map((row, r) => (
-            <tr
-              key={`${key}-r${r}`}
-              className="border-b last:border-b-0 border-[#F0F0F0] dark:border-[#1A1A1A]"
-            >
+            <tr key={`${key}-r${r}`} className="border-b last:border-b-0 border-[#F0F0F0] dark:border-[#1A1A1A]">
               {row.map((cell, c) => (
                 <td
                   key={`${key}-r${r}c${c}`}
                   className={`px-3 py-2 align-top text-[#111111] dark:text-[#E5E5E5] ${
-                    NUMERIC_CELL.test(cell) ? 'text-right tabular-nums whitespace-nowrap' : ''
+                    c === 0 ? 'font-medium' : NUMERIC_CELL.test(cell) ? 'text-right tabular-nums whitespace-nowrap' : 'text-right'
                   }`}
                 >
                   {renderInline(cell, `${key}-r${r}c${c}`)}
@@ -294,6 +294,39 @@ function renderTable(header: string[], rows: string[][], key: string): ReactNode
           ))}
         </tbody>
       </table>
+    </div>
+  );
+
+  if (!enCartes) return <div key={key}>{tableau}</div>;
+
+  return (
+    <div key={key}>
+      {tableau}
+      <div className="sm:hidden space-y-2" role="list">
+        {rows.map((row, r) => (
+          <div
+            key={`${key}-m${r}`}
+            role="listitem"
+            className="rounded-xl border border-[#E5E7EB] dark:border-[#262626] bg-white dark:bg-[#0A0A0A] px-3 py-2.5"
+          >
+            <p className="text-[14px] font-semibold text-[#111111] dark:text-white break-words">
+              {renderInline(row[0], `${key}-m${r}t`)}
+            </p>
+            <dl className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1">
+              {row.slice(1).map((cell, c) => (
+                <div key={`${key}-m${r}c${c}`} className="min-w-0">
+                  <dt className="text-[11px] uppercase tracking-wide text-[#737373] dark:text-[#A3A3A3] truncate">
+                    {header[c + 1]}
+                  </dt>
+                  <dd className="text-[14px] tabular-nums text-[#111111] dark:text-[#E5E5E5] break-words">
+                    {renderInline(cell, `${key}-m${r}c${c}v`)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

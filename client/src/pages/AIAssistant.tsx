@@ -1051,7 +1051,7 @@ export default function AIAssistant() {
   // ---- RENDER ----
 
   return (
-    <div className="flex flex-col h-[calc(100dvh-9.5rem)] sm:h-[calc(100vh-6rem)] max-w-4xl mx-auto -mx-1 sm:mx-auto">
+    <div className="flex flex-col h-[calc(100dvh-13.25rem)] md:h-[calc(100vh-6rem)] max-w-4xl mx-auto -mx-1 sm:mx-auto">
       {/* ===== HEADER BAR ===== */}
       <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3 px-1">
         <div className="hidden sm:block p-2 rounded-xl bg-black dark:bg-white">

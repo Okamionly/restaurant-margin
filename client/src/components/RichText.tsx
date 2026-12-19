@@ -309,10 +309,10 @@ function renderTable(header: string[], rows: string[][], key: string): ReactNode
             role="listitem"
             className="rounded-xl border border-[#E5E7EB] dark:border-[#262626] bg-white dark:bg-[#0A0A0A] px-3 py-2.5"
           >
-            <p className="text-[14px] font-semibold text-[#111111] dark:text-white break-words">
+            <p className="text-[14px] font-semibold leading-snug text-[#111111] dark:text-white break-words">
               {renderInline(row[0], `${key}-m${r}t`)}
             </p>
-            <dl className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1">
+            <dl className="mt-1 grid grid-cols-2 gap-x-3 gap-y-1.5 leading-snug">
               {row.slice(1).map((cell, c) => (
                 <div key={`${key}-m${r}c${c}`} className="min-w-0">
                   <dt className="text-[11px] uppercase tracking-wide text-[#737373] dark:text-[#A3A3A3] truncate">

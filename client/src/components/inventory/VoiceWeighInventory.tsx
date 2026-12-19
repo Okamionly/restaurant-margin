@@ -81,6 +81,8 @@ interface Props {
   items: InventoryItem[];
   onClose: () => void;
   onItemChanged?: (item: InventoryItem) => void;
+  /** Balance déjà connectée par la page hôte (Station Balance) : évite une 2e connexion Bluetooth. */
+  scale?: ReturnType<typeof useScale>;
 }
 
 const SESSION_KEY = 'rm_inventaire_balance_session';
@@ -114,8 +116,9 @@ const carte = 'bg-white dark:bg-[#0A0A0A] border border-[#E5E7EB] dark:border-[#
 
 // ─── Composant ───────────────────────────────────────────────────────────
 
-export default function VoiceWeighInventory({ items: itemsInitiaux, onClose, onItemChanged }: Props) {
-  const scale = useScale();
+export default function VoiceWeighInventory({ items: itemsInitiaux, onClose, onItemChanged, scale: scaleHote }: Props) {
+  const scalePropre = useScale();
+  const scale = scaleHote ?? scalePropre;
   const [items, setItems] = useState<InventoryItem[]>(itemsInitiaux);
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
   const [session, setSession] = useState<Session>(() => chargerSession());

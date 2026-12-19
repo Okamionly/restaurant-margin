@@ -9,13 +9,18 @@ import {
   // New icons for features
   BookOpen, Calendar, Download, Bell, Router, Weight,
   ChevronDown, ChevronRight, CheckCircle2, AlertCircle, Clock,
-  BarChart3, FileText, ExternalLink, Save, Play, Pause,
+  BarChart3, FileText, ExternalLink, Save, Play, Pause, Mic,
 } from 'lucide-react';
+import { Suspense } from 'react';
 import { useScale } from '../hooks/useScale';
+import { lazyRetry } from '../utils/lazyRetry';
 import { useToast } from '../hooks/useToast';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '../hooks/useTranslation';
 import { useApiClient } from '../hooks/useApiClient';
+
+// Inventaire vocal : chargé seulement à l'ouverture
+const VoiceWeighInventory = lazyRetry(() => import('../components/inventory/VoiceWeighInventory'));
 
 const API = '';
 
@@ -285,11 +290,14 @@ export default function WeighStation() {
   const navigate = useNavigate();
   const { showToast } = useToast();
   const { authHeaders } = useApiClient();
+  const scaleApi = useScale();
   const {
     status, reading, error, isSupported, deviceName, scaleType,
     kioskMode, setKioskMode, autoReconnect, setAutoReconnect,
     connect, disconnect,
-  } = useScale();
+  } = scaleApi;
+  // Inventaire vocal plein écran, sur la balance déjà connectée
+  const [inventaireVocal, setInventaireVocal] = useState(false);
 
   // ── Main tab state ──
   const [mainTab, setMainTab] = useState<MainTab>('peser');
@@ -1068,6 +1076,13 @@ export default function WeighStation() {
             <Scale className={`text-emerald-400 ${kioskMode ? 'w-7 h-7' : 'w-5 h-5 sm:w-6 sm:h-6'}`} />
             <span className={`font-bold text-mono-100 dark:text-white tracking-tight ${kioskMode ? 'text-xl' : 'text-base sm:text-lg'}`}>Station Balance</span>
           </div>
+          <button
+            onClick={() => setInventaireVocal(true)}
+            className="flex items-center gap-2 px-4 min-h-[48px] rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm transition-colors active:scale-95"
+          >
+            <Mic className="w-5 h-5" aria-hidden="true" />
+            Inventaire vocal
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-3 w-full sm:w-auto">
@@ -2891,6 +2906,17 @@ export default function WeighStation() {
             )}
           </div>
         </div>
+      )}
+
+      {inventaireVocal && (
+        <Suspense fallback={null}>
+          <VoiceWeighInventory
+            items={inventoryItems}
+            scale={scaleApi}
+            onItemChanged={(it: any) => setInventoryItems((prev) => prev.some((x) => x.id === it.id) ? prev.map((x) => (x.id === it.id ? it : x)) : [...prev, it])}
+            onClose={() => setInventaireVocal(false)}
+          />
+        </Suspense>
       )}
     </div>
   );

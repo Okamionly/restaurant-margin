@@ -49,7 +49,7 @@ const ALL_WIDGETS: WidgetDef[] = [
   { id: 'ai-insight', label: 'AI Insight du jour', icon: Lightbulb },
   { id: 'kpis', label: 'KPIs principaux', icon: TrendingUp },
   { id: 'alerts', label: 'Alertes intelligentes', icon: AlertTriangle },
-  { id: 'today-focus', label: 'Priorite du jour', icon: Target },
+  { id: 'today-focus', label: 'Priorité du jour', icon: Target },
   { id: 'quick-actions', label: 'Actions rapides', icon: Zap },
   { id: 'top5', label: 'Top 5 Recettes', icon: Trophy },
   { id: 'onboarding', label: 'Onboarding', icon: Check },
@@ -249,7 +249,7 @@ function AIDailyInsight({ recipes, ingredients }: { recipes: Recipe[]; ingredien
 
     // Ingredients without price
     const noPrice = ingredients.filter(i => !i.pricePerUnit || i.pricePerUnit === 0).length;
-    if (noPrice > 0) insights.push(`${noPrice} ingredient${noPrice > 1 ? 's' : ''} sans prix — completez pour des marges precises`);
+    if (noPrice > 0) insights.push(`${noPrice} ingrédient${noPrice > 1 ? 's' : ''} sans prix — complétez pour des marges précises`);
 
     // Average food cost
     if (recipes.length > 0) {
@@ -263,7 +263,7 @@ function AIDailyInsight({ recipes, ingredients }: { recipes: Recipe[]; ingredien
     }
 
     // Recipe count encouragement
-    if (recipes.length > 0 && recipes.length < 5) insights.push(`Vous avez ${recipes.length} recette${recipes.length > 1 ? 's' : ''} — ajoutez-en pour une analyse plus precise`);
+    if (recipes.length > 0 && recipes.length < 5) insights.push(`Vous avez ${recipes.length} recette${recipes.length > 1 ? 's' : ''} — ajoutez-en pour une analyse plus précise`);
 
     if (insights.length === 0) return 'Ajoutez des recettes et ingredients pour recevoir des insights IA quotidiens';
     return insights[dayOfYear % insights.length];
@@ -314,7 +314,7 @@ function SmartAlerts({ recipes, ingredients, navigate }: {
         if (foodCostPct > 35) {
           result.push({
             type: 'critical',
-            message: `Food cost trop eleve (${foodCostPct.toFixed(0)}%)`,
+            message: `Food cost trop élevé (${foodCostPct.toFixed(0)}%)`,
             link: '/recipes',
           });
         }
@@ -336,7 +336,7 @@ function SmartAlerts({ recipes, ingredients, navigate }: {
     if (noPrice > 0) {
       result.push({
         type: 'warning',
-        message: `${noPrice} ingredient${noPrice > 1 ? 's' : ''} sans prix — marges imprecises`,
+        message: `${noPrice} ingrédient${noPrice > 1 ? 's' : ''} sans prix — marges imprécises`,
         link: '/ingredients',
       });
     }
@@ -428,14 +428,14 @@ function TodayFocus({ recipes, navigate }: { recipes: Recipe[]; navigate: (path:
           <Target className="w-5 h-5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
         </div>
         <div>
-          <h3 className="text-base font-bold text-mono-100 dark:text-white font-satoshi">Priorite du jour</h3>
-          <p className="text-xs text-[#737373] dark:text-mono-500">Basee sur vos donnees actuelles</p>
+          <h3 className="text-base font-bold text-mono-100 dark:text-white font-satoshi">Priorité du jour</h3>
+          <p className="text-xs text-[#737373] dark:text-mono-500">Basée sur vos données actuelles</p>
         </div>
       </div>
       <div className="flex items-start gap-4 p-4 rounded-xl bg-mono-1000 dark:bg-mono-50 border border-mono-900 dark:border-mono-200">
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-mono-100 dark:text-white mb-1">
-            Ameliorer la marge de "{focus.recipe.name}" ({focus.marginPct.toFixed(0)}%)
+            Améliorer la marge de "{focus.recipe.name}" ({focus.marginPct.toFixed(0)}%)
           </p>
           <p className="text-xs text-mono-500 dark:text-mono-700 leading-relaxed">
             {focus.suggestion}
@@ -1036,7 +1036,7 @@ export default function Dashboard() {
           )}
           {trends ? (
             <p className={`text-xs font-medium mt-2 tabular-nums ${trends.marginDiff >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400'}`}>
-              {trends.marginDiff >= 0 ? '↑' : '↓'} {trends.marginDiff >= 0 ? '+' : ''}{trends.marginDiff}% vs semaine derniere
+              {trends.marginDiff >= 0 ? '↑' : '↓'} {trends.marginDiff >= 0 ? '+' : ''}{trends.marginDiff}% vs semaine dernière
             </p>
           ) : stats ? (
             <p className="hidden sm:block text-xs text-[#737373] dark:text-mono-400 mt-2 italic">Tendance disponible la semaine prochaine</p>
@@ -1066,7 +1066,7 @@ export default function Dashboard() {
           )}
           {trends ? (
             <p className={`text-xs font-medium mt-2 tabular-nums ${trends.foodCostDiff <= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400'}`}>
-              {trends.foodCostDiff <= 0 ? '↓' : '↑'} {trends.foodCostDiff >= 0 ? '+' : ''}{trends.foodCostDiff}% vs semaine derniere
+              {trends.foodCostDiff <= 0 ? '↓' : '↑'} {trends.foodCostDiff >= 0 ? '+' : ''}{trends.foodCostDiff}% vs semaine dernière
             </p>
           ) : stats ? (
             <p className="hidden sm:block text-xs text-[#737373] dark:text-mono-400 mt-2 italic">Tendance disponible la semaine prochaine</p>
@@ -1084,7 +1084,7 @@ export default function Dashboard() {
           </p>
           {trends ? (
             <p className={`text-xs font-medium mt-2 tabular-nums ${trends.costDiff <= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400'}`}>
-              {trends.costDiff <= 0 ? '↓' : '↑'} {trends.costDiff >= 0 ? '+' : ''}{trends.costDiff.toFixed(2)} vs semaine derniere
+              {trends.costDiff <= 0 ? '↓' : '↑'} {trends.costDiff >= 0 ? '+' : ''}{trends.costDiff.toFixed(2)} vs semaine dernière
             </p>
           ) : stats ? (
             <p className="hidden sm:block text-xs text-[#737373] dark:text-mono-400 mt-2 italic">Tendance disponible la semaine prochaine</p>
@@ -1098,12 +1098,12 @@ export default function Dashboard() {
       )}
 
       {/* ── TABS ────────────────────────────────────────────────────────── */}
-      <div className="flex gap-1 p-1 bg-mono-950 dark:bg-mono-50 rounded-xl overflow-x-auto scrollbar-hide" style={{ WebkitOverflowScrolling: 'touch' }}>
+      <div className="grid grid-cols-3 sm:flex gap-1 p-1 bg-mono-950 dark:bg-mono-50 rounded-xl sm:overflow-x-auto scrollbar-hide">
         {TABS.map(tab => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`px-4 py-2.5 min-h-[44px] text-sm font-medium rounded-lg transition-all whitespace-nowrap
+            className={`px-2 sm:px-4 py-2 sm:py-2.5 min-h-[44px] text-[13px] sm:text-sm leading-tight font-medium rounded-lg transition-all sm:whitespace-nowrap
               ${activeTab === tab.key
                 ? 'bg-white dark:bg-[#171717] text-mono-100 dark:text-white shadow-sm'
                 : 'text-[#737373] dark:text-mono-500 hover:text-[#737373] dark:hover:text-mono-700'
@@ -1146,14 +1146,14 @@ export default function Dashboard() {
                 return stats && stats.sortedByMarginAsc.length > 0 ? (
                   <div key={wId} className="rounded-2xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black p-6">
                     <h3 className="text-base font-bold text-mono-100 dark:text-white font-satoshi mb-4">
-                      Top 5 — Marges a ameliorer
+                      Top 5 — Marges à améliorer
                     </h3>
                     <div className="hidden md:block overflow-x-auto">
                       <table className="w-full text-sm">
                         <thead>
                           <tr className="border-b border-mono-900 dark:border-mono-200">
                             <th scope="col" className="text-left py-2 text-xs font-semibold text-[#737373] dark:text-mono-500 uppercase tracking-wider">Recette</th>
-                            <th scope="col" className="text-right py-2 text-xs font-semibold text-[#737373] dark:text-mono-500 uppercase tracking-wider">Cout</th>
+                            <th scope="col" className="text-right py-2 text-xs font-semibold text-[#737373] dark:text-mono-500 uppercase tracking-wider">Coût</th>
                             <th scope="col" className="text-right py-2 text-xs font-semibold text-[#737373] dark:text-mono-500 uppercase tracking-wider">Prix vente</th>
                             <th scope="col" className="text-right py-2 text-xs font-semibold text-[#737373] dark:text-mono-500 uppercase tracking-wider">Marge %</th>
                           </tr>
@@ -1202,7 +1202,7 @@ export default function Dashboard() {
                           </div>
                           <div className="grid grid-cols-2 gap-2 mt-2 text-sm">
                             <div>
-                              <p className="text-xs text-[#737373] dark:text-mono-500">Cout</p>
+                              <p className="text-xs text-[#737373] dark:text-mono-500">Coût</p>
                               <p className="text-[#737373] dark:text-mono-500 tabular-nums">{formatCurrency(recipe.margin.totalCostPerPortion || recipe.margin.costPerPortion)}</p>
                             </div>
                             <div>
@@ -1276,7 +1276,7 @@ export default function Dashboard() {
                     Associez ingredients et prix de vente pour chaque plat
                   </p>
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400 group-hover:gap-2 transition-all">
-                    Creer <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                    Créer <ArrowRight className="w-3 h-3" aria-hidden="true" />
                   </span>
                 </Link>
 
@@ -1288,7 +1288,7 @@ export default function Dashboard() {
                   <div className="text-xs font-bold text-amber-600 dark:text-amber-400 mb-1">Etape 3</div>
                   <h4 className="text-sm font-bold text-mono-100 dark:text-white mb-1">Analysez vos marges</h4>
                   <p className="text-xs text-[#737373] dark:text-mono-500 leading-relaxed">
-                    Visualisez food cost, marges et rentabilite en un clic
+                    Visualisez food cost, marges et rentabilité en un clic
                   </p>
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400 group-hover:gap-2 transition-all">
                     Analyser <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -1343,7 +1343,7 @@ export default function Dashboard() {
           {/* Cost per recipe table */}
           <div className="rounded-2xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black p-6">
             <h3 className="text-base font-bold text-mono-100 dark:text-white font-satoshi mb-4">
-              Cout par recette
+              Coût par recette
             </h3>
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-sm">
@@ -1351,7 +1351,7 @@ export default function Dashboard() {
                   <tr className="border-b border-mono-900 dark:border-mono-200">
                     <th scope="col" className="text-left py-2 text-xs font-semibold text-[#737373] uppercase tracking-wider">Recette</th>
                     <th scope="col" className="text-right py-2 text-xs font-semibold text-[#737373] uppercase tracking-wider">Food Cost</th>
-                    <th scope="col" className="text-right py-2 text-xs font-semibold text-[#737373] uppercase tracking-wider">Cout Total</th>
+                    <th scope="col" className="text-right py-2 text-xs font-semibold text-[#737373] uppercase tracking-wider">Coût Total</th>
                     <th scope="col" className="text-right py-2 text-xs font-semibold text-[#737373] uppercase tracking-wider">% du prix</th>
                   </tr>
                 </thead>
@@ -1400,7 +1400,7 @@ export default function Dashboard() {
                         <p className="text-[#737373] dark:text-mono-500 tabular-nums">{formatCurrency(recipe.margin.costPerPortion)}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-[#737373] dark:text-mono-500">Cout Total</p>
+                        <p className="text-xs text-[#737373] dark:text-mono-500">Coût Total</p>
                         <p className="font-medium text-mono-100 dark:text-white tabular-nums">{formatCurrency(totalCost)}</p>
                       </div>
                     </div>
@@ -1414,7 +1414,7 @@ export default function Dashboard() {
           {stats.foodCostData.length > 0 && (
             <div className="rounded-2xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black p-6">
               <h3 className="text-base font-bold text-mono-100 dark:text-white font-satoshi mb-4">
-                Cout par categorie d'ingredient
+                Coût par catégorie d'ingrédient
               </h3>
               <div className="space-y-3">
                 {stats.foodCostData.map(cat => {
@@ -1467,7 +1467,7 @@ export default function Dashboard() {
             {/* Worst 5 */}
             <div className="rounded-2xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black p-6">
               <h3 className="text-base font-bold text-red-600 dark:text-red-400 font-satoshi mb-4">
-                5 recettes a ameliorer
+                5 recettes à améliorer
               </h3>
               <div className="space-y-3">
                 {stats.sortedByMarginAsc.slice(0, 5).map((r, i) => (
@@ -1679,7 +1679,7 @@ export default function Dashboard() {
                   className="flex flex-col items-center justify-center py-20 gap-4"
                 >
                   <Loader2 className="w-8 h-8 text-mono-100 dark:text-white animate-spin" aria-hidden="true" />
-                  <p className="text-sm text-[#737373]">Analyse de vos donnees en cours...</p>
+                  <p className="text-sm text-[#737373]">Analyse de vos données en cours...</p>
                 </div>
               ) : reportData ? (
                 <>

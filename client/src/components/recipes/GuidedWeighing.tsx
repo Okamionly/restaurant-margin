@@ -483,7 +483,7 @@ export default function GuidedWeighing({ recipe, onClose, scale: externalScale }
 
   // ─── Rendu ───
   return (
-    <div className="fixed inset-0 z-[70] bg-white dark:bg-black text-[#111111] dark:text-white flex flex-col font-general-sans" role="dialog" aria-modal="true" aria-label={`Pesée guidée : ${recipe.name}`}>
+    <div className="fixed inset-0 z-[120] bg-white dark:bg-black text-[#111111] dark:text-white flex flex-col font-general-sans" role="dialog" aria-modal="true" aria-label={`Pesée guidée : ${recipe.name}`}>
       {/* En-tête */}
       <header className="flex items-center gap-2 px-3 sm:px-5 py-2 border-b border-[#E5E7EB] dark:border-[#1A1A1A]">
         <button type="button" onClick={onClose} aria-label="Fermer la pesée" className="min-h-[56px] min-w-[56px] rounded-xl flex items-center justify-center hover:bg-[#F5F5F5] dark:hover:bg-[#171717]">

@@ -605,7 +605,7 @@ export default function VoiceWeighInventory({ items: itemsInitiaux, onClose, onI
 
   // ─── Rendu ───
   return (
-    <div className="fixed inset-0 z-[70] bg-white dark:bg-black text-[#111111] dark:text-white overflow-y-auto font-general-sans" role="dialog" aria-modal="true" aria-label="Inventaire à la balance">
+    <div className="fixed inset-0 z-[120] bg-white dark:bg-black text-[#111111] dark:text-white overflow-y-auto font-general-sans" role="dialog" aria-modal="true" aria-label="Inventaire à la balance">
       {/* En-tête */}
       <div className="sticky top-0 z-10 bg-white/95 dark:bg-black/95 backdrop-blur border-b border-[#E5E7EB] dark:border-[#1A1A1A] px-3 sm:px-5 py-2 flex items-center gap-2">
         <Scale className="w-6 h-6 text-teal-600 shrink-0" />
@@ -930,7 +930,7 @@ export default function VoiceWeighInventory({ items: itemsInitiaux, onClose, onI
 
       {/* Récapitulatif / validation */}
       {recap && (
-        <div className="fixed inset-0 z-[80] bg-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Valider l’inventaire">
+        <div className="fixed inset-0 z-[130] bg-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Valider l’inventaire">
           <div className={`${carte} w-full max-w-lg p-5 bg-white dark:bg-[#0A0A0A] max-h-[90vh] overflow-y-auto`}>
             <h3 className="font-satoshi font-bold text-xl mb-1">Valider l’inventaire</h3>
             <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4">

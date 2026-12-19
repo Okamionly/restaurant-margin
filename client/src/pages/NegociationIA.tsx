@@ -621,12 +621,12 @@ export default function NegociationIA() {
       </div>
 
       {/* ── Tabs ── */}
-      <div className="flex gap-1 bg-mono-950 dark:bg-[#171717] rounded-xl p-1 overflow-x-auto">
+      <div className="grid grid-cols-2 sm:flex gap-1 bg-mono-950 dark:bg-[#171717] rounded-xl p-1 sm:overflow-x-auto">
         {tabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
+            className={`flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 min-h-[44px] min-w-0 px-2 sm:px-4 py-2 sm:py-2.5 rounded-lg text-[13px] sm:text-sm leading-tight font-medium transition-all sm:whitespace-nowrap ${
               activeTab === tab.id
                 ? 'bg-mono-100 dark:bg-white text-white dark:text-[#000000] shadow-sm'
                 : 'text-[#6B7280] dark:text-mono-500 hover:text-mono-100 dark:hover:text-white'

@@ -526,7 +526,7 @@ export default function MenuBuilder() {
   }
 
   return (
-    <div className="lg:h-[calc(100vh-80px)] flex flex-col bg-white dark:bg-black -m-4 sm:-m-6">
+    <div className="lg:h-[calc(100vh-80px)] flex flex-col bg-white dark:bg-black -mx-3 -my-4 sm:-m-6">
       {/* ── Header ── */}
       <div className="flex-none px-4 py-3 bg-white dark:bg-black border-b border-mono-900 dark:border-mono-200 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="flex items-center gap-2 min-w-0">

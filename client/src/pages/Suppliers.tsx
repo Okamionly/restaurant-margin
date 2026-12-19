@@ -1280,10 +1280,10 @@ export default function Suppliers() {
     <div>
       {/* Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
-        <div className="flex gap-1 bg-mono-950 dark:bg-mono-50 rounded-lg p-1 w-full sm:w-fit overflow-x-auto">
+        <div className="flex gap-1 bg-mono-950 dark:bg-mono-50 rounded-lg p-1 w-full sm:w-fit sm:overflow-x-auto">
           <button
             onClick={() => setActiveTab('mes-fournisseurs')}
-            className={`min-h-[44px] flex-1 sm:flex-none shrink-0 inline-flex items-center justify-center whitespace-nowrap px-3 sm:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+            className={`min-h-[44px] flex-1 min-w-0 sm:flex-none sm:shrink-0 inline-flex items-center justify-center text-center leading-tight sm:whitespace-nowrap px-2 sm:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
               activeTab === 'mes-fournisseurs'
                 ? 'bg-white dark:bg-[#171717] text-mono-100 dark:text-white shadow-sm'
                 : 'text-[#9CA3AF] dark:text-mono-500 hover:text-[#374151] dark:hover:text-mono-700'
@@ -1294,7 +1294,7 @@ export default function Suppliers() {
           </button>
           <button
             onClick={() => setActiveTab('annuaire')}
-            className={`min-h-[44px] flex-1 sm:flex-none shrink-0 inline-flex items-center justify-center whitespace-nowrap px-3 sm:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+            className={`min-h-[44px] flex-1 min-w-0 sm:flex-none sm:shrink-0 inline-flex items-center justify-center text-center leading-tight sm:whitespace-nowrap px-2 sm:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
               activeTab === 'annuaire'
                 ? 'bg-white dark:bg-[#171717] text-mono-100 dark:text-white shadow-sm'
                 : 'text-[#9CA3AF] dark:text-mono-500 hover:text-[#374151] dark:hover:text-mono-700'
@@ -1305,7 +1305,7 @@ export default function Suppliers() {
           </button>
           <button
             onClick={() => setActiveTab('comparateur')}
-            className={`min-h-[44px] flex-1 sm:flex-none shrink-0 inline-flex items-center justify-center whitespace-nowrap px-3 sm:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+            className={`min-h-[44px] flex-1 min-w-0 sm:flex-none sm:shrink-0 inline-flex items-center justify-center text-center leading-tight sm:whitespace-nowrap px-2 sm:px-4 py-2 rounded-md text-sm font-medium transition-colors ${
               activeTab === 'comparateur'
                 ? 'bg-white dark:bg-[#171717] text-mono-100 dark:text-white shadow-sm'
                 : 'text-[#9CA3AF] dark:text-mono-500 hover:text-[#374151] dark:hover:text-mono-700'

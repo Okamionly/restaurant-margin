@@ -132,7 +132,7 @@ function FilterField({
             onChange={(e) => onChange({ ...rangeVal, min: e.target.value })}
             placeholder="Min"
             step={filter.step || 0.01}
-            className="flex-1 px-3 py-2 text-sm rounded-lg border border-mono-900 dark:border-mono-200 bg-[#F9FAFB] dark:bg-black text-mono-100 dark:text-white placeholder-[#9CA3AF] dark:placeholder-mono-400 outline-none focus:ring-2 focus:ring-mono-100 dark:focus:ring-white focus:border-transparent transition-all"
+            className="flex-1 min-w-0 w-0 px-3 py-2 text-sm rounded-lg border border-mono-900 dark:border-mono-200 bg-[#F9FAFB] dark:bg-black text-mono-100 dark:text-white placeholder-[#9CA3AF] dark:placeholder-mono-400 outline-none focus:ring-2 focus:ring-mono-100 dark:focus:ring-white focus:border-transparent transition-all"
           />
           <span className="text-[#9CA3AF] dark:text-mono-400 text-xs">-</span>
           <input
@@ -141,7 +141,7 @@ function FilterField({
             onChange={(e) => onChange({ ...rangeVal, max: e.target.value })}
             placeholder="Max"
             step={filter.step || 0.01}
-            className="flex-1 px-3 py-2 text-sm rounded-lg border border-mono-900 dark:border-mono-200 bg-[#F9FAFB] dark:bg-black text-mono-100 dark:text-white placeholder-[#9CA3AF] dark:placeholder-mono-400 outline-none focus:ring-2 focus:ring-mono-100 dark:focus:ring-white focus:border-transparent transition-all"
+            className="flex-1 min-w-0 w-0 px-3 py-2 text-sm rounded-lg border border-mono-900 dark:border-mono-200 bg-[#F9FAFB] dark:bg-black text-mono-100 dark:text-white placeholder-[#9CA3AF] dark:placeholder-mono-400 outline-none focus:ring-2 focus:ring-mono-100 dark:focus:ring-white focus:border-transparent transition-all"
           />
           {filter.unit && (
             <span className="text-[#9CA3AF] dark:text-mono-400 text-xs whitespace-nowrap">{filter.unit}</span>
@@ -158,14 +158,14 @@ function FilterField({
             type="date"
             value={dateVal.from}
             onChange={(e) => onChange({ ...dateVal, from: e.target.value })}
-            className="flex-1 px-3 py-2 text-sm rounded-lg border border-mono-900 dark:border-mono-200 bg-[#F9FAFB] dark:bg-black text-mono-100 dark:text-white outline-none focus:ring-2 focus:ring-mono-100 dark:focus:ring-white focus:border-transparent transition-all"
+            className="flex-1 min-w-0 w-0 px-3 py-2 text-sm rounded-lg border border-mono-900 dark:border-mono-200 bg-[#F9FAFB] dark:bg-black text-mono-100 dark:text-white outline-none focus:ring-2 focus:ring-mono-100 dark:focus:ring-white focus:border-transparent transition-all"
           />
           <span className="text-[#9CA3AF] dark:text-mono-400 text-xs">au</span>
           <input
             type="date"
             value={dateVal.to}
             onChange={(e) => onChange({ ...dateVal, to: e.target.value })}
-            className="flex-1 px-3 py-2 text-sm rounded-lg border border-mono-900 dark:border-mono-200 bg-[#F9FAFB] dark:bg-black text-mono-100 dark:text-white outline-none focus:ring-2 focus:ring-mono-100 dark:focus:ring-white focus:border-transparent transition-all"
+            className="flex-1 min-w-0 w-0 px-3 py-2 text-sm rounded-lg border border-mono-900 dark:border-mono-200 bg-[#F9FAFB] dark:bg-black text-mono-100 dark:text-white outline-none focus:ring-2 focus:ring-mono-100 dark:focus:ring-white focus:border-transparent transition-all"
           />
         </div>
       );

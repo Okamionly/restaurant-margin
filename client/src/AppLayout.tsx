@@ -1002,7 +1002,7 @@ export default function AppLayout() {
         </main>
 
         {/* Footer */}
-        <footer className="bg-white/80 dark:bg-mono-50/80 backdrop-blur-sm border-t border-mono-900 dark:border-mono-200 py-3 pb-16 md:pb-3 text-center text-xs text-[#9CA3AF] dark:text-mono-500 no-print">
+        <footer className="hidden md:block bg-white/80 dark:bg-mono-50/80 backdrop-blur-sm border-t border-mono-900 dark:border-mono-200 py-3 text-center text-xs text-[#9CA3AF] dark:text-mono-500 no-print">
           RestauMargin &copy; {new Date().getFullYear()} &mdash; Gestion de marge pour la restauration
         </footer>
       </div>

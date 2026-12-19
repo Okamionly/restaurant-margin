@@ -32,13 +32,16 @@ export function getCurrencySymbol(currency?: string): string {
 /**
  * Format an amount with the correct currency symbol.
  * Examples:
- *   formatCurrency(12.5)         => "12.50 €"
- *   formatCurrency(12.5, 'MAD')  => "12.50 DH"
- *   formatCurrency(12.5, 'USD')  => "12.50 $"
+ *   formatCurrency(12.5)         => "12,50 €"
+ *   formatCurrency(12.5, 'MAD')  => "12,50 DH"
+ *   formatCurrency(12.5, 'USD')  => "12,50 $"
  */
 export function formatCurrency(amount: number, currency?: string): string {
   const symbol = getCurrencySymbol(currency);
-  return `${(Number(amount) || 0).toFixed(2)} ${symbol}`;
+  // Format français (19/12/2026) : virgule décimale, espace insécable avant le symbole
+  // (« 1 234,50 € »). Rien dans le code ne relit cette chaîne comme un nombre.
+  const n = (Number(amount) || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return `${n} ${symbol}`;
 }
 
 /**

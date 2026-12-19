@@ -1722,7 +1722,42 @@ export default function MenuEngineering() {
                 </div>
               </div>
 
-              <div className="overflow-x-auto">
+              {/* Téléphone (19/12/2026) : une carte par plat au lieu d'un tableau de 12 colonnes
+                  qu'il fallait faire défiler de gauche à droite (1 247 px dans 333 px). */}
+              <ul className="sm:hidden divide-y divide-mono-900 dark:divide-mono-200/50">
+                {sortedItems.length === 0 ? (
+                  <li className="px-4 py-10 text-center text-sm text-[#9CA3AF] dark:text-mono-500">{t('menuEngineering.noDishFound')}</li>
+                ) : sortedItems.map(item => {
+                  const cfg = QUADRANT_CONFIG[item.quadrant] || QUADRANT_CONFIG['star'];
+                  const score = computeProfitabilityScore(item, maxSalesQty);
+                  return (
+                    <li key={item.id} className="px-4 py-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="font-semibold text-[15px] leading-snug text-mono-100 dark:text-white break-words min-w-0">{item.name}</p>
+                        <span className={`flex-shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${cfg.badge}`}>
+                          {cfg.emoji} {cfg.label}
+                        </span>
+                      </div>
+                      <dl className="mt-2 grid grid-cols-3 gap-x-3 gap-y-1.5 text-[13px] tabular-nums">
+                        <div><dt className="text-[10px] uppercase tracking-wide text-[#9CA3AF]">Prix</dt><dd className="text-mono-100 dark:text-white">{fmtEur(item.sellingPrice)}</dd></div>
+                        <div><dt className="text-[10px] uppercase tracking-wide text-[#9CA3AF]">Coût</dt><dd className="text-mono-100 dark:text-white">{fmtEur(item.costPerPortion)}</dd></div>
+                        <div><dt className="text-[10px] uppercase tracking-wide text-[#9CA3AF]">Marge</dt><dd><MarginBadge percent={item.marginPercent} /></dd></div>
+                        <div><dt className="text-[10px] uppercase tracking-wide text-[#9CA3AF]">Marge €</dt><dd className="font-medium text-mono-100 dark:text-white">{fmtEur(item.margin)}</dd></div>
+                        <div><dt className="text-[10px] uppercase tracking-wide text-[#9CA3AF]">Ventes</dt><dd className="text-mono-100 dark:text-white">{item.salesQty}</dd></div>
+                        <div><dt className="text-[10px] uppercase tracking-wide text-[#9CA3AF]">Score</dt><dd className={`font-bold ${scoreColor(score)}`}>{score}</dd></div>
+                      </dl>
+                      <button
+                        onClick={() => { setWhatIfRecipeId(item.id); setWhatIfPriceAdjust(0); setShowWhatIf(true); }}
+                        className="mt-2 inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-sm font-medium text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-900/20"
+                      >
+                        <SlidersHorizontal className="w-4 h-4" /> {t('menuEngineering.simulate')}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="hidden sm:block overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="bg-mono-1000 dark:bg-black/50">

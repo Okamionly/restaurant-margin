@@ -17,6 +17,9 @@ import { useTranslation } from '../hooks/useTranslation';
 import { useRestaurant } from '../hooks/useRestaurant';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { formatCurrency, getCurrencySymbol } from '../utils/currency';
+
+/** Pourcentage au format français : « 67,6 % » (espace insécable). */
+const pctFr = (v: number) => `${v.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}\u00A0%`;
 import { trackEvent } from '../utils/analytics';
 import { useToast } from '../hooks/useToast';
 import LoadingState from '../components/LoadingState';
@@ -1009,25 +1012,25 @@ export default function Dashboard() {
       </div>
 
       {/* ── 3 BIG KPI CARDS ─────────────────────────────────────────────── */}
-      {isWidgetVisible('kpis') && <div className="grid grid-cols-1 sm:grid-cols-3 gap-4" data-tour-id="tour-kpis">
+      {isWidgetVisible('kpis') && <div className="grid grid-cols-3 gap-2 sm:gap-4" data-tour-id="tour-kpis">
         {/* Marge moyenne */}
-        <div className="rounded-2xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black p-6 card-hover animate-kpi-1">
-          <p className="text-xs font-medium uppercase tracking-wider text-[#737373] dark:text-mono-500 mb-2">Marge moyenne</p>
+        <div className="rounded-2xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black p-3 sm:p-6 card-hover min-w-0 animate-kpi-1">
+          <p className="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-[#737373] dark:text-mono-500 mb-1 sm:mb-2 truncate">Marge<span className="hidden sm:inline"> moyenne</span></p>
           <div className="flex items-end gap-2">
-            <span className={`text-4xl font-black font-satoshi tabular-nums animate-number-reveal ${stats ? marginColor(stats.avgMargin) : 'text-[#737373]'}`}>
-              {stats ? stats.avgMargin.toFixed(1) : '--'}%
+            <span className={`text-xl sm:text-4xl font-black font-satoshi tabular-nums whitespace-nowrap animate-number-reveal ${stats ? marginColor(stats.avgMargin) : 'text-[#737373]'}`}>
+              {stats ? pctFr(stats.avgMargin) : '--'}
             </span>
             {stats && (
-              <span className={`mb-1 ${stats.avgMargin >= 70 ? 'text-emerald-500' : 'text-red-400'}`}>
+              <span className={`hidden sm:inline mb-1 ${stats.avgMargin >= 70 ? 'text-emerald-500' : 'text-red-400'}`}>
                 {stats.avgMargin >= 70 ? <ArrowUpRight className="w-5 h-5" aria-hidden="true" /> : <ArrowDownRight className="w-5 h-5" aria-hidden="true" />}
               </span>
             )}
           </div>
-          <p className="text-xs text-[#737373] dark:text-mono-500 mt-2">
-            {stats ? (stats.avgMargin >= 70 ? 'Objectif atteint' : 'Objectif : 70%') : 'Ajoutez des recettes'}
+          <p className="text-[11px] sm:text-xs leading-tight text-[#737373] dark:text-mono-500 mt-1 sm:mt-2">
+            {stats ? (stats.avgMargin >= 70 ? 'Objectif atteint' : 'Objectif : 70 %') : 'Ajoutez des recettes'}
           </p>
           {stats && (
-            <div className="mt-3 h-2 bg-mono-950 dark:bg-[#171717] rounded-full overflow-hidden">
+            <div className="mt-2 sm:mt-3 h-1.5 sm:h-2 bg-mono-950 dark:bg-[#171717] rounded-full overflow-hidden">
               <div className="h-full rounded-full transition-all duration-700" style={{ width: `${Math.min(stats.avgMargin, 100)}%`, backgroundColor: barColor(stats.avgMargin) }} />
             </div>
           )}
@@ -1036,28 +1039,28 @@ export default function Dashboard() {
               {trends.marginDiff >= 0 ? '↑' : '↓'} {trends.marginDiff >= 0 ? '+' : ''}{trends.marginDiff}% vs semaine derniere
             </p>
           ) : stats ? (
-            <p className="text-xs text-[#737373] dark:text-mono-400 mt-2 italic">Tendance disponible la semaine prochaine</p>
+            <p className="hidden sm:block text-xs text-[#737373] dark:text-mono-400 mt-2 italic">Tendance disponible la semaine prochaine</p>
           ) : null}
         </div>
 
         {/* Food Cost moyen */}
-        <div className="rounded-2xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black p-6 card-hover animate-kpi-2">
-          <p className="text-xs font-medium uppercase tracking-wider text-[#737373] dark:text-mono-500 mb-2">Food Cost moyen</p>
+        <div className="rounded-2xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black p-3 sm:p-6 card-hover min-w-0 animate-kpi-2">
+          <p className="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-[#737373] dark:text-mono-500 mb-1 sm:mb-2 truncate">Food cost<span className="hidden sm:inline"> moyen</span></p>
           <div className="flex items-end gap-2">
-            <span className={`text-4xl font-black font-satoshi tabular-nums animate-number-reveal-d1 ${stats ? foodCostColor(stats.avgFoodCostPct) : 'text-[#737373]'}`}>
-              {stats ? stats.avgFoodCostPct.toFixed(1) : '--'}%
+            <span className={`text-xl sm:text-4xl font-black font-satoshi tabular-nums whitespace-nowrap animate-number-reveal-d1 ${stats ? foodCostColor(stats.avgFoodCostPct) : 'text-[#737373]'}`}>
+              {stats ? pctFr(stats.avgFoodCostPct) : '--'}
             </span>
             {stats && (
-              <span className={`mb-1 ${stats.avgFoodCostPct <= 30 ? 'text-emerald-500' : 'text-red-400'}`}>
+              <span className={`hidden sm:inline mb-1 ${stats.avgFoodCostPct <= 30 ? 'text-emerald-500' : 'text-red-400'}`}>
                 {stats.avgFoodCostPct <= 30 ? <ArrowDownRight className="w-5 h-5" aria-hidden="true" /> : <ArrowUpRight className="w-5 h-5" aria-hidden="true" />}
               </span>
             )}
           </div>
-          <p className="text-xs text-[#737373] dark:text-mono-500 mt-2">
-            {stats ? (stats.avgFoodCostPct <= 30 ? 'Excellent' : stats.avgFoodCostPct <= 35 ? 'Objectif : < 30%' : 'Trop eleve, objectif < 30%') : 'Ajoutez des recettes'}
+          <p className="text-[11px] sm:text-xs leading-tight text-[#737373] dark:text-mono-500 mt-1 sm:mt-2">
+            {stats ? (stats.avgFoodCostPct <= 30 ? 'Excellent' : stats.avgFoodCostPct <= 35 ? 'Objectif : < 30 %' : 'Trop élevé (< 30 %)') : 'Ajoutez des recettes'}
           </p>
           {stats && (
-            <div className="mt-3 h-2 bg-mono-950 dark:bg-[#171717] rounded-full overflow-hidden">
+            <div className="mt-2 sm:mt-3 h-1.5 sm:h-2 bg-mono-950 dark:bg-[#171717] rounded-full overflow-hidden">
               <div className="h-full rounded-full transition-all duration-700 bg-red-500" style={{ width: `${Math.min(stats.avgFoodCostPct * 2.5, 100)}%` }} />
             </div>
           )}
@@ -1066,17 +1069,17 @@ export default function Dashboard() {
               {trends.foodCostDiff <= 0 ? '↓' : '↑'} {trends.foodCostDiff >= 0 ? '+' : ''}{trends.foodCostDiff}% vs semaine derniere
             </p>
           ) : stats ? (
-            <p className="text-xs text-[#737373] dark:text-mono-400 mt-2 italic">Tendance disponible la semaine prochaine</p>
+            <p className="hidden sm:block text-xs text-[#737373] dark:text-mono-400 mt-2 italic">Tendance disponible la semaine prochaine</p>
           ) : null}
         </div>
 
         {/* Cout moyen total */}
-        <div className="rounded-2xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black p-6 card-hover animate-kpi-3">
-          <p className="text-xs font-medium uppercase tracking-wider text-[#737373] dark:text-mono-500 mb-2">Cout moyen / portion</p>
-          <span className="text-4xl font-black font-satoshi tabular-nums text-mono-100 dark:text-white animate-number-reveal-d2">
+        <div className="rounded-2xl border border-mono-900 dark:border-mono-200 bg-white dark:bg-black p-3 sm:p-6 card-hover min-w-0 animate-kpi-3">
+          <p className="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-[#737373] dark:text-mono-500 mb-1 sm:mb-2 truncate">Coût<span className="hidden sm:inline"> moyen</span> / portion</p>
+          <span className="text-xl sm:text-4xl font-black font-satoshi tabular-nums whitespace-nowrap text-mono-100 dark:text-white animate-number-reveal-d2">
             {stats && stats.avgTotalCost > 0 ? formatCurrency(stats.avgTotalCost) : '--'}
           </span>
-          <p className="text-xs text-[#737373] dark:text-mono-500 mt-2">
+          <p className="text-[11px] sm:text-xs leading-tight text-[#737373] dark:text-mono-500 mt-1 sm:mt-2">
             {stats ? `Food cost : ${formatCurrency(stats.avgFoodCost)}` : 'Ajoutez des recettes'}
           </p>
           {trends ? (
@@ -1084,7 +1087,7 @@ export default function Dashboard() {
               {trends.costDiff <= 0 ? '↓' : '↑'} {trends.costDiff >= 0 ? '+' : ''}{trends.costDiff.toFixed(2)} vs semaine derniere
             </p>
           ) : stats ? (
-            <p className="text-xs text-[#737373] dark:text-mono-400 mt-2 italic">Tendance disponible la semaine prochaine</p>
+            <p className="hidden sm:block text-xs text-[#737373] dark:text-mono-400 mt-2 italic">Tendance disponible la semaine prochaine</p>
           ) : null}
         </div>
       </div>}

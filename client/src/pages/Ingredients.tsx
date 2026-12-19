@@ -8,6 +8,7 @@ import { searchCatalog, type CatalogProduct } from '../data/productCatalog';
 import { fetchIngredients, createIngredient, updateIngredient, deleteIngredient, fetchSuppliers, createSupplier, fetchInventory, addToInventory, restockInventoryItem, updateInventoryItem, fetchPriceHistory } from '../services/api';
 import type { Ingredient, Supplier, InventoryItem } from '../types';
 import { INGREDIENT_CATEGORIES, UNITS, ALLERGENS } from '../types';
+import { suggererIngredients, FAMILLES, type Suggestion, type IngredientEncyclo } from '../utils/encyclopedie';
 import { useToast } from '../hooks/useToast';
 import { useUndoDelete } from '../hooks/useUndoDelete';
 import { useTranslation } from '../hooks/useTranslation';
@@ -280,11 +281,38 @@ export default function Ingredients() {
   }, [nameQuery, ingredients]);
 
   // Catalog suggestions (new products with reference prices)
+  // Encyclopédie de cuisine (chargée à la demande) : suggestions de noms pour un nouvel ingrédient
+  const [encycloSugg, setEncycloSugg] = useState<Suggestion[]>([]);
+  useEffect(() => {
+    if (editingId || nameQuery.trim().length < 2) { setEncycloSugg([]); return; }
+    let actif = true;
+    suggererIngredients(nameQuery, 6).then((r) => { if (actif) setEncycloSugg(r); }).catch(() => {});
+    return () => { actif = false; };
+  }, [nameQuery, editingId]);
+  function choisirEncyclo(e: IngredientEncyclo) {
+    const categorie = FAMILLES[e.f]?.categorie;
+    setForm((prev) => ({
+      ...prev,
+      name: e.n,
+      unit: (UNITS as readonly string[]).includes(e.u) ? e.u : prev.unit,
+      category: categorie && (INGREDIENT_CATEGORIES as readonly string[]).includes(categorie) ? categorie : prev.category,
+      allergens: e.a?.length ? e.a.filter((a) => (ALLERGENS as readonly string[]).includes(a)) : prev.allergens,
+    }));
+    setNameQuery(e.n);
+    setShowNameSuggestions(false);
+  }
+
   const catalogSuggestions = useMemo(() => {
     if (!nameQuery || nameQuery.length < 2) return [];
     const existingNames = new Set(ingredients.map(i => i.name.toLowerCase()));
     return searchCatalog(nameQuery, 10).filter(p => !existingNames.has(p.name.toLowerCase()));
   }, [nameQuery, ingredients]);
+
+  // Entrées d'encyclopédie qui ne doublonnent ni un ingrédient existant ni le catalogue de prix
+  const encycloVisibles = useMemo(() => {
+    const deja = new Set([...ingredients.map(i => i.name), ...catalogSuggestions.map(p => p.name)].map(n => n.toLowerCase()));
+    return encycloSugg.filter(s => !deja.has(s.ingredient.n.toLowerCase()));
+  }, [encycloSugg, ingredients, catalogSuggestions]);
 
   // KPI summary values
   const summaryStats = useMemo(() => {
@@ -627,7 +655,7 @@ export default function Ingredients() {
     } else {
       setForm({ ...form, name: value });
     }
-    setShowNameSuggestions(value.length >= 2 && (nameSuggestions.length > 0 || catalogSuggestions.length > 0));
+    setShowNameSuggestions(value.length >= 2);
     if (formErrors.name && value.trim()) {
       setFormErrors((prev) => ({ ...prev, name: false }));
     }
@@ -1828,7 +1856,7 @@ export default function Ingredients() {
               </p>
             )}
             {/* Name suggestions dropdown */}
-            {showNameSuggestions && (nameSuggestions.length > 0 || catalogSuggestions.length > 0) && (
+            {showNameSuggestions && (nameSuggestions.length > 0 || catalogSuggestions.length > 0 || encycloVisibles.length > 0) && (
               <div className="absolute z-50 top-full left-0 right-0 mt-1 bg-white dark:bg-mono-50 rounded-lg shadow-xl border border-mono-900 dark:border-mono-200 max-h-64 overflow-y-auto">
                 {nameSuggestions.length > 0 && (
                   <>
@@ -1875,6 +1903,31 @@ export default function Ingredients() {
                           <span className="text-xs text-red-500">{product.prixMax.toFixed(2).replace('.', ',')}{getCurrencySymbol()}</span>
                           <span className="text-xs text-[#737373] dark:text-mono-500 ml-auto">{product.fournisseurs.join(', ')}</span>
                         </div>
+                      </button>
+                    ))}
+                  </>
+                )}
+                {encycloVisibles.length > 0 && (
+                  <>
+                    <div className="px-3 py-1.5 text-xs text-[#737373] dark:text-[#A3A3A3] border-b border-mono-900 dark:border-mono-200 bg-mono-1000 dark:bg-mono-50 flex items-center gap-1.5">
+                      <BookOpen aria-hidden="true" className="w-3 h-3" /> Encyclopédie — remplit unité, catégorie et allergènes
+                    </div>
+                    {encycloVisibles.map((s) => (
+                      <button
+                        key={`enc-${s.ingredient.n}`}
+                        type="button"
+                        onClick={() => choisirEncyclo(s.ingredient)}
+                        className="w-full text-left px-3 min-h-[44px] py-2 hover:bg-mono-950 dark:hover:bg-[#171717] transition-colors border-b border-mono-900 dark:border-mono-200 last:border-0"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-medium text-mono-100 dark:text-white">{s.ingredient.n}</span>
+                          <span className="text-xs text-[#737373] dark:text-[#A3A3A3] shrink-0">{FAMILLES[s.ingredient.f]?.categorie} · {s.ingredient.u}</span>
+                        </div>
+                        {(s.via || (s.ingredient.a && s.ingredient.a.length > 0)) && (
+                          <div className="text-xs text-[#737373] dark:text-[#A3A3A3] mt-0.5">
+                            {s.via ? `aussi appelé « ${s.via} »` : ''}{s.via && s.ingredient.a?.length ? ' · ' : ''}{s.ingredient.a?.length ? `allergènes : ${s.ingredient.a.join(', ')}` : ''}
+                          </div>
+                        )}
                       </button>
                     ))}
                   </>

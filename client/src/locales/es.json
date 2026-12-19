@@ -283,7 +283,13 @@
     "bulkCategoryChanged": "Categoría cambiada para {count} ingrediente(s)",
     "bulkSupplierAssigned": "Proveedor asignado para {count} ingrediente(s)",
     "bulkPriceUpdated": "Precios actualizados para {count} ingrediente(s)",
-    "csvColumnMissing": "Columna \"Nombre\" no encontrada en el CSV"
+    "csvColumnMissing": "Columna \"Nombre\" no encontrada en el CSV",
+    "encyclopedieTitre": "Sugerencias de la enciclopedia",
+    "encyclopedieBadge": "enciclopedia",
+    "encyclopedieDeSaison": "de temporada",
+    "encyclopedieVia": "también llamado",
+    "encyclopedieAllergenes": "Alérgenos (orientativo, compruebe la ficha del proveedor)",
+    "encyclopedieAucunAllergene": "Ningún alérgeno principal conocido"
   },
   "inventory": {
     "title": "Inventario",
@@ -540,5 +546,26 @@
   "notifications.preferences": "Preferencias",
   "notifications.markAllRead": "Marcar todo como leído",
   "mesParrainages.loadError": "Error al cargar los referidos",
-  "mesParrainages.linkCopied": "¡Enlace copiado!"
+  "mesParrainages.linkCopied": "¡Enlace copiado!",
+  "recettesPossibles": {
+    "titre": "Lo que puedo cocinar con mi stock",
+    "sousTitre": "Recetas clásicas ordenadas según los ingredientes disponibles",
+    "toutes": "Todas",
+    "toutesSaisons": "Todo el año",
+    "saisonActuelle": "de temporada",
+    "disponible": "disponible",
+    "manquants": "Faltan",
+    "insuffisants": "Cantidad insuficiente",
+    "complet": "Todo está en stock",
+    "creerFiche": "Crear la ficha",
+    "portions": "raciones",
+    "chargement": "Cargando la enciclopedia…",
+    "erreur": "No se pudo cargar la enciclopedia.",
+    "reessayer": "Reintentar",
+    "aucune": "Ninguna receta coincide con estos filtros.",
+    "stockVide": "Añada artículos a su stock para ver qué puede cocinar.",
+    "voirPlus": "Ver más",
+    "etapes": "Pasos",
+    "source": "Recetas redactadas por RestauMargin; ingredientes según la tabla Ciqual de la Anses."
+  }
 }

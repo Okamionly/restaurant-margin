@@ -283,7 +283,13 @@
     "bulkCategoryChanged": "Kategorie für {count} Zutat(en) geändert",
     "bulkSupplierAssigned": "Lieferant für {count} Zutat(en) zugewiesen",
     "bulkPriceUpdated": "Preise für {count} Zutat(en) aktualisiert",
-    "csvColumnMissing": "Spalte \"Name\" nicht in der CSV gefunden"
+    "csvColumnMissing": "Spalte \"Name\" nicht in der CSV gefunden",
+    "encyclopedieTitre": "Vorschläge aus der Enzyklopädie",
+    "encyclopedieBadge": "Enzyklopädie",
+    "encyclopedieDeSaison": "Saison",
+    "encyclopedieVia": "auch genannt",
+    "encyclopedieAllergenes": "Allergene (Richtwert, Lieferantenblatt prüfen)",
+    "encyclopedieAucunAllergene": "Kein bekanntes Hauptallergen"
   },
   "inventory": {
     "title": "Inventar",
@@ -540,5 +546,26 @@
   "notifications.preferences": "Einstellungen",
   "notifications.markAllRead": "Alles als gelesen markieren",
   "mesParrainages.loadError": "Fehler beim Laden der Empfehlungen",
-  "mesParrainages.linkCopied": "Link kopiert!"
+  "mesParrainages.linkCopied": "Link kopiert!",
+  "recettesPossibles": {
+    "titre": "Was ich mit meinem Bestand kochen kann",
+    "sousTitre": "Klassische Rezepte nach verfügbaren Zutaten sortiert",
+    "toutes": "Alle",
+    "toutesSaisons": "Ganzjährig",
+    "saisonActuelle": "Saison",
+    "disponible": "verfügbar",
+    "manquants": "Fehlt",
+    "insuffisants": "Menge reicht nicht",
+    "complet": "Alles vorrätig",
+    "creerFiche": "Rezeptkarte erstellen",
+    "portions": "Portionen",
+    "chargement": "Enzyklopädie wird geladen…",
+    "erreur": "Enzyklopädie konnte nicht geladen werden.",
+    "reessayer": "Erneut versuchen",
+    "aucune": "Kein Rezept passt zu diesen Filtern.",
+    "stockVide": "Fügen Sie Artikel zum Bestand hinzu, um zu sehen, was Sie kochen können.",
+    "voirPlus": "Mehr anzeigen",
+    "etapes": "Schritte",
+    "source": "Rezepte von RestauMargin verfasst; Zutaten nach der Ciqual-Tabelle der Anses."
+  }
 }

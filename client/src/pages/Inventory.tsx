@@ -35,6 +35,12 @@ import Modal from '../components/Modal';
 import { ProgressRing } from '../components/Charts';
 import ConfirmDialog from '../components/ConfirmDialog';
 import WeighModal from '../components/WeighModal';
+import VoiceWeighInventory from '../components/inventory/VoiceWeighInventory';
+import RecettesPossibles, { type BrouillonFiche } from '../components/RecettesPossibles';
+import { normaliser } from '../utils/encyclopedie';
+import { quantityToGrams, amountToQuantity, unitKind } from '../utils/weighingSession';
+import { createRecipe } from '../services/api';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '../hooks/useTranslation';
 import { updateOnboardingStep } from '../components/OnboardingWizard';
 
@@ -270,6 +276,49 @@ export default function Inventory() {
   const [editedQuantities, setEditedQuantities] = useState<Record<string, number>>({});
   const [expandedSuppliers, setExpandedSuppliers] = useState<Set<string>>(new Set());
   const [reorderBelowCount, setReorderBelowCount] = useState(0);
+
+  // Inventaire à la balance piloté à la voix (plein écran)
+  const [showVoiceWeigh, setShowVoiceWeigh] = useState(false);
+
+  // Encyclopédie : recettes réalisables avec le stock, et création de fiche pré-remplie
+  const navigateTo = useNavigate();
+  const stockEncyclo = useMemo(
+    () => items
+      .filter((i) => i.ingredient && i.currentStock > 0)
+      .map((i) => ({ nom: i.ingredient.name, quantite: i.currentStock, unite: i.unit || i.ingredient.unit })),
+    [items],
+  );
+  const creerFicheDepuisEncyclo = useCallback(async (b: BrouillonFiche) => {
+    try {
+      const ings = await fetchIngredients();
+      const parNom = new Map(ings.map((g) => [normaliser(g.name), g]));
+      const lignes: { ingredientId: number; quantity: number; wastePercent: number }[] = [];
+      const manquants: string[] = [];
+      for (const l of b.ingredients) {
+        const g = parNom.get(normaliser(l.nom));
+        if (!g) { manquants.push(l.nom); continue; }
+        const grammes = quantityToGrams(l.quantite, l.unite);
+        const compte = unitKind(g.unit) === 'count';
+        let q: number | null = null;
+        if (grammes != null && !compte) q = amountToQuantity(grammes, g.unit);
+        else if (grammes == null && compte) q = l.quantite;
+        if (q == null || !(q > 0)) { manquants.push(l.nom); continue; }
+        lignes.push({ ingredientId: g.id, quantity: q, wastePercent: 0 });
+      }
+      const note = manquants.length ? `\n\nIngrédients à ajouter à la fiche : ${manquants.join(', ')}` : '';
+      const r = await createRecipe({
+        name: b.name, category: b.category, sellingPrice: 0, nbPortions: b.nbPortions,
+        description: b.description + note, prepTimeMinutes: b.prepTimeMinutes, cookTimeMinutes: b.cookTimeMinutes,
+        ingredients: lignes,
+      });
+      showToast(manquants.length
+        ? `Fiche créée — ${manquants.length} ingrédient(s) à compléter, prix de vente à saisir`
+        : 'Fiche créée — prix de vente à saisir', 'success');
+      if (r?.id) navigateTo(`/recipes/${r.id}`);
+    } catch {
+      showToast('Impossible de créer la fiche', 'error');
+    }
+  }, [navigateTo, showToast]);
 
   // Smart dashboard visibility
   const [showSmartDashboard, setShowSmartDashboard] = useState(true);
@@ -1174,6 +1223,12 @@ export default function Inventory() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <button
+            onClick={() => setShowVoiceWeigh(true)}
+            className="flex items-center gap-2 px-4 py-2 min-h-[56px] bg-teal-600 hover:bg-teal-500 text-white text-base font-semibold rounded-xl transition-colors"
+          >
+            <Scale className="w-5 h-5" /> Inventaire à la balance
+          </button>
           <button onClick={openReorderModal} className="relative flex items-center gap-1.5 px-3 py-2 min-h-[44px] bg-mono-100 dark:bg-white text-white dark:text-black text-sm rounded-xl hover:bg-[#333] dark:hover:bg-[#E5E5E5] transition-colors">
             <ShoppingCart className="w-4 h-4" /> Réappro auto
             {reorderBelowCount > 0 && (
@@ -2322,6 +2377,19 @@ export default function Inventory() {
           </div>
         </div>
       </Modal>
+
+      <section className="mt-6" aria-label="Ce que je peux cuisiner avec mon stock">
+        <RecettesPossibles stock={stockEncyclo} onCreerFiche={creerFicheDepuisEncyclo} />
+      </section>
+
+      {/* Inventaire à la balance, piloté à la voix */}
+      {showVoiceWeigh && (
+        <VoiceWeighInventory
+          items={items}
+          onItemChanged={(it) => setItems((prev) => prev.some((x) => x.id === it.id) ? prev.map((x) => (x.id === it.id ? it : x)) : [...prev, it])}
+          onClose={() => { setShowVoiceWeigh(false); loadData(); }}
+        />
+      )}
 
       {/* Weigh Modal */}
       {weighTarget && (

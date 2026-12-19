@@ -1221,7 +1221,13 @@
     "bulkCategoryChanged": "Catégorie changée pour {count} ingrédient(s)",
     "bulkSupplierAssigned": "Fournisseur assigné pour {count} ingrédient(s)",
     "bulkPriceUpdated": "Prix mis à jour pour {count} ingrédient(s)",
-    "csvColumnMissing": "Colonne \"Nom\" introuvable dans le CSV"
+    "csvColumnMissing": "Colonne \"Nom\" introuvable dans le CSV",
+    "encyclopedieTitre": "Suggestions de l'encyclopédie",
+    "encyclopedieBadge": "encyclopédie",
+    "encyclopedieDeSaison": "de saison",
+    "encyclopedieVia": "aussi appelé",
+    "encyclopedieAllergenes": "Allergènes (indicatif, à vérifier sur la fiche fournisseur)",
+    "encyclopedieAucunAllergene": "Aucun allergène majeur connu"
   },
   "ingredients.actionsColumn": "Actions",
   "ingredients.add": "Ajouter",
@@ -2757,5 +2763,26 @@
   "notifications.preferences": "Préférences",
   "notifications.markAllRead": "Tout marquer comme lu",
   "mesParrainages.loadError": "Erreur chargement des parrainages",
-  "mesParrainages.linkCopied": "Lien copié !"
+  "mesParrainages.linkCopied": "Lien copié !",
+  "recettesPossibles": {
+    "titre": "Ce que je peux cuisiner avec mon stock",
+    "sousTitre": "Recettes classiques classées selon les ingrédients disponibles",
+    "toutes": "Toutes",
+    "toutesSaisons": "Toute l'année",
+    "saisonActuelle": "de saison",
+    "disponible": "disponible",
+    "manquants": "Manquants",
+    "insuffisants": "Quantité insuffisante",
+    "complet": "Tout est en stock",
+    "creerFiche": "Créer la fiche",
+    "portions": "portions",
+    "chargement": "Chargement de l'encyclopédie…",
+    "erreur": "Impossible de charger l'encyclopédie.",
+    "reessayer": "Réessayer",
+    "aucune": "Aucune recette ne correspond à ces filtres.",
+    "stockVide": "Ajoutez des articles à votre stock pour voir ce que vous pouvez cuisiner.",
+    "voirPlus": "Voir plus",
+    "etapes": "Étapes",
+    "source": "Recettes rédigées par RestauMargin ; ingrédients d'après la table Ciqual de l'Anses."
+  }
 }

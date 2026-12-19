@@ -278,7 +278,13 @@
     "bulkCategoryChanged": "تم تغيير الفئة لـ {count} مكوّن(ات)",
     "bulkSupplierAssigned": "تم تعيين المورد لـ {count} مكوّن(ات)",
     "bulkPriceUpdated": "تم تحديث الأسعار لـ {count} مكوّن(ات)",
-    "csvColumnMissing": "عمود \"الاسم\" غير موجود في ملف CSV"
+    "csvColumnMissing": "عمود \"الاسم\" غير موجود في ملف CSV",
+    "encyclopedieTitre": "اقتراحات الموسوعة",
+    "encyclopedieBadge": "موسوعة",
+    "encyclopedieDeSaison": "في موسمه",
+    "encyclopedieVia": "يسمى أيضا",
+    "encyclopedieAllergenes": "مسببات الحساسية (إرشادية، تحقق من بطاقة المورد)",
+    "encyclopedieAucunAllergene": "لا توجد مسببات حساسية رئيسية معروفة"
   },
   "inventory": {
     "title": "المخزون",
@@ -530,5 +536,26 @@
   "notifications.preferences": "التفضيلات",
   "notifications.markAllRead": "تعليم الكل كمقروء",
   "mesParrainages.loadError": "خطأ في تحميل الإحالات",
-  "mesParrainages.linkCopied": "تم نسخ الرابط!"
+  "mesParrainages.linkCopied": "تم نسخ الرابط!",
+  "recettesPossibles": {
+    "titre": "ما يمكنني طهيه بمخزوني",
+    "sousTitre": "وصفات كلاسيكية مرتبة حسب المكونات المتوفرة",
+    "toutes": "الكل",
+    "toutesSaisons": "طوال العام",
+    "saisonActuelle": "في موسمه",
+    "disponible": "متوفر",
+    "manquants": "ناقص",
+    "insuffisants": "كمية غير كافية",
+    "complet": "كل شيء متوفر",
+    "creerFiche": "إنشاء البطاقة",
+    "portions": "حصص",
+    "chargement": "جار تحميل الموسوعة…",
+    "erreur": "تعذر تحميل الموسوعة.",
+    "reessayer": "إعادة المحاولة",
+    "aucune": "لا توجد وصفة تطابق هذه المرشحات.",
+    "stockVide": "أضف عناصر إلى مخزونك لترى ما يمكنك طهيه.",
+    "voirPlus": "عرض المزيد",
+    "etapes": "الخطوات",
+    "source": "وصفات كتبتها RestauMargin؛ المكونات مأخوذة من جدول Ciqual التابع لـ Anses."
+  }
 }

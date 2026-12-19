@@ -1221,7 +1221,13 @@
     "bulkCategoryChanged": "Category changed for {count} ingredient(s)",
     "bulkSupplierAssigned": "Supplier assigned for {count} ingredient(s)",
     "bulkPriceUpdated": "Prices updated for {count} ingredient(s)",
-    "csvColumnMissing": "\"Name\" column not found in CSV"
+    "csvColumnMissing": "\"Name\" column not found in CSV",
+    "encyclopedieTitre": "Encyclopedia suggestions",
+    "encyclopedieBadge": "encyclopedia",
+    "encyclopedieDeSaison": "in season",
+    "encyclopedieVia": "also called",
+    "encyclopedieAllergenes": "Allergens (indicative, check the supplier sheet)",
+    "encyclopedieAucunAllergene": "No known major allergen"
   },
   "ingredients.actionsColumn": "Actions",
   "ingredients.add": "Add",
@@ -2757,5 +2763,26 @@
   "notifications.preferences": "Preferences",
   "notifications.markAllRead": "Mark all as read",
   "mesParrainages.loadError": "Error loading referrals",
-  "mesParrainages.linkCopied": "Link copied!"
+  "mesParrainages.linkCopied": "Link copied!",
+  "recettesPossibles": {
+    "titre": "What I can cook with my stock",
+    "sousTitre": "Classic recipes ranked by available ingredients",
+    "toutes": "All",
+    "toutesSaisons": "All year",
+    "saisonActuelle": "in season",
+    "disponible": "available",
+    "manquants": "Missing",
+    "insuffisants": "Not enough",
+    "complet": "Everything is in stock",
+    "creerFiche": "Create the recipe card",
+    "portions": "servings",
+    "chargement": "Loading the encyclopedia…",
+    "erreur": "Unable to load the encyclopedia.",
+    "reessayer": "Retry",
+    "aucune": "No recipe matches these filters.",
+    "stockVide": "Add items to your stock to see what you can cook.",
+    "voirPlus": "Show more",
+    "etapes": "Steps",
+    "source": "Recipes written by RestauMargin; ingredients based on the Anses Ciqual table."
+  }
 }

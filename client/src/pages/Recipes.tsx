@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Plus, Eye, Trash2, Search, Pencil, Copy, Sparkles, Loader2, Check, AlertTriangle, TrendingUp, X, UtensilsCrossed, LayoutGrid, List, ChevronUp, ChevronDown, ChevronsUpDown, Trophy, ShieldAlert, CheckSquare, Tag, BookOpen, Clock, Users, Star, ArrowUpDown, Scale, Zap, SlidersHorizontal, GitCompareArrows, ClipboardList, Package, Download, Leaf, BarChart3, ArrowRight, RefreshCw, TrendingDown, Sun, Snowflake, Flower2, CloudRain, Printer, FileText, StickyNote } from 'lucide-react';
 import SearchBar, { type SearchSuggestion } from '../components/SearchBar';
@@ -24,6 +24,9 @@ import { useScale } from '../hooks/useScale';
 import { InlineWeighPanel, ModePeseeBar, BatchWeighingPanel, QuickWeighAdd } from '../components/RecipeWeighingPanel';
 import LoadingState from '../components/LoadingState';
 import ErrorState from '../components/ErrorState';
+
+// Création de recette en pesant (plein écran, chargée à la demande).
+const WeighToCreate = lazy(() => import('../components/recipes/WeighToCreate'));
 
 // ── Unit conversion divisor ─────────────────────────────────────────────
 // pricePerUnit is ALWAYS per the bulk unit (kg for weight, L for volume).
@@ -1880,6 +1883,7 @@ export default function Recipes() {
 
   // ── Weighing state ─────────────────────────────────────────────────────
   const scaleHook = useScale();
+  const [showWeighToCreate, setShowWeighToCreate] = useState(false);
   const [modePesee, setModePesee] = useState(false);
   const [weighingLineIdx, setWeighingLineIdx] = useState<number | null>(null);
   const [showBatchWeighing, setShowBatchWeighing] = useState(false);
@@ -2755,11 +2759,32 @@ export default function Recipes() {
             </button>
             </>
           )}
+          <button
+            onClick={() => setShowWeighToCreate(true)}
+            className="flex items-center gap-2 w-full sm:w-auto min-h-[56px] px-4 justify-center rounded-xl text-sm font-semibold bg-[#111111] dark:bg-white text-white dark:text-[#111111] hover:opacity-90 transition-opacity"
+          >
+            <Scale aria-hidden="true" className="w-5 h-5" /> Créer en pesant
+          </button>
           <button onClick={openNew} className="btn-primary flex items-center gap-2 w-full sm:w-auto min-h-[44px] justify-center">
             <Plus aria-hidden="true" className="w-4 h-4" /> {t("recipes.newRecipe")}
           </button>
         </div>
       </div>
+
+      {showWeighToCreate && (
+        <Suspense fallback={null}>
+          <WeighToCreate
+            ingredients={ingredients}
+            scale={scaleHook}
+            onClose={() => setShowWeighToCreate(false)}
+            onSaved={(r) => {
+              showToast(`Recette « ${r.name} » enregistrée`, 'success');
+              loadData();
+              if (r?.id) navigate(`/recipes/${r.id}`);
+            }}
+          />
+        </Suspense>
+      )}
 
       {/* ── KPI Summary Cards ──────────────────────────────────────────── */}
       {recipes.length > 0 && (

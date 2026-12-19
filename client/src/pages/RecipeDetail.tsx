@@ -1,6 +1,6 @@
-import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Printer, Clock, AlertTriangle, ChefHat, SlidersHorizontal, Users, Edit, Sparkles, TrendingDown, Leaf, Package, ShoppingCart, Check, Loader2, X, ArrowRight, Camera, Share2, Copy, ChevronLeft, ChevronRight, Trash2, ExternalLink, Shield, Apple, Activity, FileText, History, MessageSquare, DollarSign, Send, User } from 'lucide-react';
+import { ArrowLeft, Printer, Clock, AlertTriangle, ChefHat, SlidersHorizontal, Users, Edit, Sparkles, TrendingDown, Leaf, Package, ShoppingCart, Check, Loader2, X, ArrowRight, Camera, Share2, Copy, ChevronLeft, ChevronRight, Trash2, ExternalLink, Shield, Apple, Activity, FileText, History, MessageSquare, DollarSign, Send, User, Scale } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import { fetchRecipe, optimizeRecipeCost, addRecipePhoto, deleteRecipePhoto, getRecipeShareLink, checkAllergens, estimateNutrition } from '../services/api';
 import { useTranslation } from '../hooks/useTranslation';
@@ -12,6 +12,9 @@ import FoodIllustration from '../components/FoodIllustration';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import LoadingState from '../components/LoadingState';
 import ErrorState from '../components/ErrorState';
+
+// Pesée guidée plein écran (chargée à la demande, uniquement quand on l'ouvre).
+const GuidedWeighing = lazy(() => import('../components/recipes/GuidedWeighing'));
 
 // ─── Category emoji map ───
 // ── Unit conversion divisor (price is always per bulk unit: kg/L) ───
@@ -127,6 +130,7 @@ export default function RecipeDetail() {
   const { t } = useTranslation();
   const { id } = useParams();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
+  const [showGuidedWeighing, setShowGuidedWeighing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [simPrice, setSimPrice] = useState<number | null>(null);
@@ -378,6 +382,14 @@ export default function RecipeDetail() {
           <ArrowLeft aria-hidden="true" className="w-4 h-4" /> Retour aux recettes
         </Link>
         <div className="flex items-center gap-2 flex-wrap">
+          {recipe.ingredients.length > 0 && (
+            <button
+              onClick={() => setShowGuidedWeighing(true)}
+              className="flex items-center gap-2 text-sm font-semibold px-4 min-h-[56px] rounded-xl bg-[#111111] dark:bg-white text-white dark:text-[#111111] hover:opacity-90 transition-opacity"
+            >
+              <Scale aria-hidden="true" className="w-5 h-5" /> Peser cette recette
+            </button>
+          )}
           <button
             onClick={handleShare}
             disabled={shareLoading}
@@ -408,6 +420,12 @@ export default function RecipeDetail() {
           </button>
         </div>
       </div>
+
+      {showGuidedWeighing && (
+        <Suspense fallback={null}>
+          <GuidedWeighing recipe={recipe} onClose={() => setShowGuidedWeighing(false)} />
+        </Suspense>
+      )}
 
       {/* ─── Photo Gallery (hidden on print) ─── */}
       <div className="no-print mb-4">

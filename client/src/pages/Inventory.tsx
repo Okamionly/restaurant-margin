@@ -1175,7 +1175,8 @@ export default function Inventory() {
   // Last update date
   const lastUpdate = useMemo(() => {
     if (items.length === 0) return null;
-    const dates = items.map(i => new Date(i.updatedAt).getTime());
+    const dates = items.map(i => new Date(i.updatedAt).getTime()).filter(t => Number.isFinite(t));
+    if (dates.length === 0) return null;
     return new Date(Math.max(...dates));
   }, [items]);
 

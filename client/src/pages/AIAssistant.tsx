@@ -1546,7 +1546,7 @@ export default function AIAssistant() {
           )}
 
           <div className="flex items-end gap-2">
-            <div className="flex-1 relative">
+            <div className="flex-1 min-w-0 relative">
               <textarea
                 ref={inputRef}
                 value={input}
@@ -1556,7 +1556,7 @@ export default function AIAssistant() {
                 }}
                 onKeyDown={handleKeyDown}
                 disabled={quotaReached}
-                placeholder={quotaReached ? 'Quota IA mensuel atteint' : isListening ? 'Parlez maintenant...' : 'Posez une question ou donnez une instruction...'}
+                placeholder={quotaReached ? 'Quota IA mensuel atteint' : isListening ? 'J’écoute…' : 'Votre question…'}
                 rows={1}
                 className="w-full bg-mono-1000 dark:bg-mono-100 border border-mono-900 dark:border-mono-200 rounded-2xl px-4 py-3 text-sm text-black dark:text-white placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-black/10 dark:focus:ring-white/10 focus:border-black/30 dark:focus:border-white/30 resize-none transition-all"
                 style={{ minHeight: '46px', maxHeight: '140px' }}
@@ -1617,7 +1617,7 @@ export default function AIAssistant() {
             </button>
           </div>
 
-          <p className="text-[10px] text-[#9CA3AF] mt-2 text-center">
+          <p className="hidden sm:block text-[10px] text-[#9CA3AF] mt-2 text-center">
             Mode {currentModeInfo.label} -- RestauMargin IA
           </p>
         </div>

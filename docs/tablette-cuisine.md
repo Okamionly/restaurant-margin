@@ -232,3 +232,53 @@ Ce qui a changé :
 Prochaine étape Factures (mardi) : capture d'une facture scannée (API simulée renvoyant des
 lignes) pour juger l'écran de vérification au doigt : lignes éditables, validation en un gros
 bouton en bas, et l'onglet Historique (filtres, cartes). Prochain passage : samedi, Cuisine.
+
+### 2026-12-19 (samedi) — Cuisine : « Nouvelle commande » refaite au doigt, vrais gros boutons
+
+Mesure (cibles tactiles < 44 px, 360 / 390 / tablette 800) :
+
+| Page | Avant | Après |
+|---|---|---|
+| Cuisine | 1 / 1 / 1 | 1 / 1 / 1 (lien d'évitement invisible) |
+| Site accueil, tarifs, calculateur | 18 / 18 / 18 (régression) | 0 / 0 / 0 |
+| Site guide | 20 / 21 / 21 | 2 / 3 / 3 |
+
+Balance 0/0/0 et Factures 1/1/1 inchangées. Aucun débordement, aucune erreur JS, 0 texte < 12 px.
+
+Vu en testant (données de démo et fiches simulées, 360 et 800) :
+- **Bug de fond** : la règle tactile globale de `index.css` (`button { min-height: 44px }` sous
+  `pointer: coarse`) a une spécificité (0,1,1) supérieure aux classes Tailwind (0,1,0). Sur une
+  vraie tablette, tous les `min-h-[64px]` / `[72px]` de la Cuisine retombaient à **44 px**
+  (mesuré : 44 px pour « Envoyer en cuisine », annoncé à 72). Invisible dans le décompte « < 44 ».
+- L'assistant d'accueil (« Quel type de restaurant… ») recouvrait tout l'écran Cuisine d'un
+  compte neuf.
+- « Nouvelle commande » : le choix des plats et le bouton d'envoi étaient sous la ligne de
+  flottaison derrière serveur / priorité / notes ; liste des plats dans un cadre de 220 px qui
+  défile dans la fenêtre qui défile ; aucun moyen d'ajouter un plat sans fiche technique (fenêtre
+  inutilisable pour un compte sans fiches) ; quantité seulement par re-tap, suppression seule ;
+  tables 1 à 12 codées en dur ; « NORMAL / RUSH », « cuisson speciale », « Commande » majuscule.
+- Tablette portrait : une seule carte de 770 px de large par rangée.
+- Pied de page public : liens à 40 px (régression d'un passage responsive).
+
+Ce qui a changé :
+- `index.css` : la règle des 44 px ne s'applique plus sous `[data-tactile-libre]` ; posé sur la
+  racine de `KitchenMode.tsx`. Les boutons de la Cuisine ont enfin leur taille prévue (64-72 px).
+- **Nouvelle commande** (`NewOrderModal`) : plein écran sous 1024 px, en 3 étapes numérotées
+  — 1 Table (grille, nombre de tables du réglage), 2 Plats (recherche, tuiles 72 px avec
+  compteur, **« Ajouter « … » » pour un plat libre**, lignes − / quantité / + de 52 px, la
+  corbeille remplace − à 1), 3 Détails (priorité « Normale / Urgente / VIP », notes / allergies
+  avec détection, serveur). **Bouton d'envoi collé en bas**, toujours visible :
+  « Envoyer en cuisine · Table 7 · 4 plats » (« Envoyer · Table 7 · 4 plats » au téléphone),
+  « Choisissez au moins un plat » quand il est désactivé.
+- Cartes : badge « RUSH » → « URGENT » ; fenêtre Modifier : « Normale / Urgente / VIP ».
+- **Grille 2 colonnes de 640 à 1023 px** (tablette portrait) ; une colonne au téléphone et par
+  colonne de statut en paysage.
+- `AppLayout.tsx` : pas d'assistant d'accueil sur les stations (il s'ouvre sur la page suivante).
+- `PublicFooter.tsx` : liens 44 × 44 px minimum. Accents : « à votre activité » (assistant), « occupées » (Tables).
+
+Prochaine étape Cuisine (mercredi) : en grille 2 colonnes, les lignes de plat se replient
+(« En / attente », noms sur deux lignes) : passer le minuteur cible sous le nom ou masquer
+l'œil dans le menu Plus sous 1024 px ; fenêtres Tables, Statistiques, Modifier et Scinder à
+mesurer au doigt. **Balance et Factures** : vérifier si leurs gros boutons (Valider 64 px,
+Photographier 96 px) sont eux aussi écrasés à 44 px sur tablette réelle, et poser
+`data-tactile-libre` sur leur racine si la mesure reste à 0. Prochain passage : dimanche, site.

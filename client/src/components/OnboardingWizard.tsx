@@ -547,7 +547,7 @@ export default function OnboardingWizard({ onComplete }: { onComplete: () => voi
                   Bienvenue ! Quel type de restaurant avez-vous ?
                 </h2>
                 <p className="text-[#6B7280] dark:text-mono-700 mt-2 text-sm">
-                  Nous adapterons RestauMargin a votre activité
+                  Nous adapterons RestauMargin à votre activité
                 </p>
               </div>
 

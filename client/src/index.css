@@ -67,10 +67,13 @@
 }
 
 /* ── Mobile : ensure all interactive elements meet 44x44 touch target ──── */
+/* Exception [data-tactile-libre] (2026-12-19) : ce sélecteur (0,1,1) battait les classes Tailwind
+   (0,1,0) ; sur une vraie tablette, les boutons min-h-[64px]/[72px] des stations retombaient à
+   44 px. Les stations dimensionnent elles-mêmes leurs boutons (≥ 48 px) : la règle ne s'y applique plus. */
 @media (hover: none) and (pointer: coarse) {
-  button:not([data-no-touch-min]),
-  [role="button"]:not([data-no-touch-min]),
-  a.btn:not([data-no-touch-min]) {
+  button:not([data-no-touch-min]):not([data-tactile-libre] button),
+  [role="button"]:not([data-no-touch-min]):not([data-tactile-libre] [role="button"]),
+  a.btn:not([data-no-touch-min]):not([data-tactile-libre] a.btn) {
     min-height: 44px;
   }
 }

@@ -1030,8 +1030,10 @@ export default function AppLayout() {
         {!ecranKiosque && <MobileBottomNav />}
       </Suspense>
 
-      {/* Onboarding Wizard for new users — lazy-loaded (only rendered when needed) */}
-      {showOnboarding && (
+      {/* Onboarding Wizard for new users — lazy-loaded (only rendered when needed).
+          Pas sur les stations (2026-12-19) : il couvrait tout l'ecran Cuisine, Balance ou
+          Factures d'une tablette neuve en plein service. Il s'ouvrira sur la page suivante. */}
+      {showOnboarding && !ecranStation && (
         <Suspense fallback={null}>
           <OnboardingWizard onComplete={() => setShowOnboarding(false)} />
         </Suspense>

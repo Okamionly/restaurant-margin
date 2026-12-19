@@ -334,7 +334,7 @@ function getCourseColor(course: string): { bg: string; text: string; label: stri
 function getPriorityConfig(p: OrderPriority) {
   switch (p) {
     case 'vip': return { label: 'VIP', bg: 'bg-[#7c3aed]', text: 'text-white', ring: 'ring-[#7c3aed]/40' };
-    case 'rush': return { label: 'RUSH', bg: 'bg-[#ef4444]', text: 'text-white', ring: 'ring-[#ef4444]/40' };
+    case 'rush': return { label: 'URGENT', bg: 'bg-[#ef4444]', text: 'text-white', ring: 'ring-[#ef4444]/40' };
     default: return { label: '', bg: '', text: '', ring: '' };
   }
 }
@@ -628,7 +628,10 @@ function RecipeQuickView({ recipe, onClose }: { recipe: Recipe; onClose: () => v
 // ══════════════════════════════════════════════════════════════════════════
 // ██  NEW ORDER MODAL  ████████████████████████████████████████████████████
 // ══════════════════════════════════════════════════════════════════════════
-function NewOrderModal({ recipes, onAdd, onClose }: { recipes: Recipe[]; onAdd: (order: Omit<Order, 'orderNumber'>) => void; onClose: () => void }) {
+function NewOrderModal({ recipes, tableCount = 12, onAdd, onClose }: { recipes: Recipe[]; tableCount?: number; onAdd: (order: Omit<Order, 'orderNumber'>) => void; onClose: () => void }) {
+  // Refonte tactile 2026-12-19 : plein écran sous 1024 px, le choix des plats remonte juste
+  // après la table, quantités − / + au doigt, plat libre quand la fiche n'existe pas, et le
+  // bouton « Envoyer en cuisine » reste collé en bas (avant : hors de l'écran, sous 4 champs).
   const [tableNumber, setTableNumber] = useState<number>(1);
   const [serverName, setServerName] = useState('');
   const [notes, setNotes] = useState('');
@@ -636,9 +639,13 @@ function NewOrderModal({ recipes, onAdd, onClose }: { recipes: Recipe[]; onAdd: 
   const [selectedDishes, setSelectedDishes] = useState<{ recipeName: string; recipeId: number | null; prepTime: number; quantity: number; category: string }[]>([]);
   const [search, setSearch] = useState('');
 
+  const recherche = search.trim().toLowerCase();
   const filtered = recipes.filter(r =>
-    r.name.toLowerCase().includes(search.toLowerCase()) || r.category.toLowerCase().includes(search.toLowerCase())
+    r.name.toLowerCase().includes(recherche) || (r.category || '').toLowerCase().includes(recherche)
   );
+  const nomExact = recherche.length > 0 && recipes.some(r => r.name.toLowerCase() === recherche);
+  const tables = Array.from({ length: Math.max(1, tableCount) }, (_, i) => i + 1);
+  const totalPlats = selectedDishes.reduce((s, d) => s + d.quantity, 0);
 
   const addDish = (recipe: Recipe) => {
     const existing = selectedDishes.findIndex(d => d.recipeId === recipe.id);
@@ -652,6 +659,27 @@ function NewOrderModal({ recipes, onAdd, onClose }: { recipes: Recipe[]; onAdd: 
       }]);
     }
   };
+
+  // Plat saisi à la main (aucune fiche technique) : 10 min de préparation par défaut.
+  const addPlatLibre = () => {
+    const nom = search.trim();
+    if (!nom) return;
+    const existing = selectedDishes.findIndex(d => d.recipeId === null && d.recipeName.toLowerCase() === nom.toLowerCase());
+    if (existing >= 0) {
+      setSelectedDishes(prev => prev.map((d, i) => i === existing ? { ...d, quantity: d.quantity + 1 } : d));
+    } else {
+      setSelectedDishes(prev => [...prev, { recipeName: nom, recipeId: null, prepTime: 10, quantity: 1, category: 'plat' }]);
+    }
+    setSearch('');
+  };
+
+  const changerQuantite = (index: number, delta: number) => {
+    setSelectedDishes(prev => prev
+      .map((d, i) => i === index ? { ...d, quantity: d.quantity + delta } : d)
+      .filter(d => d.quantity > 0));
+  };
+
+  const quantiteDe = (recipe: Recipe) => selectedDishes.find(d => d.recipeId === recipe.id)?.quantity || 0;
 
   const detectedAllergens = detectAllergens(notes);
 
@@ -672,9 +700,11 @@ function NewOrderModal({ recipes, onAdd, onClose }: { recipes: Recipe[]; onAdd: 
   };
 
   const trapRef = useFocusTrap<HTMLDivElement>(true);
+  const titreSection = 'text-lg font-bold text-white mb-3 flex items-center gap-2';
+  const pastille = 'inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#0d9488] text-white text-sm font-black shrink-0';
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-stretch lg:items-center justify-center bg-black/85 backdrop-blur-sm lg:p-4"
       onClick={onClose}
       onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}
     >
@@ -683,105 +713,144 @@ function NewOrderModal({ recipes, onAdd, onClose }: { recipes: Recipe[]; onAdd: 
         role="dialog"
         aria-modal="true"
         aria-labelledby="new-order-title"
-        className="bg-mono-50 border-2 border-[#333333] rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6"
+        className="bg-mono-50 lg:border-2 border-[#333333] lg:rounded-2xl w-full max-w-3xl h-full lg:h-auto lg:max-h-[90vh] flex flex-col overflow-hidden"
         onClick={e => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between mb-6">
-          <h2 id="new-order-title" className="text-3xl font-bold text-white">Nouvelle Commande</h2>
-          <button onClick={onClose} className="p-3 rounded-xl bg-mono-200 hover:bg-mono-300 text-[#a1a1aa] hover:text-white kds-transition min-w-[64px] min-h-[64px] flex items-center justify-center">
+        {/* En-tête fixe */}
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-mono-300 shrink-0">
+          <h2 id="new-order-title" className="text-2xl sm:text-3xl font-bold text-white">Nouvelle commande</h2>
+          <button onClick={onClose} aria-label="Fermer"
+            className="rounded-xl bg-mono-200 hover:bg-mono-300 text-[#a1a1aa] hover:text-white kds-transition min-w-[56px] min-h-[56px] flex items-center justify-center shrink-0">
             <X className="w-7 h-7" />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-          <div>
-            <label className="text-lg text-[#a1a1aa] mb-2 block">Table N&deg;</label>
-            <div className="flex gap-2 flex-wrap">
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => (
-                <button key={n} onClick={() => setTableNumber(n)}
-                  className={`min-w-[64px] min-h-[64px] rounded-xl text-2xl font-bold kds-transition
-                    ${tableNumber === n ? 'bg-[#0d9488] text-white' : 'bg-mono-200 text-[#a1a1aa] hover:bg-mono-300'}`}>
+        {/* Corps qui défile */}
+        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-7">
+          {/* 1. Table */}
+          <section>
+            <h3 className={titreSection}><span className={pastille}>1</span>Table</h3>
+            <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
+              {tables.map(n => (
+                <button key={n} onClick={() => setTableNumber(n)} aria-pressed={tableNumber === n}
+                  className={`min-h-[60px] rounded-xl text-2xl font-bold kds-transition
+                    ${tableNumber === n ? 'bg-[#0d9488] text-white ring-2 ring-[#5eead4]' : 'bg-mono-200 text-[#d4d4d8] hover:bg-mono-300'}`}>
                   {n}
                 </button>
               ))}
             </div>
-          </div>
-          <div>
-            <label className="text-lg text-[#a1a1aa] mb-2 block">Serveur</label>
-            <input value={serverName} onChange={e => setServerName(e.target.value)} placeholder="Nom du serveur..."
-              className="w-full bg-mono-200 border border-[#333333] rounded-xl px-4 py-3 text-xl text-white placeholder-mono-400 focus:border-[#0d9488] focus:outline-none min-h-[64px] mb-4" />
-            <label className="text-lg text-[#a1a1aa] mb-2 block">Priorité</label>
-            <div className="flex gap-2">
+          </section>
+
+          {/* 2. Plats */}
+          <section>
+            <h3 className={titreSection}><span className={pastille}>2</span>Plats</h3>
+            <input value={search} onChange={e => setSearch(e.target.value)}
+              onKeyDown={e => { if (e.key === 'Enter' && recherche && !nomExact && filtered.length === 0) addPlatLibre(); }}
+              placeholder={recipes.length > 0 ? 'Chercher ou saisir un plat…' : 'Nom du plat…'}
+              aria-label="Chercher ou saisir un plat"
+              className="w-full bg-mono-200 border border-[#333333] rounded-xl px-4 py-3 text-xl text-white placeholder-mono-400 focus:border-[#0d9488] focus:outline-none min-h-[60px] mb-3" />
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {filtered.map(recipe => {
+                const qte = quantiteDe(recipe);
+                return (
+                  <button key={recipe.id} onClick={() => addDish(recipe)}
+                    className={`relative text-left p-3 rounded-xl border-2 kds-transition min-h-[72px]
+                      ${qte > 0 ? 'bg-[#0d9488]/15 border-[#0d9488]' : 'bg-mono-200 hover:bg-mono-300 border-transparent'}`}>
+                    <div className="text-white font-semibold text-lg leading-tight line-clamp-2 pr-8">{recipe.name}</div>
+                    <div className="text-[#a1a1aa] text-sm mt-1">{(recipe.prepTimeMinutes || 0) + (recipe.cookTimeMinutes || 0)} min</div>
+                    {qte > 0 && (
+                      <span className="absolute top-2 right-2 min-w-[28px] h-7 px-1.5 rounded-full bg-[#0d9488] text-white text-base font-black flex items-center justify-center">{qte}</span>
+                    )}
+                  </button>
+                );
+              })}
+              {recherche && !nomExact && (
+                <button onClick={addPlatLibre}
+                  className="text-left p-3 rounded-xl border-2 border-dashed border-[#0d9488] bg-transparent hover:bg-[#0d9488]/10 kds-transition min-h-[72px] flex items-center gap-2">
+                  <Plus className="w-6 h-6 text-[#14b8a6] shrink-0" />
+                  <span className="text-white font-semibold text-lg leading-tight line-clamp-2">Ajouter « {search.trim()} »</span>
+                </button>
+              )}
+            </div>
+            {recipes.length === 0 && !recherche && (
+              <p className="text-base text-[#a1a1aa] mt-1">Aucune fiche technique chargée : saisissez le nom du plat ci-dessus.</p>
+            )}
+            {recipes.length > 0 && filtered.length === 0 && !recherche && (
+              <p className="text-base text-[#a1a1aa] mt-1">Aucun plat trouvé.</p>
+            )}
+
+            {selectedDishes.length > 0 && (
+              <div className="mt-4 space-y-2">
+                {selectedDishes.map((d, i) => {
+                  const cours = getCourseColor(detectCourse({ recipeName: d.recipeName, category: d.category }));
+                  return (
+                    <div key={`${d.recipeId ?? 'libre'}-${d.recipeName}`} className="flex items-center gap-3 bg-mono-200 rounded-xl pl-4 pr-2 py-2">
+                      <div className="flex-1 min-w-0">
+                        <div className="text-lg text-white font-semibold truncate">{d.recipeName}</div>
+                        <div className="flex items-center gap-2 mt-0.5">
+                          <span className={`text-xs font-bold px-2 py-0.5 rounded ${cours.bg} ${cours.text}`}>{cours.label}</span>
+                          <span className="text-[#a1a1aa] text-sm">{d.prepTime} min</span>
+                        </div>
+                      </div>
+                      <button onClick={() => changerQuantite(i, -1)} aria-label={d.quantity > 1 ? `Retirer un ${d.recipeName}` : `Supprimer ${d.recipeName}`}
+                        className={`min-w-[52px] min-h-[52px] rounded-xl flex items-center justify-center kds-transition ${d.quantity > 1 ? 'bg-mono-300 hover:bg-mono-350 text-white' : 'bg-[#ef4444]/15 hover:bg-[#ef4444]/25 text-[#ef4444]'}`}>
+                        {d.quantity > 1 ? <span className="text-3xl font-bold leading-none">−</span> : <Trash2 className="w-5 h-5" />}
+                      </button>
+                      <span className="w-9 text-center text-2xl font-black font-mono text-[#fbbf24]" aria-live="polite">{d.quantity}</span>
+                      <button onClick={() => changerQuantite(i, 1)} aria-label={`Ajouter un ${d.recipeName}`}
+                        className="min-w-[52px] min-h-[52px] rounded-xl bg-mono-300 hover:bg-mono-350 text-white flex items-center justify-center kds-transition">
+                        <Plus className="w-6 h-6" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+
+          {/* 3. Détails */}
+          <section>
+            <h3 className={titreSection}><span className={pastille}>3</span>Détails</h3>
+            <label className="text-base text-[#a1a1aa] mb-2 block">Priorité</label>
+            <div className="grid grid-cols-3 gap-2 mb-4">
               {(['normal', 'rush', 'vip'] as OrderPriority[]).map(p => (
-                <button key={p} onClick={() => setPriority(p)}
-                  className={`flex-1 min-h-[64px] rounded-xl text-xl font-bold kds-transition uppercase
+                <button key={p} onClick={() => setPriority(p)} aria-pressed={priority === p}
+                  className={`min-h-[56px] rounded-xl text-lg font-bold kds-transition flex items-center justify-center gap-1
                     ${priority === p
                       ? p === 'vip' ? 'bg-[#7c3aed] text-white' : p === 'rush' ? 'bg-[#ef4444] text-white' : 'bg-mono-350 text-white'
-                      : 'bg-mono-200 text-[#71717a] hover:bg-mono-300'}`}>
-                  {p === 'vip' && <Star className="w-5 h-5 inline mr-1" />}{p}
+                      : 'bg-mono-200 text-[#a1a1aa] hover:bg-mono-300'}`}>
+                  {p === 'vip' && <Star className="w-5 h-5" />}{p === 'normal' ? 'Normale' : p === 'rush' ? 'Urgente' : 'VIP'}
                 </button>
               ))}
             </div>
-            <div className="mt-4">
-              <label className="text-lg text-[#a1a1aa] mb-2 block">Notes / Allergies</label>
-              <input value={notes} onChange={e => setNotes(e.target.value)} placeholder="Allergies, cuisson speciale..."
-                className="w-full bg-mono-200 border border-[#333333] rounded-xl px-4 py-3 text-xl text-white placeholder-mono-400 focus:border-[#0d9488] focus:outline-none min-h-[64px]" />
-              {detectedAllergens.length > 0 && (
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {detectedAllergens.map(a => (
-                    <span key={a} className="px-2 py-1 bg-[#ef4444]/20 text-[#ef4444] rounded-lg text-sm font-bold animate-pulse">
-                      <ShieldAlert className="w-3 h-3 inline mr-1" />{a}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
+            <label htmlFor="nouvelle-commande-notes" className="text-base text-[#a1a1aa] mb-2 block">Notes / allergies</label>
+            <input id="nouvelle-commande-notes" value={notes} onChange={e => setNotes(e.target.value)} placeholder="Allergies, cuisson spéciale…"
+              className="w-full bg-mono-200 border border-[#333333] rounded-xl px-4 py-3 text-xl text-white placeholder-mono-400 focus:border-[#0d9488] focus:outline-none min-h-[60px]" />
+            {detectedAllergens.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {detectedAllergens.map(a => (
+                  <span key={a} className="px-2 py-1 bg-[#ef4444]/20 text-[#ef4444] rounded-lg text-sm font-bold animate-pulse">
+                    <ShieldAlert className="w-4 h-4 inline mr-1" />{a}
+                  </span>
+                ))}
+              </div>
+            )}
+            <label htmlFor="nouvelle-commande-serveur" className="text-base text-[#a1a1aa] mb-2 mt-4 block">Serveur</label>
+            <input id="nouvelle-commande-serveur" value={serverName} onChange={e => setServerName(e.target.value)} placeholder="Nom du serveur…"
+              className="w-full bg-mono-200 border border-[#333333] rounded-xl px-4 py-3 text-xl text-white placeholder-mono-400 focus:border-[#0d9488] focus:outline-none min-h-[60px]" />
+          </section>
         </div>
 
-        {selectedDishes.length > 0 && (
-          <div className="mb-6">
-            <h3 className="text-xl font-bold text-white mb-3">Plats selectionnes ({selectedDishes.reduce((s, d) => s + d.quantity, 0)})</h3>
-            <div className="space-y-2">
-              {selectedDishes.map((d, i) => (
-                <div key={i} className="flex items-center justify-between bg-mono-200 rounded-xl px-4 py-3">
-                  <span className="text-lg text-white font-semibold">{d.quantity > 1 && <span className="text-[#fbbf24] mr-2">x{d.quantity}</span>}{d.recipeName}</span>
-                  <div className="flex items-center gap-3">
-                    <span className={`text-sm px-2 py-0.5 rounded ${getCourseColor(detectCourse({ recipeName: d.recipeName, category: d.category })).bg} ${getCourseColor(detectCourse({ recipeName: d.recipeName, category: d.category })).text}`}>
-                      {getCourseColor(detectCourse({ recipeName: d.recipeName, category: d.category })).label}
-                    </span>
-                    <span className="text-[#a1a1aa] text-lg">{d.prepTime} min</span>
-                    <button onClick={() => setSelectedDishes(prev => prev.filter((_, idx) => idx !== i))}
-                      className="p-2 rounded-lg bg-[#ef4444]/10 hover:bg-[#ef4444]/20 text-[#ef4444] min-w-[56px] min-h-[56px] flex items-center justify-center">
-                      <Trash2 className="w-5 h-5" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div className="mb-4">
-          <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Chercher un plat..."
-            className="w-full bg-mono-200 border border-[#333333] rounded-xl px-4 py-3 text-xl text-white placeholder-mono-400 focus:border-[#0d9488] focus:outline-none min-h-[64px]" />
+        {/* Action principale toujours visible */}
+        <div className="shrink-0 border-t border-mono-300 bg-mono-50 px-4 sm:px-6 py-3" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
+          <button onClick={handleSubmit} disabled={selectedDishes.length === 0}
+            className={`w-full min-h-[72px] rounded-xl text-xl sm:text-2xl font-bold kds-transition flex items-center justify-center gap-3 px-3
+              ${selectedDishes.length > 0 ? 'bg-[#0d9488] hover:bg-[#14b8a6] text-white' : 'bg-mono-200 text-[#a1a1aa] cursor-not-allowed'}`}>
+            {selectedDishes.length > 0
+              ? <><ArrowDown className="w-7 h-7 shrink-0" />Envoyer<span className="hidden sm:inline">&nbsp;en cuisine</span> · Table {tableNumber} · {totalPlats} plat{totalPlats > 1 ? 's' : ''}</>
+              : 'Choisissez au moins un plat'}
+          </button>
         </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[220px] overflow-y-auto mb-6">
-          {filtered.map(recipe => (
-            <button key={recipe.id} onClick={() => addDish(recipe)}
-              className="text-left p-3 rounded-xl bg-mono-200 hover:bg-mono-300 border border-mono-300 hover:border-[#0d9488] kds-transition min-h-[64px]">
-              <div className="text-white font-semibold text-lg truncate">{recipe.name}</div>
-              <div className="text-[#71717a] text-sm">{recipe.category} - {(recipe.prepTimeMinutes || 0) + (recipe.cookTimeMinutes || 0)} min</div>
-            </button>
-          ))}
-        </div>
-
-        <button onClick={handleSubmit} disabled={selectedDishes.length === 0}
-          className={`w-full min-h-[72px] rounded-xl text-2xl font-bold kds-transition
-            ${selectedDishes.length > 0 ? 'bg-[#0d9488] hover:bg-[#14b8a6] text-white' : 'bg-mono-200 text-mono-400 cursor-not-allowed'}`}>
-          Envoyer en cuisine ({selectedDishes.reduce((s, d) => s + d.quantity, 0)} plats)
-        </button>
       </div>
     </div>
   );
@@ -1609,7 +1678,7 @@ function TablePanel({
         <div className="flex items-center gap-2">
           <LayoutGrid className="w-5 h-5 text-[#14b8a6]" />
           <span className="text-lg font-bold text-white">Tables</span>
-          <span className="text-sm text-[#a1a1aa]">{occupiedCount}/{tableConfig.tableCount} occupees</span>
+          <span className="text-sm text-[#a1a1aa]">{occupiedCount}/{tableConfig.tableCount} occupées</span>
         </div>
         <div className="flex items-center gap-2">
           {activeTableFilter && (
@@ -1705,7 +1774,7 @@ function EditOrderModal({ order, onSave, onClose }: {
                     ${priority === p
                       ? p === 'vip' ? 'bg-[#7c3aed] text-white' : p === 'rush' ? 'bg-[#ef4444] text-white' : 'bg-mono-350 text-white'
                       : 'bg-mono-200 text-[#71717a] hover:bg-mono-300'}`}>
-                  {p === 'vip' && <Star className="w-4 h-4 inline mr-1" />}{p}
+                  {p === 'vip' && <Star className="w-4 h-4 inline mr-1" />}{p === 'normal' ? 'Normale' : p === 'rush' ? 'Urgente' : 'VIP'}
                 </button>
               ))}
             </div>
@@ -1713,7 +1782,7 @@ function EditOrderModal({ order, onSave, onClose }: {
 
           <div>
             <label className="text-base text-[#a1a1aa] mb-2 block">Notes / Allergies</label>
-            <input value={notes} onChange={e => setNotes(e.target.value)} placeholder="Allergies, cuisson speciale..."
+            <input value={notes} onChange={e => setNotes(e.target.value)} placeholder="Allergies, cuisson spéciale…"
               className="w-full bg-mono-200 border border-[#333333] rounded-xl px-4 py-3 text-lg text-white placeholder-mono-400 focus:border-[#0d9488] focus:outline-none min-h-[52px]" />
           </div>
         </div>
@@ -2581,7 +2650,8 @@ export default function KitchenMode() {
       onDragOver={handleDragOver}
       onDrop={e => handleDrop(e, column)}>
       <ColumnHeader title={title} count={count} color={color} icon={icon} masquerSousLg={masquerEnTeteSousLg} />
-      <div className="flex-1 overflow-y-auto px-3 pt-3 lg:pt-0 pb-3 space-y-3">
+      {/* Tablette portrait (640-1023 px) : deux cartes par rangée au lieu d'une carte de 800 px. */}
+      <div className="flex-1 overflow-y-auto px-3 pt-3 lg:pt-0 pb-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 items-start content-start">
         {ordersList.map(order => (
           <OrderCard
             key={order.id}
@@ -2605,7 +2675,7 @@ export default function KitchenMode() {
           />
         ))}
         {ordersList.length === 0 && (
-          <div className="flex items-center justify-center h-32 text-[#71717a]">
+          <div className="flex items-center justify-center h-32 text-[#a1a1aa] sm:col-span-2 lg:col-span-1">
             <p className="text-xl">{emptyMsg}</p>
           </div>
         )}
@@ -2614,7 +2684,7 @@ export default function KitchenMode() {
   );
 
   return (
-    <div className={`fixed inset-0 z-[60] bg-black text-white flex flex-col select-none overflow-hidden transition-opacity duration-700 ${isDimmed ? 'opacity-30' : 'opacity-100'}`}
+    <div data-tactile-libre className={`fixed inset-0 z-[60] bg-black text-white flex flex-col select-none overflow-hidden transition-opacity duration-700 ${isDimmed ? 'opacity-30' : 'opacity-100'}`}
       style={{ fontSize: '18px', isolation: 'isolate' }}
       onClick={() => isDimmed && resetDimTimer()}>
 
@@ -2861,7 +2931,7 @@ export default function KitchenMode() {
       <StatsBar orders={orders} stats={stats} archivedCount={archivedCount} onOpenStats={() => setShowStats(true)} />
 
       {/* ── MODALS ── */}
-      {showNewOrder && <NewOrderModal recipes={recipes} onAdd={addOrder} onClose={() => setShowNewOrder(false)} />}
+      {showNewOrder && <NewOrderModal recipes={recipes} tableCount={tableConfig.tableCount} onAdd={addOrder} onClose={() => setShowNewOrder(false)} />}
       {showTimer && <StandaloneTimer onClose={() => setShowTimer(false)} />}
       {showStats && <PerformanceStatsModal stats={stats} orders={orders} onClose={() => setShowStats(false)} />}
       {recipeToView && <RecipeQuickView recipe={recipeToView} onClose={() => setViewRecipeId(null)} />}

@@ -78,10 +78,10 @@ export default function PublicFooter() {
         {COLONNES.map((c) => (
           <div key={c.titre}>
             <p className="text-xs font-semibold uppercase tracking-wider text-white mb-4">{c.titre}</p>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-1 text-sm">
               {c.liens.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="inline-flex items-center min-h-[40px] hover:text-white transition-colors">
+                  <Link to={l.to} className="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">
                     {l.label}
                   </Link>
                 </li>
